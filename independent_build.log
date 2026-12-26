@@ -1,0 +1,144 @@
+1703 pinned dependency hashes verified.
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+info: triples: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/18] Built Basic (2.4s)
+✔ [3/18] Built Place (1.0s)
+✔ [4/18] Built Multisets (1.3s)
+✔ [5/18] Built Generic (1.7s)
+✔ [6/18] Built Pairs (2.1s)
+✔ [7/18] Built Pos (1.0s)
+✔ [8/18] Built Encoding (3.9s)
+✔ [9/18] Built CaseOne (2.0s)
+✔ [10/18] Built Transfer (3.0s)
+✔ [11/18] Built Lower (1.8s)
+✔ [12/18] Built Odd (5.3s)
+✔ [13/18] Built Dominant (1.8s)
+✔ [14/18] Built Branch (1.0s)
+✔ [15/18] Built Balanced (5.0s)
+✔ [16/18] Built Upper (1.8s)
+✔ [17/18] Built R3Proof (1.3s)
+Build completed successfully (18 jobs).
+def Triple.Valid : {k m : ℕ} → ListD k m → Prop :=
+fun {k m} D => ∀ (j : Fin m), ∃ i, D j i ≠ 0
+def Triple.Separates : {k m : ℕ} → ListD k m → Prop :=
+fun {k m} D => ∀ (X Y : Tri k), Agree D X Y → Match X Y
+def Triple.Agree : {k m : ℕ} → ListD k m → Tri k → Tri k → Prop :=
+fun {k m} D X Y => ∀ (j : Fin m), ∃ p, ∀ (i : Fin 3), proj (D j) (X i) = proj (D j) (Y (p i))
+def Triple.Match : {k : ℕ} → Tri k → Tri k → Prop :=
+fun {k} X Y => ∃ p, ∀ (i : Fin 3), X i = Y (p i)
+def Triple.Generic : {k m : ℕ} → (ListD k m → Prop) → Prop :=
+fun {k m} P => ∃ f, f ≠ 0 ∧ ∀ (D : ListD k m), (MvPolynomial.eval fun x => D x.1 x.2) f ≠ 0 → P D
+def Triple.Literal : {k m : ℕ} → ListD k m → Prop :=
+fun {k m} D =>
+  ∀ (X Y : Multiset (Vec k)),
+    X.card = 3 → Y.card = 3 → (∀ (j : Fin m), Multiset.map (proj (D j)) X = Multiset.map (proj (D j)) Y) → X = Y
+def Triple.LiteralLength : ℕ → ℕ → Prop :=
+fun k m => ∃ D, Valid D ∧ Literal D
+def Triple.LiteralSharp : ℕ → Prop :=
+fun k => LiteralLength k (2 * k) ∧ ∀ m < 2 * k, ¬LiteralLength k m
+Triple.statement {k : ℕ} (hk : 2 ≤ k) :
+  IsLeast
+    {m |
+      ∃ D,
+        (∀ (j : Fin m), ∃ i, D j i ≠ 0) ∧
+          ∀ (X Y : Multiset (Fin k → ℝ)),
+            X.card = 3 →
+              Y.card = 3 →
+                (∀ (j : Fin m),
+                    Multiset.map (fun x => ∑ i, D j i * x i) X = Multiset.map (fun y => ∑ i, D j i * y i) Y) →
+                  X = Y}
+    (2 * k)
+Triple.exactThreshold {k : ℕ} (hk : 2 ≤ k) : LiteralSharp k
+Triple.genericMultiset {k : ℕ} (hk : 2 ≤ k) : Generic fun D => Valid D ∧ Literal D
+Triple.positiveMultiset {k : ℕ} (hk : 2 ≤ k) :
+  ∃ N, (∀ (j : Fin (2 * k)) (t : Fin k), 0 < N j t) ∧ Literal fun j t => ↑(N j t)
+Triple.lowerBound {k m : ℕ} (hk : 2 ≤ k) (hm : m < 2 * k) (D : ListD k m) : ¬Separates D
+'Triple.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.kills_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.easyCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.side_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.side_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.opposite_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.nproj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.ncoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.nzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.ncomm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.leftColor1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.rightColor1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.ninter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.caseOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.tw_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.wordPerm_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.color_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.decode_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.to_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.separates_iff_six_and_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.gen_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.gen_and' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.gen_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.gen_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.gen_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.Six.noCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.lowerSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.noShortLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.bag3_card' depends on axioms: [propext, Quot.sound]
+'Triple.bag3_exists' depends on axioms: [propext, Quot.sound]
+'Triple.bag3_map' depends on axioms: [propext, Quot.sound]
+'Triple.bag3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.literal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.literalLength_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.literalSharp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.four_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.odd_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.placeZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.placeSingles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.placePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.gen_pos_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.genericMultiset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.positiveMultiset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.gen_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.gen_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.gen_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.gen_spark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.caseTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.gen_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.genericThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triple.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Balanced: 19 declarations
+Basic: 14 declarations
+Branch: 25 declarations
+CaseOne: 26 declarations
+repeated identical equation theorem: Triple.fiber.eq_1
+Dominant: 15 declarations
+Encoding: 20 declarations
+repeated identical equation theorem: Triple.color.eq_1
+repeated identical equation theorem: Triple.proj.eq_1
+Generic: 14 declarations
+repeated identical equation theorem: Triple.proj.eq_1
+Lower: 20 declarations
+Multisets: 24 declarations
+Odd: 10 declarations
+repeated identical equation theorem: Triple.color.eq_1
+repeated identical equation theorem: Triple.proj.eq_1
+Pairs: 12 declarations
+repeated identical equation theorem: Triple.proj.eq_1
+Place: 5 declarations
+Pos: 1 declarations
+R3Proof: 4 declarations
+Transfer: 29 declarations
+repeated identical equation theorem: Triple.color.eq_1
+repeated identical equation theorem: Triple.four.eq_1
+Upper: 6 declarations
+Direct dependency imports: #[Init, Mathlib.Data.Real.Basic, Mathlib.Tactic.Linarith, Mathlib.Tactic.Ring, Mathlib.Data.Finset.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Tactic.FinCases, Mathlib.Data.Fintype.Perm, Mathlib.LinearAlgebra.Matrix.Rank, Mathlib.LinearAlgebra.Matrix.ToLinearEquiv, Mathlib.Algebra.MvPolynomial.Funext, Mathlib.LinearAlgebra.FiniteDimensional.Lemmas, Mathlib.Algebra.BigOperators.Fin, Mathlib.Data.Finset.Max]
+Base has 3303 modules. No project declarations.
+Merged 9 duplicate theorem entries after comparing names, levels, types and proofs.
+Kernel replay PASS: 16 modules, 235 declarations, 193 theorem declarations.
+'originalQuestion_exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
