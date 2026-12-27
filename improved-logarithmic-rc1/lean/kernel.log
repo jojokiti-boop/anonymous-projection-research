@@ -1,0 +1,249 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Building Core
+Building Gain
+Building Loss
+Building Ranks
+Building Grid
+Building Clouds
+Building FilterRanks
+'Erasure.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Binomial
+'Erasure.graded_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Pivot
+'Erasure.partial_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Partial
+'Erasure.graded_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Strict
+'Erasure.strict_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Weighted
+'Erasure.isolating_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erasure.graded_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erasure.weighted_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building LogarithmicBound
+'Erasure.graded_log_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erasure.signed_log_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erasure.universal_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erasure.feasible.{u_1, u_2} : {m : ℕ} →
+  {K : Type u_1} →
+    {ι : Type u_2} →
+      [inst : Field K] → Erasure.Pattern m ι → (Fin m → K) → Erasure.State m → ℕ → (ι → Polynomial K) → Prop :=
+fun {m} {K} {ι} [Field K] R s E q p =>
+  (∀ (i : ι), (p i).natDegree ≤ q) ∧
+    ∀ a ∉ E, ∀ (i j : ι), R a i j → Polynomial.eval (s a) (p i) = Polynomial.eval (s a) (p j)
+def Erasure.Mobile.{u_1, u_2} : {m : ℕ} →
+  {K : Type u_1} → {ι : Type u_2} → [Field K] → Erasure.Pattern m ι → (Fin m → K) → ℕ → Prop :=
+fun {m} {K} {ι} [Field K] R s d =>
+  ∀ (a : Fin m) (i j : ι),
+    R a i j → ∃ p, Erasure.feasible R s {a} d p ∧ Polynomial.eval (s a) (p i) ≠ Polynomial.eval (s a) (p j)
+def Erasure.Witness.{u_2, u_3} : {m : ℕ} →
+  {ι : Type u_2} → {K : Type u_3} → [Field K] → Erasure.Pattern m ι → (Fin m → K) → ℕ → Prop :=
+fun {m} {ι} {K} [Field K] R s d => ∃ p, Erasure.feasible R s ∅ d p ∧ ∀ (a : Fin m) (i j : ι), R a i j → p i ≠ p j
+def Erasure.active.{u_2} : {m : ℕ} → {ι : Type u_2} → [Fintype ι] → Erasure.Pattern m ι → Fin m → Finset ι :=
+fun {m} {ι} [Fintype ι] R a => {i | ∃ j, R a i j}
+def Erasure.incidence.{u_2} : {m : ℕ} → {ι : Type u_2} → [Fintype ι] → Erasure.Pattern m ι → ι → ℕ :=
+fun {m} {ι} [Fintype ι] R i => ∑ a, if i ∈ Erasure.active R a then 1 else 0
+def Erasure.budget : (ℕ → ℕ) → ℕ → ℕ :=
+fun h q => q * h q - ∑ a ∈ Finset.range q, h a
+def Erasure.heightAt.{u_1, u_2} : {m : ℕ} →
+  {K : Type u_1} → {ι : Type u_2} → [Field K] → Erasure.Pattern m ι → (Fin m → K) → K → ℕ → ℕ :=
+fun {m} {K} {ι} [Field K] R s z q => Module.finrank K ↥(Erasure.space R s ∅ q z)
+def Erasure.Isolates.{u_1} : {m : ℕ} → {V : Type u_1} → Erasure.Rows m V → ℕ → ℕ → Prop :=
+fun {m} {V} u N D => ∀ (S : Finset V), S.Nonempty → S.card ≤ N → ∃ x ∈ S, (Erasure.crowded u S x).card < D
+def Erasure.crowded.{u_1} : {m : ℕ} → {V : Type u_1} → Erasure.Rows m V → Finset V → V → Finset (Fin m) :=
+fun {m} {V} u S x => {a | ∃ y ∈ S, x ≠ y ∧ u a x = u a y}
+def Erasure.frame : {m d : ℕ} → (Fin m → ℕ) → Erasure.Rows m (Erasure.Point d) :=
+fun {m d} t a => Erasure.row ↑(t a)
+def Erasure.boxWidth : ℕ → ℕ → ℕ → ℕ :=
+fun m N d => Fintype.card (Erasure.Choices m N × Fin m × Fin N × Fin N) * d + 1
+def Erasure.scan.{u_1, u_2} : {m : ℕ} →
+  {V : Type u_1} → {G : Type u_2} → [inst : AddCommGroup G] → Erasure.Rows m V → (V →₀ G) → Erasure.Bins m G :=
+fun {m} {V} {G} [AddCommGroup G] u P a => Finsupp.mapDomain (u a) P
+def Erasure.count6 : ℕ → ℕ → ℕ :=
+fun n d => Nat.clog 2 ((2 * n) ^ (d + 1))
+Erasure.gain_partial.{u_1, u_2} {K : Type u_1} {ι : Type u_2} [Field K] [Fintype ι] (R : ι → ι → Prop) (A : Set ι)
+  (cover : ∀ i ∈ A, ∃ j, R i j) (S T U : Submodule K (ι → K)) (flatS : ∀ s ∈ S, ∀ (i j : ι), R i j → s i = s j)
+  (flatT : ∀ t ∈ T, ∀ (i j : ι), R i j → t i = t j) (inc : S ≤ U) (q : ι → K) (sep : ∀ (i j : ι), R i j → q i ≠ q j)
+  (mul : ∀ t ∈ T, q * t ∈ U) :
+  Module.finrank K ↥S + Module.finrank K ↥(LinearMap.range (Erasure.observe T A)) ≤ Module.finrank K ↥U
+'Erasure.gain_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.gain_full.{u_1, u_2} {K : Type u_1} {ι : Type u_2} [Field K] [Fintype ι] (R : ι → ι → Prop)
+  (cover : ∀ (i : ι), ∃ j, R i j) (S T U : Submodule K (ι → K)) (flatS : ∀ s ∈ S, ∀ (i j : ι), R i j → s i = s j)
+  (flatT : ∀ t ∈ T, ∀ (i j : ι), R i j → t i = t j) (inc : S ≤ U) (q : ι → K) (sep : ∀ (i j : ι), R i j → q i ≠ q j)
+  (mul : ∀ t ∈ T, q * t ∈ U) : Module.finrank K ↥S + Module.finrank K ↥T ≤ Module.finrank K ↥U
+'Erasure.gain_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.avoid_edges.{u_1, u_2} {K : Type u_1} {ι : Type u_2} [Field K] [Fintype ι] [Infinite K] (R : ι → ι → Prop)
+  (V : Submodule K (ι → K)) (sep : ∀ (i j : ι), R i j → ∃ v ∈ V, v i ≠ v j) : ∃ q ∈ V, ∀ (i j : ι), R i j → q i ≠ q j
+'Erasure.avoid_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.multiplicity_rank.{u_1, u_2} {K : Type u_1} {ι : Type u_2} [Field K] [Fintype ι] [DecidableEq ι]
+  (M : Matrix ι ι (Polynomial K)) (nz : M.det ≠ 0) (a : K) :
+  Fintype.card ι - (M.map ⇑(Polynomial.evalRingHom a)).rank ≤ Polynomial.rootMultiplicity a M.det
+'Erasure.multiplicity_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.choose_grid.{u_1, u_2, u_3} {m d L : ℕ} {α : Type u_1} {ι : Type u_2} {K : Type u_3} [Field K] [Fintype ι]
+  [Fintype α] (family : α → Erasure.Pattern m ι) (v : Fin m × Fin L → K) (inj : Function.Injective v)
+  (size : Fintype.card (α × Fin m × ι × ι) * d < L) :
+  ∃ x, ∀ (f : α), Erasure.Witness (family f) (Erasure.nodes v x) d → Erasure.Mobile (family f) (Erasure.nodes v x) d
+'Erasure.choose_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.labels.{u_1} {m n : ℕ} {V : Type u_1} (u : Fin m → V → ℝ) (X Y : Multiset V) (sx : X.card = n) (sy : Y.card = n)
+  (ne : X ≠ Y) (eq : ∀ (a : Fin m), Multiset.map (u a) X = Multiset.map (u a) Y) :
+  ∃ f, ∀ (a : Fin m) (i : Fin (2 * n)), ∃ j, f i ≠ f j ∧ u a (f i) = u a (f j)
+'Erasure.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.dimensions.{u_1, u_2} {m : ℕ} {K : Type u_1} {ι : Type u_2} [Field K] [Fintype ι] (R : Erasure.Pattern m ι)
+  (s : Fin m → K) (E : Erasure.State m) (q : ℕ) (z : K) (hz : ∀ (i : Fin m), i ∈ E ↔ s i = z) :
+  Module.finrank K ↥(Erasure.space R s ∅ (q + 1) z) + Module.finrank K ↥(Erasure.tuples R s E q) =
+    Module.finrank K ↥(Erasure.tuples R s ∅ (q + 1))
+'Erasure.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.delta_eq.{u_1, u_2} {m : ℕ} {K : Type u_1} {ι : Type u_2} [Field K] [Fintype ι] (R : Erasure.Pattern m ι)
+  (s : Fin m → K) (inj : Function.Injective s) (q : ℕ) (z : K) (hz : z ∉ Set.range s) (a : Fin m) :
+  Erasure.defect R s z (q + 1) a + Module.finrank K ↥(Erasure.tuples R s ∅ q) =
+    Module.finrank K ↥(Erasure.tuples R s {a} q)
+'Erasure.delta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.loss_budget.{u_1, u_2} {m : ℕ} {K : Type u_1} {ι : Type u_2} [Field K] [Fintype ι] [Infinite K]
+  (R : Erasure.Pattern m ι) (s : Fin m → K) (inj : Function.Injective s) (q : ℕ) (z : K) (hz : z ∉ Set.range s) :
+  ∑ a, Erasure.defect R s z q a ≤ Erasure.budget (Erasure.heightAt R s z) q
+'Erasure.loss_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.recurrence.{u_1, u_2} {m d : ℕ} {K : Type u_1} {ι : Type u_2} [Field K] [Fintype ι] [Infinite K]
+  (R : Erasure.Pattern m ι) (s : Fin m → K) (inj : Function.Injective s) (cover : ∀ (a : Fin m) (i : ι), ∃ j, R a i j)
+  (mob : Erasure.Mobile R s d) (q : ℕ) (z : K) (hz : z ∉ Set.range s) :
+  m * Erasure.heightAt R s z q ≤
+    Erasure.budget (Erasure.heightAt R s z) (q + (d + 1)) + Erasure.budget (Erasure.heightAt R s z) q
+'Erasure.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.binomial_growth (h : ℕ → ℕ) (mono : Monotone h) (k b : ℕ) (hk : 0 < k) (unit : 1 ≤ h 0)
+  (rel : ∀ (q : ℕ), b * k * h q ≤ Erasure.budget h (q + k) + Erasure.budget h q) (j : ℕ) (hj : j ≤ b) :
+  Erasure.partialBinom b j ≤ h (j * k)
+'Erasure.binomial_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.graded_bound.{u_1, u_2} {m d : ℕ} {K : Type u_1} {ι : Type u_2} [Field K] [Infinite K] [Fintype ι] [Nonempty ι]
+  (R : Erasure.Pattern m ι) (s : Fin m → K) (inj : Function.Injective s) (cover : ∀ (a : Fin m) (i : ι), ∃ j, R a i j)
+  (mob : Erasure.Mobile R s d) : 2 ^ m ≤ Fintype.card ι ^ (d + 1)
+'Erasure.graded_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.graded_columns.{u_1, u_3} {m : ℕ} {ι : Type u_1} {K : Type u_3} [Field K] [Fintype ι] (R : Erasure.Pattern m ι)
+  (s : Fin m → K) (z : K) (q : ℕ) :
+  ∃ B,
+    LinearIndepOn K ⇑(Erasure.values z) ↑B ∧
+      ↑B ⊆ ↑(Erasure.tuples R s ∅ q) ∧
+        B.card = Erasure.heightAt R s z q ∧ ∑ p ∈ B, Erasure.columnCost p ≤ Erasure.budget (Erasure.heightAt R s z) q
+'Erasure.graded_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.pivot.{u_1, u_2, u_3} {ι : Type u_1} {J : Type u_2} {K : Type u_3} [Field K] [Fintype ι] [Fintype J]
+  (A : Matrix ι J K) (li : LinearIndependent K A.col) : ∃ v, LinearIndependent K fun j => A.row (v j)
+'Erasure.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.partial_loss.{u_1, u_3} {m : ℕ} {ι : Type u_1} {K : Type u_3} [Field K] [Fintype ι] [DecidableEq ι]
+  (R : Erasure.Pattern m ι) (s : Fin m → K) (inj : Function.Injective s) (z : K) (q : ℕ) (A : Fin m → Finset ι) (D : ℕ)
+  (hit : ∀ (i : ι), D ≤ ∑ a, if i ∈ A a then 1 else 0) :
+  D * Erasure.heightAt R s z q ≤
+    Erasure.budget (Erasure.heightAt R s z) q + ∑ a, Erasure.visible (Erasure.space R s ∅ q (s a)) (A a)
+'Erasure.partial_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.partial_recurrence.{u_1, u_2} {m d : ℕ} {K : Type u_1} {ι : Type u_2} [Field K] [Infinite K] [Fintype ι]
+  (R : Erasure.Pattern m ι) (s : Fin m → K) (inj : Function.Injective s) (mob : Erasure.Mobile R s d) (q : ℕ) (z : K)
+  (hz : z ∉ Set.range s) (D : ℕ) (hit : ∀ (i : ι), D ≤ Erasure.incidence R i) :
+  D * Erasure.heightAt R s z q ≤
+    Erasure.budget (Erasure.heightAt R s z) (q + (d + 1)) + Erasure.budget (Erasure.heightAt R s z) q
+'Erasure.partial_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.graded_partial.{u_1, u_2} {m d : ℕ} {K : Type u_1} {ι : Type u_2} [Field K] [Infinite K] [Fintype ι]
+  [Nonempty ι] (R : Erasure.Pattern m ι) (s : Fin m → K) (inj : Function.Injective s) (mob : Erasure.Mobile R s d)
+  (D : ℕ) (hit : ∀ (i : ι), D ≤ Erasure.incidence R i) : 2 ^ D ≤ Fintype.card ι ^ (d + 1)
+'Erasure.graded_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.strict_binomial (h : ℕ → ℕ) (mono : Monotone h) (d b : ℕ) (unit : 1 ≤ h 0) (sep : 1 < h d)
+  (rel : ∀ (q : ℕ), b * (d + 1) * h q ≤ Erasure.budget h (q + (d + 1)) + Erasure.budget h q) (i : ℕ) (hi : i + 1 ≤ b) :
+  Erasure.partialBinom b (i + 1) < h ((i + 1) * (d + 1))
+'Erasure.strict_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.strict_partial.{u_1, u_2} {m d : ℕ} {K : Type u_1} {ι : Type u_2} [Field K] [Infinite K] [Fintype ι]
+  [Nonempty ι] (R : Erasure.Pattern m ι) (s : Fin m → K) (inj : Function.Injective s) (mob : Erasure.Mobile R s d)
+  (D : ℕ) (pos : 0 < D) (hit : ∀ (i : ι), D ≤ Erasure.incidence R i) (wit : Erasure.Witness R s d) :
+  2 ^ D < Fintype.card ι ^ (d + 1)
+'Erasure.strict_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.size_test {m N d D : ℕ} (s : Fin m → ℝ) (inj : Function.Injective s)
+  (ok : ∀ (f : Erasure.Choices m N), Erasure.Witness (Erasure.arrowsAt f) s d → Erasure.Mobile (Erasure.arrowsAt f) s d)
+  (S : Finset (Erasure.Point d)) (non : S.Nonempty) (sz : S.card ≤ N) (pos : 0 < D)
+  (many : ∀ x ∈ S, D ≤ (Erasure.crowded (fun a => Erasure.row (s a)) S x).card) : 2 ^ D < N ^ (d + 1)
+'Erasure.size_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.isolating_frame (m N d : ℕ) :
+  ∃ t,
+    Function.Injective t ∧
+      (∀ (i : Fin m), 0 < t i ∧ t i ≤ m * Erasure.boxWidth m N d) ∧
+        ∀ (D : ℕ), 0 < D → N ^ (d + 1) ≤ 2 ^ D → Erasure.Isolates (Erasure.frame t) N D
+'Erasure.isolating_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.graded_literal (m n d : ℕ) (posm : 0 < m) (cut : (2 * n) ^ (d + 1) ≤ 2 ^ m) :
+  ∃ t,
+    Function.Injective t ∧
+      (∀ (i : Fin m), 0 < t i ∧ t i ≤ m * Erasure.boxWidth m (2 * n) d) ∧
+        ∀ (X Y : Multiset (Fin (d + 1) → ℝ)),
+          X.card = n →
+            Y.card = n →
+              (∀ (a : Fin m),
+                  Multiset.map (fun x => ∑ i, ↑(t a) ^ ↑i * x i) X = Multiset.map (fun x => ∑ i, ↑(t a) ^ ↑i * x i) Y) →
+                X = Y
+'Erasure.graded_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.scan_isolated.{u_1, u_2} {m : ℕ} {V : Type u_1} {G : Type u_2} [AddCommGroup G] (u : Erasure.Rows m V)
+  (P : V →₀ G) (x : V) (hx : x ∈ P.support) (a : Fin m) (ha : a ∉ Erasure.crowded u P.support x) :
+  (Erasure.scan u P a) (u a x) = P x
+'Erasure.scan_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.unique_weight.{u_1, u_2} {m n D : ℕ} {V : Type u_1} {G : Type u_2} [AddCommGroup G] (u : Erasure.Rows m V)
+  (iso : Erasure.Isolates u (2 * n) D) (T : Finset (Fin m)) (many : D ≤ T.card) (P Q : V →₀ G) (p : P.support.card ≤ n)
+  (q : Q.support.card ≤ n) (eq : ∀ a ∈ T, Erasure.scan u P a = Erasure.scan u Q a) : P = Q
+'Erasure.unique_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.weighted_literal.{u_2} {G : Type u_2} [AddCommGroup G] (m n d D : ℕ) (posD : 0 < D)
+  (cut : (2 * n) ^ (d + 1) ≤ 2 ^ D) :
+  ∃ t,
+    Function.Injective t ∧
+      (∀ (i : Fin m), 0 < t i ∧ t i ≤ m * Erasure.boxWidth m (2 * n) d) ∧
+        ∀ (T : Finset (Fin m)),
+          D ≤ T.card →
+            ∀ (P Q : (Fin (d + 1) → ℝ) →₀ G),
+              P.support.card ≤ n →
+                Q.support.card ≤ n →
+                  (∀ a ∈ T,
+                      Finsupp.mapDomain (fun x => ∑ i, ↑(t a) ^ ↑i * x i) P =
+                        Finsupp.mapDomain (fun x => ∑ i, ↑(t a) ^ ↑i * x i) Q) →
+                    P = Q
+'Erasure.weighted_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.graded_log_count (n d : ℕ) (hn : 0 < n) :
+  ∃ t,
+    Function.Injective t ∧
+      (∀ (i : Fin (Nat.clog 2 ((2 * n) ^ (d + 1)))),
+          0 < t i ∧ t i ≤ Erasure.count6 n d * Erasure.boxWidth (Erasure.count6 n d) (2 * n) d) ∧
+        ∀ (X Y : Multiset (Fin (d + 1) → ℝ)),
+          X.card = n →
+            Y.card = n →
+              (∀ (a : Fin (Nat.clog 2 ((2 * n) ^ (d + 1)))),
+                  Multiset.map (fun x => ∑ i, ↑(t a) ^ ↑i * x i) X = Multiset.map (fun x => ∑ i, ↑(t a) ^ ↑i * x i) Y) →
+                X = Y
+'Erasure.graded_log_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.signed_log_count (n d : ℕ) (hn : 0 < n) :
+  ∃ t,
+    Function.Injective t ∧
+      (∀ (i : Fin (Nat.clog 2 ((2 * n) ^ (d + 1)))),
+          0 < t i ∧ t i ≤ Erasure.count6 n d * Erasure.boxWidth (Erasure.count6 n d) (2 * n) d) ∧
+        ∀ (P Q : (Fin (d + 1) → ℝ) →₀ ℝ),
+          P.support.card ≤ n →
+            Q.support.card ≤ n →
+              (∀ (a : Fin (Nat.clog 2 ((2 * n) ^ (d + 1)))),
+                  Finsupp.mapDomain (fun x => ∑ i, ↑(t a) ^ ↑i * x i) P =
+                    Finsupp.mapDomain (fun x => ∑ i, ↑(t a) ^ ↑i * x i) Q) →
+                P = Q
+'Erasure.signed_log_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erasure.universal_unique.{u} (n d : ℕ) (hn : 0 < n) :
+  ∃ t,
+    Function.Injective t ∧
+      (∀ (i : Fin (Erasure.count6 n d)),
+          0 < t i ∧ t i ≤ Erasure.count6 n d * Erasure.boxWidth (Erasure.count6 n d) (2 * n) d) ∧
+        ∀ (G : Type u) [inst : AddCommGroup G] (P Q : Erasure.Point d →₀ G),
+          P.support.card ≤ n →
+            Q.support.card ≤ n → Erasure.scan (Erasure.frame t) P = Erasure.scan (Erasure.frame t) Q → P = Q
+'Erasure.universal_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fixed_nonzero_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Core: 1 declarations
+Gain: 7 declarations
+Loss: 9 declarations
+Ranks: 14 declarations
+Grid: 14 declarations
+Clouds: 17 declarations
+FilterRanks: 42 declarations
+Binomial: 21 declarations
+Pivot: 15 declarations
+Partial: 10 declarations
+Strict: 13 declarations
+Weighted: 24 declarations
+LogarithmicBound: 12 declarations
+Direct dependency imports: #[Init, Mathlib.Algebra.Order.BigOperators.Ring.Finset, Mathlib.Data.Real.Basic, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Algebra.Order.BigOperators.Group.Finset, Mathlib.Data.Nat.Choose.Sum, Mathlib.Data.Nat.Choose.Central, Mathlib.Data.Fintype.Card, Mathlib.Tactic.Linarith, Mathlib.Tactic.Ring, Mathlib.Tactic.FieldSimp, Mathlib.LinearAlgebra.FiniteDimensional.Lemmas, Mathlib.LinearAlgebra.Matrix.Rank, Mathlib.LinearAlgebra.Matrix.Determinant.Basic, Mathlib.Algebra.Polynomial.Roots, Mathlib.Algebra.Polynomial.BigOperators, Mathlib.Data.Nat.Log]
+Base has 3301 modules. No project declarations.
+Merged 0 duplicate theorem entries after comparing names, levels, types and proofs.
+Kernel replay PASS: 13 modules, 199 declarations, 162 theorem declarations.
