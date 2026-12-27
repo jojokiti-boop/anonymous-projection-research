@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rk}{\operatorname{rank}}
+\title{Logarithmically many sorted projections suffice}
+\author{Unrefereed AI-assisted research record}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A fixed list of $O(k\log(2n))$ scalar projections suffices to distinguish every multiset of $n$ points in $\R^k$, allowing repeated points. Positive integer nodes on the moment curve suffice. The proof uses finite grids and an elementary rank-growth argument on polynomial tuples after deleting constraints. Together with the known logarithmic lower bound, this gives the sharp order uniformly in dimension and cardinality, addressing the first question in Section 7 of Lester and S\o rensen~\cite{LS}, subject to review. A Lean development accompanies the result.
+\end{abstract}
+
+\section{Statement and context}
+For a multiset $X$ in $\R^k$ and a nonzero direction $u$, its scalar projection is the multiset of numbers $x\cdot u$ with multiplicities retained. A list separates if equality of every projected multiset implies equality of the original multisets. Write $m_k(n)$ for the minimum size of such a list separating all multisets of size $n$. This is the quantifier order in~\cite[Section 1.1]{LS}; sorting real scalars is equivalent to multiset equality. Classical constructions give a logarithmic lower bound. The planar upper bound of Matou\v{s}ek, P\v{r}\'iv\v{e}tiv\'y and \v{S}kovro\v{n}~\cite{MPS} and the multidimensional upper bound in~\cite{LS} have an additional logarithmic-logarithmic factor. The first question in~\cite[Section 7]{LS} asks whether this factor can be removed.
+
+\begin{theorem}\label{thm:main}
+Let $d\geq0$, $n\geq1$ and $m\geq0$ be integers. If
+\[
+       2n<(3/2)^{\lfloor m/(4d+1)\rfloor},
+\]
+there exist $m$ distinct positive integer nodes $t_1,\ldots,t_m$ whose directions $(1,t_a,\ldots,t_a^d)$ separate every real $n$-point multiset in dimension $d+1$. In particular
+\[
+ m_{d+1}(n)\leq 2(4d+1)(\lfloor\log_2(2n)\rfloor+1),
+\]
+where the same minimum is understood also for dimension one.
+\end{theorem}
+
+Identify $\R^{d+1}$ with the polynomials of degree at most $d$ by sending $x$ to $p_x(T)=\sum_{i=0}^d x_iT^i$. This identification is injective and the projection on $(1,t,\ldots,t^d)$ is $p_x(t)$. We prove the cutoff in Theorem~\ref{thm:main}. The explicit bound follows since for $\ell=\lfloor\log_2(2n)\rfloor+1$ we have $2n<2^\ell\leq(3/2)^{2\ell}$.
+
+\section{A finite choice of nodes}
+Put $N=2n$. If two unequal multisets collide, cancel their common occurrences. The remaining multisets have disjoint supports, positive cardinality and equal projections. Their combined support has at most $N$ elements. Label each element at least once using exactly $N$ labels. At each row $a$ every label $v$ has another label $w$ with a distinct polynomial and the same value at $t_a$: the opposite side has a point with that value. Choose one such arrow for each row and each vertex. There are at most $N^{mN}$ possible arrow patterns. A witness for a pattern is a tuple of degree-at-most-$d$ polynomials satisfying the edge equalities at all rows and having distinct endpoint polynomials on every edge.
+
+Choose disjoint grids of $L$ positive integers, one per row, with
+\[
+                      L>d mN^2N^{mN}.
+\]
+Choose a node uniformly from each grid, independently. For a pattern, row $a$ and ordered pair $(v,w)$, freeze all the other nodes. Call $t_a$ bad if some degree-at-most-$d$ tuple satisfying all rows other than $a$ has different endpoint polynomials, but every such feasible tuple has equal endpoint values at $t_a$. If a separating polynomial difference exists, fix one before varying $t_a$. Its degree is at most $d$ and it is nonzero, so at most $d$ choices are bad. Otherwise none is bad. The union bound leaves a node list with no bad choices simultaneously for every pattern, row and pair. This choice precedes all input multisets.
+
+For a witnessed pattern at this list, the witness provides unequal endpoint polynomials on every edge. The absence of bad choices implies that, after deleting any row $a$, every edge of $a$ admits a feasible degree-at-most-$d$ tuple separating its endpoints in value at $t_a$. Call this property \emph{mobility}. It does not assert that the original witness separates at $t_a$. The grids are disjoint, so the chosen nodes are distinct.
+
+\section{Rank loss and rank gain}
+Assume a collision at the fixed nodes, and use its witnessed pattern. For a set $E$ of erased rows and $j\geq0$, let $U(E,j)$ be the linear space of polynomial tuples of degree at most $dj$ satisfying edge equalities at all nonerased rows. Evaluation at a real $z$ gives a subspace of $\R^N$. Put
+\[
+ h(E,j)=\max_{z\in\R}\dim U(E,j)(z),\qquad
+ c(E,j,a)=\dim U(E,j)(t_a).
+\]
+The maximum exists because the set of possible dimensions is nonempty and finite. These ranks are at most $N$; $h(E,0)\geq1$ by the constant unit tuple, and $c(E,j,a)$ is nondecreasing in $j$.
+
+\begin{lemma}[Rank loss]\label{lem:loss}
+$\displaystyle\sum_{a\notin E}(h(E,j)-c(E,j,a))\leq dj\,h(E,j).$
+\end{lemma}
+\begin{proof}
+Choose $z$ attaining $h=h(E,j)$, and lift a basis of the evaluation space to $h$ tuples in $U(E,j)$. Extend the coordinate map of this basis linearly to all $\R^N$. Applying it to the tuple columns yields an $h\times h$ polynomial matrix with value the identity at $z$. Its determinant is nonzero and has degree at most $djh$. At $t_a$ its rank is at most $c=c(E,j,a)$. Constant invertible row operations make at least $h-c$ rows vanish at $t_a$, and each such row is divisible by $T-t_a$. This proves that the determinant has root multiplicity at least $h-c$ there. Sum the multiplicities over distinct nodes to obtain the claim.
+\end{proof}
+
+\begin{lemma}[Rank gain]\label{lem:gain}
+For $a\notin E$,
+\[
+ h(E\cup\{a\},j+1)\geq c(E,j+1,a)+c(E,j,a)
+                        \geq 2c(E,j,a).
+\]
+\end{lemma}
+\begin{proof}
+Mobility gives a separating tuple for each edge of row $a$ after deleting that row. Finite avoidance of proper linear subspaces in a finite-dimensional real vector space gives a single tuple $q$ of degree at most $d$, obeying all other rows, whose endpoint values at $t_a$ differ on every edge of $a$. Write $C_l=U(E,l)(t_a)$. The new evaluation space contains $C_{j+1}$ and the coordinatewise product $q(t_a) C_j$, by degree and the remaining equality constraints. If $u\in C_j$ and $q(t_a)u\in C_{j+1}$, then both $u$ and $q(t_a)u$ are constant across every edge of row $a$. For each arrow $v\to w$,
+\[
+                 (q_v(t_a)-q_w(t_a))u_v=0.
+\]
+Thus $u_v=0$ for every vertex, since each has an outgoing edge. This proves injectivity of multiplication on $C_j$ and trivial intersection with $C_{j+1}$. The dimension of their direct sum gives the first inequality; monotonicity in the level gives the second.
+\end{proof}
+
+\section{Deletion chain and classical lower bound}
+Starting with $E=\varnothing$ and level zero, at step $b=|E|$ use Lemma~\ref{lem:loss} to choose a remaining row $a$ satisfying
+\[
+ c(E,b,a)\geq\left(1-\frac{db}{m-b}\right)h(E,b).
+\]
+Lemma~\ref{lem:gain} gives twice this lower bound for $h(E\cup\{a\},b+1)$. For $b<r=\lfloor m/(4d+1)\rfloor$, $db/(m-b)\leq1/4$. Each of the $r$ steps multiplies the rank by at least $3/2$. Since the initial rank is at least one and every rank is at most $N$,
+\[
+                      2n=N\geq (3/2)^r,
+\]
+contradicting the strict cutoff in Theorem~\ref{thm:main}. This completes the proof.
+
+For comparison, take $d=k-1\geq1$. Group any $m\geq1$ directions into $s=\lceil m/d\rceil$ groups of at most $d$. For each group choose a nonzero vector in its common kernel. Convolve the $s$ signed dipoles $\delta_0-\delta_v$ formed using these vectors. The resulting signed measure has zero pushforward in every observed direction. It is nonzero: a linear functional nonzero on each vector selects a unique extremal subset-sum term. Its total mass is zero and its total variation is at most $2^s$, so its positive and negative integer counting measures have equal cardinality at most $2^{s-1}$. If this is at most $n$, pad each by the same multiset. The empty list also fails to distinguish all multisets. Consequently the known lower bound (see~\cite[Theorem 5]{DWTLB} and~\cite[Section 1.2]{LS}) is
+\[
+             m_k(n)\geq (k-1)(\lfloor\log_2 n\rfloor+1)+1\quad(k\geq2).
+\]
+Together with Theorem~\ref{thm:main}, this gives $m_k(n)=\Theta(k\log(2n))$ uniformly in $k\geq2,n\geq1$. No claim of novelty is made for the lower bound.
+
+\section{Formal statement and limits}
+The corresponding Lean theorem is \texttt{Erasure.logarithmic}. Its existential list of positive integer nodes is injective; the universal multisets have type \texttt{Multiset (Fin (d+1) $\to$ $\mathbb R$)} and cardinality $n$. The projection map is a sum of $t^i x_i$ over the finite coordinates. Theorems \texttt{Erasure.literal} and \texttt{Erasure.logarithmic} respectively state the cutoff and explicit logarithmic bound. The accompanying sources are the unmodified dependency modules of those theorems, with separate verification drivers. The proof here follows the finite-grid realization: \texttt{Clouds}, \texttt{Grid}, \texttt{Ranks}, \texttt{Loss}, \texttt{EvalLoss}, \texttt{Gain}, \texttt{Delete}, and \texttt{Threshold}. The known lower bound is stated and proved in ordinary mathematics, not asserted to be a Lean theorem in this archive.
+
+The list works for all real multisets of the specified cardinality, including repetitions. This is exact separation, not a quantitative stability result, an efficient construction of small integer nodes, or a claim about optimal constants or generic unrestricted directions. For verification details see the accompanying record. Neither independent human refereeing nor exhaustive novelty or priority verification has been performed.
+
+\paragraph{Research contributions.} Research initiated and directed by Kotaro Tanzawa; research record and release responsibility: Kotaro Tanzawa. OpenAI ChatGPT and Codex systems contributed substantially to the mathematical research, proof construction, literature checks, formalization, debugging, manuscript and review. AI systems are not authors. Formal journal authorship and human mathematical verification remain unsettled. This document is an unrefereed research record.
+
+\begin{thebibliography}{9}
+\bibitem{LS} C. G. Lester and R. H. S\o rensen, \emph{How many sorted projections determine any $n$ points in $\mathbb R^k$?}, arXiv:2611.06470v4, 24 November 2026. \url{https://arxiv.org/abs/2611.06470v4}.
+\bibitem{MPS} J. Matou\v{s}ek, A. P\v{r}\'{i}v\v{e}tiv\'{y} and P. \v{S}kovro\v{n}, \emph{How many points can be reconstructed from $k$ projections?}, SIAM J. Discrete Math. 22 (2008), 1605--1623. \url{https://doi.org/10.1137/080715706}.
+\bibitem{DWTLB} N. Dym, M. Wellershoff, E. Tsoukanis, D. Levy and R. Balan, \emph{Quantitative bounds for sorting-based permutation-invariant embeddings}, IEEE Trans. Inf. Theory 72 (2026), 4297--4311. \url{https://arxiv.org/abs/2510.22186v2}.
+\end{thebibliography}
+\end{document}
