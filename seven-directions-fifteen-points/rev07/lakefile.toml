@@ -1,0 +1,12 @@
+name = "sevenrows"
+version = "0.1.0"
+defaultTargets = ["Bridge"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "Bridge"
+roots = ["Bridge", "Challenge", "Arbitrary", "Fano", "FanoOrder", "FanoPoints", "FanoRow0", "FanoRow1", "FanoRow2", "FanoRow3", "FanoRow4", "FanoRow5", "FanoRow6"]

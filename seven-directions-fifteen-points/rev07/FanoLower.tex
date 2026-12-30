@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Seven directions fail on fifteen points}
+\fancyhead[R]{\small Preprint \quad 30 December 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{\bfseries Seven directions fail on fifteen points\\[3pt]\large A lower bound from labelled Fano planes}
+\pdfinfo{/Title (Seven directions fail on fifteen points) /Author (Kotaro Tanzawa) /Subject (Independent Researcher, Japan - Preprint - Revision 07)}
+\author{Kotaro Tanzawa \quad\small Independent Researcher, Japan}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Choose any seven real linear forms on the plane. Two different
+multisets of fifteen points then give the same seven separate
+multisets of values. For seven distinct directions an alternating
+seventh moment identifies exactly which directions fail to separate
+the constructed pair. Common padding gives collisions at every
+size $n\ge15$, including the size sixteen asked about in~\cite{LS}.
+\end{abstract}
+\section{An alternating identity}
+A row is a real linear form. Each measurement is the multiset
+of its values, retaining multiplicities, with no correspondence
+between rows. Write $m_2(n)$ for the least length of one fixed
+list separating all $n$-point multisets in $\R^2$.
+We allow repetitions. Our lower bound is for arbitrary lists.
+
+\begin{theorem}\label{thm:fano}
+For distinct real numbers $s_0,\ldots,s_6$ there are two
+lists of fifteen points $(x_F,y_F)$, with signs denoting the
+two lists, such that the projections by $(1,s_i)$ agree for
+every $i$ and
+\[
+ \sum_F\epsilon_F (x_F+z y_F)^7
+  =\pm105\prod_{a<b}(s_b-s_a)\prod_{i=0}^6(z-s_i).
+\]
+Every other projective direction distinguishes the lists.
+For every list of seven real rows, even with zeros or repetitions,
+there is a collision at size fifteen.
+\end{theorem}
+
+\begin{proof}
+Label the nonzero vectors of $\mathbb F_2^3$ by the seven indices.
+A line is a triple of sum zero. One choice of the seven triples is
+\[
+           012,\quad034,\quad056,\quad135,\quad146,\quad236,\quad245.
+\]
+Let $F$ run over all relabellings as unordered collections
+of unordered triples. Every automorphism is linear, since after
+extending by the zero vector it preserves sums by the rule for
+the third point. Conversely the invertible linear group preserves
+the lines. It has order $7\cdot6\cdot4=168$ and acts by even
+permutations. Indeed swaps of coordinates and additions of one
+coordinate to another generate the group, and each exchanges two
+disjoint pairs. Hence there are $7!/168=30$ planes with well-defined
+sign $\epsilon_F$ given by parity of a relabelling, fifteen of
+either sign.
+
+Write $s_L=\prod_{j\in L}s_j$ with complements taken
+in all seven indices. Set
+\[
+              x_F=\sum_{L\in F}s_{L^c},\qquad
+              y_F=\sum_{L\in F}s_L .
+\]
+Fix $i$. The three lines through $i$ partition the other six
+points into three pairs after removing $i$. Every remaining
+line uses exactly one member of each pair. Switching one pair
+adds the vector labelled $i$ to a chosen sum, so the four lines
+are one parity class among the eight choices. Exchange the
+members of any one pair. The new plane has opposite sign and
+the same three lines through $i$, and its other four lines
+are the complements of the old four within the six points.
+This operation is independent of the chosen pair and is an
+involution. The contribution of such a line to $x_F+s_i y_F$
+is $s_i(s_{L'}+s_L)$ with $L'$ that six-point complement.
+This proves equality by a bijection. In the displayed plane,
+for $i=0$, the difference of the second coordinates in the
+pair is $(s_1-s_2)(s_3-s_4)(s_5-s_6)$.
+
+It remains to exclude a global matching of the two lists.
+The polynomial $A(s)=\sum_F\epsilon_F y_F^7$ is alternating of
+degree 21, hence a constant times the Vandermonde by divisibility
+by the distinct linear factors. Compute the coefficient with
+exponents $(0,1,2,3,4,5,6)$. Only the four lines avoiding index
+zero can occur. They intersect pairwise in six distinct points,
+each on two of them. Think of the lines as vertices of $K_4$
+with their four multiplicities as weights. The six labelled
+edges have exponents given by sums of endpoint weights. These
+sums must be $1,\ldots,6$. The weights are distinct and
+nonnegative. The smallest two sum to one and the next smallest
+sum is two, forcing $0,1,2$, with last weight four since the
+total is seven. All edge labels are now determined since
+the six sums are distinct. The four lines are the stars of
+this labelled graph. The lines through zero join opposite
+edges with zero. These triples form a Fano plane: label the
+three edges of a triangle by a binary basis, the other edges
+by the sums of the incident triangle edges and index zero by the
+sum of the basis. Thus exactly one plane contributes, with
+coefficient $\pm7!/(0!1!2!4!)=\pm105$.
+
+The polynomial in $z$ in the theorem has the seven specified
+roots and leading coefficient $A(s)$. This proves the identity,
+including nonvanishing in the vertical direction. Finally extend
+the distinct nonzero projective directions to seven and choose
+a first coordinate vector avoiding their seven kernels.
+In that basis rescale the rows to $(1,s_i)$. Return the points
+by the same basis map. Equalities persist on all original rows,
+including multiples and zeros.
+\end{proof}
+
+For every smaller degree $j<7$ the analogous signed moment
+polynomial vanishes by its seven roots. This is the real-multiset analogue of the lower-degree moment implication for lattice X-rays in Alpers and Tijdeman~\cite[Lemma~7 and Theorem~8]{AT}. For algebraically independent
+slopes all thirty points are distinct since the cubic monomial
+supports in $y_F$ distinguish the planes. The theorem needs
+no such genericity. Adding equal points to both sides gives the
+answer for sixteen and every larger size.
+
+\paragraph{Scope of the conclusion.}
+The witnesses depend on the rows. Neither list needs fifteen
+distinct sites. Adding a common multiset preserves inequality by
+cancellation and preserves agreement by additivity of each image.
+Thus $m_2(n)\ge8$ for $n\ge15$ (shorter lists can be extended by
+zeros). No sufficiency claim is made here. When the input contains
+fewer than seven nonzero directions up to scale, the extra directions
+used in the completion also fail to separate this pair.
+
+
+\newpage
+\section{Context and verification}
+\paragraph{Previous bounds and quantifiers.}
+In discrete tomography the X-ray along a line records the values of a scalar
+linear form normal to that line, together with their multiplicities.
+Classical switching constructions give collisions for arbitrary prescribed
+directions, for example the product construction of Bianchi and Longinetti
+\cite[Proposition~4]{BL}. Matou\v{s}ek, P\v{r}\'{\i}v\v{e}tiv\'{y} and
+\v{S}kovro\v{n}~\cite[\S4]{MPS} develop smaller collision constructions and
+product bounds, including the multiset setting. Lester and
+S{\o}rensen~\cite[Lemma~2.4 and Theorem~1.3]{LS} improve such bounds; the
+grouping of five and two directions supplies a universal collision bound of
+twenty-four points for seven directions. By contrast, the function
+\(\psi\) of Alpers and Larman~\cite[\S1]{AL} concerns the existence of a
+specially chosen direction set with a collision, and the examples and
+constructions of Ghiglione~\cite[Table~3.1 and \S3.8]{G} likewise use
+particular direction choices. These bounds with existentially chosen
+directions do not themselves give a collision of the same size for every
+prescribed direction list.
+
+\paragraph{Lattice sets and weighted supports.}
+Alpers~\cite[Theorem~1.1]{Alpers26} gives an asymptotic quadratic
+lower bound on the size of ambiguous finite lattice sets, minimizing
+over choices of $m$ distinct spanning directions. The proof uses
+moments, catalecticants and a $2$-adic argument. Here we construct
+multisets for every prescribed list of seven real rows.
+
+Koide~\cite[Theorem~1.1]{Koide26} reports that a generic choice of six
+directions distinguishes all positive planar atomic measures supported
+on at most eleven sites. For every six directions there is an ambiguity
+on at most twelve sites per measure, attributed there to Lester and
+S{\o}rensen~\cite{LS}. For convolutions of six nonzero first differences
+along directions with algebraically independent slopes,
+\cite[Proposition~8.2]{Koide26} bounds the larger of the positive and
+negative support sizes below by eighteen, with equality attainable.
+This restriction concerns a particular construction and counts sites,
+not total multiplicity. It gives no such bound for arbitrary collisions.
+Directional products of differences and moment matching are established
+ideas~\cite{BL,MPS,AT}. We claim no originality for either method.
+
+\paragraph{The seven-direction problem.}
+Lester and S{\o}rensen~\cite[Remark~3.4 and \S7]{LS} report generic
+separation through fourteen points and ask whether every list of seven
+directions fails at size sixteen. Generic separation does not require
+every degenerate list to work at those sizes. The present theorem gives
+collisions at size fifteen for arbitrary prescribed lists, and common
+padding gives the case of size sixteen. It is a lower bound on the
+number of directions needed for uniform identification; it does not
+assert sufficiency of eight directions.
+
+\paragraph{What is being combined.}
+The labelled Fano planes and their parity partition are known
+(see Saniga~\cite{S}, who credits Polster), as is the cubic used for the
+second coordinate~\cite{F}. The proposed contribution is the combination
+of that cubic with its complementary quartic, the row-dependent switches,
+and the explicit nonzero signed seventh moment. In particular, vanishing
+of the lower moments in a switching construction is a known phenomenon,
+related to the two-dimensional Prouhet--Tarry--Escott problem
+\cite{AT,AL,G}; it is not claimed here as new. The connection of Fano designs with moment matching is also known:
+Inagaki et al.~\cite[Examples~2.11, 2.28 and 3.5]{IMSU} use two
+disjoint Fano designs to construct a tight seven-dimensional
+Prouhet--Tarry--Escott solution of degree two, with seven
+characteristic vectors on each side. Their moment-matching
+construction does not itself give equality of complete projected
+multisets for an arbitrary prescribed family of real planar directions.
+The link between Fano geometry and moment matching is therefore not
+claimed as new here. We have not found the
+same prescribed-direction construction and conclusion in the sources
+checked, but this comparison is not an exhaustive literature review
+and no claim of established priority is made.
+
+\paragraph{A separate check of the collision.}
+In Lean, \texttt{Fano.all\_rows} quantifies first over two functions
+$a,b:\{0,\dots,6\}\to\R$ and then produces unequal multisets of
+size fifteen with equal images under every $a_i x+b_i y$.
+The proof chooses $c$ avoiding $-a_i/b_i$ for $b_i\ne0$.
+Under $(x,y)\mapsto(x,y+cx)$ the row becomes
+$(a_i+cb_i)x+b_i y$. The ratios $b_i/(a_i+cb_i)$ for nonzero rows extend to a strictly increasing
+seven-tuple after sorting and removing duplicates. Zero rows agree
+automatically. For these ordered slopes, direct polynomial equalities
+give the matchings and strict comparisons of second coordinates
+exclude equality. \texttt{Fano.padded} adds $r$ origins for every
+natural $r$. This route does not formalize the seventh-moment formula
+or identification of all other directions.
+
+\paragraph{Verification limits.}
+Lean 4.24.0 replayed 217 declarations in eleven modules over cached
+dependencies. Nanoda 0.4.31 separately accepted the 8,030 declarations
+in the export rooted at \texttt{Fano.padded}, including
+\texttt{Fano.all\_rows}, with propositional extensionality, classical
+choice and quotient soundness. These checks concern the formal
+statements. This preprint has not been peer reviewed.
+
+\paragraph{Contributions and AI use.}
+Kotaro Tanzawa initiated and directed the research, selected the problem,
+guided the methodology, requested checks and evaluated the results.
+He takes responsibility for the manuscript and corrections. OpenAI's
+ChatGPT contributed substantially to mathematical exploration, proof
+development, formalization, coding, drafting and verification. Exact
+model versions and settings are unconfirmed. The author does not claim
+an independent derivation or personal verification of every step.
+
+\smallskip\noindent{\small On authorized public release of Revision 07, CC BY 4.0 applies to the paper
+and MIT to original project code, to the extent of rights held. Review copies alone grant no public license.}
+
+\begin{thebibliography}{11}\small
+\bibitem{LS} Lester and S{\o}rensen, arXiv:2611.06470v4,
+Remark 3.4 and \S7 (p.~21) (seven directions).
+\bibitem{S} M. Saniga, Combinatorial Intricacies of Labeled Fano
+Planes, \emph{Entropy} 18 (2016), 312, \S1.
+\bibitem{F} Fox, arXiv:1905.00071v5, Example 9.2, formula (9.3).
+\bibitem{BL} G. Bianchi and M. Longinetti,
+Reconstructing plane sets from projections,
+\emph{Discrete Comput. Geom.} 5 (1990), 223--242.
+doi:10.1007/BF02187787.
+\bibitem{MPS} J. Matou\v{s}ek, A. P\v{r}\'{\i}v\v{e}tiv\'{y}
+and P. \v{S}kovro\v{n}, How many points can be reconstructed from
+$k$ projections?, 2008 author manuscript, \S4.
+\bibitem{AL} A. Alpers and D. G. Larman,
+The smallest sets of points not determined by their X-rays,
+\emph{Bull. London Math. Soc.} 47 (2015), 171--176.
+arXiv:1406.0781v3.
+\bibitem{G} V. Ghiglione, Switching Components in Discrete Tomography:
+Characterization, Constructions, and Number-Theoretical Aspects,
+Ph.D. thesis, Technische Universit\"at M\"unchen, 2019.
+\bibitem{AT} A. Alpers and R. Tijdeman,
+The two-dimensional Prouhet--Tarry--Escott problem,
+\emph{J. Number Theory} 123 (2007), 403--412.
+doi:10.1016/j.jnt.2006.07.001.
+\bibitem{IMSU} M. Inagaki, H. Matsumura, M. Sawa and Y. Uchida,
+Combinatorial designs and the Prouhet--Tarry--Escott problem,
+arXiv:2603.11100v2 (2026).
+\bibitem{Alpers26} A. Alpers,
+A quadratic lower bound for lattice sets not determined by their X-rays,
+arXiv:2612.15212v1, 9 December 2026.
+\bibitem{Koide26} A. Koide,
+The Sharp Eleven-Atom Threshold for Six Generic Projections of Positive
+Planar Measures, Figshare preprint, version 1, 29 November 2026.
+doi:10.6084/m9.figshare.35149954.v1.
+\end{thebibliography}
+\end{document}
