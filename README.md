@@ -2,6 +2,8 @@
 
 **Unrefereed AI-assisted research record — RC1 (27 December 2026).**
 
+> **Correction (30 December 2026):** RC1 withdraws any claim to first establishing the exact threshold. See the [correction notice and revised manuscript](https://github.com/jojokiti-boop/anonymous-projection-research/tree/5ac273e00422b55dfefee5f403ddc554b8d53704/corrections/RC1-Correction02).
+
 For every integer dimension k ≥ 2, the least number of fixed nonzero real directions whose sorted scalar projections distinguish every multiset of exactly three points is 2k. Repeated points and degenerate configurations are included. This is the problem posed in Section 7 of [Lester and Sørensen, arXiv:2611.06470v4](https://arxiv.org/abs/2611.06470v4); the prior work supplies the lower bound and the cases through dimension four.
 
 ## Files
