@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,allcolors=black,pdfauthor={},pdftitle={Sorted projections for three points - Reproofs and a Lean formalization of the exact threshold}]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Recovering triples from sorted projections}
+\fancyhead[R]{\small Research draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\M}{\operatorname{Mat}_{2\times2}(\R)}
+\newcommand{\tr}{^{\mathsf T}}
+
+\newcommand{\PP}{\mathbb P}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries Sorted projections for three points\\[3pt]
+\large Reproofs and a Lean formalization of the exact threshold}
+\author{}
+\date{\small RC1-Correction02 $\cdot$ 30 December 2026 $\cdot$ Unrefereed working paper}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Koide~\cite[Theorem~2.1]{K1} presented a proof of the threshold for recovering three points from sorted projections. We give an independent reproof. For every $k\ge2$, the least number of fixed nonzero real directions separating all three-point multisets in $\R^k$, including repeated points, is $2k$. The first argument shares much of Koide's method. The second uses quadratic forms and extends to finite subgroups of $O(2)$. The Lean project covers the threshold, a principal open condition and positive integer existence. The numerical bound, the second proof and the group extension are ordinary mathematics. We withdraw any claim to first discovery of the threshold.
+\end{abstract}
+\noindent\textbf{Key words.} Sorted projections, discrete tomography, orbit separation, phase retrieval, multiset reconstruction.\\
+\textbf{MSC 2020.} 52C35, 15A03, 05A05.
+
+\section{Uniform recovery}
+Put $E=\R^k$, $k\ge2$. For a list $D=(d_1,\dots,d_m)$ of nonzero vectors of $E$, let
+\[
+ \Phi_D(X)=\left(\{\!\{\langle d_j,x_1\rangle,\langle d_j,x_2\rangle,
+ \langle d_j,x_3\rangle\}\!\}\right)_{j=1}^{m},
+ \qquad X=\{\!\{x_1,x_2,x_3\}\!\}.
+\]
+Double braces denote multisets. We call $D$ separating if $\Phi_D$ is injective on all such $X$. Directions are indexed, can repeat, and are fixed before seeing the input. Each can be rescaled by a known nonzero scalar. Write $m_k(3)$ for the smallest length of a separating list. A generic property here holds wherever a specified nonzero polynomial in the parameters is nonzero. This gives a full-measure set in the Euclidean parameter space.
+\begin{theorem}\label{th:main}
+For every integer $k\ge2$, $m_k(3)=2k$. A generic list of $2k$ directions separates all triples simultaneously. There is a separating list of length $2k$ with positive integer entries.
+\end{theorem}
+\begin{corollary}[Quantitative specialization]\label{cor:grid}
+One such positive integer list has all entries at most
+\[
+ 1+2\cdot 6^{2k}+\binom{2k-1}{k-1}.
+\]
+\end{corollary}
+
+\paragraph{Prior results and scope.}
+Koide's Figshare preprint first appeared on 24 October 2026 (UTC). Theorem~2.1 in both versions~\cite{K1,K2} gives the same result with $d=k$, including a nonempty Zariski-open set of separating lists and rational choices. The directions are fixed before the input. The proof in Sections~2.1--2.5 and our first proof both center the triple, separate the six $S_3$ matchings by parity and use pairing, determinant and rank arguments to obtain simultaneous separation from nonzero minors.
+
+Proposition~A.1 of Appendix~A in both versions gives the stronger positive integer bound
+$1+2\cdot6^{2k-1}+\binom{2k-1}{k-1}$.
+We retain Corollary~\ref{cor:grid} only to record the estimate from our method. Neither existence nor the numerical estimate is claimed as new.
+
+The permutation-kernel approach appears in Balan, Haghani and Singh~\cite[Props.~3.8--3.9]{BHS} for normalized keys. Dym et al.~\cite[Thm.~4]{Dym} give separation of $n$ points when every $k$ directions are independent and there are at least $n(k-1)+1$ directions. At $n=3$ this gives $3k-2$. This bound also follows from the positive-measure statement of Holler, Schl\"uter and Wirth~\cite[Prop.~48 and Cor.~49]{HSW}: give each distinct point its multiplicity as mass and normalize the directions. Lester and S\o rensen~\cite[Thm.~1.2, Rem.~3.1]{LS} prove failure for every list of $2k-1$ directions and report equality $m_k(3)=2k$ for $k\le4$. Their Lemma~2.7 and Section~6 treat rank tests and genericity. Section~7 of that later version asks about all dimensions. It motivated this work. Its wording does not reflect Koide's earlier result. We include a proof of the known lower bound.
+
+\paragraph{A related result in phase retrieval.}
+The single-family pairing argument has a precise antecedent. Liehr and Szczepanski~\cite[Thms.~1.8--1.9, Lem.~5.4]{Lie} study complex measurements up to prescribed rotations. Their finite-phase threshold with at least three phases is $2k$. The determinant argument in their Section~5.3 already has real coordinate witnesses, so the rotation-only case on real directions is implicit there. On the mean-zero plane the three even permutations are rotations, but an odd permutation acts by a rotation composed with conjugation. Its occurrence may vary from one direction to another. An all-rotation result does not handle these mixed words. Allowing the entire circle of phases and conjugation instead gives the magnitude-only setting of Evans and Lai~\cite{EL}. Our second proof uses a parameter count, related to the separation arguments in Dym and Gortler~\cite{DG}. We give the rank-one and equal-norm exceptions explicitly.
+
+\section{The six matching planes}
+If $D$ spans $E$, the projected sums determine the centroid. Subtract the common centroid from two triples with equal data. Their ordered lists of values in a variable direction now define linear maps $x,y:E\to W$, where $W=\{z\in\R^3:\sum z_i=0\}$. Conversely every such pair comes from two centered triples by taking the coefficient vectors of the component forms. Use
+\[
+ P(z_1,z_2,z_3)=(z_3,z_1,z_2),\qquad
+ Tz=(z_1-z_3,z_2-z_3)\tr,\qquad
+ T^{-1}\binom{a}{b}=\tfrac13(2a-b,2b-a,-a-b)\tr .
+\]
+On $W$, the matrices of $P,P^2$ in these coordinates are
+$\left(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\right)$ and
+$\left(\begin{smallmatrix}-1&1\\-1&0\end{smallmatrix}\right)$.
+Thus $P^2-P$ has determinant $3$ there. For each direction write uniquely
+\begin{equation}\label{eq:change}
+ x=u+P^2v,\qquad y=u+Pv,\qquad
+ v=(P^2-P)^{-1}(x-y),\quad u=y-Pv,\qquad M=[Tu\ Tv].
+\end{equation}
+In particular $M:E\to\M$ is an arbitrary linear map.
+
+Let $H_1,H_2,H_3$ be the two coordinate axes in order and the diagonal in $\R^2$. A left condition $L_i$ requires both columns of $M$ to lie in $H_i$. A right condition $R_i$ requires both rows, regarded as column vectors, to lie in $H_i$. We call these six conditions colors. The following equivalences hold at each direction.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Matching & Constraint & Fixed line or row line & Color\\
+\midrule
+$x=y$ & $v=0$ & $(1,0)$ & $R_1$\\
+$x=Py$ & $u=0$ & $(0,1)$ & $R_2$\\
+$x=P^2y$ & $u=v$ & $(1,1)$ & $R_3$\\
+$x=(23)y$ & $u_2=u_3,\ v_2=v_3$ & $(1,0)$ & $L_1$\\
+$x=(13)y$ & $u_1=u_3,\ v_1=v_3$ & $(0,1)$ & $L_2$\\
+$x=(12)y$ & $u_1=u_2,\ v_1=v_2$ & $(1,1)$ & $L_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, the even cases use invertibility of $I-P$ and $I-P^2$ on $W$. For a transposition $Q$, $QP=P^2Q$, so $x=Qy$ is equivalent to
+$(I-Q)u+P^2(I-Q)v=0$. The image of $I-Q$ on $W$ is a line and $P^2$ preserves no real line there. Both terms must vanish. The displayed fixed lines then follow from $T$.
+
+Consequently a collision of distinct centered triples is equivalent to a linear $M$ for which every measured value has a color but no one color holds on all of $E$. The latter condition concerns the entire map, including unmeasured directions. At ties we can choose any valid color. A zero matrix satisfies all six. Left and right line triples may be changed independently by invertible left and right matrix multiplication. Transposition interchanges the two families. These operations transport conditions, including global ones.
+
+\section{Uniform upper and lower bounds}
+The pairing lemma is the repeated-label construction of~\cite[Lem.~5.4]{Lie}. We include its short proof.
+\begin{lemma}[Pairing]\label{lem:pair}
+A list of $2h$ labels with no multiplicity exceeding $h$ splits into pairs of unlike labels.
+\end{lemma}
+\begin{proof}
+Group identical labels consecutively and pair positions $i$ and $i+h$ for $1\le i\le h$. No block contains both.
+\end{proof}
+
+\begin{lemma}[Minors for one assignment]\label{lem:assignment}
+Fix one color at each of $2k$ positions. There is a polynomial $F$ in the direction entries, nonzero and of degree at most two in each individual entry, such that if $F(D)\ne0$ and every $k$ directions are independent, any map satisfying the assignment has a global color.
+\end{lemma}
+\begin{proof}
+Order the left counts $a_1\ge a_2\ge a_3$, and the right counts $b_1\ge b_2\ge b_3$, with sums $A,B$ and $A+B=2k$. In the corresponding independent bases make each first line the first axis. Relabel the other two lines. Each measured color imposes two linear scalar equations in the $4k$ coefficients of $M$.
+
+\paragraph{Case 1. $a_1+b_1\ge k$.}
+The entry $M_{22}$ is zero on all first-left and first-right directions, hence identically zero. Now $M_{12}$ vanishes on first-right and other-left directions: in the latter case the second column lies both on the first axis and on the prescribed different line. Similarly $M_{21}$ vanishes on first-left and other-right directions. The counts are $b_1+A-a_1$ and $a_1+B-b_1$, with sum $2k$. At least one entry vanishes identically, placing $M$ globally in $R_1$ or $L_1$. Take $F=1$.
+
+\paragraph{Case 2. $a_1+b_1<k$ and $2a_1\ge A$, up to transpose.}
+Set $h=k-a_1>0$. Then $B=2k-A\ge2h$ and $b_1<h$. Retain any $2h$ right positions, pairing them by Lemma~\ref{lem:pair}. Write $r(d)$ for the bottom row. The following system concerns only the $2k$ coefficients of $r$:
+\[
+ r(d_j)=0\quad(j\text{ of color } L_1),\qquad
+ r(d_j)n_i=0\quad(j\text{ retained of color } R_i),
+\]
+where $n_i$ is a nonzero normal to the corresponding row line. There are $2a_1+2h=2k$ scalar equations. To witness a nonzero determinant, use distinct basis vectors at the $a_1$ left positions and assign each remaining basis vector to both members of one right pair. The row vanishes on the whole basis. Thus the square determinant $F$ is a nonzero polynomial. Wherever it is nonzero, $r=0$, giving a global $L_1$. This argument includes $A=0$.
+
+\paragraph{Case 3. $2a_1<A$ and $2b_1<B$.}
+If both totals are even, pair within each family. Assign each pair its own basis vector, repeated within the pair. Then the value there satisfies two different conditions on the same side and is zero.
+
+If both totals are odd, the strict inequalities imply $a_3,b_3\ge1$: with only two colors the largest would occupy at least half. Thus $A,B\ge3$ and $k\ge3$. Remove one position of each color. The residual largest counts are at most $(A-3)/2,(B-3)/2$. Pair these positions, using $k-3$ basis vectors as before. Give the remaining basis vectors $e_1,e_2,e_3$ to the removed left positions and $e_1+e_2,e_2+e_3,e_3+e_1$ to the removed right positions in order. Write $M(e_i)=u_i w_i\tr$ with $u_i$ spanning the prescribed line. Since $u_i,u_j$ are independent, a right condition on $M(e_i+e_j)$ forces both $w_i,w_j$ onto its line. Each $w_i$ belongs to two distinct lines, so is zero.
+
+In either subcase take the determinant of all $4k$ scalar equations. The specialization makes the system injective, so this determinant is nonzero as a polynomial. In every case each direction occurs linearly in at most two rows of the chosen determinant, which gives the individual degree bound.
+\end{proof}
+
+\begin{lemma}[Integer grid]\label{lem:grid}
+The product of one witness polynomial from Lemma~\ref{lem:assignment} for each assignment and all $k$-direction determinants is nonzero. Its degree in each entry is at most $D_k=2\cdot6^{2k}+\binom{2k-1}{k-1}$. Some point of $\{1,\ldots,D_k+1\}^{2k^2}$ avoids its zeros.
+\end{lemma}
+\begin{proof}
+Each of the $6^{2k}$ witnesses contributes at most two. A fixed direction occurs in $\binom{2k-1}{k-1}$ direction minors, to degree at most one in each. Every factor is a nonzero polynomial, and the polynomial ring has no zero divisors. If the product vanished on the grid, interpolation in one variable at a time would make it identically zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main} and Corollary~\ref{cor:grid}]
+Take the nonvanishing set in Lemma~\ref{lem:grid}. It consists of spanning lists. Every possible assignment, including any assignment at ties, yields a common matching by Lemma~\ref{lem:assignment}. Different assignments may have used incompatible specializations to prove their determinants nonzero. No specialized list itself is required to separate. The grid in Lemma~\ref{lem:grid} lies in the positive orthant and supplies Corollary~\ref{cor:grid}.
+
+For the lower bound take $2k-1$ directions. If two linear hyperplanes with nonzero normals $a,b$ cover them, the distinct triples $\{0,\pm(a+b)\}$ and $\{0,\pm(a-b)\}$ agree on all measurements, as multisets even if one sum vanishes. Otherwise partition the directions into groups of sizes $k-1,k-1,1$. Any two groups together span $E$, since the remaining group fits in a hyperplane. Send each group to its own prescribed column line by a linear map $L:E\to\R^2$. These are $2k-1$ homogeneous scalar conditions in $2k$ unknowns. A nonzero solution cannot have rank one, since it would vanish on at least two groups. Choose a row $w\tr$ on none of the three prescribed row lines. Then $M(d)=L(d)w\tr$ has a local color everywhere on the list but no global color. Equation~\eqref{eq:change} decodes a collision. Shorter lists fail by extension.
+\end{proof}
+
+\subsection*{An independent proof by quadratic forms}
+
+There is a second way to obtain the sharp number of directions. It requires neither the table of colors nor the pairing argument. In this proof we use the Euclidean metric on $W$ inherited from $\R^3$. An orthonormal identification with $\R^2$ turns its permutation group into a group of six isometries, three of which are rotations.
+
+Let $G\le O(2)$ be finite. For a real linear map $X:E\to\R^2$, observe the indexed orbits $G Xd_j$. We require that equality of these orbits for $X,Y$ imply $Y=gX$ for a single $g\in G$. Write $r=|G\cap SO(2)|$.
+
+\begin{theorem}[Planar target groups]\label{th:planar}
+For $k\ge2$ the least number of fixed directions allowing this recovery is
+\[
+ \begin{cases}
+ k & G=\{I\},\\
+ 2k-1 & G\ne\{I\},\quad r\le2,\\
+ 2k & r\ge3.
+ \end{cases}
+\]
+In each case a generic list of that length works for all maps. When $r\ge3$, every successful list of length $2k$ has every $k$ directions independent.
+\end{theorem}
+
+\begin{proof}
+A family of lists given by rational functions of fewer than $mk$ real parameters lies in a proper polynomial zero set of $(\R^k)^m$. Indeed the $mk$ rational functions are algebraically dependent: clearing a common denominator to power $N$ for their monomials of degree at most $N$ gives polynomials of degree $O(N)$ in the parameters. Their ambient dimension grows more slowly than the number of monomials. Take the product of the resulting nonzero relations over finitely many charts. We only parameterize the lists themselves, so exclusion of these sets will hold for all inputs simultaneously.
+
+\emph{Upper bound of $2k$.} Require every $k$ directions to be independent, so no two proper linear hyperplanes cover the list. Suppose two maps have the same records but $Y\ne gX$ for every $g$. Fix one witness $g_j$ at each position. Set
+\[
+ q(d)=\|Yd\|^2-\|Xd\|^2.
+\]
+It vanishes on all measured directions.
+
+If $q\not\equiv0$ and $Y-g_jX$ has rank one, $q$ vanishes on its kernel, a hyperplane. In coordinates with that hyperplane given by $d_1=0$, every term of $q$ has a factor $d_1$. Thus its zero set is covered by two hyperplanes, impossible. Rank zero would already be a common match. Consequently each $Y-g_jX$ has rank two. Scale $X,Y$ together to make one nonzero entry one. Choose two pivot columns at each position and solve $(Y-g_jX)d_j=0$ for the corresponding two coordinates of $d_j$. All choices of the normalized entry, the witnesses and the pivot columns form a finite list. Each chart uses at most
+\[
+ 4k-1+2k(k-2)=2k^2-1
+\]
+parameters, strictly fewer than the $2k^2$ entries in the direction list.
+
+If $q\equiv0$, equality of norms gives a well-defined isometry $Xd\mapsto Yd$ between the two images. In rank zero both maps vanish. In rank one a measured nonzero image exists by spanning, and a match at that value agrees with the isometry on its entire domain. In rank two write $Y=OX$ with $O\in O(2)\setminus G$. Identify the target with $\mathbb C$. If $Od'=gd'$ for $d'\ne0$, then $g^{-1}O$ is a reflection, since a nonidentity rotation fixes no nonzero vector. For $O z=e^{i\theta}z$ and $g z=e^{i\phi}\bar z$, the allowed line has argument $(\phi-\theta)/2$ modulo $\pi$. For $O z=e^{i\theta}\bar z$ and $g z=e^{i\phi}z$ the argument is $(\theta-\phi)/2$. In either case rotate the range of $X$ through a single angle, respectively $\theta/2$ or $-\theta/2$. The resulting rank-two map $L$ sends all measured directions into a fixed finite family of lines depending only on $G$ and the sign of $\det O$. Zero images may be assigned any such line. The family cannot be empty by spanning.
+
+Normalize an entry of $L$ to one. For each chosen line with normal $w$, the equation $w\tr Ld_j=0$ has a nonzero coefficient since $L$ is onto. Solving for one entry of each $d_j$ uses at most
+\[
+ 2k-1+2k(k-1)=2k^2-1
+\]
+parameters. In particular the unknown angle does not cost an extra parameter. The two finite collections of charts prove the generic upper bound.
+
+\emph{Lower bounds.} A nonspanning list fails by comparing the zero map with a nonzero map vanishing on the list. If two hyperplanes cover a spanning list, let their independent normals be the linear forms $a,b$. For $g\in G$, $v\in\R^2$ with $gv\ne v$, take
+\[
+ X(d)=(a(d)+b(d))v,\qquad Y(d)=a(d)v+b(d)gv.
+\]
+They match on the list, but evaluating at $a=1,b=-1$ rules out any common match. This excludes all lists of size at most $2k-2$ for nontrivial $G$.
+
+When $r\ge3$, choose a reflection $O\notin G$ and three distinct rotations $g_i\in G$. The three kernels of $O-g_i$ are distinct lines. For a list of $2k-1$ vectors not covered by two hyperplanes, partition it into groups of sizes $k-1,k-1,1$. Impose that $X$ send each group to its line. The $2k-1$ homogeneous constraints on $2k$ unknowns leave a nonzero map. It has rank two, since any two groups together span and a rank-one map would vanish on at least two groups. Then $Y=OX$ gives a collision. For a $2k$-list containing a dependent $k$-subset use that subset first and group the rest into sizes $k-1,1$. The first $k$ equations are dependent. Each group still lies in a hyperplane, so the same argument applies unless two hyperplanes already cover the list. This proves necessity of independence.
+
+\emph{Small groups.} For $r\le2$ the rotations belong to $\{I,-I\}$. If a reflection occurs, diagonalize it: every other reflection is its negative. For two independent sign choices the sets of equal or opposite values of each scalar coordinate are two kernels covering the list. On a list of $2k-1$ directions with every $k$ independent, one kernel must be all of $E$. For a single reflection one coordinate is fixed and recovered by spanning, and the other is determined up to sign. For $G=\{I,-I\}$ apply the two-kernel argument to the maps $Y-X$ and $Y+X$ themselves, giving a single common sign. For the trivial group spanning suffices.
+\end{proof}
+
+For triples, equality of the sums recovers the common centroid on a spanning list. Centering gives precisely the two maps of the planar problem with $G$ the permutation action on $W$. Conversely any two maps into $W$ yield centered triples, including triples with coincident points. For nonspanning lists, undetected translations suffice. This gives a second proof of the sharp number and the generic statement in Theorem~\ref{th:main}. For positive integer existence in this argument, a nonzero polynomial cannot vanish on the whole positive integer lattice, by successive univariate interpolation. The numerical estimate in Corollary~\ref{cor:grid} uses the first proof.
+
+
+\section{Formal statement and verification boundary}
+The accompanying project uses Lean 4.24.0 with Mathlib at revision
+\texttt{f897ebcf72cd}. In \texttt{R3Proof.lean}, \texttt{Triple.statement} has a single premise $2\le k$ and identifies $2k$ as the least element of
+\[
+ \left\{ m\in\mathbb N:\ \exists D\in(\mathbb R^k)^m,\
+ \begin{array}{l}
+ \forall j,\ d_j\ne0,\ \text{and}\\
+ \forall X,Y\in\mathcal M_3(\mathbb R^k),\quad
+ (\forall j,\ (\ell_j)_*X=(\ell_j)_*Y)\Rightarrow X=Y
+ \end{array}\right\}.
+\]
+Here $\mathcal M_3$ denotes multisets of cardinality three, $\ell_j(x)=\langle d_j,x\rangle$ and pushforward means applying a function to each occurrence. Its equality is precisely equality of sorted lists. The implementation uses no order on points and no distinctness hypotheses. The conversion from multisets to a permutation of three indices, including ties, is proved in \texttt{Multisets.lean}. The list is outside the universal quantifiers on $X,Y$.
+
+\paragraph{Correspondence.}
+For equal-sum triples in a direction, the four row-major entries of~\eqref{eq:change} are
+\[
+ x_1-y_3,\qquad y_2-x_2,\qquad y_2-x_3,\qquad x_1-y_1 .
+\]
+Indeed the two occurrences of the shifted component cancel in each difference. The formal decoder takes $x_1=0$ by common translation. It checks all six permutations and proves the equivalence with the six conditions plus spanning. The impossibility of a two-hyperplane cover for a separating list and a dimension argument give the lower bound, allowing even zero measurement vectors in the impossibility statement.
+
+\paragraph{Polynomial witnesses.}
+The formal proof retains a rectangular system $A$ of linear constraints where the text selects a square subsystem. Each witness in Cases 2 and 3 proves injectivity for one specialization, hence nonvanishing of $\det(A\tr A)$ there. This polynomial suffices for genericity. The finite intersection over all words takes place \emph{before} the input triples are quantified. The result \texttt{Triple.genericMultiset} uses a single nonzero real polynomial. The result \texttt{Triple.positiveMultiset} uses infinite-grid interpolation. No bound on its degree or on the integer entries is inferred from the Gram determinant.
+
+\paragraph{Scope and provenance.}
+This is a focused revision of the opening sections of the R3 working manuscript. Theorem~\ref{th:main} has been separated from the additional estimate in Corollary~\ref{cor:grid}. The latter, the quadratic proof and Theorem~\ref{th:planar} are outside the Lean claim. The unchanged sources and build audit are archived with RC1 (\href{https://doi.org/10.5281/zenodo.25759264}{doi:10.5281/zenodo.25759264}). This paper has not undergone independent peer review. This revision corrects the attribution of the threshold in RC1 (27 December 2026). The alternative proof, its group extension and the Lean development may be of separate interest. We claim neither novelty for these parts nor the first formalization. We have not independently verified every step of Koide's paper. Formal journal authorship remains unsettled.
+
+\paragraph{Use of AI.}
+A human participant originated the exploration, selected questions and requested adversarial checks. OpenAI ChatGPT and Codex systems contributed substantially to the mathematical arguments, examples, literature review, English text and formal proofs, including AI-assisted review passes. These passes are not independent human verification. No AI is named as an author. The accompanying disclosure records limitations of the provenance and pending human responsibility.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{K1} Akihiro Koide, \emph{Sharp Finite Projections for Three and Four Atoms: Minimality, Mass Rigidity, and Stable Reconstruction}, Figshare, version 1, 24 October 2026. \href{https://doi.org/10.6084/m9.figshare.34767996.v1}{doi:10.6084/m9.figshare.34767996.v1}.
+\bibitem{K2} Akihiro Koide, \emph{Sharp Finite Projections for Three and Four Atoms: Minimality, Mass Rigidity, and Stable Reconstruction}, Figshare, version 2, 14 November 2026. \href{https://doi.org/10.6084/m9.figshare.34767996.v2}{doi:10.6084/m9.figshare.34767996.v2}.
+\bibitem{BHS} R. Balan, N. Haghani and M. Singh, Permutation-invariant representations with applications to graph deep learning, \emph{Appl. Comput. Harmon. Anal.} \textbf{79} (2025), 101798. \href{https://doi.org/10.1016/j.acha.2025.101798}{doi:10.1016/j.acha.2025.101798}. Propositions 3.8--3.9.
+\bibitem{DG} N. Dym and S. J. Gortler, Low dimensional invariant embeddings for universal geometric learning, \href{https://arxiv.org/abs/2205.02956}{arXiv:2205.02956}.
+\bibitem{Dym} N. Dym, M. Wellershoff, E. Tsoukanis, D. Levy and R. Balan, Quantitative bounds for sorting-based permutation-invariant embeddings, \emph{IEEE Trans. Inform. Theory} \textbf{72} (2026), 4297--4311. \href{https://doi.org/10.1109/TIT.2026.3679460}{doi:10.1109/TIT.2026.3679460}. Theorem~4 and Section~4 of \href{https://arxiv.org/abs/2510.22186v3}{arXiv:2510.22186v3}.
+\bibitem{EL} L. Evans and C.-K. Lai, Conjugate phase retrieval on $\mathbb C^M$ by real vectors, \href{https://arxiv.org/abs/1709.08836}{arXiv:1709.08836}.
+\bibitem{HSW} M. Holler, A. Schl\"uter and B. Wirth, Dimension reduction, exact recovery, and error estimates for sparse reconstruction in phase space, \href{https://arxiv.org/abs/2112.09743}{arXiv:2112.09743}, Proposition~48 and Corollary~49.
+\bibitem{LS} C. G. Lester and R. H. S\o rensen, \emph{How many sorted projections determine any $n$ points in $k$ dimensions?}, \href{https://arxiv.org/abs/2611.06470v4}{arXiv:2611.06470v4} (2026), Theorems~1.2 and 1.4, Lemma~2.7, Remark~3.1 and Sections~6--7.
+\bibitem{Lie} L. Liehr and T. Szczepanski, Nonlinear determination and phase retrieval under unimodular constraints, \href{https://arxiv.org/abs/2601.00403}{arXiv:2601.00403} (2026), Theorems~1.8--1.9 and Lemma~5.4.
+\end{thebibliography}
+\end{document}
