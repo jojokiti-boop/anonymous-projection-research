@@ -1,0 +1,376 @@
+\pdfmapfile{+lm-ts1.map}
+\pdfmapfile{+lm-ec.map}
+\pdfmapfile{+lm-math.map}
+\pdfmapfile{+lm-rm.map}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr}
+\usepackage[colorlinks=true,allcolors=black,pdftitle={How many sorted projections suffice?},pdfauthor={Kotaro Tanzawa},pdfsubject={Independent Researcher, Japan - Unrefereed literature revision}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small How many sorted projections suffice?}
+\fancyhead[R]{\small Unrefereed research candidate \quad Revised 30 December 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{\bfseries How many sorted projections suffice?\\[4pt]
+\large An all-degree proof of the logarithmic bound}
+\author{\normalsize Kotaro Tanzawa\\\normalsize Independent Researcher, Japan}
+\date{27 December 2026 \quad (literature revision, 30 December 2026)}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $k\ge2$, a fixed list of $\lceil k\log_2(2n)\rceil$ directions
+separates all multisets of $n$ points in $\R^k$ by their separately
+sorted scalar projections. The result holds on nonempty Zariski
+open sets both for unrestricted rows and for moment-curve nodes.
+In the latter case one can take positive integer nodes.
+A discrete proof for the fixed integer design has been verified
+in Lean. We give the proof including the transfer to unrestricted
+rows and indicate precisely which steps were formalized.
+\end{abstract}
+
+\section{Statement}
+For a row $u$ the observation on a multiset $X$ is the multiset of
+$ux$ for $x\in X$, retaining multiplicities. Let $m_k(n)$ denote
+the least number of fixed rows making this map, collected over
+the rows, injective for \emph{every} multiset of size $n$. Put
+$d=k-1$, $\nu(t)=(1,t,\ldots,t^d)$.
+\begin{theorem}
+For $n\ge1$,
+\[
+  d(1+\lfloor\log_2 n\rfloor)+1
+       \le m_k(n)\le \lceil k\log_2(2n)\rceil .
+\]
+The upper count works for generic rows and generically for rows $\nu(t_i)$. Here ``generic'' means a nonempty Zariski open subset of the respective parameter space. It even separates measures with at most $n$ distinct
+atoms and weights in any abelian group, observing all bin sums.
+\end{theorem}
+The lower bound is the grouped dipole construction \cite[Theorem 5]{Dym} (for $n=1$, it is the elementary dimension bound). Split
+$d(1+\lfloor\log_2 n\rfloor)$ arbitrary rows into groups of
+$d$. For each choose a nonzero common null vector $v$ and convolve
+the integer measures $\delta_0-\delta_v$. This kills every row.
+A linear functional nonzero on all chosen vectors has a unique
+maximizing summand, so the product is nonzero. Its two signs
+have at most $n$ occurrences each, allowing common padding.
+
+The problem concerns a single common list of directions, selected
+before the data, that separates every real $n$-point multiset,
+including repetitions. Dym et al.\ \cite[Theorems 4 and 5]{Dym}
+prove that every full-spark array with at least $(k-1)n+1$
+rows is injective and give the logarithmic grouped-dipole lower
+bound used above. Their upper bound is sufficient for all full-spark
+arrays; the shorter arrays studied here are generic or specifically
+chosen, not arbitrary full-spark arrays.
+
+The moment-curve formulation has a precedent in mixed-data
+interpolation. Ar, Lipton, Rubinfeld and Sudan
+\cite[author version, \S2.1, Theorem~2.2]{ALRS} reconstruct $r$
+polynomials of degree at most $d$ from their value multisets at
+any $rd+1$ distinct evaluation points over the rationals or
+sufficiently large finite fields. In our notation $r=n$ and $d=k-1$.
+Here we study uniqueness over the reals for a single list of
+$\lceil k\log_2(2n)\rceil$ selected or generic nodes that works
+for every input. We do not require every list of that length
+to work or give a decoding algorithm.
+
+Lester and S{\o}rensen \cite[Theorem 1.1 and Section 7]{LS}
+obtain a generic upper bound of order
+$O(k\log n\log\log n)$, uniformly in $k$ and $n$ (asymptotically
+for $n$ large), and ask whether $O(k\log n)$ suffices.
+The upper bound above gives that logarithmic order and the explicit
+count $\lceil k\log_2(2n)\rceil$. It is not claimed to be the
+optimal numerical count or best at every fixed $k,n$.
+In particular, Koide \cite[Sections 2--3 and 5]{Koide}
+reports exact thresholds for three and four atoms, including
+positive probability weights; these special-cardinality results
+do not establish the arbitrary-$n$ asymptotic estimate.
+
+In the plane, a scalar projection is equivalent to a line X-ray
+perpendicular to its row. Matou\v{s}ek, P\v{r}\'{\i}v\v{e}tiv\'y
+and \v{S}kovro\v{n} \cite[Theorem 1.1 and following discussion]{MPS}
+prove a generic reconstructible cardinality of order at least
+$2^{\Omega(m/\log m)}$ for $m$ such X-rays, with the proof also
+applying to multisets. The upper bound above gives an exponential
+cardinality guarantee instead. In higher dimensions scalar
+projections have hyperplane fibres, rather than the line fibres
+of the higher-dimensional X-ray problem. The positive-integer
+moment nodes considered here are selected; this does not solve
+the consecutive-node problem discussed in \cite[Section 5]{MPS}.
+
+Hair and Sahai \cite[Theorem 1.2, Lemmas 2.1 and 3.1]{HS}
+study list recovery of random linear codes of fixed dimension
+over sufficiently large prime fields, for input list sizes up to
+$2^{\delta m/\log m}$. Lester and S{\o}rensen adapt this
+coloured-graph approach to real sorted projections. The
+argument below instead uses shifted polynomial-module rank
+estimates followed by an incidence inequality and a deformation,
+without a coloured-tree packing step or a claim about finite-field
+list recovery. An earlier public research candidate \cite{Earlier}
+used deletion on products and obtained a larger constant.
+These comparisons identify the improvement over the cited results;
+they do not assert priority or exhaustive novelty.
+
+\section{One deletion is a rank loss}
+Take $N\ge2$ distinct degree-$\le d$ polynomials over an extension
+of the field of independent nodes $s_1,\ldots,s_m$. In row $i$
+partition the labels by equal values at $s_i$. Let $V_i$ be
+the labels in nonsingleton blocks and $D_v$ the number of sets
+$V_i$ containing $v$. We will prove
+\begin{equation}\label{short}
+                  \sum_v 2^{-D_v/k}>1 .
+\end{equation}
+Use an infinite coefficient field containing the data.
+For each $i$ there is a tuple $q$ of degree $\le d$ respecting
+the other partitions and separating every pair within each
+block at $s_i$. Indeed the homogeneous equations excluding $i$
+have a basis over the other nodes. For each pair some basis
+tuple separates it as polynomials since the original tuple does.
+The difference is nonzero at the independent $s_i$. Avoid finitely
+many proper linear subspaces to separate all pairs at once.
+
+Let $M$ be the module of all polynomial tuples respecting the
+partitions, with no degree cap. This is a generalized spline
+module, with the ideal $(T-s_i)$ on the equality edges of row $i$
+(combine multiple edges by multiplying their distinct node
+factors) \cite[Definitions 2.1--2.3]{GPT}. Rose and Calta
+\cite[Theorem 4.2 and Corollary 4.3]{RC} give determinant-based
+basis criteria for free modules and, in particular, for spline
+modules over a principal ideal domain. These are relevant
+background for the use of determinants below. The
+minimal-leading-coordinate basis is also related to shifted
+polynomial-matrix bases \cite[Proposition 2.8]{BRS}.
+The module, determinant basis criteria and shifted-basis
+framework are not asserted to be new. The argument needed here
+uses the change in evaluation rank under deletion of a row,
+a root-multiplicity budget for the active vertices, and
+continuously varying real shifts to obtain the strict incidence
+inequality \eqref{short}. The cited determinant basis criteria
+alone do not give this incidence estimate.
+Order monomials $T^j e_v$ by
+$j+a_v$ for real shifts $a_v\ge0$, breaking ties by a fixed vertex
+priority. For each vertex $v$ choose a monic-leading tuple $p_v$
+in $M$ whose largest monomial is $T^{b_v}e_v$, with $b_v$
+as small as possible. It is at most $m$, by the product of the
+node factors times $e_v$. Write $r_v=b_v+a_v$.
+The space $S_r$ of shifted degree at most $r$ has basis
+\[
+       T^j p_v,\qquad 0\le j\le r-r_v ,
+\]
+by distinct leading terms and successive cancellation. For
+$B_r=\{v:r_v\le r\}$ the cardinality $h_r$ is both
+$\dim S_r-\dim S_{r-1}$ and the dimension of the span over the
+rational function field in $T$.
+
+Let $c_{ir}$ be the evaluation rank of $S_r$ at $s_i$.
+Division by $T-s_i$ identifies the kernel with $S_{r-1}^{+i}$,
+the space at level $r-1$ with row $i$ dropped. Thus
+\[
+       h_r-c_{ir}=\dim S_{r-1}^{+i}-\dim S_{r-1}.
+\]
+In $S_{r-k}$ take a complement to the kernel of evaluation on
+$V_i$ at $s_i$. Multiplication by the tuple $q$ above carries
+this complement injectively into $S_{r-1}^{+i}/S_{r-1}$.
+Indeed a constant on a nonsingleton block times a nonconstant
+vector there can be constant only if that constant was zero.
+This uses $k=d+1$ exactly.
+
+
+Restrict the columns $p_v$, $v\in B_r$, to the same vertex
+rows. Let $z_{ir}$ be the nullity of this square matrix at
+$s_i$. Its determinant is monic of degree $\sum_{v\in B_r}b_v$.
+Entry $(u,v)$ has degree at most $r_v-a_u$, and equality off
+the diagonal requires strictly decreasing priority, impossible
+around a cycle of a determinant permutation. The root at each
+node has multiplicity at least its nullity, by constant row
+operations. The columns span the evaluation image before row
+restriction. Hence $z_{ir}\ge h_r-c_{ir}$ and the complement
+above has dimension at least $|V_i\cap B_{r-k}|-z_{i,r-k}$.
+We have proved
+\begin{equation}\label{shortrec}
+    z_{ir}+z_{i,r-k}\ge |V_i\cap B_{r-k}|,\qquad
+    \sum_i z_{ir}\le\sum_{v\in B_r}b_v .
+\end{equation}
+
+\section{Integrating with moving shifts}
+For fixed shifts integrate \eqref{shortrec} over $r\ge0$ against
+$(-\ln t)t^r$ for $0<t<1$. The indicator of $v\in B_r$ integrates
+to $t^{r_v}$ and the shift by $k$ contributes a factor $t^k$.
+Summing the first inequality and applying the second yields
+\[
+          \sum_v b_v t^{r_v}\ge
+          \frac{t^k}{1+t^k}\sum_v D_v t^{r_v}.
+\]
+Now take $a_v(t)=-D_v\ln(1+t^k)/(k\ln t)$ and
+\[
+       H(t)=\sum_v t^{r_v}=\sum_v t^{b_v}(1+t^k)^{-D_v/k}.
+\]
+On every interval of constant pivot exponents the inequality
+says $tH'(t)\ge0$. There are only finitely many changes. Indeed
+only monomials of exponent at most $m$ need to be compared when
+testing whether a leader of exponent at most $m$ exists. To
+justify this restriction, reduce any component of larger degree
+modulo the monic product of all node factors, which preserves
+the constraints and that leader. Each comparison of weights
+depends affinely on the common strictly increasing parameter
+$-\ln(1+t^k)/(k\ln t)$. Finally $H$ is continuous. If shifts
+change by at most $\delta$, the old $S_r$ lies in the new
+$S_{r+\delta}$ and conversely with the roles reversed.
+Comparing rational-function ranks shows that the ordered
+$r_v$ change by at most $\delta$.
+
+With shifts zero at least one exponent is zero, and at least
+two are $\le d$ because the original distinct tuple and the unit
+are independent. Thus the same comparison of ordered degrees
+gives $H(t)\ge(1+t^d)(1+t^k)^{-m/k}>1$ for sufficiently
+small positive $t$. By monotonicity $H(1-)>1$, proving
+\eqref{short}.
+
+\section{Unrestricted rows and specialization}
+For rows with independent entries take any configuration of
+distinct vectors over an extension. Preserve all its within-row
+equalities and pairwise vector distinctions over the rational
+function field of the rows by a basis of the linear system
+and finite avoidance. Substitute
+$u_i=\nu(s_i)+\epsilon z_i$ with all the new parameters
+independent. This preserves nonzero rational functions by an
+invertible affine change over the field of $s_i,\epsilon$.
+Clear one common denominator to make the messages polynomials
+in $\epsilon$. Group by successive coefficients until every
+label is separate. At a split the distinct child coefficients
+give distinct degree-$\le d$ messages by identifying each vector
+with its coefficient polynomial. An original matching pair first
+split here matches in this moment system. Comparison at the
+splitting order cancels the preceding coefficient.
+
+Give each child the factor $2^{-D'/k}$ from its incidence $D'$
+among its siblings. The sum over the children exceeds one by
+\eqref{short}, suppressing unary nodes. Every original incident
+row is counted at least once on its leaf path. Thus the path
+product is at most $2^{-D_v/k}$. Sum from the leaves up to
+obtain \eqref{short} for unrestricted independent rows as well.
+
+For each fixed $k,m,N$ the incidence inequality holds on a nonempty Zariski open set, by the following finite-pattern argument. For a fixed input bound $N\le2n$ there are finitely many partition systems. If one
+cannot be realized with distinct messages over the rational
+function field, its equations force some fixed pair equal by
+finite avoidance. Keep one maximal nonzero minor nonvanishing.
+The forced equality persists since larger minors vanish identically
+even after adjoining the pair tests. Hence on the simultaneous
+open set every realized pattern admits a symbolic realization,
+possibly with more matches, which only lowers the sum in
+\eqref{short}. The positive integer grid is Zariski dense by
+the univariate root bound and induction, and distinctness can be
+imposed simultaneously.
+
+Finally cancel common occurrences or subtract weighted measures
+and combine equal atoms. If a nonzero difference gives zero bin
+sums then every remaining point has a partner on every row.
+One point alone is impossible. For $2\le N\le2n$,
+\eqref{short} contradicts $N2^{-m/k}\le1$ at the stated count.
+This completes the proof.
+
+\section{Discrete verification route}
+At zero shifts and minimum incidence $D$, summing
+\eqref{shortrec} gives $U_r+U_{r-k}\ge D h_{r-k}$ for integer
+$r\ge k$, where $U_r=r h_r-\sum_{j<r}h_j$. In the case $D=bk$,
+put $H_j=h_{jk}$. Monotonicity gives
+\[
+ (j+1)H_{j+1}\ge(b-j)H_j+\sum_{a=0}^j H_a+\sum_{a=0}^{j-1} H_a .
+\]
+The partial binomial sums $\sum_{a=0}^j\binom ba$ obey equality
+for $j<b$ by Pascal's rule. Since $H_0\ge1$ and $h_d\ge2$,
+the first comparison is strict for $b>0$ (the first block of
+$k$ ranks sums to more than $k$). The inequality propagates
+strictness and gives $N>2^b$. For arbitrary positive $D$ take
+the Cartesian product of $k$ copies of the labels with disjoint
+translated node lists acting in the respective coordinates.
+The separating deletion tuples translate with their variables.
+A nonconstant feasible tuple lifts from one coordinate. Applying
+the preceding argument gives $N^k>2^D$.
+
+In Lean, one neighbour per active vertex suffices. For $N=2n$
+repeat labels if necessary. Among the $N^{Nm}$ possible neighbour
+functions, testing each colour and ordered pair after fixing the
+other nodes excludes at most $d$ choices for that node per test.
+Indeed choose a tuple satisfying the other constraints with a
+nonzero polynomial difference if one exists. Its roots are the
+only exclusions needed for that test. Independent choices from
+disjoint positive integer grids of size $1+dN^{Nm}mN^2$
+therefore allow simultaneous success. This proves mobility
+whenever a witness exists. The Lean theorems
+\texttt{Erasure.graded\_log\_count} and
+\texttt{Erasure.universal\_unique} verify the integer design
+and the uniqueness claims by this discrete route. The moving-shift sum and the deformation are ordinary proofs. In addition, \texttt{Erasure.weighted\_literal} verifies the fixed integer design with erasures: for $m\ge D>0$ and $(2n)^k\le2^D$, every subset of at least $D$ retained rows of the chosen list determines any such weighted measure.
+
+\paragraph{Verification and attribution.} This is an unrefereed AI-assisted research candidate initiated and directed by Kotaro Tanzawa, who evaluated the results and takes responsibility for the manuscript, corrections and release. ChatGPT and Codex made substantial contributions to mathematical discovery, proof development, drafting, formalization, code and verification. AI systems are not authors. Scholarly authorship eligibility, independent mathematical expert review, novelty and priority remain to be established. The previously published Lean sources verify the stated fixed positive-integer moment-curve design, including arbitrary abelian-group weights, and the erasure result. The generic direction transfer and the stronger (strict) Kraft inequality are not yet fully formalized; no claim is made that all results of this paper are machine-verified.
+
+\newpage\begin{thebibliography}{10}
+\bibitem{Dym} N. Dym, M. Wellershoff, E. Tsoukanis, D. Levy and R. Balan.
+\emph{Quantitative Bounds for Sorting-Based Permutation-Invariant Embeddings}.
+IEEE Trans. Inform. Theory 72 (2026), 4297--4311.
+\href{https://doi.org/10.1109/TIT.2026.3679460}{doi:10.1109/TIT.2026.3679460};
+\href{https://arxiv.org/abs/2510.22186v3}{arXiv:2510.22186v3},
+2 December 2026.
+\bibitem{Earlier} \emph{Logarithmically many sorted projections suffice}.
+Unrefereed AI-assisted public research record, 27 December 2026.
+\href{https://github.com/jojokiti-boop/anonymous-projection-research/tree/11877a6233552d12ef9ce384772f342129fc68f9/logarithmic-rc1}{Fixed GitHub version}.
+\bibitem{GPT} S. Gilbert, S. Polster and J. Tymoczko.
+\emph{Generalized splines on arbitrary graphs}.
+Pacific J. Math. 281 (2016), 333--364.
+\href{https://doi.org/10.2140/pjm.2016.281.333}{doi:10.2140/pjm.2016.281.333}; \href{https://arxiv.org/abs/1306.0801v2}{arXiv:1306.0801v2}.
+\bibitem{BRS} P. Beelen, J. Rosenkilde and G. Solomatov.
+\emph{Fast Decoding of AG Codes}.
+\href{https://arxiv.org/abs/2203.00940v1}{arXiv:2203.00940v1}.
+\bibitem{RC} K. Calta and L. L. Rose.
+\emph{Determinantal Conditions for Modules of Generalized Splines}.
+J. Algebra Appl. 23(14) (2024), 2450236.
+\href{https://doi.org/10.1142/S0219498824502360}{doi:10.1142/S0219498824502360}.
+Theorem and corollary numbers refer to the preprint by L. L. Rose and K. Calta,
+\href{https://arxiv.org/abs/2208.13062v1}{arXiv:2208.13062v1},
+27 August 2022.
+\href{https://doi.org/10.48550/arXiv.2208.13062}{doi:10.48550/arXiv.2208.13062}.
+\bibitem{Koide} A. Koide.
+\emph{Sharp Finite Projections for Three and Four Atoms:
+Minimality, Mass Rigidity, and Stable Reconstruction}.
+Figshare preprint, version 1, 24 October 2026.
+\href{https://doi.org/10.6084/m9.figshare.34767996.v1}{doi:10.6084/m9.figshare.34767996.v1}.
+
+\bibitem{MPS} J. Matou\v{s}ek, A. P\v{r}\'{\i}v\v{e}tiv\'y and P. \v{S}kovro\v{n}.
+\emph{How many points can be reconstructed from $k$ projections?}
+SIAM J. Discrete Math. 22 (2008), 1605--1623.
+\href{https://doi.org/10.1137/080715706}{doi:10.1137/080715706}.
+\href{https://kam.mff.cuni.cz/kamserie/clanky/2008/s855.pdf}{KAM preprint 855, used for pagination}.
+
+\bibitem{HS} I. M. Hair and A. Sahai.
+\emph{List recovery for random low-rate linear codes}.
+\href{https://arxiv.org/abs/2605.30101v2}{arXiv:2605.30101v2},
+7 November 2026.
+\href{https://doi.org/10.48550/arXiv.2605.30101}{doi:10.48550/arXiv.2605.30101}.
+\bibitem{LS} C. G. Lester and R. H. S{\o}rensen.
+\emph{How many sorted projections determine any $n$ points in $k$ dimensions?}
+\href{https://arxiv.org/abs/2611.06470v4}{arXiv:2611.06470v4}, 24 November 2026.
+\href{https://doi.org/10.48550/arXiv.2611.06470}{doi:10.48550/arXiv.2611.06470}.
+\bibitem{ALRS} S. Ar, R. J. Lipton, R. Rubinfeld and M. Sudan.
+\emph{Reconstructing Algebraic Functions from Mixed Data}.
+\href{https://doi.org/10.1137/S0097539796297577}{doi:10.1137/S0097539796297577}.
+\end{thebibliography}
+
+\paragraph{Code and rights.}
+The \href{https://github.com/jojokiti-boop/anonymous-projection-research/tree/9b5fc5f4c3a405220bced7a879bb8018913df4bd/improved-logarithmic-rc1}{16 Lean source files at commit \texttt{9b5fc5f4}} remain available separately.
+The code and its dependencies retain their original terms.
+Only upon authorization and public release by Kotaro Tanzawa does
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} apply to this revised paper (PDF and \LaTeX{} source), to the extent of his rights.
+Embedded fonts and other third-party materials retain their own terms.
+\end{document}
