@@ -1,0 +1,21 @@
+PASS Rev01: all 13 rows, 5 retained; rank-17 quotient endpoint checked.
+PASS 19: 14 ranks, 11 scalar survivors, 16 (R,S) rows.
+R= 5 S=10 loss=0 E={1 2 3}  first derivatives
+R= 6 S=13 loss=0 E={2 3 4}  one designated derivative
+R= 7 S=16 loss=0 E={3}  one designated derivative
+R= 8 S=19 loss=1 E={4}  one designated derivative
+R= 8 S=20 loss=0 E={4}  one designated derivative
+R= 9 S=22 loss=0 E={1 4 5}  weighted trace + joint derivatives  gap=47/11  secondary S>=23
+R=12 S=32 loss=0 E={4 6 8}  zero slice
+R=14 S=39 loss=0 E={6 7}  one designated derivative
+R=15 S=42 loss=1 E={7}  one designated derivative
+R=15 S=43 loss=0 E={7}  one designated derivative
+R=16 S=46 loss=2 E={8}  one designated derivative
+R=16 S=47 loss=1 E={8}  one designated derivative
+R=16 S=48 loss=0 E={8}  one designated derivative
+R=17 S=49 loss=1 E={1 8 9}  weighted trace + joint derivatives  gap=191/55  secondary S>=51
+R=17 S=50 loss=0 E={1 8 9}  weighted trace + joint derivatives  gap=603/11  secondary S>=54
+R=18 S=53 loss=0 E={2 8 9 10}  weighted trace + joint derivatives  gap=334/55  secondary S>=55
+Rank vectors by stage: [43663, 322779617, 644, 180, 50, 2, 0]
+PASS all finite rows closed. These tests do not certify the ordinary lemmas.
+PASS five CSV certificates agree byte-for-byte.
