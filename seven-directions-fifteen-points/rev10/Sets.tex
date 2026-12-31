@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Seven directions fail on fifteen points}
+\fancyhead[R]{\small Revision 10}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{Seven prescribed directions fail on ordinary sets of fifteen points}
+\author{Kotaro Tanzawa \quad Independent Researcher, Japan}
+\date{31 December 2026 \quad Revision 10, unrefereed}
+\begin{document}
+\maketitle
+\noindent\textbf{Question.} Does the collision require repeated points? We show directly that each side of the Rev07 construction has fifteen distinct sites. A measured value may still occur more than once.
+\begin{theorem}
+For any seven real linear forms on the plane and any integer $n\ge15$, there exist distinct sets $A,B\subset\R^2$ of cardinality $n$ with
+\[
+ \#\{p\in A:\ell(p)=r\}=\#\{p\in B:\ell(p)=r\}
+\]
+for every listed form $\ell$ and every real $r$. For rational forms the sets may be chosen in $\mathbb Z^2$.
+\end{theorem}
+\section{The switch and the obstruction to equality}
+For now use rows $(1,s_i)$ with seven distinct slopes. We recall the argument from Rev07 [1]. The labelled planes and their parity classes are classical [2].
+Label the nonzero vectors of $\mathbb F_2^3$ by the seven indices.
+A line is a triple of sum zero. One choice of the seven triples is
+\[
+           012,\quad034,\quad056,\quad135,\quad146,\quad236,\quad245.
+\]
+Let $F$ run over all relabellings as unordered collections
+of unordered triples. Every automorphism is linear, since after
+extending by the zero vector it preserves sums by the rule for
+the third point. Conversely the invertible linear group preserves
+the lines. It has order $7\cdot6\cdot4=168$ and acts by even
+permutations. Indeed swaps of coordinates and additions of one
+coordinate to another generate the group, and each exchanges two
+disjoint pairs. Hence there are $7!/168=30$ planes with well-defined
+sign $\epsilon_F$ given by parity of a relabelling, fifteen of
+either sign.
+
+Write $s_L=\prod_{j\in L}s_j$ with complements taken
+in all seven indices. Set
+\[
+              x_F=\sum_{L\in F}s_{L^c},\qquad
+              y_F=\sum_{L\in F}s_L .
+\]
+Fix $i$. The three lines through $i$ partition the other six
+points into three pairs after removing $i$. Every remaining
+line uses exactly one member of each pair. Switching one pair
+adds the vector labelled $i$ to a chosen sum, so the four lines
+are one parity class among the eight choices. Exchange the
+members of any one pair. The new plane has opposite sign and
+the same three lines through $i$, and its other four lines
+are the complements of the old four within the six points.
+This operation is independent of the chosen pair and is an
+involution. The contribution of such a line to $x_F+s_i y_F$
+is $s_i(s_{L'}+s_L)$ with $L'$ that six-point complement.
+This proves equality by a bijection. In the displayed plane,
+for $i=0$, the difference of the second coordinates in the
+pair is $(s_1-s_2)(s_3-s_4)(s_5-s_6)$.
+
+It remains to exclude a global matching of the two lists.
+The polynomial $A(s)=\sum_F\epsilon_F y_F^7$ is alternating of
+degree 21, hence a constant times the Vandermonde by divisibility
+by the distinct linear factors. Compute the coefficient with
+exponents $(0,1,2,3,4,5,6)$. Only the four lines avoiding index
+zero can occur. They intersect pairwise in six distinct points,
+each on two of them. Think of the lines as vertices of $K_4$
+with their four multiplicities as weights. The six labelled
+edges have exponents given by sums of endpoint weights. These
+sums must be $1,\ldots,6$. The weights are distinct and
+nonnegative. The smallest two sum to one and the next smallest
+sum is two, forcing $0,1,2$, with last weight four since the
+total is seven. All edge labels are now determined since
+the six sums are distinct. The four lines are the stars of
+this labelled graph. The lines through zero join opposite
+edges with zero. These triples form a Fano plane: label the
+three edges of a triangle by a binary basis, the other edges
+by the sums of the incident triangle edges and index zero by the
+sum of the basis. Thus exactly one plane contributes, with
+coefficient $\pm7!/(0!1!2!4!)=\pm105$.
+
+The signed sum $\sum_F\epsilon_F(x_F+z y_F)^7$ has the seven specified
+roots and leading coefficient $A(s)$. This proves the identity,
+including nonvanishing in the vertical direction.
+In particular the two lists cannot agree even after reordering.
+
+\section{Why no site repeats within one sign}
+\begin{lemma}
+Two distinct planes of the same sign have exactly one common line.
+\end{lemma}
+\begin{proof}
+Here is a count explaining the known intersection property [2]. Fix a triple $L$. Each vertex of $L$ carries a perfect matching of the four remaining labels: delete it from its two other lines. No pair can occur twice, so these are exactly the three matchings. Conversely all six bijections occur: permute the three vertices in one plane containing $L$. These give three planes per sign. Within one sign the relative permutation of distinct assignments is a three-cycle, hence no other line agrees. For any fixed plane its seven lines thus account for $7\cdot2=14$ distinct companions of its sign, exhausting them.
+\end{proof}
+Write $a,b,c$ for the slopes on the common line and $d,e,f,g$ for those off it. The matching sums are
+\[
+ T_1=de+fg,\quad T_2=df+eg,\quad T_3=dg+ef .
+\]
+They are pairwise distinct since $T_1-T_2=(d-g)(e-f)$ and the other differences follow by permutation. Let $h_a,h_b,h_c$ be the differences of the assigned sums between the planes. They sum to zero. The two lines at $a$ contribute $aT$ to $y$ and $bcT$ to $x$, since taking complements just interchanges the two pairs. The common line cancels. Consequently
+\[
+ \begin{pmatrix}0\\ \Delta y\\ \Delta x\end{pmatrix}
+ =\begin{pmatrix}1&1&1\\a&b&c\\bc&ac&ab\end{pmatrix}
+ \begin{pmatrix}h_a\\h_b\\h_c\end{pmatrix}.
+\]
+The last row is the row of squares minus $(a+b+c)$ times row two plus $(ab+ac+bc)$ times row one. This gives a Vandermonde determinant. Equivalently,
+$\Delta x+a\Delta y=(a-b)(a-c)h_a$.
+If the points coincide all three differences vanish by cycling. The distinct sums recover the entire assignment, contradicting distinctness. Thus each sign gives a set of size fifteen.
+\paragraph{Returning to the prescribed rows.}
+Discard zeros and proportional copies temporarily and complete to seven projective directions. Choose a vector $v=(1,t)$ outside their kernels (only finitely many forbidden $t$), and $w=(0,1)$. Divide each row in this basis by its value on $v$ to obtain the seven distinct slopes. Send each constructed point to $xv+yw$. This invertible change preserves distinctness, and rescaling, repetitions and zero rows preserve histogram equality. For rational rows take rational completions and rational $t$, then clear all point denominators by one common dilation. A lattice X-ray parallel to $(p,q)$ counts on fibres of the normal $(-q,p)$. Pad both sets by the same fresh distinct points outside their union. This proves the theorem.
+\section{Reading the collision}
+For slopes $-3,-2,\ldots,3$ the negative set is the reflection of the positive set across the horizontal axis. The following is the entire positive set, one point per cell.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$(-32,3)$&$(-24,-11)$&$(-24,1)$&$(-15,8)$&$(-12,-13)$\\
+$(-12,17)$&$(0,-13)$&$(0,7)$&$(24,1)$&$(33,-32)$\\
+$(36,29)$&$(36,31)$&$(40,-27)$&$(48,-25)$&$(49,24)$\\\bottomrule
+\end{tabular}
+\end{center}
+For example, $x=-24$ occurs twice on each side. At slope one both sorted lists are
+\[
+ -35,-29,-25,-23,-13,-7,1,5,7,13,23,25,65,67,73 .
+\]
+All thirty sites are distinct and the signed difference in seventh powers of $y$ is $-2\,612\,736\,000$.
+
+\paragraph{Why the two sets may intersect.}
+Take slopes $(0,-15,-6,3,6,15,1)$. Applying the odd permutation with images $(0,1,3,2,5,6,4)$ to the displayed starting plane gives
+\[
+ 013,\ 025,\ 046,\ 126,\ 145,\ 234,\ 356 .
+\]
+Both yield $(3240,-1323)$. Enumeration gives exactly this one shared point. Cancelling it gives disjoint sets of fourteen for this particular list. In general cancellation leaves nonempty disjoint sets of equal size at most fifteen. We infer neither a universal fourteen-point collision nor sufficiency of eight directions.
+
+\paragraph{Scope and provenance.}
+The additional argument concerns simplicity of the two sides. The direction switches, moment matching and labelled designs have precedents discussed in [1]. No priority claim is made. The Rev07 formal result uses multisets. Separate Lean checks here cover a finite table, matching separation, recovery of the three assigned sums and conversion given no duplicates. Their assembly into the set theorem remains an ordinary proof. ChatGPT contributed substantially to research, proof development, code, checks and drafting under human direction.
+
+\smallskip\noindent[1] K. Tanzawa, \emph{Seven directions fail on fifteen points}, Rev07, DOI 10.5281/zenodo.25797926.\\
+{[2]} M. Saniga, Combinatorial Intricacies of Labeled Fano Planes, \emph{Entropy} 18 (2016), 312, \S1 (crediting Polster).
+
+\newpage
+\section{Which directions are quantified?}
+Write $E(U,n)$ for existence of two different ordinary planar
+$n$-point sets with the same line counts for every direction of $U$.
+For a multiset version allow repeated sites. A nonzero measurement
+row specifies the normal to the counting lines.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.31\linewidth}p{.64\linewidth}@{}}
+\toprule
+Question & Order of choices\\\midrule
+Reconstruction [4] & Choose $U$ so that no pair collides through size $n$.\\
+Smallest ambiguity [6,7] & Minimize the collision size over eligible direction sets.\\
+Here & For every prescribed seven directions $U$, $E(U,15)$ holds. The pair may depend on $U$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{The underlying objects.}
+The thirty planes, their two classes of fifteen and the one-line intersection within a class are known [2]. The cubic $y_F$ occurs in Fox [3], in the study of cubic polynomials. Our use of the matching sums explains how the complementary quartic and cubic together recover an assignment within a sign. We claim no invention of the cubic, the designs or the general switching method.
+
+\paragraph{Asymptotic reconstruction and switches.}
+For $k$ directions, Matou\v{s}ek, P\v{r}\'{\i}v\v{e}tiv\'y and
+\v{S}kovro\v{n} [4] maximize the uniformly reconstructible size over
+direction choices. Their Theorem 1.1 gives a generic lower bound
+$2^{\Omega(k/\log k)}$, also for multisets. Theorem 1.2 gives upper
+bounds $O(6^{k/3})$ for sets and $O(198^{k/9})$ for multisets.
+In their three-direction construction the relation $v_1+v_2=v_3$
+cancels one common subset sum between parity classes. Within one
+class a tie would force two directions parallel. Their Lemma 4.1
+combines switches by scaling one pair before taking signed sums.
+These asymptotic bounds alone give no numerical answer at seven.
+
+\paragraph{Fixed sizes and lattices.}
+Lester and S{\o}rensen [5] report generic separation through fourteen
+and ask about universal failure at sixteen in the multiset setting.
+Rev07 [1] gives multiset collisions at fifteen and hence sixteen.
+The extra step here removes repetitions within each side. The
+minimum $\psi$ in Alpers and Larman [6] permits specially chosen
+directions. Alpers [7] gives an asymptotic quadratic lower bound
+for the lattice minimum over distinct spanning direction choices.
+An example for some directions cannot by itself establish a
+construction for every list. This comparison is limited to the
+cited statements.
+
+\small
+\noindent[3] D. J. F. Fox, arXiv:1905.00071v5, \S9, Lemmas 9.1, 9.3 and Example 9.2, (9.3).\par
+\noindent[4] J. Matou\v{s}ek et al., How many points can be reconstructed from $k$ projections?, author preprint, Theorems 1.1--1.2 and \S4, DOI 10.1137/080715706.\par
+\noindent[5] Lester and S{\o}rensen, arXiv:2611.06470v4, Remark 3.4 and \S7.\par
+\noindent[6] A. Alpers and D. G. Larman, arXiv:1406.0781v3, \S1.\par
+\noindent[7] A. Alpers, arXiv:2612.15212v1, Theorem 1.1.\par
+\smallskip\noindent Original paper material in this edition is licensed under CC BY 4.0 on publication. Third-party rights reserved.
+\end{document}
