@@ -1,0 +1,391 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,lmodern,microtype}
+\usepackage[hidelinks,pdftitle={Eight fixed planar projections separate real multisets through nineteen},pdfauthor={Kotaro Tanzawa}]{hyperref}
+\definecolor{ink}{HTML}{15374B}
+\definecolor{accent}{HTML}{126A6D}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}8D19\quad / \quad Fixed planar projections}
+\fancyhead[R]{\small\sffamily\color{ink}31 December 2026\quad / \quad Revision 01}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Ordinary proof \quad\textbullet\quad Unrefereed}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\head}[1]{\par\smallskip{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\start}[1]{\clearpage\section{#1}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont Eight fixed planar projections separate\\ real multisets through nineteen\par}
+{\sffamily\color{accent}A continuation of Tanzawa's eighteen-point argument [T18]\quad | \quad Kotaro Tanzawa\par}
+
+\section{Statement and scope}
+For a real row $d$ and a finite multiset $X$ in $\R^2$, let $\pi_d(X)$ be the multiset of values $dx$ for $x\in X$, with multiplicities. Each direction has its own unknown ordering. Write $m_2(n)$ for the minimum length of a list chosen before the input that makes the tuple of these observations injective on all size-$n$ multisets.
+\begin{theorem}\label{main}
+If $s_1,\ldots,s_8\in\R$ are algebraically independent over $\Q$, the rows $(1,s_i)$ separate all real planar multisets of every size at most $19$. A common nonempty Zariski open subset of $(\R^2)^8$ has the same property. In particular $m_2(19)\le8$. One explicit integer list consists of
+\[
+ (1,0),\ (0,1),\ (1,1),\quad (1,C^{20^j})\quad(0\le j\le4),
+ \qquad C=2^{153}.
+\]
+\end{theorem}
+The integer choice is a large exact witness obtained by the base encoding of Zhao [Z], with a sparse coefficient bound. No numerical conditioning claim is intended. The open set also has full Lebesgue measure, since the zero set of a nonzero polynomial is null by univariate root counting and induction with Fubini.
+
+\head{What changes at nineteen}
+The scalar trace estimate of [T18] leaves eleven possible ranks, up from five, and sixteen possible pairs of rank and rank sum. The newly feasible rank $12$ saturates the individual capacity test. Counting the remaining terms after deleting a variable rules it out. The high ranks require information about several directions at once. We give two ways of closing the four rows at ranks $9,17,18$. One keeps each trace separately in a Gram inequality. The other uses simultaneous first derivatives and the sizes of quotient classes. The two deductions share the initial reduction. Neither enumerates geometric configurations.
+
+\head{Separate lower input}
+Assume the seven-row collision theorem of Tanzawa [T7, Theorem 0.1]. It supplies distinct ordinary sets of size $15$ for \emph{every} prescribed list of seven real rows, zeros and repetitions allowed. Adding the same $n-15$ fresh points to both sides and extending shorter lists to seven gives $m_2(n)\ge8$ for $15\le n\le19$. Thus the conditional combination gives
+\[
+                    m_2(15)=\cdots=m_2(19)=8.
+\]
+No lower input enters Theorem~\ref{main}. A collision for one eight-row list is compatible with this theorem. For example, take alternate vertices of a regular $38$-gon. Reflection across any axis bisecting an edge exchanges the two parity classes and preserves orthogonal projection onto the axis. Any eight of these nineteen axes give a collision.
+
+\start{The rational span and quotient capacity}
+Work first at the algebraically independent slopes. Suppose a collision exists. Cancel the common multiplicity at each point and translate one remaining point to zero. Write $n$ for the remaining number of occurrences of each sign, $1\le n\le19$. Equality of all histograms persists. The two supports are disjoint. Within each sign labels still count repetitions.
+
+Identify the rational span of the support with $V=\Q^R$ using a rational basis. The physical map $M:V\to\R^2$ is injective over $\Q$. Its scalar extension to $\R^R$ may have a large kernel. Let $\mu$ denote the signed multiplicity on $V$ and put
+\[
+ A_i=\ker_{\Q}((1,s_i)M),\qquad r_i=\dim_{\Q} A_i,\qquad S=\sum_{i=1}^8 r_i.
+\]
+The fibers of a projection on $V$ are exactly cosets of $A_i$, each of signed mass zero. Every occurrence has a partner of the opposite sign in each of its eight fibers. Each difference is nonzero. Distinct slopes and rational injectivity give $A_i\cap A_j=0$ for $i\ne j$. Hence $1\le r_i\le R-1$ and $r_i+r_j\le R$. A pair of opposite labels can be matched in at most one direction. In particular $n\ge8$.
+
+Choose $0\ne w_i\in A_i$. The second coordinate of $Mw_i$ cannot vanish, and the negative ratio of its first to second coordinate equals $s_i$. Normalize one nonzero matrix entry of $M$ to one by a common scalar. All slopes belong to the field generated by the other $2R-1$ entries. Their transcendence degree gives $8\le 2R-1$, hence $R\ge5$.
+
+\head{Capacity in a quotient}
+For $i\ne j$ we have
+\begin{equation}\label{pair}
+            R-r_i\le r_j+\lfloor n/2\rfloor-1,\qquad
+            r_i+r_j\ge R-8 .
+\end{equation}
+Indeed take the set of distinct occupied sites in $V/A_i$. It spans affinely in dimension $R-r_i$ because the original support contains zero and spans $V$. Each site uses at least one positive occurrence, so there are at most $n$ sites. Partition them by cosets of the image of $A_j$. Every class has at least two sites. To see this, lift any site to a support point and use an opposite partner along $A_j$. The difference cannot be in $A_i$. Thus at most $\lfloor n/2\rfloor$ classes occur. Differences inside classes lie in a space of dimension $r_j$ and the representatives contribute at most the number of classes minus one. This proves \eqref{pair}. In particular the capacity is unchanged in passing from $18$ to $19$.
+
+\head{Which symmetries were used}
+Translation, change of rational basis and simultaneous relabelling of directions preserve the relevant constraints. Neither simple support within a sign nor a canonical choice of matching is needed. We may order the eight ranks in symmetric numerical tests only. No geometric realization follows from passing such tests.
+
+\start{A support count and its one-coordinate refinement}
+For an integer $u\ge0$ let $F(u)=\sum_{j=0}^{u-1}\operatorname{popcount}(j)$, the total number of ones in these binary expansions. For a finite lower ideal $I\subset\mathbb N^p$ (closed under coordinatewise decrease, including zero), write $B(I)=\sum_{\alpha\in I}|\{i:\alpha_i>0\}|$. Use $\mathbb N=\{0,1,\ldots\}$. A variable is active if its frequency $e$, the number of indices containing it, is positive.
+
+\begin{lemma}\label{digits}
+For $a,b\ge0$,
+$F(a+b)\ge F(a)+F(b)+\min(a,b)$.
+Consequently $B(I)\le F(|I|)$. For $1\le u\le38$, $2F(u)\le5u$.
+\end{lemma}
+\begin{proof}
+Set $H(a,b)=F(a+b)-F(a)-F(b)$. Pair consecutive integers to obtain
+$F(2x)=2F(x)+x$ and $F(2x+1)=F(x)+F(x+1)+x$.
+Then
+\[
+\begin{aligned}
+ H(2x,2y)&=2H(x,y),\\
+ H(2x,2y+1)&=H(x,y)+H(x,y+1),\\
+ H(2x+1,2y+1)&=H(x,y+1)+H(x+1,y)+1 .
+\end{aligned}
+\]
+Induct on the argument sum, starting with a zero argument and $(1,1)$. In the mixed case the two minima add to $\min(2x,2y+1)$. In the odd case take $x\le y$ by symmetry. The minima plus one give at least $2x+1$.
+
+Slice an ideal by one coordinate. The nonempty slices are nested lower ideals on the other coordinates, with sizes $n_0\ge n_1\ge\cdots$. Induction on $p$, starting at $p=0$, bounds the count by $\sum_j F(n_j)+\sum_{j>0}n_j$. Merge in order by the first inequality to get $F(|I|)$. For $u\le32$, each of five bits is one at most half the time in an initial segment. For $33$ through $38$ the values are $81,83,85,88,90,93$.
+\end{proof}
+
+\head{One frequency and a residual slice}
+Let $D(a,t)$ be the largest $\sum_j F(b_j)$ over partitions of $t$ into positive parts at most $a$, with $D(a,0)=0$. For a size-$u$ ideal with active frequency $e$, let $I_0$ be the zero slice. Then
+\begin{equation}\label{slice}
+ B(I)\le B(I_0)+e+D(u-e,e)\le F(u-e)+e+D(u-e,e).
+\end{equation}
+The positive slices are ideals of total size $e$, each of size at most $u-e$. In particular $B(I_0)\ge B(I)-e-F(e)$. Every other active coordinate survives in $I_0$ by its unit vector. This observation also covers arbitrary pure powers. Sorting the parts of a composition does not affect its sum of $F$ values. Thus the partition calculation equals the recurrence of [T18], without assuming the maximizing partition can be realized.
+
+\start{Differentiating a rational family}
+We include the details because the base field and derivative order matter. We use [T18, \S3] and the derivative bases and determinant method of [Z, Lemmas 3.1--3.3].
+
+\begin{lemma}\label{diff}
+For each rational subspace $U\subseteq V$, put $u=\dim U$, $W_i=U\cap A_i$ and $a_i=\dim W_i$. A derivative lower ideal $I$ of size $u$ exists, with slope frequencies $e_i$, such that
+\begin{equation}\label{cap}
+ \sum_i a_i-u\le\sum_i\min(a_i,e_i)\le\sum_i e_i\le B(I)\le F(u).
+\end{equation}
+The estimate holds for each coordinate priority described below.
+\end{lemma}
+\begin{proof}
+For $u=0$ take the empty ideal. Otherwise in a rational basis of $U$, use indeterminates $z_1,\ldots,z_8$ and $d_i=z_i-z_1$. Solve for covector polynomials $Q(T)$ of degree at most one satisfying $Q(d_i)|_{W_i}=0$ over $\Q(d_2,\ldots,d_8)$. Take a basis $Q^1,\ldots,Q^h$ of the linear solution space and independent parameters $\lambda_\nu$. Set
+\[
+ K=\Q(z_1,\ldots,z_8,\lambda_1,\ldots,\lambda_h),\qquad
+ P(t)=\sum_{\nu=1}^h\lambda_\nu Q^\nu(t-z_1).
+\]
+Thus $P(z_i)$ kills $W_i$. Evaluation $z\mapsto s$ preserves ranks and nonzero denominators by algebraic independence. The specialized basis spans the real solutions after scalar extension. In particular $(1,T+s_1)M|_U$ solves the translated equations. No nonzero rational $v\in U$ can satisfy $P(t)v=0$ identically. Comparing $\lambda$ coefficients would force this for every basis member and then for the physical map, violating rational injectivity. This also shows $h>0$.
+
+In fact the $u$ entries of $P$ are linearly independent over $\Q(t)$. Clearing denominators in a putative relation gives $P(t)v(t)=0$ for $0\ne v(t)\in\Q[t]^u$. The family satisfies the translation identity
+\[
+          P(t;z,\lambda)=P(0;z-t\one,\lambda).
+\]
+Use $z'=z-t\one$ as independent variables. Comparing coefficients of $t$ yields $P(0;z',\lambda)v_*=0$ for a nonzero constant rational vector. Undoing the shift gives the previous contradiction.
+
+Let $H$ be the $K(t)$-span of all iterated $z,\lambda$ derivatives of $P$, holding $t$ fixed and including order zero. This space is stable under each of these derivatives by the product rule. Normalize a column basis of the transposed vectors to identity on chosen pivot rows. Every derivative of a normalized column lies in the space and vanishes on the pivot rows, so is zero. Hence the normalized entries lie in $\Q(t)$, the common constant field of these rational-function derivations in characteristic zero. If the dimension were less than $u$, a nonzero $\Q(t)$-relation on $P$ would result. Thus $\dim H=u$.
+
+\clearpage
+Process the derivatives by total degree with lexicographic tie breaking, allowing any priority on the coordinates. Retain precisely those outside the span of earlier derivatives over $K(t)$. A rejected derivative has a relation to earlier ones. Differentiating that relation puts each immediate successor in the span of earlier columns, since ties are compatible with addition and coefficient derivatives leave lower order terms. The $u$ retained indices form a lower ideal $I$.
+
+The determinant $\Delta(t)$ with the retained derivatives as columns is nonzero and has degree at most $u$. Derivatives avoiding $z_i$ still annihilate $W_i$ at $t=z_i$. Use a rational basis beginning with $W_i$. In the first $a_i$ rows of every column avoiding $z_i$, entries are divisible by $t-z_i$. At most $e_i$ columns can escape this condition. The basis change only multiplies the determinant by a nonzero constant, so
+\[
+  \prod_i (t-z_i)^{(a_i-e_i)_+}\ \mid\ \Delta(t),\qquad x_+=\max(x,0).
+\]
+Comparison of degrees gives \eqref{cap}. Auxiliary frequencies count toward $B(I)$ but cannot increase $\sum_i e_i$.
+\end{proof}
+
+\head{Simultaneous first derivatives}
+Now use $U=V$. Write $P_i'=\partial_{z_i}P$ (holding $t$ fixed). For the rational witnesses chosen earlier,
+\begin{equation}\label{witness}
+ P(t)w_i=\beta_i(t-z_i),\quad \beta_i\in K^\times,\qquad
+ P_j'(z_i)w_i=-\delta_{ij}\beta_i .
+\end{equation}
+The first identity follows from nonvanishing as a polynomial and the second by differentiation before substitution.
+
+\begin{lemma}\label{jets}
+For any $q$ specified slopes, placing their derivatives first at order one retains at least $\lceil(q+1)/2\rceil-1$ of them. A single designated slope can always be retained. In particular any four slopes can supply at least two active coordinates of the same ideal.
+\end{lemma}
+\begin{proof}
+As polynomial vectors, $P$ and the $q$ derivatives are independent over $K$ by evaluating a putative relation as in \eqref{witness}. If their $K(t)$-span has dimension $d$, projection to $d$ pivot coordinates is injective on that span. Their images as degree-at-most-one polynomial vectors belong to a $K$-space of dimension $2d$. Hence $2d\ge q+1$. Greedy selection among this initial group retains $d-1$ derivatives besides $P$.
+
+For the singleton assertion, suppose $P_i'=c(t)P$. The polynomials $P(t)w_j$ for two different slopes span $K[t]_{\le1}$. Multiplication by $c$ sends both to polynomials of degree at most one, hence sends $1,t$ there and forces $c\in K$. This contradicts \eqref{witness} at $z_i$.
+\end{proof}
+The two fields play different roles. For three slopes, the polynomial pair $((z_2-z_3)(t-z_1),(z_3-z_1)(t-z_2))$ with witnesses $(1,0),(0,1),(1,1)$ satisfies \eqref{witness} yet has $K(t)$-span of dimension only two with its derivatives.
+
+\start{Two moments and the matching trace}
+The first rational moment $\sum_x\mu(x)x$ lies in every $A_i$ by coset balance, hence vanishes. The second moment $T_2=\sum_x\mu(x)xx^{\mathsf T}$ vanishes as well. Otherwise let $U$ be its image as a map $V^*\to V$. Its rank satisfies $0<u\le2n\le38$. By symmetry its kernel is $\Ann(U)$, giving a nondegenerate symmetric form on $U^*$. Covectors annihilating $A_i$ form a totally isotropic subspace for $T_2$, since products of their values are constant on each coset. Their restrictions to $U$ are exactly $\Ann_{U^*}(A_i\cap U)$ by extension from $U+A_i$. This subspace has dimension $u-a_i$ and is contained in its orthogonal complement. Thus $a_i\ge u/2$ for every $i$. This is impossible since
+\[
+ 4u\le\sum_i a_i\le u+F(u)\le 7u/2
+\]
+by Lemmas~\ref{digits} and~\ref{diff}.
+
+Center the two lists at their common mean and write their rows as $B_+,B_-\in\Q^{n\times R}$. Their common Gram matrix $G=B_+^{\mathsf T}B_+=B_-^{\mathsf T}B_-$ is positive definite. Its kernel would annihilate both centered supports, which together span over $\R$ since their uncentered union spans affinely over $\Q$. Centering implies $R\le n-1$. Put
+\[
+ L=B_+G^{-1/2},\qquad H=B_-G^{-1/2},\qquad X=LH^{\mathsf T}.
+\]
+The columns of $L,H$ are orthonormal and perpendicular to $\one$. Hence $\|X\|_F^2=R$ and all row and column sums of $X$ vanish.
+
+Choose permutation matrices $P_i$ matching negative occurrences to positive ones in the respective directions. Their supports are pairwise disjoint. Every row of $B_+-P_iB_-$ lies in $A_i$, so $\rk(L-P_iH)\le r_i$. Indeed rational rank equals real rank before multiplication on the right by the invertible whitening matrix. The contraction $L^{\mathsf T}P_iH$ fixes the kernel of $L-P_iH$. Extending an orthonormal basis of this kernel and bounding each remaining diagonal entry below by $-1$ gives
+\[
+ t_i=\tr(L^{\mathsf T}P_iH)\ge b_i=R-2r_i,\qquad T=\sum_i b_i=8R-2S .
+\]
+Let $J_m$ be the $m$-by-$m$ all-ones matrix. With $Y_i=P_i-J_n/n$ the Frobenius products satisfy
+\begin{equation}\label{Gram}
+ \langle Y_i,X\rangle=t_i,\qquad \langle Y_i,Y_j\rangle=n\delta_{ij}-1 .
+\end{equation}
+Indeed distinct matching matrices are orthogonal in this inner product and centering subtracts one. Cauchy--Schwarz on their sum yields
+\begin{equation}\label{scalar}
+              8R-2S\le\sqrt{8(n-8)R}.
+\end{equation}
+This includes $n=8$, when the centered sum is zero.
+
+\start{The finite reduction at eighteen and nineteen}
+For $N=18,19$ and $5\le R<N$, let $l_N$ be the smallest integer $s$ with $8R-2s\le\sqrt{8(N-8)R}$. By \eqref{cap} and \eqref{scalar}, a collision of size at most $N$ requires $l_N\le S\le h_R=R+F(R)$. Fix such an $S$ and set $\ell=h_R-S$. Equations \eqref{cap} and \eqref{slice} give
+\[
+ \sum_i (e_i-r_i)_++\sum_{\text{auxiliary }j}e_j\le\ell,\qquad
+ E(R,S)=\{1\le e<R:e+F(R-e)+D(R-e,e)\ge S-R\}.
+\]
+Every active variable has frequency in $E(R,S)$. Inactive coordinates have frequency zero. A separate designated choice in Lemma~\ref{jets} for each slope yields $r_i\ge \max(1,\min E-\ell)$ for all $i$. It need not make all eight active together.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rrrrcll}
+\toprule
+$R$&$l_{18}$&$l_{19}$&$h_R$&$E(R,S)$&$\ell$ at $l_{19}$&Exclusion at $19$\\
+\midrule
+5 &10&10&10&$1,2,3$&0&First derivatives\\
+6 &14&13&13&$2,3,4$&0&Designated slope\\
+7 &17&16&16&$3$&0&Designated slope\\
+8 &20&19&20&$4$&1&Designated slope\\
+9 &23&22&22&$1,4,5$&0&Sections 7 and 8\\
+10&26&26&25&---&---&Scalar test\\
+11&30&29&28&---&---&Scalar test\\
+12&33&32&32&$4,6,8$&0&Zero slice\\
+13&36&36&35&---&---&Scalar test\\
+14&40&39&39&$6,7$&0&Designated slope\\
+15&43&42&43&$7$&1&Designated slope\\
+16&47&46&48&$8$&2&Designated slope\\
+17&50&49&50&$1,8,9$&1&Sections 7 and 8\\
+18&---&53&53&$2,8,9,10$&0&Sections 7 and 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each displayed frequency set is constant over the whole integer interval $[l_{19},h_R]$. For hand reproduction start with $D(a,0)=0$ and take the maximum of $F(b)+D(a,t-b)$ for $1\le b\le\min(a,t)$ when $t>0$. This works by choosing the first part of an ordered composition. The checker uses partitions directly. To get $l_N$ test consecutive integers, squaring only positive left sides. All sixteen surviving pairs appear in \texttt{outcomes.csv}.
+
+\head{The first twelve of sixteen pairs}
+In ranks $6,7,8,14,15,16$ the weakest individual lower bounds are respectively $2,3,3,6,6,6$. Eight times each exceeds the corresponding $h_R$, except for rank $16$ where it equals $48$. There $S=46$ is impossible and $S\ge47$ raises the minimum to $7$. At rank $5$, the eight slope derivatives with $P$ span at least five dimensions by Lemma~\ref{jets}. The whole ideal then consists of zero and four units, giving $B=4<5$.
+
+At rank $12$, all $r_i=4$, $\ell=0$ and $B=20$. Exactly five slope variables are active, each with frequency $4$. Delete one by taking its zero slice. The remaining eight indices have count at least $20-4-F(4)=12=F(8)$. By \eqref{slice} at size eight every surviving active variable has frequency four. Four units survive, so the count is at least $16$, impossible.
+
+\start{Four exclusions by a weighted trace inequality}
+The scalar test forgets the cost of unequal directional traces. Retain the full Gram matrix in \eqref{Gram}. Write $t=(t_1,\ldots,t_8)^{\mathsf T}$ and $W=19I_8-J_8$. For every $v\in\R^8$,
+\[
+ (v^{\mathsf T}t)^2
+ \le\|X\|_F^2\Big\|\sum_i v_iY_i\Big\|_F^2
+ =R\,v^{\mathsf T}(nI_8-J_8)v\le R\,v^{\mathsf T}Wv.
+\]
+The last matrix is positive definite even when $n=8$. Take $v=W^{-1}t$. Since $W^{-1}=(I_8+J_8/11)/19$, this yields $t^{\mathsf T}W^{-1}t\le R$ (also true for $t=0$). All the rows below have $T>0$. Since $t_i\ge b_i$ and $\sum_i t_i\ge T$, necessarily
+\begin{equation}\label{vector}
+        \sum_i(b_i)_+^2 \ \le\ 19R-T^2/11.
+\end{equation}
+The positive part matters when a rank exceeds $R/2$. There is no assumption that the individual traces are nonnegative.
+
+\head{Lower bounds for the left side}
+For $(R,S)=(9,22)$ we have $T=28$ and each $b_i$ is odd. For every odd integer $b$, $(b)_+^2\ge8b-15$, by $(b-3)(b-5)\ge0$ for positive odd $b$ and directly otherwise. Thus the sum is at least $104$.
+
+Suppose now that at least $k$ ranks are at least $a$ with $0\le c=R-2a<T/8$. On these $k$ indices the sum $x$ of the $b_i$ satisfies $x\le kc$. By convexity of the squared positive part on each group, the sum is at least
+\[
+ \frac{(x)_+^2}{k}+\frac{(T-x)^2}{8-k}
+ \ \ge\ kc^2+\frac{(T-kc)^2}{8-k}.
+\]
+The first expression decreases up to $kT/8$, as seen separately for $x\le0$ and $x\ge0$.
+
+For $(17,49)$ the eight slope frequencies must sum to at least $32$. Two frequencies at least eight would allow at most $2\cdot9+6=24$ if all others were smaller. Hence at least three are at least eight, and $\ell=1$ makes their ranks at least seven. For $(17,50)$, $3\cdot9+5<33$ and there is no loss. For $(18,53)$, $2\cdot10+6\cdot2<35$ and again there is no loss. These give the following incompatible bounds.
+\begin{center}
+\begin{tabular}{rrrccrrr}
+\toprule
+$R$&$S$&$T$&$k$&$a$&Required minimum&Allowed maximum&Gap\\
+\midrule
+9 &22&28&---&---&$104$&$1097/11$&$47/11$\\
+17&49&38&3&7&$976/5$&$2109/11$&$191/55$\\
+17&50&36&4&8&$260$&$2257/11$&$603/11$\\
+18&53&38&3&8&$1084/5$&$2318/11$&$334/55$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four gaps are positive. This completes the proof at algebraically independent slopes.
+
+\start{A second proof of the four exclusions}
+This section does not use \eqref{vector}. The shared inputs are the rational lift, the estimate \eqref{cap}, the scalar table, and quotient capacity \eqref{pair}. The key feature is that \emph{any four} designated slopes supply at least two active variables in a single derivative ideal. We cannot assume the same about an arbitrary prescribed pair.
+
+Call a slope low if $r_i\le p$, with the threshold in the table. For an active low slope the cap forces $e_i\le p+\ell$. Intersect with $E$ from Section 6.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{rrrcccr}
+\toprule
+$R$&$S$&$p$&$\ell$&Low active $e_i$&Required $B\ge$&Final $S\ge$\\
+\midrule
+9&22&3&0&1&13&23\\
+17&49&6&1&1&32&51\\
+17&50&7&0&1&33&54\\
+18&53&7&0&2&35&55\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{At most three low slopes}
+If there were four, order their derivatives first. By Lemma~\ref{jets} two low slopes are active together. In the first three rows these two variables occur only as isolated unit vectors, since a lower ideal already contains their units. Removing both leaves a lower ideal of size $R-2$, so $B\le F(R-2)+2$. This is $11$ at rank nine and $30$ at rank seventeen, strictly insufficient.
+
+In the last row, take the zero slice of one low variable. By \eqref{slice} it has size $16$ and count at least $35-2-F(2)=32=F(16)$. The other low unit remains active with frequency at most two. But at size $16$ with count $32$, \eqref{slice} permits only frequency eight for active variables. This contradiction is valid even if the two variables occur together in a mixed term.
+
+\head{The rank sum}
+There are now at least five ranks above $p$. For rank nine their sum is at least twenty and the other three contribute at least three. In the other rows the smallest three ranks contribute at least $\lceil3(R-8)/2\rceil$ by summing their pairwise lower bounds. This gives $40+14=54$ for $(17,50)$ and $40+15=55$ for $(18,53)$.
+
+For $(17,49)$ the five largest ranks are at least seven. As in the frequency count of Section 7, at least three slope frequencies are at least eight. The total loss is at most one, so at least two ranks are at least eight. The five largest thus contribute at least $37$, giving $S\ge37+14=51$. Each final lower bound exceeds its proposed $S$.
+
+\head{What simple tests miss}
+The sorted profile $(5,5,5,5,8,8,8,9)$ at $(18,53)$ passes the scalar, pair and designated tests. Its squared positive parts sum to $268$, exceeding $2318/11$. The uniform profile $(4,\ldots,4)$ at $(12,32)$ even passes \eqref{vector}. It fails the zero-slice argument. Both are numerical profiles only.
+
+\start{From independent slopes to a fixed integer list}
+For each $1\le n\le19$ and tuple of permutations $\rho\in\mathfrak S_n^8$, let $A_\rho(D)$ be the matrix in the $4n$ coordinates of two labelled lists for the linear equations
+\[
+          d_i(x_j-y_{\rho_i(j)})=0\qquad(1\le i\le8,\ 1\le j\le n).
+\]
+For a single permutation $\sigma$ let $E_\sigma$ define all coordinate equalities $x_j=y_{\sigma(j)}$. At $D_*=((1,s_i))$ with algebraically independent slopes, $\ker A_\rho(D_*)$ is contained in the union of the $\ker E_\sigma$. A vector space over an infinite field cannot be a finite union of proper subspaces, since the product of nonzero linear forms vanishing on them would vanish everywhere. Thus for some $\sigma$ depending on $\rho,n$,
+\[
+ \rk A_\rho(D_*)=\rk\begin{pmatrix}A_\rho(D_*)\\E_\sigma\end{pmatrix}=:k_\rho.
+\]
+Both are generic ranks in the slope chart by algebraic independence. They are also generic ranks in the full row space. Indeed scaling each nonzero first coordinate to one preserves both ranks, and polynomial minors vanishing on this dense chart vanish everywhere.
+
+For each pattern it suffices that one $k_\rho$-minor of $A_\rho$ remain nonzero, since the stacked matrix can never exceed this rank. Choose such minors nonzero at $D_*$. Intersect their nonvanishing conditions over the finitely many patterns and sizes. This gives the stated simultaneous Zariski open set. Equal histograms always supply permutations, including with ties. Rational lists exist by density.
+
+\head{An explicit witness}
+Here is a specialization of the base encoding in [Z, Corollaries 5.1--5.2] and [D, \S8]. Invertible changes of planar coordinates preserve both ranks: they act invertibly on all input columns and send coordinate equalities to equivalent ones. Row rescaling also preserves both ranks. Take the first two independent rows of $D_*$ to the two axes. The third has both entries nonzero, so diagonal scaling followed by row rescaling takes it to $(1,1)$ while retaining the axes. Normalize the last five to $(1,u_j)$, $0\le j\le4$. Distinct projective rows ensure these operations are possible.
+
+In this chart there is still a nonzero $k_\rho$-minor for each pattern, since the transformed tuple attains the generic ranks. Such a determinant is an integer polynomial of degree at most $n\le19$ in each $u_j$ (only $n$ relevant rows). Every entry is zero or a signed monomial, with at most four nonzero entries per row. Thus each coefficient has absolute value at most $4^{k_\rho}\le4^{76}<2^{153}=C$.
+
+Substitute $u_j=C^{20^j}$. Different monomials give distinct exponents by base twenty. If the polynomial vanished, dividing by the smallest power with nonzero coefficient and reducing modulo $C$ would make that coefficient divisible by $C$, impossible. This choice works simultaneously for every pattern. It proves the last assertion of Theorem~\ref{main}. \hfill$\square$
+
+\start{Audit of the eighteen-point argument}
+The baseline is K. Tanzawa's Rev01 at the full commit identified on the next page. The eight files include a seven-entry hash manifest. All seven entries agree. The 17-page PDF, the TeX source and the short Python checker were compared for the theorem, table and scope. The original checker was executed with assertions enabled. Its numerical assertions were also rederived without importing its functions.
+
+\head{Reconstruction}
+The support sum, translated generic polynomial, derivative ideal, rational lift, moment and scalar trace arguments of [T18, Lemmas 2--8] appear above with the moment range enlarged to $38$. The only additional digit totals needed are $F(37)=90$ and $F(38)=93$. The same quotient proof applies at both endpoints. The open set in [T18, \S8] works by retaining a maximal minor of the matching matrix for each permutation pattern. This addresses arbitrary real inputs after a single choice of rows. The occurrence matching is an existential witness, never additional observed information.
+
+For clarity we also checked the original rank-five step, which Section 6 replaces by first derivatives. With $S=10$ and eight positive ranks there are two extra dimensions in one kernel or one in each of two. For rationally independent $v,w\in A_i$, at the normalized physical matrix $M$ write $Mw=cMv$. The equation $\det(Mv,Mw)=0$ has differential
+\[
+              Y\longmapsto\det(Mv,Y(w-cv)).
+\]
+This is a nonzero multiple of $(1,s_i)Y(w-cv)$. For a rationally independent triple $v,w_1,w_2$ in one kernel the corrected vectors are real-linearly independent by rational matrix rank. For pairs from different kernels the left factors are independent. Thus the two equations have independent differentials, also on the chart fixing one entry, since both vanish on the radial vector $M$ which is transverse to that chart. The field of the remaining nine entries has at most seven independent derivations over $\Q$. Indeed their nine values satisfy the two independent linearized equations. In characteristic zero the dimension of the derivation space equals the transcendence degree by free choice on a transcendence basis and separability of the finite algebraic extension. Containing the eight slopes contradicts this bound.
+
+\head{Which endpoint estimates cease to decide the question}
+The five retained ranks at $18$ are $5,8,15,16,17$. The designated frequencies there force ranks at least $4,7,7$ at $8,15,16$ respectively. At $(17,50)$, $3\cdot9+5<33$ forces four ranks at least eight. If $a$ is the minimum of the other four, \eqref{pair} gives $S\ge32+a+3\max(a,9-a)\ge51$. At $(17,49)$ the estimate only requires a frequency sum of $32$ with one unit of loss. The preceding four-large-ranks inference no longer follows from that count. Sections 7 and 8 resolve it. Ranks $6,7,9,12,14$ re-enter at nineteen, and $18$ becomes possible by dimension for the first time. No case is removed by assuming distinct sites within a sign.
+
+\start{Attribution and verification boundary}
+The argument extends [T18]. The derivative down-set, determinant multiplicities, binary support bound and specialization are established ingredients. Relative to [T18], the main changes are the joint trace estimate \eqref{vector}, the degree-one dimension bound of Lemma~\ref{jets} for prescribed subfamilies, and the reuse of extremality after deleting a variable. These are applications of elementary linear algebra and counting. We make no claim of first discovery. The primary-source comparison in \texttt{PRIOR\_WORK.md} also covers lattice extrema, positive measures and adaptive sampling.
+
+\head{Finite evidence}
+The independent calculation scans integer $S$ by the signed trace test, counts binary ones by digit blocks, checks the two-slice recurrence, and enumerates every partition for \eqref{slice}. As a redundant audit it generates all weakly increasing rank vectors with entries from $1$ to $R-1$ at the sixteen pairs. These number $43{,}663$, representing $322{,}779{,}617$ ordered vectors by multinomial weights, cross-checked by convolution. Pair capacity, designated bounds, high-frequency capacity and the weighted test leave respectively $644,180,50,2$ sorted vectors. The last two belong to ranks five and twelve. Their exclusion requires the ordinary arguments of Section 6.
+
+The proof does not depend on enumerating these vectors. The computations check exact finite inequalities, positive and negative controls, and the encoding arithmetic. They do not verify the differential identities formally or search all matching tuples. Kotaro Tanzawa directed the research and set the scope and testing priorities. ChatGPT substantially assisted proof development, drafting and numerical code; Codex-supported tooling was used for exact replay, package and document checks. Upon authorized release the named author is responsible for the published claims. No Lean theorem is claimed. Human peer review and independent formalization are outstanding.
+
+\head{Selected sources}
+{\small
+[T18] K. Tanzawa, \emph{Eight Fixed Planar Projections Separate Real Multisets of at Most Eighteen Points}, Rev01, 31 Dec 2026. \href{https://github.com/jojokiti-boop/anonymous-projection-research/tree/39211c8049f08f36d92a806993defb9540608107/eight-directions-eighteen-points/rev01}{GitHub snapshot}
+\texttt{39211c8049f08f36d92a806993defb9540608107}. The exposition here adapts and extends that work under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The source snapshot above contains the predecessor materials and license texts. Only the unchanged predecessor checker, its MIT license and source attribution are redistributed in \texttt{baseline/}.
+
+[T7] K. Tanzawa, \emph{Seven prescribed directions fail on ordinary sets of fifteen points}, Rev12, 31 Dec 2026, Theorem 0.1. \url{https://doi.org/10.5281/zenodo.25822571}.
+
+[Z] Q. Zhao, \emph{Fixed Sampling of Unlabeled Polynomial Trajectories}, v1, 30 Dec 2026, Lemmas 3.1--3.3, Corollaries 5.1--5.2, Theorem 6.1 and Supplement S3, Lemma 3.1. \url{https://doi.org/10.5281/zenodo.25794612}. The requirement that every distinct schedule work has a different quantifier.
+
+[D] Dugongue, \href{https://github.com/Dugongue/MathProofs/blob/e8974970e32d1a8908007337a5e464b03a5cdd26/OpenQuestionsAcrossFields/Inverse.md}{\emph{Exact three-point tomography and sparse sorted-projection measurements}}, \S8, snapshot 27 Dec 2026. [Z] credits this monomial encoding.
+
+[LS] C. G. Lester and R. H. S{\o}rensen, \emph{How many sorted projections determine any $n$ points in $\R^k$?}, \href{https://arxiv.org/abs/2611.06470v4}{arXiv:2611.06470v4}, 24 Nov 2026, Lemma 2.7, Theorem 1.4 and \S6 for matching ranks and genericity. The reported seven-row result through fourteen in Remark 3.4 is unused.
+
+[H] S. Hart, \emph{A note on the edges of the $n$-cube}, Discrete Math. 14 (1976), 157--163, \href{https://doi.org/10.1016/0012-365X(76)90058-3}{Theorem 1.4 and Proposition 2.1}.}
+
+\start{Numerical appendix for checking the frequency test}
+For each size $u$ and positive frequency $e<u$, the table gives the integer
+\[
+ g(u,e)=F(u)-F(u-e)-e-D(u-e,e).
+\]
+Blanks are out of range. If a lower ideal has count at least $F(u)-\ell$, every active frequency must lie in a column with $g(u,e)\le\ell$. Thus this one table also covers both smaller zero slices used in the argument. A zero in this table concerns the upper estimate on the count, without asserting the existence of a derivative family.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.1pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{r*{17}{r}}
+\toprule
+$u\backslash e$&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17\\
+\midrule
+2 & 0 &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & \\
+3 & 0 & 0 &  &  &  &  &  &  &  &  &  &  &  &  &  &  & \\
+4 & 1 & 0 & 1 &  &  &  &  &  &  &  &  &  &  &  &  &  & \\
+5 & 0 & 0 & 0 & 1 &  &  &  &  &  &  &  &  &  &  &  &  & \\
+6 & 1 & 0 & 0 & 0 & 2 &  &  &  &  &  &  &  &  &  &  &  & \\
+7 & 1 & 1 & 0 & 1 & 1 & 3 &  &  &  &  &  &  &  &  &  &  & \\
+8 & 2 & 2 & 2 & 0 & 2 & 2 & 5 &  &  &  &  &  &  &  &  &  & \\
+9 & 0 & 1 & 1 & 0 & 0 & 1 & 2 & 5 &  &  &  &  &  &  &  &  & \\
+10 & 1 & 0 & 1 & 0 & 0 & 0 & 2 & 2 & 6 &  &  &  &  &  &  &  & \\
+11 & 1 & 1 & 0 & 0 & 0 & 1 & 0 & 2 & 3 & 7 &  &  &  &  &  &  & \\
+12 & 2 & 2 & 2 & 0 & 1 & 0 & 2 & 0 & 3 & 4 & 9 &  &  &  &  &  & \\
+13 & 1 & 2 & 2 & 1 & 0 & 0 & 1 & 1 & 1 & 4 & 5 & 10 &  &  &  &  & \\
+14 & 2 & 2 & 3 & 2 & 2 & 0 & 0 & 2 & 2 & 2 & 5 & 6 & 12 &  &  &  & \\
+15 & 2 & 3 & 3 & 3 & 3 & 2 & 0 & 2 & 3 & 3 & 3 & 6 & 8 & 14 &  &  & \\
+16 & 3 & 4 & 5 & 4 & 5 & 4 & 3 & 0 & 4 & 4 & 6 & 4 & 9 & 10 & 17 &  & \\
+17 & 0 & 2 & 3 & 3 & 3 & 3 & 2 & 0 & 0 & 3 & 3 & 4 & 4 & 8 & 10 & 17 & \\
+18 & 1 & 0 & 2 & 2 & 3 & 2 & 2 & 0 & 0 & 0 & 2 & 2 & 4 & 4 & 8 & 10 & 18\\
+\bottomrule
+\end{tabular}
+\end{center}
+\head{How to reproduce individual entries}
+If $e\le u/2$, then $D(u-e,e)=F(e)$ by superadditivity and the permitted single part. For the other half use the recurrence in Section 6. For example $u=18$, $e=10$ gives $D(8,10)=13$ from $8+2$. To see maximality, the recurrence considers first parts $1$ through $8$. The corresponding totals are
+\[
+    12,\ 13,\ 11,\ 11,\ 10,\ 11,\ 11,\ 13.
+\]
+Hence $g(18,10)=35-12-10-13=0$. In contrast $g(18,1)=1$, preventing the rank-seventeen singleton argument from being copied unchanged to rank eighteen. At $u=16$ the permitted frequency remains eight even at loss two.
+
+\head{Arithmetic scope}
+The supporting file \texttt{slices.csv} lists the number of partitions considered and one maximizing partition per cell. The calculation of $F$ needs only the six bit positions $h=1,2,4,8,16,32$. The contribution of position $h$ is
+$h\lfloor u/(2h)\rfloor+\max(0,(u\bmod 2h)-h)$.
+The table is redundant with the recurrence and is included to make column omissions detectable.
+\end{document}

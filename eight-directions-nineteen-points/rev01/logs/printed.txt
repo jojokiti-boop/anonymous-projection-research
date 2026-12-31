@@ -1,0 +1,3 @@
+PASS TeX: 153 nonblank gaps, triangular blank cells, 14 rank rows, 4+4 final exclusions.
+PASS exhaustive ordered composition masks: 262125
+REJECT altered printed rank-five minimum.

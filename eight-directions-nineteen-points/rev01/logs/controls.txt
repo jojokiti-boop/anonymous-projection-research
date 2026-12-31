@@ -1,0 +1,24 @@
+PASS q=3: rank over coefficient vectors 4, at t=13 rank 2.
+REJECT three witnesses always force two active derivatives
+PASS q=4: rank over coefficient vectors 5, at t=13 rank 3.
+REJECT missing predecessor in lower ideal
+PASS binary extremizers 2..18 and nonsquarefree control.
+PASS cyclic Gram 8..19, singular at 8, equality at 19.
+REJECT scalar survivor treated as weighted feasible
+REJECT squaring negative lower bounds unchanged
+PASS explicit design: 0, infinity, 1, then powers of two with exponents [153, 3060, 61200, 1224000, 24480000]
+PASS 20^5 monomial words via five interval extensions. Largest bit length 24480001
+REJECT radix 19 is injective for degree 19
+REJECT allow coefficient equal to the evaluation base
+REJECT lost last rank at 18
+PASS rejected 13 single-row rank changes at 18
+REJECT lost last rank at 19
+PASS rejected 14 single-row rank changes at 19
+REJECT lost frequency 9
+REJECT added frequency 3
+REJECT digits.csv one-byte mutation
+REJECT outcomes.csv one-byte mutation
+REJECT profiles.csv one-byte mutation
+REJECT ranks.csv one-byte mutation
+REJECT slices.csv one-byte mutation
+PASS controls. No enumeration of all real inputs or matching tuples.
