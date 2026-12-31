@@ -1,0 +1,4 @@
+import RealTree
+-- Strictness cannot be replaced by a weak root mass at equality.
+example : 1 < F6.Transfer.mass (F6.Transfer.dyadic 2) [[0,1],[0,1]] := by
+  norm_num [F6.Transfer.mass, F6.Transfer.dyadic, Real.rpow_neg_one]

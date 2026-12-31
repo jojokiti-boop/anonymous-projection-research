@@ -1,0 +1,6 @@
+# F6Core03 — focused polynomial criterion supplement (Supplement Rev01)
+Kotaro Tanzawa, independent researcher, Japan; unrefereed AI-assisted research. 31 December 2026.
+Public predecessors: https://doi.org/10.5281/zenodo.25828335 (Core02), https://doi.org/10.5281/zenodo.25825208 (V5.2). New separate supplement, not a revision of either.
+Read PAPER.md, PRIOR_WORK.md and SCOPE.md. Exact 44-module dependency closure from the author-side checked Core03 source plus a proposed terminal readback and offline replay script. The release contains the exact cited modules, public dependency pins, finite certificates and this scoped exposition. No dependency source/binary tree is distributed.
+Run sha256sum -c SHA256SUMS; python3 -B certificates/check_table.py.
+For standard replay, install the exact official Lean4.24.0 and already built public Mathlib v4.24.0 checkout and eight packages with the supplied pins. Verify actual commits and dependencies independently; matching manifest text alone is not enough. Set MATHLIB_ROOT and run python3 -B proof/replay.py /absolute/new/unused/output. No network required during proof replay. The selected source has author-side compilation evidence; independent compilation of this release has not yet been reproduced. No external proof-checking service is required.
