@@ -1,0 +1,9 @@
+PASS 42 scalar pairs
+PASS parity tangents, three exclusions and six forced profiles
+PASS nine grouped bounds and all four-face exclusions
+PASS all m>=6 excluded when there is no four-face
+PASS no four-face table, slope prefix bound, minimum margin 4/13
+PASS all 1024 graphs, 1025 five-vertex choices including subsets of available triangles
+REJECT relying on three arbitrary 8-chamber increments in rank four
+REJECT omitting parity at (19,55), top four sum 32, tangent bounds 260 vs 264
+PASS arithmetic of the alternative proof. The general deductions are ordinary mathematics.

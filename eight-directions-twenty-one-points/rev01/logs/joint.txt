@@ -1,0 +1,6 @@
+PASS both selected pairs have scalar envelope 19 + sqrt(1092) > 52.
+Signs of the first four permutations 1 1 1 1
+REJECT common indicator transport at ranks 20 and 19. Cross discrepancy [[1, 0], [0, 1]]
+PASS all 28 parts with a common anchoring permutation.
+PASS a nonzero rank-one cross discrepancy, using reflection on two labels.
+PASS scalar full-rank comparisons with 52 for all 28 pairs.

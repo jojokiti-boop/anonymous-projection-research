@@ -1,0 +1,21 @@
+PASS layers.csv 9
+PASS support.csv 210
+PASS residual.csv 42
+PASS states.csv 2512
+PASS branches.csv 9740
+PASS graph_proof.csv 42
+First two ranks cannot contain six unit derivatives. Remaining 38 rows all strict.
+R S U A B C gap 17 47 30 26 30 29 1
+R S U A B C gap 17 48 31 26 30 29 2
+R S U A B C gap 17 49 32 27 30 29 3
+R S U A B C gap 17 50 33 28 30 30 3
+R S U A B C gap 18 51 33 28 34 32 1
+R S U A B C gap 18 52 34 28 34 32 2
+R S U A B C gap 18 53 35 29 34 32 3
+R S U A B C gap 19 54 35 29 36 34 1
+R S U A B C gap 19 55 36 30 36 34 2
+R S U A B C gap 19 56 37 30 36 34 3
+R S U A B C gap 20 58 38 31 38 37 1
+R S U A B C gap 20 59 39 32 38 38 1
+R S U A B C gap 20 60 40 32 38 38 2
+PASS all 42 cases by both numerical tests. Proof of the six units is mathematical.

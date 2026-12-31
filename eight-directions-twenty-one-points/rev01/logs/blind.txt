@@ -1,0 +1,3 @@
+PASS all 18 CSVs rebuilt from empty data, identical bytes.
+REJECT optimized interpreter in verify.py.
+REJECT changed bound at (20,58) via both SHA-256 and regeneration.

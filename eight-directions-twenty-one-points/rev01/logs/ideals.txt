@@ -1,0 +1,12 @@
+PASS binary initial segment 8 support 12 positive frequencies [4, 4, 4]
+PASS binary initial segment 15 support 28 positive frequencies [7, 7, 7, 7]
+PASS binary initial segment 16 support 32 positive frequencies [8, 8, 8, 8]
+PASS binary initial segment 17 support 33 positive frequencies [1, 8, 8, 8, 8]
+PASS binary initial segment 18 support 35 positive frequencies [2, 8, 8, 8, 9]
+PASS binary initial segment 19 support 37 positive frequencies [3, 8, 8, 9, 9]
+PASS binary initial segment 20 support 40 positive frequencies [4, 8, 8, 10, 10]
+PASS repeated powers. REJECT missing predecessor in a pure power chain.
+PASS all three-coordinate lower ideals through size eight: 1 3 6 13 24 48 86 160
+PASS six variables at size 20, raw = 38 and best with these six caps = 35
+REJECT using freely selected high ranks. A genuine five-variable ideal has capped sum 40.
+REJECT 10 b - 24 at b=5. PASS 12 b - 35 for odd b with |b| <= 17.

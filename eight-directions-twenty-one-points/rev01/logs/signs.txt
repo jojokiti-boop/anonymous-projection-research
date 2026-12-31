@@ -1,0 +1,8 @@
+Rank, sum, prior profiles and profiles passing only these sign tests
+19 54 1 0
+19 55 10 4
+19 56 12 4
+20 58 5 2
+20 59 32 8
+20 60 67 46
+PASS 3048 sign words including the full-rank cases. Surviving masks do not imply realizability.

@@ -1,0 +1,19 @@
+PASS centered cyclic Gram n=8..21, rank 7 at n=8, rank 8 otherwise.
+REJECT square the negative lower bound -2 when the trace is 0
+PASS exact ranks of full, axis-eliminated and row-deleted matrices: 284 toy patterns/schedules, n=1..5.
+PASS 40-column Laplace bound 137846528820 < 274877906944 and 4084101 exponent words.
+PASS actual row exponents 38 798 16758 351918 7390278
+REJECT base 2^37 exceeds the initial coefficient bound
+REJECT old radix separates all words with digits 0 through 20
+REJECT absolute coefficient equal to base is always safe
+REJECT one repeated slope already forces coincidence n=4
+PASS four consecutive reflections, 8 labels, rank 14
+REJECT one repeated slope already forces coincidence n=5
+PASS four consecutive reflections, 10 labels, rank 18
+PASS abstract incidence patterns per missing matching: 8 with all choices of ordinary pair.
+REJECT arbitrary fields forbid order-three affine orbits
+PASS layer matrices and repeated-projection control.
+REJECT specialization t=z_i can replace the indeterminate
+PASS all 28 omitted pairs on a separated sample.
+PASS signed subset construction, 128 per side, genuine third coordinate.
+REJECT the three-dimensional obstruction is independent of support size

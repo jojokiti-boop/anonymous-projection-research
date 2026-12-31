@@ -1,0 +1,10 @@
+PASS separate partition replay. States 2512 branches 9740 cases 42
+PASS 330 scalar optima and both columns of the per-count maxima.
+PASS printed rank, residual, sign, census, layer and cycle numbers and selected constants.
+REJECT altered TeX value or omitted row 20&58&38&31&38&37&1
+REJECT altered TeX value or omitted row 19&56&37&30&36&34&3
+REJECT altered TeX value or omitted row 1,501,817,006
+REJECT altered TeX value or omitted row 12 b_i-35
+REJECT altered TeX value or omitted row 21+\sqrt{910}
+REJECT altered TeX value or omitted row 19&55&10&4
+PASS independent sign replay using all cycle types. 127 profiles, 3048 words, 64 profiles left.

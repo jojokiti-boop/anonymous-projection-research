@@ -1,0 +1,12 @@
+PASS optimized bounds. For targets 52,50,48 the strict type counts are
+full 22 4 1
+opposite signs 44 12 4
+PASS cycles.csv 165 data rows
+PASS cycles_max.csv 10 data rows
+PASS same-sign correction +4 attained for selected-pair constraints, sizes 6,6,9.
+PASS split-sign selected-pair ranks 6,6 and rank(I-P)=13. Both completions map all eight indicators.
+REJECT k >= 21-6-6 for opposite signs. Actual k=8.
+PASS crossing example. Distinct completion signs change an indicator intersection by one.
+PASS one-partition test: trace(Z^T M) = 4012383343182880767785539781146484494502507512549787/84368680238544768640892406582320245668424357890330
+REJECT naive rank-one transfer. 21+sqrt(704) < 951/20 < trace(Z^T M).
+Selected completion ranks 10 11 sum exceeds 11. The construction fails the collision hypotheses.
