@@ -1,0 +1,18 @@
+PASS support 231 records
+PASS vectors 565 records
+PASS vector_caps 1021 records
+PASS vector_pass 3 records
+PASS no assumption that six slope derivatives are active. All k >= 7 excluded after charging auxiliaries.
+RELAXED 5 9 1 1 1 1 1 1 1 2 4 1 1 1 1
+RELAXED 6 12 1 1 1 1 2 2 2 2 4 1 1 2 2
+RELAXED 16 44 4 4 6 6 6 6 6 6 5 4 6 6 6 6
+REJECT joint realization of (4,6,6,6,6). The mandatory pair is absent in the zero slice.
+R S U and k=4,5,6 upper values 20 57 37 28 35 34
+R S U and k=4,5,6 upper values 20 58 38 30 37 37
+R S U and k=4,5,6 upper values 20 59 39 30 37 37
+R S U and k=4,5,6 upper values 20 60 40 32 37 37
+R S U and k=4,5,6 upper values 21 60 39 30 37 38
+R S U and k=4,5,6 upper values 21 61 40 31 38 39
+R S U and k=4,5,6 upper values 21 62 41 32 39 40
+R S U and k=4,5,6 upper values 21 63 42 33 39 40
+Two small cases require the separate mathematical arguments.

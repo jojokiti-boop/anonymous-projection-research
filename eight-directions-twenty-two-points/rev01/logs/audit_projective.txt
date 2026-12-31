@@ -1,0 +1,16 @@
+B coordinates in the diagonal frame
+Matrix([[-1/2, -1/2, 1/2, -1/2], [1/2, -1/2, 1/2, 1/2], [-1/2, 1/2, 1/2, 1/2]])
+Matrix([[0, 1, -1], [0, 1, 0], [-1, 1, 0]]) -t
+Matrix([[-1, 0, 0], [-1, 1, 0], [-1, 0, 1]]) 1/t
+D Matrix([[1, 0, t]]) Matrix([[1, 0, t]])
+D Matrix([[1 - t, -t, 0]]) Matrix([[1 - t, -t, 0]])
+D Matrix([[t - 1, -t*(1 - t) + t, t*(t - 1)]]) Matrix([[t - 1, t**2, t*(t - 1)]])
+B 0 1 groups Counter({1: 50, 0: 20}) strict 0
+B partners 11 [0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 0]
+C -oo -1 groups Counter({0: 70}) strict 16
+C -1 0 groups Counter({0: 70}) strict 18
+C 0 1 groups Counter({0: 50, 1: 20}) strict 16
+C 1 oo groups Counter({0: 50, 1: 20}) strict 16
+D -oo 0 groups Counter({0: 70}) strict 40
+D 0 1 groups Counter({0: 70}) strict 6
+D 1 oo groups Counter({0: 70}) strict 18

@@ -1,0 +1,11 @@
+Ghiglione Table 3.1: 12+12 disjoint, total mass 24, 8 rows. Fresh and repeated padding to 19, 20, 21 and 22 pass. Changed row fails.
+Regular 38-gon: disjoint 19+19, odd rows r=1,3,...,15 pass. Every even r in [0,38) fails.
+Regular 40-gon: disjoint 20+20, odd rows r=1,3,...,15 pass. Every even r in [0,40) fails.
+Regular 42-gon: disjoint 21+21, odd rows r=1,3,...,15 pass. Every even r in [0,42) fails.
+Regular 44-gon: disjoint 22+22, odd rows r=1,3,...,15 pass. Every even r in [0,44) fails.
+Rev12 sample: 5040 relabellings, 30 planes, 15 per sign. Seventh moment factor 105, 7 rows pass at 15, 19, 20, 21 and 22. Vertical fails.
+Lester-Sorensen v4 (1c) at k=2,n=18: first m=47, q=2.
+Lester-Sorensen v4 (1c) at k=2,n=19: first m=48, q=2.
+Lester-Sorensen v4 (1c) at k=2,n=20: first m=49, q=2.
+Lester-Sorensen v4 (1c) at k=2,n=21: first m=50, q=2.
+Lester-Sorensen v4 (1c) at k=2,n=22: first m=51, q=2.

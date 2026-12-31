@@ -1,0 +1,4 @@
+triples [(0, 1, 2), (0, 3, 6), (0, 4, 7), (1, 4, 6), (1, 5, 7), (2, 5, 6), (3, 4, 5)] chambers 44 ranks of L and [L,BL] 5 7
+REJECT extending the independent-abscissa bound to distinct rational values.
+triples [(0, 1, 3), (0, 2, 5), (1, 2, 4), (3, 4, 6), (3, 5, 7)] chambers 48 ranks of L and [L,BL] 5 5
+PASS five triples at distinct abscissae with no extra incidences.

@@ -1,0 +1,14 @@
+PASS layer counts, digit sums, 10 smaller-rank inequalities and 55 scalar pairs.
+PASS four-face table, six triangle cases, parity exclusions and four exact face counts.
+PASS scalar slice recurrence, 565 candidate rows, caps on 1021 profiles and 3 survivors.
+PASS all eight printed high-rank slice rows and selected arithmetic in the TeX source.
+REJECT in-memory TeX mutation: seven-direction excess
+REJECT in-memory TeX mutation: layer product
+REJECT in-memory TeX mutation: minimum S
+REJECT in-memory TeX mutation: four-face endpoint
+REJECT in-memory TeX mutation: lost triangle row
+REJECT in-memory TeX mutation: triple count
+REJECT in-memory TeX mutation: parity tangent
+REJECT in-memory TeX mutation: missing high-rank row
+REJECT in-memory TeX mutation: changed high-rank value
+REJECT in-memory TeX mutation: changed residual vector

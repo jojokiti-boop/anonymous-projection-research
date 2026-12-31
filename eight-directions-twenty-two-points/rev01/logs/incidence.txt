@@ -1,0 +1,5 @@
+PASS anchor 012. 2760 systems. Rank 5 on 7 labels in 30, rank 6 on 8 labels in 2730.
+PASS 22080 labelled systems before restricting one marked triple.
+REJECT universal exclusion by real incidence alone. Special abscissae realize seven triples.
+PASS 44 chambers in the special direction arrangement. No matching support asserted.
+PASS incidence.csv with explicit nonvanishing minors.

@@ -1,0 +1,3 @@
+PASS 44 chambers. Each parity has 18 triangular and 4 quadrilateral chambers.
+PASS six boundary ratios 5 1 3/5 3 1 1 product 9
+REJECT equality at 44 sites for this special arrangement. The product would have to be 1.

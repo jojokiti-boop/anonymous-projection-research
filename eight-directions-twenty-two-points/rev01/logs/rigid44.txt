@@ -1,0 +1,20 @@
+PASS seven triples without repeated pairs on eight labels: 22080
+PASS orbit A 240
+PASS orbit B 5040
+PASS orbit C 10080
+PASS orbit D 6720
+REJECT A. Diagonal points have determinant of absolute value 2.
+REJECT all excluded finite endpoints by extra triples or coincidences.
+REJECT using a mixed coefficient list as direct proof of strict sign.
+PASS B (0,1) component sizes 20 50 strict comparisons 0
+PASS B. Eleven possible partners all fail, cross component indices 0 2 0 0 0 2 0 0 0 0 0
+PASS C (-inf,-1) component sizes 70 strict comparisons 20
+PASS C (-1,0) component sizes 70 strict comparisons 20
+PASS C (0,1) component sizes 20 50 strict comparisons 20
+PASS C (1,inf) component sizes 20 50 strict comparisons 20
+PASS D (-inf,0) component sizes 70 strict comparisons 16
+PASS D (0,1) component sizes 70 strict comparisons 18
+PASS D (1,inf) component sizes 70 strict comparisons 20
+PASS comparisons.csv 134 certificate rows.
+PASS partners.csv 11 certificate rows.
+PASS 7-triple, 44-chamber equality excluded for real directions. See accompanying proof.

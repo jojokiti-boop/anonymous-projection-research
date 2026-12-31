@@ -1,0 +1,13 @@
+PASS centered range through 42. REJECT extending 2F(u) <= 5u to 43, F(43) = 108.
+PASS p N 6 7 excesses 40 70 64
+PASS p N 7 11 excesses 32 85 88 93 32 109 120
+PASS layers.csv 10 rows
+PASS layer minima 25 24 24 24. Incidence bound gives 48 chambers.
+PASS graph_proof.csv 55 rows
+PASS both branches of all 55 pairs. Gram margins for the final inequalities:
+no4 16 43 2
+no4 18 50 268/7
+no4 19 53 36/7
+no4 20 57 218/7
+four 21 60 102/7
+no4 21 60 237/35

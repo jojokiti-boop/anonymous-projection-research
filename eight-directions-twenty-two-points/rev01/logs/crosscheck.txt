@@ -1,0 +1,4 @@
+PASS digits 0..44, 210 deficits, 2097130 composition / size combinations.
+PASS 6 / 16 / 26 / 42 / 55 rank-sum pairs and minimum-priority sets.
+PASS unique sorted coverage by generating functions, all 28 pairs, Gram, 3063 maxima and witnesses.
+PASS 9 CSVs. Stage totals 2837702209 313053 5511 4175 1021 691 667 624

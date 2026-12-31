@@ -1,0 +1,7 @@
+PASS 55 scalar pairs, uniform Gram exclusions {(7, 14): (104, 1372), (13, 33): (184, 2560), (16, 43): (228, 3164), (19, 53): (272, 3736)}
+PASS at most four slopes, raw survivors [(5, 9), (6, 12), (6, 13)]
+REJECT using the old 44-chamber comparison alone.
+PASS five-slope continuous 42-fold gaps 216 420 1608 2988 6600 8676
+PASS four-face crude survivors and refined exclusions [(21, 60), (21, 61), (21, 62)]
+PASS twelve graph rows and fourteen face counts.
+PASS labelled graphs with at most nine edges 28847 row-specific triangle choices 3590

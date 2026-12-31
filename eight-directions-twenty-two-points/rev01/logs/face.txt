@@ -1,0 +1,5 @@
+PASS 55 scalar rows.
+PASS 4-face endpoint rows [(21, 60), (21, 61), (21, 62)]
+PASS triangle candidate rows [(16, 43), (17, 47), (18, 50), (19, 53), (20, 57), (21, 60)]
+PASS integer tangent, first-pair bounds and top-three rank exclusions.
+PASS 32768 labelled graphs screened. Selected triangle tests {(6, 4): 15, (7, 4): 135, (8, 5): 180, (9, 5): 2220}

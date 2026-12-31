@@ -1,0 +1,793 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,lmodern,microtype}
+\usepackage[hidelinks,pdftitle={Eight fixed planar projections separate real multisets through twenty-two},pdfauthor={Kotaro Tanzawa}]{hyperref}
+\definecolor{ink}{HTML}{15374B}
+\definecolor{accent}{HTML}{126A6D}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}8D22\quad / \quad Fixed planar projections}
+\fancyhead[R]{\small\sffamily\color{ink}31 December 2026\quad / \quad Preprint Rev01}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Ordinary proof \quad\textbullet\quad Unrefereed}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\head}[1]{\par\smallskip{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\start}[1]{\clearpage\section{#1}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont Eight fixed planar projections separate\\ real multisets through twenty-two\par}
+{\sffamily\color{accent}Incidence constraints at forty-four sites and six prescribed derivatives\par}
+{\sffamily Kotaro Tanzawa (independent researcher)\par}
+
+\section{Statement and scope}
+For a real row $d$ and a finite multiset $X$ in $\R^2$, let $\pi_d(X)$ be the multiset of values $dx$ for $x\in X$, with multiplicities. Each direction has its own unknown ordering. Write $m_2(n)$ for the minimum length of a list chosen before the input that makes the tuple of these observations injective on all size-$n$ multisets.
+\begin{theorem}\label{main}
+If $s_1,\ldots,s_8\in\R$ are algebraically independent over $\Q$, the rows $(1,s_i)$ separate all real planar multisets of every size at most $22$. A common nonempty Zariski open subset of $(\R^2)^8$ has the same property. In particular $m_2(22)\le8$. One explicit integer list consists of
+\[
+ (1,0),\ (0,1),\ (1,1),\quad (1,C^{22^j})\quad(0\le j\le4),
+ \qquad C=2^{37}.
+\]
+\end{theorem}
+The integer choice is a large exact witness obtained by the base encoding of Zhao [Z], with a reduced incidence bound. No numerical conditioning claim is intended. The open set also has full Lebesgue measure, since the zero set of a nonzero polynomial is null by univariate root counting and induction with Fubini.
+
+
+\head{The main idea}
+The obstruction at forty-four sites is an incidence problem. If a collision had an extra independent coordinate respecting all eight directions, then the lifted directions would cut out an arrangement of planes in dual space. With no four directions coplanar the naive chamber count allows equality. We show that a common Jacobian controls every coplanar triple. It forces at least forty-eight chambers at independent slopes. A layer argument handles planes with four or more directions.
+
+This forces any prescribed six first slope derivatives into one basis while permitting omission of the other two. We omit the directions of largest rational dimensions. Counting faces in a binary encoding of the resulting derivative basis then eliminates all fifty-five scalar cases. This ordinary proof requires no enumeration of matching patterns or rank profiles. We also give alternatives without the six-derivative independence assertion.
+
+\head{Logical scope}
+Assume [T7, Theorem 0.1] that every list of seven real rows admits a collision on two unequal ordinary sets of size fifteen. Extend shorter lists to seven and pad with the same fresh sites. With Theorem~\ref{main} this gives the conditional equality
+\[
+                         m_2(n)=8\qquad(15\le n\le22).
+\]
+The upper bound has no seven-row hypothesis. Its auxiliary small-size arguments are proved below. Some eight-row lists fail. For instance, the alternate vertices of a regular $44$-gon give a collision on any eight of the edge-bisecting axes by reflection. Failure on a selected list does not imply generic failure, and a generic failure statement alone would still leave exceptional lists to consider. The author directed this AI-assisted research and takes responsibility for the manuscript. ChatGPT and Codex substantially assisted proof development, numerical certificates, checking and drafting; exact model versions are not established. The preprint is unrefereed and makes no claim of formal verification or priority.
+\start{The rational span and quotient capacity}
+Work first at the algebraically independent slopes. Suppose a collision exists. Choose one of smallest remaining size after cancellation. Cancel the common multiplicity at each point and translate one remaining point to zero. Write $n$ for the remaining number of occurrences of each sign, $1\le n\le22$. Equality of all histograms persists. The two supports are disjoint. Within each sign labels still count repetitions. Choose a perfect matching of the opposite labels in each direction, respecting all ties. Their union is connected. Each connected component has both signs in equal numbers and is itself a collision, which proves this by minimality.
+
+Identify the rational span of the support with $V=\Q^R$ using a rational basis. The physical map $M:V\to\R^2$ is injective over $\Q$. The same two-by-$R$ matrix acting on real columns may have a large kernel. Let $\mu$ denote the signed multiplicity on $V$ and put
+\[
+ A_i=\ker_{\Q}((1,s_i)M),\qquad r_i=\dim_{\Q} A_i,\qquad S=\sum_{i=1}^8 r_i.
+\]
+The fibers of a projection on $V$ are exactly cosets of $A_i$, each of signed mass zero. Every occurrence has a partner of the opposite sign in each of its eight fibers. Each difference is nonzero. Distinct slopes and rational injectivity give $A_i\cap A_j=0$ for $i\ne j$. Hence $1\le r_i\le R-1$ and $r_i+r_j\le R$. A pair of opposite labels can be matched in at most one direction. In particular $n\ge8$. By connectedness, the matched differences span $V$ over $\Q$, so $\sum_i A_i=V$.
+
+Choose $0\ne w_i\in A_i$. The second coordinate of $Mw_i$ cannot vanish, and the negative ratio of its first to second coordinate equals $s_i$. Normalize one nonzero matrix entry of $M$ to one by a common scalar. All slopes belong to the field generated by the other $2R-1$ entries. Their transcendence degree gives $8\le 2R-1$, hence $R\ge5$.
+
+\head{Capacity in a quotient}
+For $i\ne j$ we have
+\begin{equation}\label{pair}
+            R-r_i\le r_j+\lfloor n/2\rfloor-1,\qquad
+            r_i+r_j\ge R-10 .
+\end{equation}
+Indeed take the set of distinct occupied sites in $V/A_i$. It spans affinely in dimension $R-r_i$ because the original support contains zero and spans $V$. Each site uses at least one positive occurrence, so there are at most $n$ sites. Partition them by cosets of the image of $A_j$. Every class has at least two sites. To see this, lift any site to a support point and use an opposite partner along $A_j$. The difference cannot be in $A_i$. Thus at most $\lfloor n/2\rfloor$ classes occur. Differences inside classes lie in a space of dimension $r_j$ and the representatives contribute at most the number of classes minus one. This proves \eqref{pair}. This is the same dimension count as [Z, main (19)]. The upper limit on the number of classes increases from ten to eleven at this endpoint.
+
+\head{Which symmetries were used}
+Translation, change of rational basis and simultaneous relabelling of directions preserve the relevant constraints. Neither simple support within a sign nor a canonical choice of matching is needed. We may order the eight ranks in symmetric numerical tests only. No geometric realization follows from passing such tests.
+
+\start{A support count and its one-coordinate refinement}
+For an integer $u\ge0$ let $F(u)=\sum_{j=0}^{u-1}\operatorname{popcount}(j)$, the total number of ones in these binary expansions. For a finite lower ideal $I\subset\mathbb N^p$ (closed under coordinatewise decrease, including zero), write $B(I)=\sum_{\alpha\in I}|\{i:\alpha_i>0\}|$. Use $\mathbb N=\{0,1,\ldots\}$. A variable is active if its frequency $e$, the number of indices containing it, is positive.
+
+\begin{lemma}\label{digits}
+For $a,b\ge0$,
+$F(a+b)\ge F(a)+F(b)+\min(a,b)$.
+Consequently $B(I)\le F(|I|)$. For $1\le u\le42$, $2F(u)\le5u$.
+\end{lemma}
+\begin{proof}
+Set $H(a,b)=F(a+b)-F(a)-F(b)$. Pair consecutive integers to obtain
+$F(2x)=2F(x)+x$ and $F(2x+1)=F(x)+F(x+1)+x$.
+Then
+\[
+\begin{aligned}
+ H(2x,2y)&=2H(x,y),\\
+ H(2x,2y+1)&=H(x,y)+H(x,y+1),\\
+ H(2x+1,2y+1)&=H(x,y+1)+H(x+1,y)+1 .
+\end{aligned}
+\]
+Induct on the argument sum, starting with a zero argument and $(1,1)$. In the mixed case the two minima add to $\min(2x,2y+1)$. In the odd case take $x\le y$ by symmetry. The minima plus one give at least $2x+1$.
+
+Slice an ideal by one coordinate. The nonempty slices are nested lower ideals on the other coordinates, with sizes $n_0\ge n_1\ge\cdots$. Induction on $p$, starting at $p=0$, bounds the count by $\sum_j F(n_j)+\sum_{j>0}n_j$. Merge in order by the first inequality to get $F(|I|)$. For $u\le32$, each of five bits is one at most half the time in an initial segment. For $33$ through $42$ the values are $81,83,85,88,90,93,96,100,102,105$.
+\end{proof}
+
+\head{One frequency and a residual slice}
+Let $D(a,t)$ be the largest $\sum_j F(b_j)$ over partitions of $t$ into positive parts at most $a$, with $D(a,0)=0$. For a size-$u$ ideal with active frequency $e$, let $I_0$ be the zero slice. Then
+\begin{equation}\label{slice}
+ B(I)\le B(I_0)+e+D(u-e,e)\le F(u-e)+e+D(u-e,e).
+\end{equation}
+The positive slices are ideals of total size $e$, each of size at most $u-e$. In particular $B(I_0)\ge B(I)-e-F(e)$. Every other active coordinate survives in $I_0$ by its unit vector. This observation also covers arbitrary pure powers. Sorting the parts of a composition does not affect its sum of $F$ values. Thus the partition calculation equals the recurrence of [T18], without assuming the maximizing partition can be realized.
+
+\start{Differentiating a rational family}
+We include the details because the base field and derivative order matter. The greedy lower-ideal principle also has earlier generalized Wronskian antecedents [W]. We use [T18, \S3] and [Z, main Lemmas 3.1--3.3, S2 (6) and S3 Lemma 3.1]. The projected determinant and support inequalities have these direct precedents. We prove them for our precise domain.
+
+\begin{lemma}\label{diff}
+For each rational subspace $U\subseteq V$, put $u=\dim U$, $W_i=U\cap A_i$ and $a_i=\dim W_i$. A derivative lower ideal $I$ of size $u$ exists, with slope frequencies $e_i$, such that
+\begin{equation}\label{cap}
+ \sum_i a_i-u\le\sum_i\min(a_i,e_i)\le\sum_i e_i\le B(I)\le F(u).
+\end{equation}
+The estimate holds for each coordinate priority described below.
+\end{lemma}
+\begin{proof}
+For $u=0$ take the empty ideal. Otherwise in a rational basis of $U$, use indeterminates $z_1,\ldots,z_8$ and $d_i=z_i-z_1$. Solve for covector polynomials $Q(T)$ of degree at most one satisfying $Q(d_i)|_{W_i}=0$ over $\Q(d_2,\ldots,d_8)$. Take a basis $Q^1,\ldots,Q^h$ of the linear solution space and independent parameters $\lambda_\nu$. Set
+\[
+ K=\Q(z_1,\ldots,z_8,\lambda_1,\ldots,\lambda_h),\qquad
+ P(t)=\sum_{\nu=1}^h\lambda_\nu Q^\nu(t-z_1).
+\]
+Thus $P(z_i)$ kills $W_i$. Evaluation $z\mapsto s$ preserves ranks and nonzero denominators by algebraic independence. The specialized basis spans the real solutions after scalar extension. In particular $(1,T+s_1)M|_U$ solves the translated equations. No nonzero rational $v\in U$ can satisfy $P(t)v=0$ identically. Comparing $\lambda$ coefficients would force this for every basis member and then for the physical map, violating rational injectivity. This also shows $h>0$.
+
+In fact the $u$ entries of $P$ are linearly independent over $\Q(t)$. Clearing denominators in a putative relation gives $P(t)v(t)=0$ for $0\ne v(t)\in\Q[t]^u$. The family satisfies the translation identity
+\[
+          P(t;z,\lambda)=P(0;z-t\one,\lambda).
+\]
+Use $z'=z-t\one$ as independent variables. Comparing coefficients of $t$ yields $P(0;z',\lambda)v_*=0$ for a nonzero constant rational vector. Undoing the shift gives the previous contradiction.
+
+Let $H$ be the $K(t)$-span of all iterated $z,\lambda$ derivatives of $P$, holding $t$ fixed and including order zero. This space is stable under each of these derivatives by the product rule. Normalize a column basis of the transposed vectors to identity on chosen pivot rows. Every derivative of a normalized column lies in the space and vanishes on the pivot rows, so is zero. Hence the normalized entries lie in $\Q(t)$, the common constant field of these rational-function derivations in characteristic zero. If the dimension were less than $u$, a nonzero $\Q(t)$-relation on $P$ would result. Thus $\dim H=u$.
+
+\clearpage
+Process the derivatives by total degree with lexicographic tie breaking, allowing any priority on the coordinates. Retain precisely those outside the span of earlier derivatives over $K(t)$. A rejected derivative has a relation to earlier ones. Differentiating that relation puts each immediate successor in the span of earlier columns, since ties are compatible with addition and coefficient derivatives leave lower order terms. The $u$ retained indices form a lower ideal $I$.
+
+The determinant $\Delta(t)$ with the retained derivatives as columns is nonzero and has degree at most $u$. Derivatives avoiding $z_i$ still annihilate $W_i$ at $t=z_i$. Use a rational basis beginning with $W_i$. In the first $a_i$ rows of every column avoiding $z_i$, entries are divisible by $t-z_i$. At most $e_i$ columns can escape this condition. The basis change only multiplies the determinant by a nonzero constant, so
+\[
+  \prod_i (t-z_i)^{(a_i-e_i)_+}\ \mid\ \Delta(t),\qquad x_+=\max(x,0).
+\]
+Comparison of degrees gives \eqref{cap}. Auxiliary frequencies count toward $B(I)$ but cannot increase $\sum_i e_i$.
+\end{proof}
+
+\head{First derivatives}
+Now use $U=V$. Write $P_i'=\partial_{z_i}P$ (holding $t$ fixed). For the rational witnesses chosen earlier,
+\begin{equation}\label{witness}
+ P(t)w_i=\beta_i(t-z_i),\quad \beta_i\in K^\times,\qquad
+ P_j'(z_i)w_i=-\delta_{ij}\beta_i .
+\end{equation}
+The first identity follows from nonvanishing as a polynomial and the second by differentiation before substitution.
+
+\begin{lemma}\label{jets}
+For any $q$ specified slopes, placing their derivatives first at order one retains at least $\lceil(q+1)/2\rceil-1$ of them. A single designated slope can always be retained. In particular any four slopes can supply at least two active coordinates of the same ideal.
+\end{lemma}
+\begin{proof}
+As polynomial vectors, $P$ and the $q$ derivatives are independent over $K$ by evaluating a putative relation as in \eqref{witness}. If their $K(t)$-span has dimension $d$, projection to $d$ pivot coordinates is injective on that span. Their images as degree-at-most-one polynomial vectors belong to a $K$-space of dimension $2d$. Hence $2d\ge q+1$. Greedy selection among this initial group retains $d-1$ derivatives besides $P$.
+
+For the singleton assertion, suppose $P_i'=c(t)P$. The polynomials $P(t)w_j$ for two different slopes span $K[t]_{\le1}$. Multiplication by $c$ sends both to polynomials of degree at most one, hence sends $1,t$ there and forces $c\in K$. This contradicts \eqref{witness} at $z_i$.
+\end{proof}
+The two fields play different roles. For only three slopes, the polynomial pair $((z_2-z_3)(t-z_1),(z_3-z_1)(t-z_2))$ with witnesses $(1,0),(0,1),(1,1)$ satisfies \eqref{witness} yet has $K(t)$-span of dimension only two with its derivatives.
+
+\start{Two moments and the matching trace}
+The dimension argument below follows [T18]. For an alternative via the isotropic envelope see [Z, main Lemma 3.2]. The first rational moment $\sum_x\mu(x)x$ lies in every $A_i$ by coset balance, hence vanishes. The second moment $T_2=\sum_x\mu(x)xx^{\mathsf T}$ vanishes as well. Otherwise let $U$ be its image as a map $V^*\to V$. Translate both lists to their common mean. The signed second moment is unchanged since the signed mass and first moment are zero. Each centered list now spans a space of dimension at most $n-1$, so the image dimension satisfies $0<u\le2(n-1)\le42$. By symmetry its kernel is $\Ann(U)$, giving a nondegenerate symmetric form on $U^*$. Covectors annihilating $A_i$ form a totally isotropic subspace for $T_2$, since products of their values are constant on each coset. Their restrictions to $U$ are exactly $\Ann_{U^*}(A_i\cap U)$ by extension from $U+A_i$. This subspace has dimension $u-a_i$ and is contained in its orthogonal complement. Thus $a_i\ge u/2$ for every $i$. This is impossible since
+\[
+ 4u\le\sum_i a_i\le u+F(u)\le 7u/2
+\]
+by Lemmas~\ref{digits} and~\ref{diff}.
+
+Center the two lists at their common mean and write their rows as $B_+,B_-\in\Q^{n\times R}$. Their common Gram matrix $G=B_+^{\mathsf T}B_+=B_-^{\mathsf T}B_-$ is positive definite. Its kernel would annihilate both centered supports, which together span over $\R$ since their uncentered union spans affinely over $\Q$. Centering implies $R\le n-1$. Put
+\[
+ L=B_+G^{-1/2},\qquad H=B_-G^{-1/2},\qquad X=LH^{\mathsf T}.
+\]
+The columns of $L,H$ are orthonormal and perpendicular to $\one$. Hence $\|X\|_F^2=R$ and all row and column sums of $X$ vanish.
+
+Choose permutation matrices $P_i$ matching negative occurrences to positive ones in the respective directions. Their supports are pairwise disjoint. Every row of $B_+-P_iB_-$ lies in $A_i$, so $\rk(L-P_iH)\le r_i$. Indeed rational rank equals real rank before multiplication on the right by the invertible whitening matrix. The contraction $L^{\mathsf T}P_iH$ fixes the kernel of $L-P_iH$. Extending an orthonormal basis of this kernel and bounding each remaining diagonal entry below by $-1$ gives
+\[
+ t_i=\tr(L^{\mathsf T}P_iH)\ge b_i=R-2r_i,\qquad T=\sum_i b_i=8R-2S .
+\]
+Let $J_m$ be the $m$-by-$m$ all-ones matrix. With $Y_i=P_i-J_n/n$ the Frobenius products satisfy
+\begin{equation}\label{Gram}
+ \langle Y_i,X\rangle=t_i,\qquad \langle Y_i,Y_j\rangle=n\delta_{ij}-1 .
+\end{equation}
+Indeed distinct matching matrices are orthogonal in this inner product and centering subtracts one. Cauchy--Schwarz on their sum yields
+\begin{equation}\label{scalar}
+              8R-2S\le\sqrt{8(n-8)R}.
+\end{equation}
+This includes $n=8$, when the centered sum is zero.
+
+
+\start{The two inequalities used together}
+\head{A Gram constraint for the individual traces}
+For $v\in\R^8$ use \eqref{Gram}, $n\le22$ and $\|X\|_F^2=R$ to obtain
+\[
+ (v^{\mathsf T}t)^2\le R\,v^{\mathsf T}(nI_8-J_8)v
+ \le R\,v^{\mathsf T}(22I_8-J_8)v .
+\]
+The last matrix is positive definite with inverse $(I_8+J_8/14)/22$. Take $v$ equal to this inverse times $t$. Dividing if $t\ne0$, and directly if $t=0$, gives
+$\sum_i t_i^2+(\sum_i t_i)^2/14\le22R$. The bound uses the inverse at twenty-two even for $n=8$. For the candidate rows below $T>0$. Thus
+\begin{equation}\label{gramlimit}
+              \sum_i(b_i)_+^2\le W:=22R-T^2/14,\qquad T=8R-2S .
+\end{equation}
+We used $\sum t_i\ge T$ and $t_i\ge b_i$. Squaring a negative lower bound would not give the individual estimate.
+
+\head{A common budget for two losses}
+Put $U_*=S-R$, $\ell=F(R)-U_*$ and write $B=B(I)$. By \eqref{cap},
+\begin{equation}\label{loss}
+ (F(R)-B)+\sum_{i=1}^8(e_i-r_i)_+
+   +\sum_{j\ {\rm auxiliary}}e_j\ \le\ \ell .
+\end{equation}
+Define the frequency deficit and allowed set by
+\[
+ g(u,e)=F(u)-e-F(u-e)-D(u-e,e),\qquad
+ \mathcal E(u,b)=\{1\le e<u:g(u,e)\le F(u)-b\}.
+\]
+Merging the parts with the zero slice gives $g(u,e)\ge0$. By \eqref{slice}, if a size-$u$ ideal has count at least $b$, each positive frequency lies in $\mathcal E(u,b)$. Zero frequencies remain possible. For a minimum rank $r_i\le m=\lfloor S/8\rfloor$, designate its derivative first by Lemma~\ref{jets}. Its frequency $e$ is positive and must satisfy
+\begin{equation}\label{pick}
+ g(R,e)+(e-m)_+\le\ell.
+\end{equation}
+The terms on the left consume the \emph{same} budget. Using a fresh budget for each would weaken this test.
+
+
+\start{Small planar collisions needed for a layer argument}
+We will bound a possible third coordinate. First we need the following small planar cases with no dependence on a computational classification.
+\begin{lemma}\label{layers}
+For $p=4,5,6,7$ algebraically independent real slopes, a nonempty collision after cancellation requires respectively at least $5,6,8,12$ occurrences per sign.
+\end{lemma}
+\begin{proof}
+Write $a$ for the remaining size. The argument of Section 2 gives $a\ge p$.
+
+\emph{The equality case for four and five.}
+Suppose $a=p$. The support is not collinear, since it contains nonzero differences along distinct lines. For every observation, a maximizing and a minimizing support line both carry opposite signs. This gives $2p$ distinct edges of the convex hull. There are at most $2p$ sites, so all are vertices of a strictly convex $2p$-gon, and the signs alternate around it.
+
+Index these vertices modulo $2p$. A projection constant on edge $(j,j+1)$ matches by the reflection of indices $h\mapsto 2j+1-h$ modulo $2p$. Indeed the two boundary chains between extreme edges are strictly monotone except on the extreme edges themselves. Each intermediate vertex level has one vertex on each chain because each vertex must have a partner and a line cannot contain three vertices. Each chain has exactly $p-2$ intermediate vertices, matched in order. The two extreme edges are $p$ steps apart. Four consecutive edges give four distinct observations, as the edge normals repeat projectively after $p$ steps. The union of two consecutive matchings is connected, since the product of their index reflections is translation by two.
+
+Fix these labelled matching equations. Specialize the first consecutive pair to slope zero and the second pair to slope one. Connectivity forces the first coordinates of all vertices equal and also the sums of coordinates equal. Only the two-dimensional translation space remains. A minor giving this rank stays nonzero at the original algebraically independent slopes. The equations therefore force coincidence there as well, a contradiction.
+
+\emph{Six and seven.}
+Take $(p,N)=(6,7)$ or $(7,11)$ and suppose $a\le N$. Repeat Sections 2--5 with $p$ in place of eight. The second moment proof needs $2F(u)<(p-2)u$ for $1\le u\le 2N$. This follows from the values in order for $u=1,\ldots,22$
+\[
+ 0,1,2,4,5,7,9,12,13,15,17,20,22,25,28,32,33,35,37,40,42,45 .
+\]
+Hence $\lceil(p+1)/2\rceil\le R\le N-1$ and the analogue of \eqref{scalar} requires
+\[
+               pR-2(R+F(R))\le \sqrt{p(N-p)R}.
+\]
+The left sides are positive. Squaring and subtracting the right side squared gives, in increasing order of $R$,
+\[
+ \begin{array}{c|c|l}
+ p&R&\text{excesses}\\\hline
+ 6&4,\ldots,6&40,\ 70,\ 64\\
+ 7&4,\ldots,10&32,\ 85,\ 88,\ 93,\ 32,\ 109,\ 120
+ \end{array}
+\]
+All are positive, proving the lemma.
+\end{proof}
+
+\start{Why a third coordinate is impossible}
+\begin{lemma}\label{geom}
+Let a nonzero signed configuration with at most $22$ positive and as many negative occurrences in $\R^3$ have disjoint sign supports. Assume its projection to the first two coordinates is injective on its sites. Suppose the signed sums on each line parallel to each of
+\[
+                         v_i=(-s_i,1,c_i),\qquad 1\le i\le 8
+\]
+are zero, with the $s_i$ algebraically independent over $\Q$. Then the $v_i$ span a plane.
+\end{lemma}
+\begin{proof}
+They span at least a plane. Assume they span three dimensions. First suppose some plane through zero contains $p\ge4$ directions. Take all directions in it, so $4\le p\le7$. Choose coordinates adapted to the plane, writing occupied layers as $(x,h_l)$ with distinct heights $h_l$, $1\le l\le b$. Let $\nu_l$ be the nonzero signed configuration of the $x$ in layer $l$. Normalize the outside vectors to $(w_j,1)$ with distinct planar $w_j$.
+
+\head{How many layers are necessary}
+We claim $b\ge9-p$. Otherwise keep $b$ outside directions and project along them onto height zero. Choose a real functional $\xi$ separating their $w_j$ from one another and separating all sites within each layer. For every real $t$,
+\[
+ \sum_{l=1}^b \exp(-t\,\xi(w_j)h_l)\, f_l(t)=0,\qquad
+ f_l(t)=\sum_x\nu_l(x)\exp(t\,\xi(x)).
+\]
+For sufficiently large positive $t$ the coefficient matrix is invertible. In its determinant expansion exactly one permutation gives the largest exponent by strict rearrangement of two lists of distinct real numbers. Swapping an inversion proves uniqueness. Its term dominates all others. Yet each $f_l(t)$ is nonzero for large $t$ by its own unique largest exponent. This proves the claim.
+
+In each occupied layer the signs balance along the $p$ inside directions. Returning to the original first two coordinates gives a nonzero collision for the $p$ specified slopes. Site injectivity precludes cancellation there. Each layer has equal positive and negative counts. By Lemma~\ref{layers} the positive total is at least $5\cdot5$, $4\cdot6$, $3\cdot8$ or $2\cdot12$, all impossible.
+
+\head{If every plane contains at most three directions}
+In the dual three-space form the eight central planes $v_i^\perp$. Each open chamber gives a distinct support site. Choose a generic functional in it with a unique maximizing site. If two chambers gave the same site, strict inequalities would make this site the unique maximizer on the joining segment. The segment crosses a $v_i^\perp$, where an opposite partner on the line through the site ties it. Thus the chamber count is at most $44$.
+
+
+\clearpage
+For each plane $D$ spanned by a pair of the $v_i$ let $m_D$ count the directions in it. The number of chambers is
+\[
+                      2+2\sum_D(m_D-1).
+\]
+Indeed the first dual plane gives two chambers. When adding a new plane, its distinct lines of intersection with earlier planes cut it into twice as many sectors as lines. Each sector splits one old chamber, and different sectors split different chambers by convexity. A common line of $m_D$ planes is counted $m_D-1$ times.
+
+View the eight directions as points in the real projective plane. Let $t_3$ be the number of three-point lines, with no four collinear. Counting the $28$ pairs gives $58-2t_3$ chambers. Each point lies on at most three triple lines, so $t_3\le8$. Thus a configuration with at most $44$ sites needs at least seven triple lines. Excluding the classical eight-triple pattern alone would leave seven.
+
+\head{If there were exactly forty-four chambers}
+Every label would be a distinct exposed vertex. Indeed each open chamber supplies a nonempty set of possible unique maximizers, and these sets are disjoint. Equality leaves one vertex per chamber. Throughout the chamber no tie is possible, because either tied vertex could be made the unique maximizer nearby by perturbing towards a functional exposing it. At a wall point off all other planes, exactly the two adjacent vertices maximize by continuity and the same perturbation. Their segment is an edge. A partner along the marked direction must also maximize at this wall, so these endpoints are matched and carry opposite signs.
+
+No three vertices are collinear. Thus for every direction, even at a vertex with no incident edge in that direction, its line partner would be unique. The eight matchings must be realized on the same vertex set. Signs on chambers must alternate across each wall, hence agree up to global reversal with the product of the signs of the eight linear forms defining the planes. Generic segments crossing one wall at a time prove connectivity. We will exclude the underlying incidence already, before having to build these matchings.
+
+\clearpage
+\head{A differential incidence bound}
+View the directions as the distinct affine points $(s_i,c_i)$, where the original first coordinate has been negated in the chart with second coordinate one. We prove that if they are noncollinear then
+\[
+                    \sum_{D}(m_D-2)\le5 .
+\]
+Here $D$ runs over all distinct spanned lines and $m_D$ counts their marked points. This strengthens the needed exclusion of seven or eight triple lines.
+
+Put $s=(s_1,\ldots,s_8)^{\mathsf T}$ and $c=(c_1,\ldots,c_8)^{\mathsf T}$. For each line $D$ with at least three points choose two anchors $i,j$ on it and take one row per remaining point $k$ on it. The corresponding row of the matrix $L$ acts by
+\[
+     x\longmapsto(s_j-s_k)x_i+(s_k-s_i)x_j+(s_i-s_j)x_k .
+\]
+The rows from a given line are independent by their distinct nonanchor positions. The full matrix kills $\one,s,c$, which are independent by noncollinearity. Thus it suffices to prove that its rows are independent.
+
+Let $b_D$ denote the slope of $D$ in this affine chart, so $c$ restricts on the line to $a_D\one+b_Ds$. Let $B$ be diagonal with entry $b_D$ at each row from that line. For each $\ell$, differentiate the entries of $L$ with respect to $s_\ell$ over $\Q(s_1,\ldots,s_8)$, possible because the slopes $s_i$ are algebraically independent. There exists a real vector $z_\ell$ such that
+\[
+                  L z_\ell=-(\partial_\ell L)c=B L e_\ell .
+\]
+For existence take a basis $v_j$ of the kernel over $\Q(s_1,\ldots,s_8)$, still a basis after extending scalars to the reals. Write $c=\sum_j\alpha_jv_j$ and take $z_\ell=\sum_j\alpha_j\partial_\ell v_j$ by differentiating $L v_j=0$. No real coefficient $\alpha_j$ need be differentiated. The last equality follows row by row from $(\partial_\ell L)\one=0$, $(\partial_\ell L)s=-L e_\ell$ and the displayed affine restrictions. Each differentiated row remains supported on its original line.
+
+Consequently, if $\lambda^{\mathsf T}L=0$ then $\lambda^{\mathsf T}B L=0$. If any nontrivial dependence exists, choose one with minimal nonempty support. Its relation space on that support is one-dimensional by elimination. Therefore $B\lambda$ is proportional to $\lambda$, forcing every line used in this dependence to have the same slope. Distinct parallel lines have disjoint sets of marked points, while within a single line the rows are independent. This is impossible and proves the bound.
+
+In particular with no four collinear, $t_3\le5$, so at least $58-2\cdot5=48$ distinct sites are necessary. Neither the $44$-chamber equality nor its $42$-chamber predecessor can arise for independent slopes.
+
+\end{proof}
+\head{Sharpness for incidence alone}
+Five triples are possible even at independent abscissae. Use labels $0$ through $7$. Start with heights $0,0,1$ at the first three abscissae. At the next five abscissae successively place the point on the line joining the earlier pair $01,12,20,34,35$ respectively. Each pair is ordinary when used. The new abscissa cannot be the first coordinate of an intersection with a different line from the earlier configuration, since that coordinate would be rational over the previous abscissae. Induction gives exactly five triples and no four on a line. This makes no assertion of a signed configuration. The generic hyperplane principle behind the bound is discussed in Section 15.
+\start{Six arbitrary slope derivatives in the same basis}
+Return to $U=V$ in Lemma~\ref{diff}. Use $T$ temporarily for a polynomial indeterminate, writing $P(T)=a+Tb$ over $K$. Define
+\[
+ D=\{q\in V^*\otimes_{\Q} K:\ q|_{A_i}\in K b|_{A_i}\text{ for all }i\}.
+\]
+The restrictions $b|_{A_i}$ are nonzero by \eqref{witness} and $a|_{A_i}=-z_i b|_{A_i}$. Thus $a,b$ are independent in $D$.
+
+\begin{lemma}\label{rigid}
+For the hypothetical minimal collision, $D=\operatorname{span}_K(a,b)$.
+\end{lemma}
+\begin{proof}
+If there is a third independent $q$, write $q|_{A_i}=c_i b|_{A_i}$. Embed $K$ in $\R$ by evaluating $z$ at the original slopes and the auxiliary parameters at reals algebraically independent over $\Q(s_1,\ldots,s_8)$. This preserves all ranks and identities. The map $x\mapsto(ax,bx)$ on $V$ remains injective over $\Q$ by Section 4, even though its coefficients may differ from the original physical ones.
+
+Lift the signed configuration by $x\mapsto(ax,bx,qx)$. Each matched difference is a nonzero multiple of $(-s_i,1,c_i)$, so all line sums required by Lemma~\ref{geom} vanish. These vectors span three dimensions, since otherwise a nontrivial combination of the three rows would vanish on all $A_i$ and hence on $V$ by connectedness. This contradicts Lemma~\ref{geom}.
+\end{proof}
+
+\begin{lemma}\label{six}
+For every subset $J$ of six slopes, some greedy derivative ideal has exactly the six slope variables in $J$ active. Auxiliary variables are allowed. All $28$ choices refer to the same rational system.
+\end{lemma}
+\begin{proof}
+First, $P(t)$ and the six $P'_i(t)$, $i\in J$, are independent over $K(t)$. Given a relation with coefficients in $K(t)$, hold these coefficients fixed and replace the polynomial argument by $T$. The resulting vector polynomial vanishes at $T=t$ and therefore equals $(T-t)q$, with $q$ over $K(t)$. At $T=z_i$, restriction to $A_i$ gives
+\[
+              (z_i-t)q|_{A_i}=-\gamma_i b|_{A_i}
+\]
+where $\gamma_i$ is the coefficient of $P'_i$ or zero for either omitted index. Thus $q$ belongs to the scalar extension of $D$, since these are linear conditions over $K$. A combination of $a,b$ cannot vanish on the two omitted spaces unless both coefficients vanish. Hence $q=0$, each $\gamma_i=0$ and the remaining coefficient is zero.
+
+\clearpage
+Place the six derivatives first, then the auxiliary derivatives, then the two omitted ones. The six are retained. To see why the last two are rejected, take $q=a$ and $q=b$ successively. Choose $\gamma_i$ for all eight indices by the displayed formula. Then
+\[
+        \sum_i\gamma_i P'_i(T)-(T-t)q
+\]
+solves the original homogeneous constraints over $K(t)$ at $T=z_i$. It lies in the span of the auxiliary derivatives $\partial_{\lambda_\nu}P(T)$ since these are a basis of the solution space. Evaluate at $T=t$. The two rows of coefficients on the omitted pair $i,j$ have determinant up to sign
+\[
+                    (z_i-t)(z_j-t)(z_i-z_j)\ne0 .
+\]
+Thus both derivatives are dependent on earlier columns. Rejection of their successors follows from the lower-ideal property. This proves the lemma.
+\end{proof}
+
+\head{What is independent of the priority}
+The argument for omitting two slopes only needs $a,b\in D$. It extends the one-time omission in [Z, S2 Lemma 2.2] by the projective symmetry used in [Z, main \S5.3]. The reverse independence uses Lemma~\ref{rigid}. More precisely, in the quotient by the auxiliary span the eight derivative columns have exactly the two relations just described. In any such relation the same replacement of $t$ by $T$ in the columns gives $(T-t)q$ with $q\in D\otimes_K K(t)$. The restriction formula determines the coefficients. Every six images therefore form a basis of their span. The dimensions of the spans through any total derivative order are also independent of the priority, since the underlying sets of columns are unchanged. We never transfer individual frequencies between different bases.
+
+\head{A bound valid on every residual ideal}
+Order $r_1\le\cdots\le r_8$ and use $J=\{1,\ldots,6\}$ from now on. Write $U_*=S-R$. The sum of any four of the six rank caps is at most
+\begin{equation}\label{four}
+    r_3+r_4+r_5+r_6\le
+    \left\lfloor\tfrac23(S-r_1-r_2)\right\rfloor
+    \le A:=\left\lfloor\tfrac23(U_*+10)\right\rfloor .
+\end{equation}
+The first comparison uses the smaller four of six ordered numbers and the last uses \eqref{pair}. Give each auxiliary variable cap zero. The actual ideal has at least six active coordinates and needs capped sum at least $U_*$. On any restriction to at most four active coordinates the capped sum cannot exceed $A$. This applies to every choice at a tie in the ranks.
+
+
+\start{A short exclusion by binary faces}
+Encode each multi-index by the positions of its binary ones, keeping bit labels from different variables distinct. This injection gives a family closed under taking subsets since removing a bit decreases the exponent. Write $B'$ for the sum of its set sizes. Then $B'\ge B\ge U_*$ even for repeated powers and auxiliary variables. There are at least six different bit labels by Lemma~\ref{six}.
+
+By \eqref{scalar} and \eqref{cap} all possible pairs satisfy
+\[
+ 5\le R\le21,\qquad L_R:=4R-\lfloor\sqrt{28R}\rfloor\le S\le R+F(R).
+\]
+All $T$ here are positive. The following table includes the quantities $q_0=L_R-3R+8$ and $e_0=4R-15-L_R$ used below.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l*{17}{r}}
+\toprule
+$R$&5&6&7&8&9&10&11&12&13&14&15&16&17&18&19&20&21\\\midrule
+$L_R$&9&12&14&18&21&24&27&30&33&37&40&43&47&50&53&57&60\\
+$R+F(R)$&10&13&16&20&22&25&28&32&35&39&43&48&50&53&56&60&63\\
+$q_0$&2&2&1&2&2&2&2&2&2&3&3&3&4&4&4&5&5\\
+$e_0$&-4&-3&-1&-1&0&1&2&3&4&4&5&6&6&7&8&8&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{A four-element face occurs}
+Its sixteen subsets are present. The corresponding original coordinates contribute at most $A$ to the capped sum, even if two bits refer to one coordinate. There are at most $h=R-16\le5$ other sets. Group them by intersection with the four-face. In a group of size $g$, deleting those inside bits and adjoining the empty set gives a lower ideal of size $g+1$. Thus its outside bit count is at most $F(g+1)$. For $g=0,\ldots,5$ these bounds are $0,1,2,4,5,7$. They are superadditive within this range. All outside coordinates together therefore contribute at most $F(h+1)$. At $R=16,\ldots,21$ and $S=L_R$ we obtain
+\[
+      A+F(h+1)=24,27,30,33,36,39
+      \qquad\text{against}\qquad U_*=27,30,32,34,37,39 .
+\]
+Increasing $S$ by one increases $A$ by at most one. In the last column the comparison at $S=60,61,62,63$ gives upper bounds $39,40,41,41$ against $39,40,41,42$. Thus exactly the first three of these four pairs still need attention on this branch.
+
+\head{Excluding the four-face endpoint}
+At $R=21$, the six slopes of smallest rank and any auxiliaries give
+\[
+ r_3+\cdots+r_6\ge U_*-F(6)=S-28.
+\]
+Writing $M=r_3+\cdots+r_6$ gives $r_7+r_8\ge2\lceil M/4\rceil$. If $S\ge61$, this is at least $18$. Then $r_1+r_2\le S-(S-28)-18=10$, contradicting the lower bound $11$. At $S=60$ we have $M\ge32$ and $r_7+r_8\ge16$, so $r_1+r_2\le12$ and $b_1+b_2\ge18$. Using $(b_i)_+^2\ge 2cb_i-c^2$ for $c\ge0$, first with $c=9$ on the first two coordinates, then with $c=5$ on the other six, gives
+\[
+ \sum_i(b_i)_+^2\ge 10\cdot48+8\cdot18-2\cdot81-6\cdot25
+        =312>462-48^2/14.
+\]
+This does not assume that the remaining five sets use distinct variables.
+
+\clearpage
+\head{No four-element face}
+Let $m,e,q$ count the singleton, pair and triple faces. Then $m\ge6$, $m+e+q=R-1$ and $2(R-1)+q-m=B'\ge S-R$. Thus $q\ge S-3R+8=q_0+(S-L_R)$ and $e\le4R-15-S=e_0-(S-L_R)$. Triple faces are selected triangles in the graph of pair faces.
+For $e=0,\ldots,9$ the maximum triangle counts on any number of vertices are
+\[
+ 0,\ 0,\ 0,\ 1,\ 1,\ 2,\ 4,\ 4,\ 5,\ 7.
+\]
+Delete a vertex of least positive degree one or two, losing at most zero or one triangle respectively, and apply the preceding bounds. If all positive degrees are at least three, at most six vertices are nonisolated. Four give $K_4$, five need at least eight edges and give $K_5$ minus one or two edges, and six give a cubic graph with at most $6\binom32/3=6$ triangles. For two edges missing from $K_5$ at least five triangles are destroyed. These bounds are attained by taking a clique with a further partially joined vertex as necessary.
+
+Using $q\ge S-3R+8$ and $e\le4R-15-S$, the scalar rows left are
+\[
+ (16,43),\ (17,47),\ (18,50),\ (19,53),\ (20,57),\ (21,60).
+\]
+For $(16,43)$, all $b_i$ are even, so $(b_i)_+^2\ge10b_i-24$ by completing the square at five, with negative $b_i$ checked directly. This gives $228>352-42^2/14=226$. At $(19,53)$ use the odd analogue $(b_i)_+^2\ge12b_i-35$, giving $272>418-46^2/14$.
+
+In the four other cases the triangle table and $m+e+q=R-1$ require
+\[
+\begin{array}{c|cccc}
+(R,S)&(17,47)&(18,50)&(20,57)&(21,60)\\\hline
+(m,e,q)&(6,6,4)&(6,7,4)&(6,8,5)&(6,9,5).
+\end{array}
+\]
+Indeed raising $m$ by one raises the minimum $q$ by one and lowers the maximum $e$ by two. With $m=6$ raising $q$ by one lowers $e$ by one. Both changes are impossible in every column. Thus there is exactly one bit per active slope, no bit for any auxiliary, and $B'=U_*$. In particular all frequencies $f(v)=1+\deg(v)+t(v)$ are at most their corresponding slope ranks, where $t(v)$ counts the \emph{selected} triples through $v$.
+
+Four triangles on six or seven edges force a $K_4$. Indeed deletion of a degree-two vertex would leave at least three triangles on at most five edges, while a degree-one deletion would still require four triangles. The minimum-degree-three case forces the clique. The four frequencies there are at least seven, whence $r_3,\ldots,r_8\ge7$. At $(17,47)$ this forces $r_1+r_2\le5<7$. At $(18,50)$ it forces $r_1+r_2\le8$, so $b_1+b_2\ge20$. Using tangent centers ten on these two and four elsewhere gives
+\[
+ \sum_i(b_i)_+^2\ge8\cdot44+12\cdot20-2\cdot100-6\cdot16
+ =296>396-44^2/14 .
+\]
+
+\clearpage
+\head{Five selected triangles on six vertices and at most nine edges}
+Some frequency is at least nine. Suppose otherwise. Maximum degree at most three is impossible. A vertex on three selected triangles would lie in a $K_4$ component, leaving no room for a fifth triangle, while two per vertex would give only twelve incidences instead of fifteen. A vertex of degree five leaves at most four edges upon deletion, so at least four selected triangles meet it, already giving frequency ten.
+
+Take a degree-four vertex $v$. Its deletion leaves at most five edges, with at most two triangles. Hence $t(v)\ge3$, and $f(v)\le8$ forces equality. The two triangles off $v$ must share an edge and form the diamond $K_4$ minus one edge, using all five edges. Both endpoints of the shared edge must be adjacent to $v$. Omitting either would leave at most two edges among its neighbors. Thus each endpoint has degree four and already lies on two selected triangles off $v$. Under the supposed cap each could lie on at most one further selected triangle. Yet all three selected triangles through $v$ meet at least one endpoint, a contradiction.
+
+It follows that $r_6,r_7,r_8\ge9$. At $(20,57)$ and $(21,60)$ the first five $b_i$ sum to at least $40$ and $39$, respectively. By Cauchy--Schwarz their positive parts give sums of squares at least $40^2/5>440-46^2/14$ and $39^2/5>462-48^2/14$. This completes the exclusion.
+
+\head{What has been eliminated}
+The four-face and no-four-face arguments exhaust all lower ideals for the chosen six slopes. No step compared the frequencies of different priority orders, and no equality case of a scalar rank bound was assumed. This proves Theorem~\ref{main} at algebraically independent slopes. Section 12 transfers it to a single open set and a single integer list. Section 11 and the appendix are optional independent checks of the exclusion after the preliminary estimates.
+
+\head{Full and deficient rank}
+No use of orthogonality of a square extension is needed here. At $n=22$, with $Z=LH^{\mathsf T}+J_n/n$ as in [T21], one has
+\[
+       Z^{\mathsf T}Z=HH^{\mathsf T}+J_n/n,\qquad
+       ZZ^{\mathsf T}=LL^{\mathsf T}+J_n/n .
+\]
+These are the projections onto the column spaces augmented by the constants. At $R=21$ they equal the identity. At $R=20$ each omits a line. Writing $a,b$ for unit left and right missing vectors, the orthogonal completions are $Z\pm ab^{\mathsf T}$. Our use of the common Gram inequality for these two cases is valid because it uses only the rectangular isometries $L,H$. At smaller $n$ the full rank condition is always $R=n-1$.
+
+\start{Nested slices without six independent derivatives}
+This optional finite exclusion uses Sections 2--6, the scalar interval of Section 10 and only the formal omission step of Section 9. There is also an alternative hand proof in \texttt{notes/alt.md}. Neither requires a three-dimensional lift.
+
+\head{Caps in one order}
+Place the first six slope derivatives in ascending rank order, then the auxiliaries, then the last two slopes. The relations from $a,b$ in the proof of Lemma~\ref{six} require no upper bound on $\dim D$. These two slopes are therefore omitted even if there are extra relations. The first slope is active by Lemma~\ref{jets}. There are at least four active variables in total. Indeed $P$ and all eight slope derivatives have rank at least five over $K(t)$ by the pivot argument and are spanned by all derivatives through order one. 
+
+Write $k$ for the number of active variables including auxiliaries. For $k=4,5,6$ the sorted caps are bounded componentwise by
+\[
+ (r_1,r_4,r_5,r_6),\qquad (r_1,r_3,r_4,r_5,r_6),\qquad
+ (r_1,r_2,r_3,r_4,r_5,r_6),
+\]
+respectively. Indeed a variable of cap $r_1$ must be present, we can only use the first six ranks and the auxiliaries have cap zero. Pairing caps and frequencies in the same order maximizes the sum of pairwise minima by exchanges, since $\min(x,b)-\min(x,a)$ is nondecreasing for $a\le b$.
+
+\head{The scalar test}
+For $u$ terms use $B_{1,0}=0$ with all other $k=0$ or $u\le k$ states absent. A least positive frequency $e$ lies between $1$ and $u-k$, since all other unit terms survive in its zero slice. Use
+\[
+    v_e=B_{u-e,k-1}+e+D(u-e,e),\qquad
+    B_{u,k}=\max_{e:\,ke\le v_e}v_e .
+\]
+Ignore absent predecessors. Empty maxima are absent. This bounds raw support by \eqref{slice} and induction, using $ke$ as a lower bound. For $k\ge7$ at least $k-6$ units belong to auxiliaries. The verification gives $B_{R,k}-(k-6)<U_*$ for every such state on the profiles surviving through the Gram test of Section 14.
+
+\clearpage
+\head{The vector test}
+Let $\mathcal V(u,k,t)$ be an outer set for sorted positive frequency vectors of ideals with $u$ terms, $k$ active coordinates and raw support at least $t$. For $k=0$ only the empty tuple with $u=1$ is possible. For $k=1$ the vector is $(u-1)$ if $u\ge2$. Check the threshold in both cases. Skip impossible sizes and $t>F(u)$.
+
+For $k\ge2$ use the following recurrence.
+\begin{enumerate}
+\item Choose $1\le e\le\min(u-k,\lfloor F(u)/k\rfloor)$. Enumerate all partitions of $e$ into $n_1\ge\cdots\ge n_d>0$ with $n_1\le n_0=u-e$. Set $L=\max(t,ke)-e$.
+\item Take a sorted zero-slice vector $f^0$ in $\mathcal V(n_0,k-1,\max(k-1,L-\sum_{h>0}F(n_h)))$. Fix its coordinate order.
+\item For $j=1,\ldots,d$ set $t_j=(L-\sum_{h<j}|f^h|_1-\sum_{h>j}F(n_h))_+$. Take every vector in $\mathcal V(n_j,i,t_j)$ with $0\le i\le\min(k-1,n_j-1)$. Pad with zeros to length $k-1$ and try each permutation as $f^j$, requiring for each coordinate $l$
+\[
+                  0\le f^{j-1}_l-f^j_l\le n_{j-1}-n_j.
+\]
+\item Set $w=\sum_{j=0}^d f^j$. Keep the vector beginning with $e$ followed by the sorted entries of $w$ if $\min_l w_l\ge e$ and $|w|_1\ge L$. Discard duplicate outputs.
+\end{enumerate}
+All recursive sizes are smaller. For coverage, take an actual ideal and slice by the exponent of a variable of least positive frequency. Its slices are nested, so the decrease of each frequency cannot exceed the number of deleted terms. Every other variable survives in the zero slice. Each lower threshold charges future slices at their maximum possible support. Sorting the zero slice loses no alignment because all later permutations are tried, ties included. Thus every actual vector appears. The converse can fail because incidences between two variables need not be consistent across slices.
+
+This test uses the full nonextremal loss. With $B$ the sum of the returned vector, its deficit $F(R)-B$ and the loss of support on capping must together be at most $F(R)-U_*$. This is exactly the comparison of capped support with $U_*$.
+
+\clearpage
+\head{Finite results and a false vector}
+The initial threshold $t=L_R-R$ gives 565 distinct vectors counted by size and active count for $4\le k\le6$. Compare with $U_*$ on all 1,021 profiles surviving through the Gram condition. The largest upper bounds at ranks twenty and twenty-one are
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$R$&$S$&$U_*$&$k=4$&$k=5$&$k=6$\\\midrule
+20&57&37&28&35&34\\
+20&58&38&30&37&37\\
+20&59&39&30&37&37\\
+20&60&40&32&37&37\\
+21&60&39&30&37&38\\
+21&61&40&31&38&39\\
+21&62&41&32&39&40\\
+21&63&42&33&39&40\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same initial vectors are used throughout each rank, so the upper bounds may include candidates whose raw count falls short at this specific $S$. Over all 55 pairs the only passing tuples are, using exponents for repetitions,
+\[
+ \begin{array}{cc|c|c}
+ R&S&\text{ranks}&\text{frequencies}\\\hline
+ 5&9&(1^7,2)&(1^4)\\
+ 6&12&(1^4,2^4)&(1^2,2^2)\\
+ 16&44&(4^2,6^6)&(4,6^4).
+ \end{array}
+\]
+The script \texttt{code/slices.py} checks every vector and capped maximum. The input profile census is independently checked by \texttt{code/crosscheck.py}. Section 10 does not use these files.
+
+In the last row slice on the variable of frequency four. The raw sum is $28=F(12)+4+F(4)$, so the zero slice attains twenty and the only positive slice has size four and count four. Splitting four into smaller parts would lose support. The positive slice is a square on two variables $x,y$. Indeed a term using two variables already forces this square and otherwise four terms give count at most three. The zero-slice frequencies on $x,y$ are therefore four each and the others are six each. The zero slice contains the mixed term $xy$ by nesting.
+
+Slice this twelve-term ideal on $x$. Again $20=F(8)+4+F(4)$ forces the new zero slice to attain twelve. Every positive frequency there must be four by \eqref{slice} on eight terms. Variable $y$ survives, so all four of its occurrences in the twelve-term ideal avoid $x$. This contradicts the presence of $xy$.
+
+\clearpage
+\head{Closing the two small cases}
+
+
+At \(R=6\) take four rank-two kernels. The evaluation map on covector polynomials of degree at most one, restricted at the four respective nodes to these kernels, is onto the eight-dimensional target. Specialize the first pair of nodes to zero and the second pair to one. The two restrictions at each chosen value can be prescribed independently since the two rational kernels intersect trivially. Interpolate the prescribed covectors linearly. An onto minor at the specialization gives one over the function field. Yet the span over the coefficient field of \(P\) and its eight slope derivatives has image in a line in each kernel dual by the differentiated identities. Its dimension is at most \(12-8+4=8\). The nine polynomials are independent over this field by evaluation at one witness in each kernel, a contradiction.
+
+At \(R=5\), choose rational generators of the seven rank-one kernels. Their real rank equals their rational rank. Any rational span of dimension \(d\) contains generators for at most \(2d-1\) distinct slopes, by normalizing a nonzero entry of the physical two-row map on a rational basis of that span and taking transcendence degrees. The seven generators thus have rank at least four.
+
+The central hyperplanes normal to these generators give at most 44 chambers in the real dual space. Indeed a generic functional in each chamber has a unique maximizing site of the signed support. For each generator the site has an opposite partner along that direction. The strict inequality to the chosen partner determines the sign of the functional on the generator. The same maximizing site cannot therefore occur in two chambers.
+
+We prove a lower bound of 48. Work in the essential rank \(d\), quotienting out the common kernel. A basis gives \(2^d\) chambers. Each further distinct hyperplane adds at least \(2^{d-1}\), since the restrictions of the old hyperplanes to the new one have spanning normals and each open chamber on it splits a different old chamber by convexity. At rank five this gives \(32+16+16=64\).
+
+At rank four choose four basis generators and write the three extras in this basis. All have support at least two. We can choose the basis so that one extra \(x\) has support at least three. Otherwise the three extras have distinct two-element supports because four generators cannot lie in a rank-two span. Two supports meet. Exchange their common basis coordinate vector with the first extra. In the new basis the second extra then has support three.
+
+Insert \(x\) first. Restricting the four basis hyperplanes to its hyperplane gives four distinct hyperplanes of rank three since no two basis vectors become proportional modulo \(x\). This adds at least \(8+4=12\) chambers. If another extra has support at least three, it also adds at least 12. Otherwise both other extras have support two. For such an extra \(y\), projection modulo \(y\) gives three distinct basis directions. If \(x\) projects to one of these directions, its support must be contained in the union of the support of \(y\) and one additional position. Since \(x\) has support at least three, it then has support exactly three, containing the support of \(y\). This cannot hold for both remaining extras. Otherwise the three basis positions of \(x\) contain six generators in dimension three, exceeding five. Hence one more insertion adds at least 12 and the last at least 8. In total there are at least \(16+12+12+8=48\) chambers, again impossible.
+
+\start{From independent slopes to a fixed integer list}
+For each $1\le n\le22$ and tuple of permutations $\rho\in\mathfrak S_n^8$, let $A_\rho(D)$ be the matrix in the $4n$ coordinates of two labelled lists for the linear equations
+\[
+          d_i(x_j-y_{\rho_i(j)})=0\qquad(1\le i\le8,\ 1\le j\le n).
+\]
+For a single permutation $\sigma$ let $E_\sigma$ define all coordinate equalities $x_j=y_{\sigma(j)}$. At $D_*=((1,s_i))$ with algebraically independent slopes, $\ker A_\rho(D_*)$ is contained in the union of the $\ker E_\sigma$. A vector space over an infinite field cannot be a finite union of proper subspaces, since the product of nonzero linear forms vanishing on them would vanish everywhere. Thus for some $\sigma$ depending on $\rho,n$,
+\[
+ \rk A_\rho(D_*)=\rk\begin{pmatrix}A_\rho(D_*)\\E_\sigma\end{pmatrix}=:k_\rho.
+\]
+Both are generic ranks in the slope chart by algebraic independence. They are also generic ranks in the full row space. Indeed scaling each nonzero first coordinate to one preserves both ranks, and polynomial minors vanishing on this dense chart vanish everywhere.
+
+For each pattern it suffices that one $k_\rho$-minor of $A_\rho$ remain nonzero, since the stacked matrix can never exceed this rank. Choose such minors nonzero at $D_*$. Intersect their nonvanishing conditions over the finitely many patterns and sizes. This gives the stated simultaneous Zariski open set. Equal histograms always supply permutations, including with ties. Rational lists exist by density.
+
+\head{Two fixed axes remove half the columns}
+Invertible planar coordinate changes and individual nonzero row scalings preserve both ranks. In the former case the equality equations undergo an equivalent invertible change of their two components. Take the first two directions at $D_*$ to the two axes, the third to $(1,1)$ by diagonal rescaling, and the remaining five to $(1,u_i)$. Distinct projective directions make this possible. The transformed tuple attains all the generic ranks, including the stacked ones.
+
+Write $y_j=(a_j,b_j)$. The two axes determine $x_j=(a_{\rho_1(j)},b_{\rho_2(j)})$. The remaining equations, with $u_3=1$, become
+\[
+ a_{\rho_1(j)}-a_{\rho_i(j)}
+    +u_i(b_{\rho_2(j)}-b_{\rho_i(j)})=0,\qquad i=3,\ldots,8 .
+\]
+For each $i$ these rows sum to zero. Drop one row per direction. The reduced matrix has rank $k_\rho-2n$ at the transformed tuple by elimination on the $2n$ coordinates of the $x_j$. As both constant columns of input values (constant $a$ or constant $b$) belong to its kernel, its rank is at most $2n-2\le42$.
+
+Choose any nonzero reduced minor of this maximal rank, with the empty determinant interpreted as one. Its degree in each free $u_i$ is at most $n-1\le21$ after the row deletion. This is why radix twenty-two suffices. This redundancy and the general reduced radix are already in [Z, main \S5.3, p.~13].
+
+\clearpage
+\head{Bounding the coefficients}
+For a minor of size $h\le42$, use Laplace expansion along the $b$-columns, say $j$ of them. In each summand factor out the $u_i$ attached to each selected row in that block. What remains is a signed product of two determinants of submatrices of directed incidence matrices. Each is $0$ or $\pm1$. In a nonempty square submatrix, expand along a row with at most one nonzero entry if present. Otherwise every row carries opposite signs and the determinant vanishes by a constant kernel vector. This proves the claim by induction, including zero differences.
+
+The total number of terms is at most $\binom{42}{21}=538\,257\,874\,440$. A smaller bound holds for each individual coefficient. Suppose $m_i$ rows come from direction $i$, so $0\le m_i\le21$ and $\sum_{i=3}^8 m_i=h\le42$. For a fixed monomial we know the number $j_i$ of rows taken in the $b$-block for each $i=4,\ldots,8$ from its exponent. We also know $j_3=j-\sum_{i=4}^8 j_i$ even though $u_3=1$. Its coefficient is bounded in absolute value by
+\[
+       \prod_{i=3}^8\binom{m_i}{j_i}\le\prod_{i=3}^8 d_{m_i},
+       \qquad d_m=\binom m{\lfloor m/2\rfloor}.
+\]
+Merge any two positive sizes with sum at most $21$. The product does not decrease since $d_a d_b\le d_{a+b}$ by binomial convolution and maximality of the central term. After merging there are at most three positive sizes, since otherwise two disjoint pairs would each total at least $22$. With at most two, monotonicity gives the bound $d_{21}^2$. With three, the two larger sizes are at least eleven. As $d_m/2^m$ is nonincreasing by Pascal's rule, the product is at most
+\[
+ 2^{42}\cdot\tfrac12\cdot(462/2048)^2=111\,906\,127\,872
+ < d_{21}^2=124\,408\,576\,656 < 2^{37}=137\,438\,953\,472 .
+\]
+Set $C=2^{37}$ and $u_i=C^{22^{i-4}}$ for $4\le i\le8$. Distinct monomials give distinct powers by base-twenty-two expansion. Divide a hypothetical zero by the smallest power with nonzero coefficient. Reduction modulo $C$ would make this coefficient divisible by $C$, impossible. Restoring the pivots now gives all required ranks. This completes Theorem~\ref{main}. \hfill$\square$
+
+\head{The five powers}
+The last five rows are $(1,2^b)$ for
+\[
+              b\in\{37,\ 814,\ 17\,908,\ 393\,976,\ 8\,667\,472\}.
+\]
+Monomial encoding occurs in [D, \S8] and [Z, \S5.2]. We use the axis reduction of [T21] and count terms at fixed multidegree. The old radix twenty-one identifies $u_4^{21}$ with $u_5$ under the same substitution rule. This is a limitation of the degree argument, without any conclusion that the old list fails. Nonzero rescalings preserve separation. The empty case is automatic and different sizes have different histogram masses.
+
+\start{The forty-four-site equality for arbitrary real spacings}
+
+This section addresses the equality case separately. Its finite checks are in code/rigid44.py using integer polynomials. It is unnecessary for the generic planar theorem, whose differential incidence proof does not depend on the geometric classification below.
+
+\textbf{Proposition.} Let eight distinct projective directions in real three-space span that space. Suppose no four lie in a plane through zero and exactly seven triples lie in planes through zero. There is no nonempty finite signed support of at most 44 sites whose sums on lines in all eight directions are zero.
+
+Here sites have nonzero real coefficients after combining coincident terms. No assumption on multiplicity, unit mass, algebraic independence of coordinates, or injectivity of projection to the plane is needed. The hypotheses on the directions in the proposition are essential for the scope of this calculation.
+
+\head{1. Consequences of equality}
+
+The dual central arrangement has 44 chambers by the formula in Section 8. Each chamber contains a functional with a unique maximizing site. The sets of such maximizers in different chambers are disjoint. Indeed if the same vertex maximized strictly at two such functionals, it would do so all along the segment joining them, contrary to a tied partner where a wall is crossed. Hence there are exactly 44 distinct sites, all exposed vertices, one per chamber. At any functional its maximizing vertices correspond exactly to the chambers incident there. One inclusion follows by continuity, the other by perturbation toward a functional exposing a chosen maximizing vertex. In particular the support is three-dimensional since its differences include all eight directions.
+
+Choose a representative \(v_i\) of each direction. The chamber labels are sign vectors of \((f(v_i))_i\). A wall with sign vector \(w\) having only its \(i\)-entry zero separates two chambers differing at coordinate \(i\). The exposed face at its relative interior consists of their two vertices and the joining segment. A partner in direction \(i\) must be on the same face, so this edge is parallel to \(v_i\). Orient from negative to positive. Its vector is \(\lambda_w v_i\) for some \(\lambda_w>0\), since the positive-side vertex maximizes there. A nonempty sign cell is convex, so this wall label is unambiguous. No three vertices are collinear. Thus the endpoints have opposite coefficient signs. By connectedness of chamber adjacency, the coefficient signs are fixed up to reversal by parity of the number of negative entries.
+
+For every direction a vertex has exactly one line partner, which has opposite coefficient sign. The two chamber labels at these vertices also have opposite entries at that direction, because a functional exposing the first vertex must strictly prefer it to the second, and conversely. This holds for nonedge partners as well.
+
+\clearpage
+\head{2. Incidence patterns and normal forms}
+
+Seven distinct collinear triples of projective points cannot share a pair. The routine coverage enumerates every seven-element family of triples of labels 0 to 7 with no repeated pair. It chooses in lexicographic order and deletes only later triples sharing a pair with the current choice. This is exhaustive because each family has exactly one increasing order. It then applies all permutations of the labels to each representative below. The disjoint orbits exhaust the generated 22,080 families.
+
+\begin{center}\begin{tabular}{@{}llr@{}}
+\toprule
+Type & Triple strings & Labelled families \\
+\midrule
+A & 012 034 056 135 146 236 245 & 240 \\
+B & 012 034 056 135 146 236 247 & 5,040 \\
+C & 012 034 056 135 146 237 457 & 10,080 \\
+D & 012 034 056 135 147 246 257 & 6,720 \\
+\bottomrule\end{tabular}\end{center}
+
+The four points with labels 0, 1, 3, 6 have no collinear triple in any row. Up to an invertible linear transformation and nonzero rescalings of the representatives we may take \[
+ v_0=(1,0,0),\qquad v_1=(0,1,0),\qquad
+ v_3=(0,0,1),\qquad v_6=(1,1,1).
+\] Indeed the first three form a basis in which all coordinates of the fourth are nonzero. The transformation also carries the putative signed configuration and its line sums. Write \(ij\) for the projective line through the corresponding two points. Let \[
+ c=(-1,-1,0),\qquad e=(1,0,1),\qquad h=(0,1,1).
+\] These are the three diagonal points \(01\cap36,03\cap16,06\cap13\), respectively. In all four cases \(v_5=h\).
+
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item
+  A requires \(v_2=c,v_4=e\) and collinearity of \(c,e,h\), whose determinant has absolute value 2. This is impossible.
+\item
+  B requires \(v_2=c,v_4=e,v_7=c+t e\). A missing infinite parameter would give \(v_7=e\), which is excluded. Values \(t=0,\pm1\) cause coincidence or an additional triple. In the basis \((c,e,h)\) the four frame points are exactly the projective classes of the sign vectors with three entries \(\pm1\). Changing a coordinate sign or exchanging the first two coordinates preserves this set, the three coordinate points as a set and the line through \(c,e\). Relabelling them reduces \(t\) by sign and reciprocal to \(0<t<1\).
+\item
+  C requires \(v_4=e, v_7=h+t e, v_2=01\cap37=(-t,-1,0)\). An infinite parameter would coincide with \(e\). Values \(t=-1,0,1\) are excluded. For instance at \(t=1\) the extra triple 236 appears.
+\item
+  D requires \(v_4=(1,0,t)\) on 03, \(v_2=01\cap46=(1-t,-t,0)\) and \(v_7=14\cap25=(t-1,t^2,t(t-1))\). An infinite parameter would coincide with \(v_3\). Values \(t=0,1\) are excluded.
+\end{itemize}
+
+All displayed intersections are forced because two different marked lines cannot share two labels. The code verifies the excluded finite endpoints directly by extra zero determinants, also detecting coincidences. In each remaining interval the code checks the exact list of zero determinants and fixed signs of all others.
+
+\clearpage
+\head{3. Edge equations for a whole interval}
+
+For a plane determined by directions \(i,j\) write \(F\) for the labels in it and \([ijk]=\det(v_i,v_j,v_k)\). Each of the two functionals \(\pm[ij\,\cdot\,]\) exposes a polygon with \(2|F|\) vertices. These correspond to the sectors near that functional of the \(|F|\) central planes containing its ray. In the local two-dimensional transverse space the planes give distinct lines through the origin because each pair of directions in \(F\) is independent. The walls between successive sectors give the boundary edges in cyclic order. In particular each direction of \(F\) occurs twice, in opposite positions.
+
+Here is a direct enumeration of the walls of that polygon. Fix \(r\notin F\). For \(a\in F\), a wall of direction \(a\) has entries \[
+ w_k=\begin{cases}
+ \tau\,\operatorname{sgn}[ijk],& k\notin F,\\
+ \sigma\,\operatorname{sgn}[ark],& k\in F,
+ \end{cases}\qquad \tau,\sigma\in\{-1,1\}.
+\] Indeed add an infinitesimal multiple of the second functional to the first. For each fixed \(\tau\), varying \(a,\sigma\) yields precisely the \(2|F|\) walls. Identical sign strings across polygons must use the same edge and scale. Every wall occurs this way because a two-dimensional chamber wall in this essential central arrangement has a boundary ray on another central plane.
+
+On a quadrilateral, opposite edges have equal scale by closure in two independent directions. On a hexagon, take edges of different directions \(a,b\) and let \(k\) be the remaining label. If their entries at \(k\) differ, they lie two steps apart around the boundary. Indeed adjacent walls have identical sign at the direction not yet crossed, opposite walls have the same direction, and the three distinct directions repeat cyclically. The three consecutive edges have directions \(a,k,b\). The chord joining the endpoints of this three-edge path must be parallel to \(v_k\). Its first endpoint has a partner along \(v_k\) which stays on the polygon since the exposing functional kills \(v_k\). The two neighbors are on other directions. Each displacement to a vertex two steps away is a combination involving a nonzero coefficient on another direction besides \(v_k\). Only the opposite vertex remains. Taking determinants with \(v_r,v_k\) therefore forces \[
+                      \frac{\lambda_b}{\lambda_a}
+                        =\frac{|[ark]|}{|[brk]|}.
+\] The subscripts here denote the particular edges just compared. This inference uses the full pairing property even at nonadjacent vertices.
+
+Form a graph on wall labels with the above scale ratios on its directed arcs. For 14 marked planes there are 70 wall labels, with 224 directed comparisons from 14 quadrilaterals and 14 hexagons. In each component choose a root. Traversing a spanning tree fixes every scale as a positive rational function times its root scale. Any inconsistent second path rules out that interval if the mismatch has strict sign throughout it.
+
+\clearpage
+\head{4. Exact signs and remaining partners}
+
+Use \(y>0\) and substitute the indicated surjections onto the allowed intervals. The checker scales each vector by a positive power of the denominator sufficient to give integer polynomial coordinates. The signs of nonzero determinants follow by reading coefficient lists. A polynomial with all coefficients nonnegative and at least one positive is positive everywhere on this parameter domain. The negative version follows by negation. A mixed coefficient list certifies neither sign and cannot be used to reject a case. Tree propagation multiplies polynomials in numerators and denominators. Denominators remain strictly positive. Each strict comparison below is a cross-multiplied difference with coefficients of one weak sign and at least one nonzero. Only one strict comparison is needed for an exclusion. Counts are directed, with no claim that the contradictions are independent.
+
+\begin{center}\begin{tabular}{@{}lllr@{}}
+\toprule
+Type & Parameter \(t\) & Component sizes & Strict comparisons \\
+\midrule
+B & \(y/(1+y)\) & 20, 50 & 0 \\
+C & \(-1-y\) & 70 & 20 \\
+C & \(-y/(1+y)\) & 70 & 20 \\
+C & \(y/(1+y)\) & 20, 50 & 20 \\
+C & \(1+y\) & 20, 50 & 20 \\
+D & \(-y\) & 70 & 16 \\
+D & \(y/(1+y)\) & 70 & 18 \\
+D & \(1+y\) & 70 & 20 \\
+\bottomrule\end{tabular}\end{center}
+
+Only B requires a further step. Its scale equations have zero polynomial discrepancies. Write its two unknown root scales as \(L_0,L_1>0\). Clear the denominators on all edges by multiplying every position by their common positive product. Construct the chamber graph from wall strings by replacing the single zero by the two signs. Place the vertex \[
+                   u=(-,+,-,-,-,-,-,-)
+\] at the origin. Traverse edges in the orientation specified in part 1, subtracting for reverse steps. Each displacement to a vertex \(v\) then has the form \(L_0 P_v(y)+L_1 Q_v(y)\) with integer vector polynomials. The routine partners checks the 44 vertices, connectivity, and equality of all polynomial vectors when reached by multiple paths. These expressions are forced for any actual vertices after translation and common scaling.
+
+A partner of \(u\) along direction 7 must have plus in position 7 and opposite parity. There are eleven candidates. For each, one coordinate of \[
+             L_0(P_v\times v_7)+L_1(Q_v\times v_7)
+\] has two polynomial coefficients of the same weak sign with at least one strict throughout \(y>0\). In lexicographic order of the candidates with minus preceding plus, the first such zero-based coordinate indices are \(0,2,0,0,0,2,0,0,0,0,0\). Hence none of the eleven displacements is parallel to direction 7. This last obstruction is stronger than checking the edge equations alone. It proves the proposition.
+
+\clearpage
+\head{Scope and controls}
+
+The finite proof uses the combinatorial orbit check and coefficient signs returned by code/rigid44.py. Neither symbolic factorization software nor samples of the parameter are required to replay it. The separate special example in edge44.md attains the required chamber and parity counts and fails a short edge loop. Family B is a control against an inference from edge compatibility to global matching. The stronger result here treats exactly seven triple lines and no four-point line, in three-space. No claim about all special planar eight-direction schedules follows.
+
+\head{Polynomial certificates for both mechanisms}
+
+Run \texttt{python3\ -E\ -B\ code/rigid44.py} to recompute both tables and require byte equality. Adding \texttt{-\/-emit} writes the regenerated tables before checking. The two modes produce identical output. In each table a polynomial is a space-separated list of integer coefficients in increasing degree in \(y\). A single zero denotes the zero polynomial. Signs are encoded as $-1$, 0 or 1. Label strings starting with w are walls, with the zero in the marked direction. Those starting with c are chambers. The eight characters after the prefix are in label order 0 through 7. Paths contain consecutive labels separated by spaces.
+
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item
+  \texttt{data/comparisons.csv} records all 134 directed comparisons certified strict across the seven intervals of C and D. Both paths begin at the same wall and end at the same wall. A step uses the ratio of the second scale to the first in part 3. For each path the table records the numerator and positive denominator of the product in traversal order. The discrepancy is numerator1 times denominator2 minus denominator1 times numerator2. Its coefficient sign excludes equality on the entire indicated interval under the substitution in part 4.
+\item
+  \texttt{data/partners.csv} records all eleven candidates for type B. The first two columns identify the chosen roots defining the positive scales \(L_0,L_1\). Each chamber path starts at the designated vertex and ends at the candidate. The component index is zero-based. The two polynomials are the coefficients of \(L_0,L_1\) in that component of the cross product after the common denominator clearing in part 4. Their signs exclude cancellation. The program obtains the vector coefficients by adding the forced edge vectors along these paths and checks every other chamber adjacency for consistency.
+\end{itemize}
+
+\head{An exact illustration}
+For the example of \texttt{notes/edge44.md} take $s_i=i$ starting at zero and $c=(0,0,0,10,12,15,20,30)$. Each parity occurs twenty-two times. Write $(A,i)$ for the edge toggling $i$ from positive to negative at a chamber with negative set $A$. Use digits for the elements of $A$. Take the cyclic chain
+\[
+ (367,0),\ (3567,4),\ (567,4),\ (56,2),\ (\varnothing,6),\ (7,6).
+\]
+The successive common faces are on $045,34,247,256,67,036$. The successive ratios from the polygon rules are $5,1,3/5,3,1,1$, with product nine. Even exact chamber and sign counts do not imply existence.
+\start{Finite census of necessary conditions}
+\head{Reproducing the initial profile counts}
+For each of the $55$ pairs enumerate nondecreasing eight-tuples of positive ranks below $R$ of sum $S$. At a state of length $a$ and sum $s$, the last entry ranges from $\lceil s/a\rceil$ to the lesser of the current upper limit and $s-a+1$. Recurse on the prefix using that last entry as upper limit. This gives every sorted tuple once. The conditions are symmetric under simultaneous relabelling of directions with their ranks and frequencies. The orbit size is $8!/\prod_v m_v!$ for multiplicities $m_v$. Summing gives the same ordered count as extracting the coefficient of $x^S$ in $(x+\cdots+x^{R-1})^8$.
+
+Apply all pair bounds, then the necessary bound $r_i\ge\min\mathcal E(R,U_*)-\ell$ from a separate priority for each slope, then \eqref{gramlimit}. This designated test deliberately precedes the stronger joint test \eqref{pick}. For the coarse cap test maximize $\sum_i\min(e_i,r_i)$ over $e_i\in\{0\}\cup\mathcal E(R,U_*)$ with total excess $\sum_i(e_i-r_i)_+\le\ell$. Require the maximum to be at least $U_*$. Next impose $\sum_i e_i\le F(R)$. Finally allow a common integer $B\in[U_*,F(R)]$ using $\mathcal E(R,B)$, raw bound $B$ and excess allowance $B-U_*$. The loss formula \eqref{loss} justifies all three necessary tests. The relaxed choices might not occur in a common lower ideal.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Stage&Count\\\midrule
+Ordered vectors&2,837,702,209\\
+Sorted vectors&313,053\\
+Pair inequalities&5,511\\
+Separate designation&4,175\\
+Weighted Gram bound&1,021\\
+Coarse cap&691\\
+Raw bound&667\\
+Common budget&624\\
+After the proof&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The code records optimal witnesses after each of the last three numerical relaxations. At fixed total raw frequency and excess after a prefix, keeping a best witness is safe because all subsequent options depend only on the remaining budgets. A separate calculation uses all attainable pairs of raw and capped sums. Coverage of the sorted tuples follows independently from uniqueness and the coefficient of $y^8 x^S$ in $\prod_{j=1}^{R-1}(1-yx^j)^{-1}$. Neither computation supplies the geometric or differential deductions by itself.
+
+
+\start{Sources and boundaries of the comparison}
+[\textbf{T18}] K. Tanzawa, \emph{Eight Fixed Planar Projections Separate Real Multisets of at Most Eighteen Points}, Rev02, 31 Dec 2026. \url{https://doi.org/10.5281/zenodo.25827124}. Theorem 1 and Lemmas 2--8. Our treatment of rational lifting, differentiation, the second moment and the trace sum adapts this work under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The ingredients shared with [Z] are detailed below.
+
+[\textbf{T19}, \textbf{T20}] \emph{Eight fixed planar projections separate real multisets through nineteen} and the draft \emph{through twenty}, preprints (19-point Rev02: \url{https://doi.org/10.5281/zenodo.25827392}; 20-point Rev01: \url{https://doi.org/10.5281/zenodo.25827931}), 31 Dec 2026. The former supplies the joint Gram estimate and first-derivative dimension argument. The latter supplies the common loss, residual slice, cycle estimate (14), binary graph approach and incidence-minor specialization. We used Rev01 as proof basis; see also the later \href{https://github.com/jojokiti-boop/anonymous-projection-research/tree/eb9071b82b2518dc6f4f64fa154de293a7b076d0/eight-directions-twenty-points/rev02}{Rev02 correction}.
+
+[\textbf{T21}] \emph{Eight fixed planar projections separate real multisets through twenty-one}, Rev01, 31 Dec 2026. \url{https://doi.org/10.5281/zenodo.25829769}. We adapt its proof of the elementary estimates, lift, active variables and axis reduction. Its numerical chamber cutoff and its final face exclusions need strengthening here.
+
+[\textbf{T7}] K. Tanzawa, \emph{Seven prescribed directions fail on ordinary sets of fifteen points}, Rev12, 31 Dec 2026, Theorem 0.1. \url{https://doi.org/10.5281/zenodo.25822571}. Only the conditional inference in Section 1 uses it.
+
+[\textbf{Z}] Q. Zhao, \emph{Fixed Sampling of Unlabeled Polynomial Trajectories}, v1, 30 Dec 2026. \url{https://doi.org/10.5281/zenodo.25794612}. Main Lemmas 3.1--3.3 concern derivative bases, isotropic envelopes and determinant orders. Main (19) gives the pair argument. Supplement S2 (6) with the preceding local order estimate and S3 Lemma 3.1 already give the ingredients of the projected support inequality, including [T18, Lemma 5] in degree one. S2 Lemma 2.2 uses one-time omission. S4 Lemma 3.2 treats a dual polynomial and a designated derivative at equality. S2 Lemma 5.1 uses permutation cycles and parity. Main \S5.3 already drops a redundant equation for reduced radix. Theorem 6.1 asks for every distinct schedule. The separate note \texttt{zhao.md} gives precise scopes.
+
+[\textbf{D}] Dugongue, \href{https://github.com/Dugongue/MathProofs/blob/e8974970e32d1a8908007337a5e464b03a5cdd26/OpenQuestionsAcrossFields/Inverse.md}{\emph{Exact three-point tomography and sparse sorted-projection measurements}}, Section 8, snapshot 27 Dec 2026. Monomial encoding, also credited by [Z].
+
+[\textbf{LS}] C. G. Lester and R. H. S{\o}rensen, \emph{How many sorted projections determine any $n$ points in $\R^k$?}, \href{https://arxiv.org/abs/2611.06470v4}{arXiv:2611.06470v4}, 24 Nov 2026. Lemma 2.7, Theorem 1.4 and Section 6 give permutation tests and genericity.
+
+[\textbf{G}] V. Ghiglione, \href{https://d-nb.info/118325928X/34}{\emph{Switching Components in Discrete Tomography}}, TUM dissertation, 2019, Table 3.1 (p. 55) and Table 3.4 (p. 74). The listed eight rays give total signed norm 24, and the control expands their product and obtains twelve unit sites per sign. This is a particular failing lattice list, not failure of every suitable list.
+
+[\textbf{S}] D. Sato, \href{https://arxiv.org/abs/2612.31774v1}{\emph{The smallest switching components for seven lattice directions}}, v1, 19 Dec 2026, Theorem 1. Every seven pairwise nonparallel lattice normals separate ordinary lattice sets through nine; ten is the minimum collision size over chosen lists. The quantifiers and domain differ from Theorem 1 here.
+
+[\textbf{K}] A. Koide, \href{https://doi.org/10.6084/m9.figshare.35149954.v1}{\emph{The Sharp Eleven-Atom Threshold for Six Generic Projections of Positive Planar Measures}}, v1, 29 Nov 2026, Theorem 1.1. This is a six-direction result for arbitrary positive masses with at most eleven support sites, rather than a bound on multiset occurrences in eight directions. Proposition 8.2 addresses a restricted six-factor convolution class, not every collision.
+
+[\textbf{W}] R. A. Walker, \href{https://doi.org/10.1016/j.laa.2005.06.002}{\emph{Linear dependence of quotients of analytic functions of several variables with the least subcollection of generalized Wronskians}}, Linear Algebra Appl. 408 (2005), 151--160, Theorem 3.1, Lemmas 3.2--3.3 and Section 4.
+
+[\textbf{H}] S. Hart, \href{https://doi.org/10.1016/0012-365X(76)90058-3}{\emph{A note on the edges of the $n$-cube}}, Discrete Math. 14 (1976), 157--163, Theorem 1.4 and Proposition 2.1. The binary count has classical antecedents.
+
+\clearpage
+\head{Geometric inputs and attribution}
+The special chamber formula is the three-dimensional central case of the region count restated by T. Zaslavsky, \href{https://arxiv.org/abs/1001.4435}{\emph{Perpendicular dissections of space}}, Discrete Comput. Geom. 27 (2002), 303--351, \S2 (2.1a), author's version dated 25 Jan 2010. No general-position hypothesis was imposed here.
+
+For the exponential determinant, see A. Belton, D. Guillot, A. Khare and M. Putinar, \href{https://arxiv.org/abs/2006.16213v5}{\emph{Totally positive kernels, P\'olya frequency functions, and their transforms}}, v5, 7 Dec 2021, Example 2.3. We only need eventual nonsingularity and use the elementary dominant term argument.
+
+For the eight-triple obstruction see S. Nazir and M. Yoshinaga, \href{https://www.numdam.org/article/ASNSP_2012_5_11_4_921_0.pdf}{\emph{On the connectivity of the realization spaces of line arrangements}}, Ann. Sc. Norm. Super. Pisa (5) 11 (2012), 921--937, Example 4.3 and Proposition 4.6, Case 5. See also M. Dumnicki et al., \href{https://arxiv.org/abs/1406.6662v1}{\emph{Line arrangements with the maximal number of triple points}}, v1, 25 June 2014, proof of Theorem 2.1(c). The elementary real obstruction is classical. The eight-triple obstruction alone leaves seven triples to consider.
+
+\head{Generic sections and the incidence lemma}
+A classical interpretation of Section 8 uses the generic hyperplane formula of L. Lov\'asz, \emph{Flats in matroids and geometric graphs} (1977), as stated in S. Tanigawa, \href{https://arxiv.org/abs/1010.5699v2}{\emph{Generic rigidity matroids with Dilworth truncations}}, v2, 25 April 2012, Theorem 2.2, and O. E. Raz and A. Wigderson, \href{https://arxiv.org/abs/1901.09423v1}{\emph{Subspace arrangements, graph rigidity and derandomization through submodular optimization}}, v1, 27 Jan 2019, Theorems 5.2 and 7.1. We consulted these restatements. We did not inspect the 1977 original directly.
+
+For each marked line with at least three points take the rational space $E_D$ of zero-sum vectors supported on its indices. Our rows for $D$ form a basis of $E_D\cap s^\perp$ after extension to the reals. Since $s$ has independent coordinates, its hyperplane is generic for every such family. The formula gives the rank of their union as
+\[
+      \min_{\mathcal P}\sum_{I\in\mathcal P}
+         \left(\dim\sum_{D\in I} E_D-1\right),
+\]
+where $\mathcal P$ partitions the family. In an optimal partition the rows in each block must span the whole hyperplane cut of its sum space, by the upper bound in every block and equality for the total. As $c$ kills these rows, $c-b s$ annihilates the sum for some scalar $b$ in that block. All its lines have slope $b$, hence have disjoint labels. Their rows are independent, and equality for the total gives independence across blocks as well. This recovers the incidence bound. We claim no new generic rank formula. Section 8 gives an elementary proof and applies it to the possible lift.
+
+\clearpage
+\head{Reading and verification guide}
+The primary argument consists of Sections 2--10 and 12. Its finite arithmetic can be checked directly in the text. Section 11 replaces the lift and graph analysis with nested slices plus two small cases. The supplementary argument in \texttt{notes/alt.md} also works without the lift. Section 13 concerns the special three-dimensional equality problem and uses finite verification. Section 14 gives the census for comparison. It does not decide whether any given relaxed choice is realizable.
+
+Relative to the earlier drafts, the steps particular to this proof include the seven-direction bound at eleven, the use of the incidence inequality to pass the forty-four-site threshold, the four-face endpoint, the five-selected-triangle obstruction, and the per-monomial bound in the integer construction. The separate three-dimensional proposition addresses arbitrary real spacings under its stated incidence assumptions. No assertion of novelty or priority is made.
+
+\head{Limits}
+The accompanying scripts check finite implications, examples, numerical tables and internal consistency. They do not constitute a formal proof. There are no new Lean results in this package. The comparisons with [T7] and [Z] concern the indicated versions and quantifiers only. In particular none of the checks on sample lists proves [T7]. No result for all real weights in the planar problem is asserted.
+\end{document}

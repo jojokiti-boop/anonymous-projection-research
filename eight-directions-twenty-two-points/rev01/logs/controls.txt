@@ -1,0 +1,18 @@
+PASS centered cyclic Gram n=8..22, rank 7 at n=8, rank 8 otherwise.
+REJECT square the negative lower bound -2 when the trace is 0
+PASS exact ranks of full, axis-eliminated and row-deleted matrices: 284 toy patterns/schedules, n=1..5.
+REJECT crude total bound already suffices for 2^37
+PASS max block products by minor size 0..42: 1 1 2 3 6 10 20 35 70 126 252 462 924 1716 3432 6435 12870 24310 48620 92378 184756 352716 369512 705432 1108536 2116296 3695120 7054320 12932920 24690120 46558512 88884432 170714544 325909584 634082592 1210521312 2377809720 4539454920 8982836720 17149051920 34134779536 65166397296 124408576656
+PASS multidegree bound 124408576656 < 137438953472 and 5153632 exponent words.
+PASS actual row exponents 37 814 17908 393976 8667472
+REJECT old radix separates all words with digits 0 through 21
+REJECT absolute coefficient equal to base is always safe
+REJECT one repeated slope already forces coincidence n=4
+PASS four consecutive reflections, 8 labels, rank 14
+REJECT one repeated slope already forces coincidence n=5
+PASS four consecutive reflections, 10 labels, rank 18
+PASS layer matrices and repeated-projection control.
+REJECT specialization t=z_i can replace the indeterminate
+PASS all 28 omitted pairs on a separated sample.
+PASS signed subset construction, 128 per side, genuine third coordinate.
+REJECT the three-dimensional obstruction is independent of support size

@@ -1,0 +1,31 @@
+# Inputs, versions and scope of attribution
+
+8D22 Rev01. Checked 31 December 2026, Japan. The source comparison used public identifiers, titles and established terms. The new arguments and examples were developed locally.
+
+## Predecessor identity
+
+- Kotaro Tanzawa, [Eight Fixed Planar Projections Separate Real Multisets of at Most Eighteen Points](https://github.com/jojokiti-boop/anonymous-projection-research/tree/39211c8049f08f36d92a806993defb9540608107/eight-directions-eighteen-points/rev01), Rev01 historical source, 31 December 2026, [DOI](https://doi.org/10.5281/zenodo.25823784); current Rev02: https://doi.org/10.5281/zenodo.25827124. Copyright © 2026 Kotaro Tanzawa. Adapted with changes under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). At the earlier stage, the seven entries of the fixed manifest were matched and the original Python checker was run without optimization. Source SHA-256 a50689a0902f89d07170bfa97a983c7353dca13f49622cddb93ab57cff6c0412. PDF d75489074a4ecd6ec068bc67c87dca8399a17155ea206cab494b0c2ebc299fb9. Checker 6a44a66940477dbd944728642b816d975d64bf03a1b7acdb8da29f1890cb2381. The executable here is an independent implementation of the finite constraints. The original checker is not included.
+- Kotaro Tanzawa, 19-point Rev02: https://doi.org/10.5281/zenodo.25827392.
+- Kotaro Tanzawa, 20-point Rev01 proof basis: https://doi.org/10.5281/zenodo.25827931; [Rev02 correction](https://github.com/jojokiti-boop/anonymous-projection-research/tree/eb9071b82b2518dc6f4f64fa154de293a7b076d0/eight-directions-twenty-points/rev02).
+- Kotaro Tanzawa, 21-point Rev01: https://doi.org/10.5281/zenodo.25829769.
+- The earlier archives are not dependencies of the new theorem. The present checker is self-contained.
+
+## What is reused and what is added
+
+The current paper restates the problem, determinant and moment arguments and supplies proofs for the size range used. It does not invoke the truth of an earlier endpoint as an axiom. The two smaller generic collision estimates for six or seven rows in §7 use only the preliminary framework.
+
+- Zhao v1, [Fixed Sampling of Unlabeled Polynomial Trajectories](https://doi.org/10.5281/zenodo.25794612), 30 December 2026, is a central precedent. See zhao.md for printed pages and hypotheses. Sections 2–6 of the present paper reuse the ideas of a rational envelope, derivative basis, projected determinant orders, binary support, designation, common moments and permutation trace. In particular the key inputs to the degree-one support estimate in the 18-point draft are in Zhao S2 (6) and the local order argument, with S3 Lemma 3.1. The pair inequality is the count in main (19). The redundant row and reduced radix have a direct precedent in main §5.3. The two formal relations are naturally explained by projective motion. The exclusion of *further* relations is a separate step.
+
+- The 21-point draft already introduced the lift, six simultaneous derivatives and binary graph exclusion. For 22 points the argument centers the signed moment to avoid relying on a false continuation of the binary estimate, raises the seven-slope planar threshold, and proves a constraint on the entire incidence family. The four-bit endpoint, selected triangle lemma and coefficient count are new steps relative to that draft. The no-lift analyses and the finite projective classification are independent supplements. See geometry_sources.md for the older geometric inputs.
+- At 22 the first sufficient value from Lester–Sørensen v4 (1c) is 51 by rational intervals for that formula. Zhao Theorem 6.1 asks for a guarantee over all distinct sampling times and gives 23 in degree one. Neither is the minimum for suitable fixed directions. The link to a regular polygon and the special lattice negative control are discussed in the present paper.
+- Kotaro Tanzawa, [Seven prescribed directions fail on ordinary sets of fifteen points](https://doi.org/10.5281/zenodo.25822571), Rev12, Theorem 0.1, 31 December 2026, supplies the premise for the equality statement in §1. Its invocation is conditional. No computational classification at 14 is needed. For the original statement, scope and exact sample see logs/prior.txt.
+
+## Incidence bounds and established terminology
+
+The generic hyperplane formula already implies the abstract rank statement, as detailed on page 30 of the English paper. The explicit differentiation argument does not rely on a published proof of the formula. We compared the statements in the following preprints. The family of subspaces here is rational even when it is selected after seeing the incidence pattern, so algebraic independence applies to each pattern.
+
+- Shin-ichi Tanigawa, [Generic Rigidity Matroids with Dilworth Truncations](https://arxiv.org/abs/1010.5699v2), v2, 25 April 2012, Theorem 2.2, p. 5. [Journal article](https://doi.org/10.1137/100819473), SIAM Journal on Discrete Mathematics, 2012. The generic hyperplane cuts the projective flats. In vector dimensions the partition formula subtracts one for each block.
+- Orit E. Raz and Avi Wigderson, [Subspace arrangements, graph rigidity and derandomization through submodular optimization](https://arxiv.org/abs/1901.09423v1), v1, 27 January 2019, Theorem 5.2 and Theorem 7.1. The theorem on subspaces in general position and the genericity discussion are used for attribution only. The reference to László Lovász, *Flats in matroids and geometric graphs* (1977), Theorem 2.3, is by the attribution of these authors. The original 1977 text was not available for direct inspection. We make no priority claim for the differential argument.
+- The historical comparisons carry the earlier examination of the public versions and do not imply that all primary sources were downloaded again in this round. The comparison with Zhao is updated at the new endpoint. In particular, the generic-rank observation does not address the algebraically dependent real configurations treated in the separate proposition of §13.
+
+No external paper is redistributed here. The PDF fonts are embedded in the documents. No font software is supplied separately. This draft was prepared with AI assistance. There is no claim of refereeing, formal theorem checking, exclusive priority or completeness of the literature search.
