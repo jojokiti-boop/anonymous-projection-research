@@ -1,0 +1,22 @@
+PASS centered cyclic Gram n=8..20, rank 7 at n=8, rank 8 otherwise.
+REJECT square the negative lower bound -2 when the trace is 0
+REJECT R=16 S=45 e=7 uses 3+2 units of the same budget
+PASS R=16 S=45 e=1 and e=8 each cost 3. Parity and sign checks pass.
+PASS cycle types without fixed points: 137 rank <=13: 19 all have a two-cycle.
+REJECT rank <=14 still forces a two-cycle (3,3,3,3,4,4 is a counterexample)
+PASS 7 x 7 = 49 strip-histogram pairs. Minimum 15/16 global upper 5/8 gap 5/16
+REJECT one-sided minimum 69/128 suffices
+REJECT fractional strip mean 2/3 suffices (relaxed value 11/64)
+PASS shifts 0,10,1..6 and C=D={0,10}: indicator-only error 15/16.
+REJECT indicator-only example is orthogonal (also fails to fix the ones vector)
+PASS all 1024 labelled graphs. Of 45 eight-edge graphs, 15 have four triangles,
+     30 have five and each has two universal vertices of bit frequency nine.
+REJECT six or more bit labels with q >= m and p <= 18-2m can pass the edge-pair bound
+PASS exact ranks of full, axis-eliminated and row-deleted matrices: 284 toy patterns/schedules, n=1..5.
+PASS coefficient bound 35345263800 < 68719476736 ; 20^5 distinct exponent words.
+PASS integer row exponents: 36 720 14400 288000 5760000
+PASS retained integer row exponents: 153 3060 61200 1224000 24480000
+REJECT radix 20 separates degrees through 20 (u4^20=u5)
+REJECT radix 19 separates degrees through 19
+REJECT permitting an absolute coefficient equal to the base is safe
+PASS all 8D20 offline controls. No formal verification claimed.

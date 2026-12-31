@@ -1,0 +1,10 @@
+PASS digits 0..40, 171 deficits, 524268 composition / size combinations.
+PASS 6 / 16 / 26 rank-sum pairs, 18 residual branches, smallest gap 112/15
+PASS unique sorted coverage by generating functions, all 28 pairs, Gram, 327 maxima and witnesses.
+Stage totals 709794773 90210 1727 787 109 13 7 6 / ordinary exclusions leave zero.
+PASS six printed TeX tables, including grouped rows and blank cells.
+REJECT as expected: incorrect gap
+REJECT as expected: missing frequency-eight branch
+REJECT as expected: incorrect coverage
+REJECT as expected: altered profile
+REJECT as expected: altered deficit
