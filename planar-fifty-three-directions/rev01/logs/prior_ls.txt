@@ -1,0 +1,6 @@
+n 67108865 LS (1c) first sufficient 428, all m<428 rejected by this criterion; q=2 works.
+minimum certified rejection gap > 3554879 /10^9
+n 67493339 LS (1c) first sufficient 428, all m<428 rejected by this criterion; q=2 works.
+minimum certified rejection gap > 5094769 /10^9
+Core03 m=54: T=1/8, P=19/192, strict criterion at upper endpoint PASS.
+Core03 m=53: P<=1/4 and criterion impossible throughout interval (not a lower bound).

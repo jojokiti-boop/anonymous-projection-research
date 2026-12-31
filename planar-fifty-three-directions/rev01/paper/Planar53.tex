@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[hypertexnames=false,colorlinks=true,allcolors=teal,pdftitle={A finite planar projection bound},pdfauthor={Kotaro Tanzawa}]{hyperref}
+\definecolor{navy}{RGB}{15,53,73}\definecolor{tone}{RGB}{18,102,102}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Planar projection bound}
+\fancyhead[R]{\small\color{navy}Research supplement \quad 31 December 2026}
+\fancyfoot[L]{\small\color{navy}Unrefereed research note \quad $\cdot$ \quad Preprint Rev01}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\sect}[2]{\section*{\color{tone}#1\quad\color{navy}#2}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{navy}#1}\par}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\piv}{\mathcal B}
+\newcommand{\newsect}[2]{\clearpage\sect{#1}{#2}}
+\linespread{1.11}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\begin{document}
+{\color{tone}\large Research supplement, Rev01}\\[3mm]
+{\color{navy}\LARGE\bfseries A finite planar projection bound from derivative splines and chambers}
+\par Kotaro Tanzawa, independent researcher, Japan
+\sect{1}{Statement and scope}
+A row in $\mathbb R^2$ reports the scalar multiset of its dot products with a finite point multiset, retaining repetitions. Define $m_2(n)$ as the minimum number of fixed rows that jointly distinguish all multisets of size $n$.
+\par\textbf{Theorem.} There is a nonempty Zariski-open subset of lists of 53 planar real rows such that each list separates all real point multisets of size at most $67\,493\,339$. In particular $m_2(n)\le53$ throughout that range. For $67\,108\,865\le n\le67\,493\,339$, this is two fewer than the previously published upper bound $\lceil2\log_2(2n)\rceil=55$ [F6], and one fewer than the count 54 obtainable from the later polynomial criterion [C3].
+\par This is a sufficient count, not a determination of the minimum, and is not a claim for every list of 53 directions. Neither a numerical conditioning bound nor weighted-measure reconstruction is asserted. The proof is ordinary mathematics plus explicit finite arithmetic. No Lean acceptance of the complete theorem or human peer review is claimed. The new result is separated here from other high-dimensional or scalar-test results.
+\newsect{2}{A spline count}
+Fix algebraically independent nodes $s_1,\ldots,s_m$ in a characteristic-zero field $K$ extending $\mathbb Q$. A message is an affine polynomial $f_v(T)$ for a label $v$ among $S$ labels. At every node there is a specified graph of equality edges such that every vertex has a partner, with distinct endpoint messages on each edge. Distinct messages may be required for all labels (unsigned case) or just edges (signed copies).
+Let $M$ be the module of polynomial tuples whose entries agree at every specified edge at its node, and $M^{+i}$ the module with node $i$ omitted. The notation $M_{\le l}$ denotes truncation to degree at most $l$ in every entry, and is zero for $l<0$.
+\sub{An unshifted basis}
+Give monomials $T^j e_v$ increasing degree order with a fixed label order for ties. Greedily retain independent columns of the linear map of prescribed differences; multiplying all columns by $T$ acts on the image by multiplication by the corresponding nodes. Thus once a column is skipped at a label, all later degrees at that label are skipped. At every label its product of incident linear factors is in $M$, so the first skipped degree $b_v$ lies in $[0,m]$. At that degree there is a monic relation $P_v\in M$ with last monomial $T^{b_v}e_v$. Multiples $T^jP_v$ with $j+b_v\le l$ form a basis of $M_{\le l}$: their distinct last monomials give independence and repeated last-term elimination proves spanning. They are independent over $K(T)$ by clearing denominators. The numbers $c_j=\#\{v:b_v=j\}$, $h(l)=\sum_{j\le l}c_j$, $U(l)=\sum_{j\le l}jc_j$ satisfy
+\[
+h(l)=\dim M_{\le l}-\dim M_{\le l-1}.
+\]
+The matrix of the $P_v$ restricted to labels with $b_v\le l$ is square, with monic determinant of degree $U(l)$: each column has its last term as above; terms having the maximal degree must preserve or precede the last label, so only the identity permutation contributes at that degree. At a node $i$, let $z_i(l)$ be the full-column nullity of these basis vectors evaluated there. It is no greater than the restricted-square nullity. Each such nullity forces at least that multiplicity of $(T-s_i)$ in the determinant by a constant row transformation. Hence $\sum_i z_i(l)\le U(l)$.
+\sub{Deletion and recurrence}
+Evaluation of $M_{\le l}$ at $s_i$ is spanned by the vectors $P_v(s_i)$ with $b_v\le l$. The evaluation kernel is exactly $(T-s_i)M^{+i}_{\le l-1}$; dividing at every other node preserves all the prescribed equalities. Consequently
+\[
+ z_i(l)=\dim M^{+i}_{\le l-1}-\dim M_{\le l-1}.
+\]
+Over the field of the other nodes choose a basis of the degree-one omitted system. It stays a basis after extension. The assumed realization shows, on each omitted-row edge, that at least one basis tuple has unequal polynomial entries. Such a difference cannot vanish at the transcendental $s_i$. Finite avoidance chooses a single degree-one tuple $q_i$ in the omitted system whose evaluated entries differ across all row-$i$ edges.
+\par Componentwise multiplication by $q_i$ sends $M_{\le l}$ to $M^{+i}_{\le l+1}$. Its quotient map modulo $M_{\le l+1}$ has kernel exactly those tuples vanishing at $s_i$ at every vertex: across each edge the original evaluated entries agree, while the multiplier entries differ; every label is incident. The rank therefore equals $h(l)-z_i(l)$. The quotient dimension is $z_i(l+2)$, so $z_i(l)+z_i(l+2)\ge h(l)$. Sum over rows and use the determinant bounds:
+\[
+ U(l)+U(l+2)\ge m h(l).
+\]
+This establishes the local inequality used below without the more general shifted or integral tests.
+\newsect{3}{An extra low-degree constraint in the plane}
+
+\sub{Statement}
+
+Use directions \((1,s_i)\), \(1\le i\le m\), with algebraically independent real slopes over \(\mathbb Q\). Suppose that a nonempty finite family of distinct affine messages \(f_v=A_v+TB_v\) has a partner for every label at every node. One can restrict to a connected component of the union of the row graphs. Denote its size by \(S\). Write \(c_j\) for the multiplicity of unshifted spline degree \(j\) on this component, \(h(t)=\sum_{j\le t}c_j\), \(U(t)=\sum_{j\le t}jc_j\). Take \(m\ge 2\).
+
+For some integer \(2\le r\le m\), \[
+ S\ge 2^{r-1}(m-r+2),\qquad c_0=1,\qquad c_1\ge1,\qquad h(2)\ge m-r+2. \tag{3a}
+\] No assumption on signs, block sizes or perfect matchings is required. These constraints supplement \[
+ S=\sum_{j=0}^{m}c_j,\qquad U(t+2)+U(t)\ge m h(t)\quad(0\le t\le m). \tag{3b}
+\] The recurrence follows from the ordinary unshifted scan and one-row deletion in Section 2. Here all labels are active, so the minimum incidence is exactly \(m\). The same scan identifies \(h(t)\) with the dimension of the space of coefficients of \(T^t\) attainable by spline tuples of degree at most \(t\), by taking the kernel of this coefficient map.
+
+\sub{Differentiating a moving realization}
+
+Freeze the row edges. Over \(K=\mathbb Q(s_1,\ldots,s_m)\) the homogeneous linear system of edge equalities admits a realization with all messages distinct. Indeed its solution space commutes with scalar extension by elimination. Each equality of a pair of entire messages cuts out a proper subspace, and their finite union cannot cover a vector space over an infinite field. Extra coincidences are harmless. Regard \(K\) both as a rational function field and as a subfield of the reals via the given independent values.
+
+On every prescribed edge the two slopes differ, since the affine messages are distinct and have one common value. Subtract a message at one chosen endpoint from the entire tuple, then scale by the reciprocal slope at the other endpoint. The normalized slopes have coordinates \(0,1\) at these two labels. In particular \(1,B\) are linearly independent. Connectivity gives \(c_0=1\), hence \(c_1\ge1\).
+
+Consider the linear space \[
+ L=\{t\in K^m:\exists C\in K^S,\quad
+ C_v-C_w=-t_i(B_v-B_w)\ \text{on every row-}i\text{ edge}\}.
+\] It contains \(\mathbf1\) and \(s\), using \(-B\) and \(A\), respectively. Put \(r=\dim_K L\). Partial derivatives in the rational function field treat \(T\) as fixed. For every \(i\), \((T-s_i)\partial_i f\) is a spline of degree at most two. At another node differentiation preserves the edge equalities, and at its own node the factor vanishes. The leading coefficients are \(\partial_i B\).
+
+If \(\sum_i t_i\partial_i B=0\), applying this derivation to each edge equation gives \(t\in L\) with \(C=\sum_i t_i\partial_i A\). Thus the derivative vectors span dimension at least \(m-r\). They all vanish at the two normalized coordinates. Together with \(1,B\), obtained from \(T^2\mathbf1,Tf\), they prove the last bound in (3a). No claim of linear independence between derivatives beyond this rank estimate is needed.
+
+\clearpage\sub{Real directions in the lifted configuration}
+
+Choose a basis of \(L\) beginning with \(\mathbf1,s\) and choose corresponding potentials \(C^{(j)}\), beginning with \(-B,A\). Lift each vertex to \(z_v=(C^{(1)}_v,\ldots,C^{(r)}_v)\) in real \(r\)-space. These points are distinct by their first two coordinates. The row directions \(d_i=(t_i^{(j)})_{j=1}^r\) span the space, are pairwise nonparallel by their first two entries, and every vertex has a distinct partner along each \(d_i\).
+
+The central hyperplanes \(d_i^\perp\) partition the space of real linear functionals into chambers. Each chamber contains a functional uniquely maximized on the finite set at some vertex. Two different chambers cannot give the same such vertex. The segment between the functionals would keep that vertex strictly maximal and cross a hyperplane, where its partner ties it. Consequently \(S\) bounds the chamber count from below. Start with \(r\) independent normals and their \(2^r\) chambers. Each further hyperplane splits at least \(2^{r-1}\) existing chambers. The restrictions of the original normals span its dual and none vanishes on the new hyperplane, so independent restrictions give at least that many regions. Further restrictions only subdivide. Each relative region meets a different old chamber by convexity. This proves (3a).
+
+\sub{Optional signed strengthening}
+
+For a nonzero signed multiset residual duplicate each atom according to the absolute value of its integer coefficient. At every row pair positive copies with negative copies having the same value. A connected component retains one perfect matching per row. Work with these prescribed two-element blocks, and let \(S\) count copies in this component. Repeated copies of the same label need not stay distinct, but every edge joins two distinct original messages. The same field argument avoids equality on every edge, enough for deletion mobility on every prescribed pair. The derivative proof still works. The lifted points may coincide away from edges, which can only reduce the number available to house chambers. Every lift still has a distinct partner along each direction.
+
+The degree list now satisfies \(c_j=c_{m-j}\). For an unshifted polynomial spline basis \(P\) let \(J\) be diagonal with the signs on the copies. Pair cancellation makes \(P^tJP\) entrywise divisible by \(\prod_i(T-s_i)\). This Gram matrix has nonzero determinant since \(P\) is nonsingular over \(K(T)\). A nonzero determinant term therefore matches every degree \(b_j\) with a degree \(b_{\sigma(j)}\) of sum at least \(m\). Row interpolation gives \(\sum b_j=mS/2\), because each matching has \(S/2\) independent comparison constraints at its own node. Thus every matched sum equals \(m\).
+
+\sub{Transfer and scope}
+
+With \(S\le2n\), take the largest possible \(r\) from (3a). The lower bound on \(h(2)\) holds for every smaller rank too. If the inequalities force \(S>2n\), there can be no residual. For the unsigned argument cancellation first gives a set of at most \(2n\) distinct supported labels, each active in every row. For the signed argument the total number of copies is at most \(2n\).
+
+To pass to generic real directions, freeze a system of full-active edges and required message distinctions. There are only finitely many systems for fixed \(m,n\). Failure over the rational function field forces some required pair distinction to fail identically on the solution space, by finite avoidance. Express the two coordinate differences in the row span of the constraints and clear denominators. Outside the zero set of a nonzero polynomial the same forced coincidence holds. For signed systems it suffices to require distinctions along the edges. Multiply over the systems, then work on the chart where each first direction coordinate is nonzero and clear denominators in the slopes. This gives a single nonempty Zariski-open set of real direction lists.
+
+The hypotheses here address a full-active configuration. No arbitrary unequal-incidence claim or optimal direction count is asserted.
+
+\sub{Exact finite certificates}
+
+Run from the code directory: \texttt{python3\ check\_fan.py} to verify \texttt{fan.json}. The recorded output is \texttt{logs/fan.txt}. Adding \texttt{-\/-generate} reconstructs all certificates using rational arithmetic in the Python standard library. Each certificate, with integers \(a,b,g,\alpha_t\ge0\) and \(D>0\), gives an identity \[
+ D S = a c_0+b c_1+g h(2)+\sum_{t=0}^m\alpha_t
+ \bigl(U(t+2)+U(t)-m h(t)\bigr).
+\] The checker substitutes each unit vector or, in the signed case, its reflection-symmetric version. This tests equality on a basis of the relevant vector space. The weights can be found by back substitution in decreasing degree. They have no claim to optimality. The checker uses all ranks separately to calculate \[
+ B_m=\min_{2\le r\le m}\max\left\{
+ 2^{r-1}(m-r+2),\left\lceil\frac{a+b+g(m-r+2)}{D}\right\rceil
+ \right\}.
+\] Every reported closed interval of integers \(n\) satisfies \(2^{m+1}<(2n)^2\le2^{m+2}\) and \(2n<B_m\), so the saving is two rows from the original ceiling. For instance \(m=27\) works for \(8193\le n\le8252\) even for unsigned full activity. With signed copies \(m=41\) works for \(1048577\le n\le1049341\). A dash indicates that the chosen certificate yields no interval. Three tamper tests modify a coefficient in the identity and verify rejection.
+
+\sub{Controls isolating the new constraint}
+
+The three explicit degree lists in \texttt{profile\_controls.py} satisfy (3b), reflection symmetry and \(c_0=c_1=1\), yet their lengths are within the caps where two-row gains are proved here or in Section 4. The lists were found by numerical integer optimization. The standalone checks use only integers and make no optimality assumption. For \(m=53\), one has length \(115757628\) and \(h(2)=28\), while even the elementary chamber count under the cap \(134217730\) forces \(h(2)\ge32\). These are countermodels to deduction from the listed constraints alone. No geometric realizability is asserted.
+
+\newsect{4}{A second chamber term and a planar consequence}
+
+Use the lifted real directions of Section 3. The following refinement of the chamber bound increases the largest signed two-row gain in Section 3 from 41 rows to 53. It works on unsigned systems as well. The calculation uses only the first two steps of hyperplane restriction.
+
+Let \(h=m-r\), and let \(T\) be the maximum number of directions in a two-dimensional linear subspace, so \(2\le T\le h+2\). Call the set of directions in such a subspace a pencil when it contains at least two directions. Distinct directions are viewed projectively.
+
+\sub{Counting chambers a second time}
+
+Choose a basis of \(r\) directions and call the remaining \(h\) directions extra. Add the extra hyperplanes in any order. Upon adding the hyperplane perpendicular to \(x\), the restrictions of previous normals form \(q_x\) distinct projective directions of rank \(r-1\). Equivalently, \(q_x\) counts the pencils through \(x\) meeting previous directions. The elementary chamber count from Section 3 in rank \(r-1\) gives at least \(2^{r-2}(2+q_x-(r-1))\) new chambers. This is valid also in rank one, when there is just one restricted direction. Hence \[
+ S\ge 2^{r-2}(4+2h+Z), \qquad Z=\sum_{x\ {\rm extra}}(q_x-r+1).
+\] For each pencil \(P\) write \(a_P,b_P\) for the numbers of extra and basis directions. Each pencil contributes \(a_P\) to \(\sum q_x\) if \(b_P\ge1\), and \(a_P-1\) otherwise. Also \(\sum b_P a_P=rh\) by counting mixed pairs. Since \(b_P\le2\), this yields \[
+ Z=h-Q+\sum_{P:b_P=0}(a_P-1), \qquad Q=\sum_{P:b_P=2}a_P.
+\] An extra is counted by \(Q\) precisely if it has exactly two nonzero basis coordinates. In particular \(h-Q\) is nonnegative.
+
+\sub{Two lower estimates for Z}
+
+First extend two directions of a largest pencil to the chosen basis. Its \(T-2\) extras have support in the first two coordinates. For any extra \(y\) outside the pencil, consider the \(T-2\) lines joining it projectively to these extras. At most one can contain a basis element. Indeed the three-dimensional vector space spanned by \(y\) and the pencil contains at most one basis element beyond the first two, and the joining lines avoid the first two. When \(y\) has just two nonzero coordinates, even this exception is impossible. A line from a pencil extra \(x\) to a basis element outside the pencil has three nonzero coordinates at every point except its endpoints.
+
+Each joining line with no basis element contributes once for each outside extra on it to the displayed sum, because it meets the pencil in exactly one point. Each possible exception costs at most one and is paid for by the contribution of \(y\) to \(h-Q\). Therefore \[
+ Z\ge(T-2)(h-T+2).
+\]
+
+Second suppose \(T\le6\). Make a graph on the extras, joining a pair when its projective line contains a basis element. Any two extras \(x,y\) have at most six common neighbours. To see this put \(W=\langle x,y\rangle\), and let \(b\in\{0,1,2\}\) be its basis count. A common neighbour \(z\) outside \(W\) supplies two distinct basis elements \(p\in\langle x,z\rangle\), \(q\in\langle y,z\rangle\) outside \(W\). Their images modulo \(W\) are nonzero and proportional. Each ordered pair \((p,q)\) allows at most one \(z\), at the intersection of the two indicated projective lines.
+
+The \(r-b\) remaining basis vectors project to a system of rank \(r-2\). Thus for its proportionality classes of sizes \(u_i\) one has \(\sum(u_i-1)\le2-b\), giving at most \((2-b)(3-b)\) ordered pairs within classes. For \(b=0\) there are no common neighbours in \(W\). For \(b\ge1\) there are at most \(T-b-2\) there. In each case the total is at most six.
+
+For \(h>0\), denoting graph degrees by \(d_x\) and their sum by \(A\), double counting and Cauchy--Schwarz give \[
+ A^2/h-A\le\sum_x d_x(d_x-1)\le6h(h-1),\quad
+ A\le h(1+\sqrt{1+24(h-1)})/2.
+\] Every nonedge belongs to a pencil without basis elements. Since \(a_P\le T\), this gives \[
+ Z\ge\frac{h(h-1)-A}{T}.
+\] When \(h=0\) use \(A=0\). The code rounds the square root up by replacing it with its integer square root plus one. It floors the resulting upper bound for the integer \(A\) and rounds the lower bound on \(Z\) up.
+
+\sub{Cosets and exact checks}
+
+For a largest pencil with vector space \(W\), project the lifted vertices to the quotient by \(W\). Every projected point has a distinct partner along each nonzero projected direction, since its original edge has nonzero length. The projected directions span dimension \(r-2\). Thus at least \(2^{r-2}\) cosets occur by the chamber count on a basis, including the trivial quotient when \(r=2\). In each occupied coset the \(T\) pencil rows stay entirely inside. They give at least \(2T\) vertices by the planar chamber count. For any \(6\le j\le T\) restrict to \(j\) of these rows, and take a connected component in that coset. Their original planar slopes are still independent, and every edge still joins distinct messages. In the signed case perfect matchings and signs persist. Hence each such component has at least \(B_j\) vertices by the earlier independent certificates in Section 3. No induction involving the improved chamber count is needed.
+
+Run from the code directory: \texttt{python3\ check\_pencils.py} beside \texttt{code/check\_fan.py} and \texttt{fan.json}. The output \texttt{logs/pencils.txt} reports those intervals enlarged by this second calculation. For each rank and pencil size the code takes the maximum of the dual, chamber and coset lower bounds. It then minimizes over every such pair. The signed result for \(m=53\) gives \(S\ge134986679\), so 53 generic rows suffice for every \(67108865\le n\le67493339\), two below the ceiling 55. In the unsigned case \(m=36\) gives \(S\ge372251\) and thus the interval \(185364\le n\le186125\). Generic transfer is as in Section 3.
+
+
+
+\newsect{5}{Prior work and audit boundary}
+[F6] K. Tanzawa, \emph{How many sorted projections suffice? An all-degree proof of the logarithmic bound}, V5.2, \url{https://doi.org/10.5281/zenodo.25825208}. The comparison is to its published finite ceiling, not to an exact minimum.
+\par [C2] K. Tanzawa, \emph{Strict incidence bounds for sorted projections}, fixed record \url{https://doi.org/10.5281/zenodo.25828335}. The deletion, scan and ordinary spline structure here adapt the earlier incidence framework. [C3] K. Tanzawa, \emph{An uncapped polynomial sufficient test for sorted projections}, \url{https://doi.org/10.5281/zenodo.25829940}; that distinct scalar criterion is not invoked in the proof here. It already certifies 54 rows across the interval: for $k=2,m=54,T=1/8$ its polynomial is $P(T)=19/192$, and $2(67\,493\,339)<2^{27}(211/192)$ verifies the strict bound at the upper endpoint. Conversely, for $m=53$ the polynomial is $T-T^2/2-(55/6)T^3$. For $0<T\le1/4$ it is at most $1/4$; for $T\ge1/4$ the upper bound $T-(55/6)T^3$ is decreasing and below $1/4$. Thus the criterion's right-hand side is at most $2^{53}(5/4)^2<2^{54}$, below $(2n)^2$ throughout the interval. This is a limitation of that scalar criterion, not an impossibility theorem for 53 rows.
+\par [LS] C. G. Lester and R. H. S\o rensen, \emph{How many sorted projections determine any $n$ points in $\mathbb R^k$?}, \url{https://arxiv.org/abs/2611.06470v4}, Lemma 2.7 and Theorems 1.1, 1.3, 1.4. Finite matching patterns and generic specialization are established tools. Their displayed $O(k\log n\log\log n)$ sufficient bound and their every-list ambiguity construction concern the same multiset problem. Our independent rational interval computation of Theorem 1.1 equation (1c) gives 428 at both endpoints of our displayed interval, hence throughout it by monotonicity. This is a comparison of sufficient bounds: 428 (LS), 55 (F6 V5.2), 54 (C3), and 53 here. The reductions from 428, 55 and 54 are about 87.6, 3.6 and 1.9 percent, respectively. Their ambiguity result does not supply a lower bound of 53 in our interval.
+\par [Z] Q. Zhao, \emph{Fixed Sampling of Unlabeled Polynomial Trajectories}, v1, \url{https://doi.org/10.5281/zenodo.25794612}; Lemmas 3.1--3.3, Supplement S2--S4. Rational function/differentiation techniques and maximal-rank matching specialization are important antecedents. The new comparison target is the combination of a derivative lift, chamber and pencil constraints with exact reflected incidence certificates, not priority for differentiation or genericity themselves.
+\par [D] N. Dym et al., \emph{Quantitative Bounds for Sorting-Based Permutation-Invariant Embeddings}, \url{https://arxiv.org/abs/2510.22186v3}, Theorems 4--5. The $n(k-1)+1$ full-spark sufficient bound and parity constructions are different compared bounds.
+\par [MPS] J. Matou\v sek, A. P\v r\'{\i}v\v etiv\'{y}, P. \v Skovro\v n, \emph{How Many Points Can Be Reconstructed from $k$ Projections?}, \url{https://doi.org/10.1137/080715706}. Their growth bounds for selecting directions and universal ambiguity constructions are classical antecedents.
+\par The finite certificates are supplied as source and exact Python standard-library checks. There is no dependence on predecessor archives or external compiled caches. The public literature comparison uses the enumerated sources; non-overlap and novelty remain subject to review. The named author initiated and directed the research and set verification priorities. ChatGPT substantially assisted proof development, drafting and numerical code; Codex-supported tools assisted replay and package checks. The named author is responsible for the published claims. Independent AI criticism and finite replay are not human peer review.
+\end{document}

@@ -1,0 +1,9 @@
+# Prior comparison
+Checked public sources 31 December 2026 (JST), using only public identifiers and general published terminology. The actual exact comparison to any other result still requires specialist review.
+
+- Lester–Sørensen, arXiv:2611.06470v4, Theorem 1.1 and equation (1c), Lemma 2.7, Theorem 1.4: general matching system, genericity and finite sufficient criterion. Exact independent endpoint computation in code/prior_ls.py gives 428; the criterion is monotone in n on this range. This does not assert that 428 is their true optimum or the best conceivable preexisting bound.
+- Dym et al., arXiv:2510.22186v3, Theorems 4–5: full-spark bound n(k−1)+1 and universal parity obstructions. Different scope of claim.
+- Zhao, DOI 10.5281/zenodo.25794612 (v1): rational-function differential methods, prescribed derivatives, rank and genericity provide important antecedents. The planar bound here uses derivative spline ranks plus hyperplane chamber and pencil incidence constraints. No priority claimed for these individual tools.
+- Matoušek, Přívětivý and Škovroň, DOI 10.1137/080715706: planar real (including multiset variant) tomography and asymptotic upper/lower direction bounds; no identical finite numerical claim located in the inspected public fragments.
+- Tanzawa F6 V5.2 DOI 10.5281/zenodo.25825208: reference ceiling 55, not optimum; the separate V5.2 bibliographic review is not altered by this preprint. Core02 DOI 10.5281/zenodo.25828335 is the incidence framework, Core03 DOI 10.5281/zenodo.25829940 is the polynomial scalar criterion; it certifies 54 throughout this interval and cannot certify 53 here, as checked by an explicit inequality in §5. It is the closest earlier numerical sufficient bound identified and is not invoked in the new proof.
+- Comparison record bounded; the exact same 53-row endpoint was not identified in the inspected public sources. This is not proof of absence or new priority.
