@@ -1,0 +1,42 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,tabularx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{empty}
+\begin{document}
+{\Large\bfseries How many sorted projections suffice?}\par
+{\large Scope and literature comparison}\par
+Kotaro Tanzawa, independent researcher, Japan\hfill 31 December 2026
+\medskip
+
+\textbf{Claim.} For integers $k\ge 2$ and $n\ge1$, there is a fixed list of
+$\lceil k\log_2(2n)\rceil$ linear rows on $\mathbb R^k$ that separates every $n$-point multiset by its separately sorted scalar projections. Genericity means a nonempty Zariski-open set of lists, not all lists or all full-spark lists. Moment-curve nodes can be positive integers. Bounded-support group-weighted bin sums and designed erasure tolerance are supporting consequences.
+
+\textbf{Closest literature and possible difference.}
+Brakensiek--Chen--Dhar--Zhang, \href{https://arxiv.org/abs/2510.13775}{arXiv:2510.13775}, Cor.~3.2, is a folded, large-parameter theorem; setting the folding length to one is not justified. Their companion \href{https://arxiv.org/abs/2510.13777}{arXiv:2510.13777}, Thms.~2.4, 4.1 and 4.2, combined with the discrete entropic Brascamp--Lieb inequality, gives by scalar-profile specialization a sufficient real generic count $m>(k+8n^2+2)\log_2(2n)$, and a stronger fixed-block-count threshold argument yields $m>(k+4n^2)\log_2(2n)$. In particular the fixed-$n$, growing-$k$ upper asymptotic constant is already implied by these tools. The principal candidate contribution is the exact uniform finite ceiling and strict incidence proof at the equality boundary, not the leading asymptotic coefficient. More direct or sharper consequences of earlier work are not excluded.
+\[
+ L=\log_2(2n),\quad M_{\rm F6}=\lceil kL\rceil,\quad
+ M_{\rm ref}=\lfloor(k+4n^2)L\rfloor+1.
+\]
+\begin{center}\small
+\begin{tabular}{rrrrrrr}\toprule
+$k$ & $n$ & $M_{\rm F6}$ & Coarse & $M_{\rm ref}$ & Ref. difference & Dym et al.\\\midrule
+2&2&4&73&37&33&3\\
+10&4&30&421&223&193&37\\
+2&15&10&8853&4427&4417&16\\\bottomrule
+\end{tabular}\end{center}
+The refined count removes two losses of the coarse derivation,
+but retains the $4n^2/m$ scalar transfer allowance.
+Neither derived count is asserted best possible. The F6
+strict inequality excludes nonisolation even at $N=2n,m=kL$.
+Dym's threshold applies to every full-spark array.
+
+\textbf{Limitations and verification.} Weighted and erasure extensions follow structurally from support isolation and are not claimed as separately new principles. Generic integer-node existence follows from Zariski density; a finite integer search box is explicitly stated, not claimed efficient. Ghiglione's 2019 thesis, Table~3.2, supplies a 12-direction full-spark collision for ordinary 30-point sets, demonstrating the scope distinction. Stronger lower bounds of Lester--S\o rensen and special thresholds of Zhao are cited; the baseline lower bound is not asserted optimal.
+
+\textbf{Formal verification.} The previously published Lean sources verify the fixed positive-integer moment-curve design, a group-universal full-list statement and a fixed-group erasure statement. In \texttt{weighted\_literal} the coefficient type precedes the existential node choice; \texttt{universal\_unique} orders these quantifiers oppositely for the full list. A new exact wrapper \texttt{universal\_weighted\_erasure}, compiled independently on 31 December 2026 with pinned standard Lean 4.24.0, chooses one list before $G,D,T,P,Q$. Here $G$ is any additive commutative group in a given universe, $D>0$, $(2n)^{d+1}\le2^D$, $|T|\ge D$, and each measure has support at most $n$; equal retained scans imply equality. The 13-module closure was replayed using the pinned dependency cache, warning-as-error enabled; only the three standard listed axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} occur. A second checker re-elaborated the wrapper on the same compiled closure and confirmed the statement, axioms and two rejected weakened-condition mutations. This is discrete uniqueness, not decoding or robustness to corrupt scans. Generic transfer, strict Kraft inequality and ordinary lower-bound arguments are not fully formalized.
+
+\textbf{Status.} Unrefereed, AI-assisted research; ChatGPT and Codex made substantial contributions. The author initiated and directed the research and takes responsibility. No claim of first discovery, exhaustive novelty review, arbitrary-design sufficiency, efficient reconstruction, noise stability or human peer review is made.\par
+\end{document}

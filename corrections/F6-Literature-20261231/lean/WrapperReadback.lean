@@ -1,0 +1,4 @@
+import UniversalWeightedErasure
+#check @Erasure.universal_weighted_erasure
+#print Erasure.universal_weighted_erasure
+#print axioms Erasure.universal_weighted_erasure
