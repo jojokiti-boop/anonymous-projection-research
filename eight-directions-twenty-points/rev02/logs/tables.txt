@@ -1,0 +1,34 @@
+Ordered, sorted, pair, designated, Gram, capped, raw, conditioned: 709794773 90210 1727 787 109 13 7 6
+coarse (5,10)  1 1 1 1 1 1 2 2
+coarse (5,10)  1 1 1 1 1 1 1 3
+coarse (10,25)  3 3 3 3 3 3 3 4
+coarse (10,25)  2 3 3 3 3 3 4 4
+coarse (12,32)  4 4 4 4 4 4 4 4
+coarse (16,45)  5 5 5 5 6 6 6 7
+coarse (19,55)  6 7 7 7 7 7 7 7
+coarse (19,55)  6 6 7 7 7 7 7 8
+coarse (19,56)  6 6 6 7 7 8 8 8
+coarse (19,56)  5 6 7 7 7 8 8 8
+coarse (19,56)  6 6 6 6 8 8 8 8
+coarse (19,56)  5 6 6 7 8 8 8 8
+coarse (19,56)  6 6 6 6 7 8 8 9
+PASS 26 pairs. 12 designated exclusions, 1 first-derivative exclusion, 2 parity exclusions, 11 pairs via 18 slices.
+slice 9 22 1 13 8 12 3 12 3 128 344/3 40/3 support
+slice 10 25 2 15 8 12 3 13 4 2108/15 125 233/15 support
+slice 12 32 4 20 8 12 3 16 4 2432/15 464/3 112/15 support
+slice 16 45 1 29 15 28 4 28 8 241 599/3 124/3 support
+slice 16 45 8 32 8 12 3 24 0 1444/5 599/3 1337/15 support
+slice 17 48 1 31 16 30 4 30 8 272 620/3 196/3 support
+slice 17 48 2 31 15 28 4 29 10 250 620/3 130/3 support
+slice 17 48 8 33 9 13 3 24 3 1384/5 620/3 1052/15 three other eights
+slice 17 49 1 32 16 31 4 31 6 265 659/3 136/3 support
+slice 17 50 1 33 16 32 4 32 4 260 232 28 support
+slice 18 52 1 34 17 33 4 32 8 272 680/3 136/3 four large in residual
+slice 18 52 2 34 16 31 4 32 8 272 680/3 136/3 support
+slice 18 53 2 35 16 32 4 33 6 265 719/3 76/3 support
+slice 19 55 1 36 18 35 4 32 12 261 233 28 four large in residual
+slice 19 55 2 36 17 33 4 32 12 261 233 28 four large in residual
+slice 19 55 3 36 16 31 4 33 10 281 233 48 support
+slice 19 55 4 36 15 28 4 32 12 261 233 28 support
+slice 19 56 3 37 16 32 4 34 8 272 740/3 76/3 support
+PASS 9 CSV files.

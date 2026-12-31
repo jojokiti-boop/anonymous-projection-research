@@ -1,0 +1,10 @@
+PASS binary initial segment 8 support 12 positive frequencies [4, 4, 4]
+PASS binary initial segment 15 support 28 positive frequencies [7, 7, 7, 7]
+PASS binary initial segment 16 support 32 positive frequencies [8, 8, 8, 8]
+PASS binary initial segment 17 support 33 positive frequencies [1, 8, 8, 8, 8]
+PASS binary initial segment 18 support 35 positive frequencies [2, 8, 8, 8, 9]
+PASS binary initial segment 19 support 37 positive frequencies [3, 8, 8, 9, 9]
+PASS repeated powers. REJECT missing predecessor in a pure power chain.
+PASS all three-coordinate lower ideals through size eight: 1 3 6 13 24 48 86 160
+REJECT using budget 29 with actual raw sum 32 at size sixteen.
+REJECT common-budget witness (0,0,4,4,7,7,7,7) as an ideal by survival in size fifteen.
