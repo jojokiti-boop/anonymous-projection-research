@@ -1,0 +1,217 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,microtype,lmodern,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{17,56,75}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Part VI \quad Nine planar directions}
+\fancyhead[R]{\small\color{ink}Conditional reduction at mass 36}
+\fancyfoot[L]{\small Kotaro Tanzawa \quad $\cdot$ \quad Unrefereed \quad $\cdot$ \quad CC BY 4.0 \qquad 1 January 2027}\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newcommand{\sect}[2]{\section*{\color{ink}P7.#1\quad #2}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+{\LARGE\bfseries\color{ink}A reduction of the rank lists\\[4pt]at planar size thirty-six}
+\sect{1}{Scope}
+Use the nine-row model, notation and lemmas of the enclosed planar papers P, E, S and N. The preceding upper bound there is 35, and every eight-row list already fails at 30 by S9. Here is a necessary condition for failure at 36.
+
+\textbf{Proposition.} For a collision at nine algebraically independent slopes, of positive mass at most 36 and with common occurrences cancelled, take a connected component, maximize its physical lift rank as in P2, then take its coefficient space over the real algebraic numbers as in P6. The mass must be 36 and the following table covers its possible parameters. A string gives the sorted ranks $a_i$ of the matching difference spaces.
+\[
+\begin{array}{ccl}
+ r&(R,S)&\text{rank strings}\\ \midrule
+ 2,3&(9,18)&112222224,\ 112222233,\ 122222223,\ 222222222\\
+ 2&(10,21)&122223333,\ 222222234,\ 222222333\\
+ 3&(10,21)&122223333,\ 222222333\\
+ 2&(11,24)&222333333
+\end{array}
+\]
+In rank three at $(10,21)$, the first string requires its four rank-three directions in one pencil. The second requires a five-direction pencil containing all three rank-three directions. The tests do not attest realizability of any string. This part ends with six candidate cases. Part VII excludes them and proves the nine-row upper bound at 36. This is an ordinary proof with finite checks.
+
+The proof sharpens three tools. Support of higher derivative tensors is tested by two universal contraction equations. For small ranks we use all the slope fields of two intersecting pencils. At the endpoint a signed six-site layer cannot be replaced with its number of observations alone. Connectivity of each triple of its matchings removes a possible exceptional twelve-site layer.
+
+\sect{2}{Size conventions and the six-row cutoff}
+Write $b$ for the positive mass. The no-cancellation and connectivity conditions are exactly those of P2. N1 forces $b=36$. The physical lift has dimension $r$ and its directions are $d_i$. The real algebraic coefficient field is $\F$. The space $V$ spanned by the translated lifted points over $\F$ has dimension $R$, and $A_i$ is the $\F$-span of the actual differences in matching $i$, with $a_i=\dim A_i$ and $S=\sum a_i$. The $A_i$ meet pairwise in zero. Scalar extension is understood in the differential, Euclidean and convex calculations. The original physical map is injective on the $\F$-points. Always project generically to the plane after finding the largest lift, so that the chosen slopes $z_i$ are algebraically independent over $\F$.
+
+The stronger six-row cutoff through size eleven is already reported in Lester--S{\o}rensen, Remark 3.4. Here is a short independent argument through nine using the present inequalities only. If six rows fail through nine then P11 leaves a component at mass nine with largest lift rank two. For this paragraph let $R$ refer to that component. Center by the common mean. The signed second moment has image dimension $u\le16$. As in P7, if $u>0$ then $3u\le u+F_0(u)$, where $F_0(u)$ is the total popcount below $u$. Thus $u=16$ and $R=16$, since the two centered lists span at most sixteen dimensions together. Equality in the bit bound forces the full cube on four bits. Indeed in the split by any used bit the smaller slice must have size eight by the strict integer checks of \texttt{support36.py}, after which both slices agree. Iterate. The $6-2=4$ active slopes exhaust these bits. Hence the retained derivatives are squarefree and the total of their orders is exactly $S-R$.
+
+The tightness argument S3 applies unchanged. The first-order space modulo the original form has dimension four. The six off-diagonal second products of a chosen basis of four slope classes are independent, while every square is zero by prioritizing that slope. Each omitted slope class consequently has at most one nonzero basis coordinate. This contradicts the first-order relation space in P6. Its nonzero elements have at least five nonzero coordinates because the direction rank is two and the directions are pairwise independent. This proves vanishing of the second moment. Now $5\le R\le8$, and P8 with its integer bit and Gram bounds leaves only $(R,S)=(8,18)$. There $T=12$ gives equality in the trace bound. For $C$ the matching sum, S2 would give
+\[
+ CC^\top C=(9/4)C+(45/2)\mathbf1\mathbf1^\top,
+\]
+impossible at any zero entry. This completes the independent cutoff.
+
+Back at nine rows, P11 excludes $r\ge4$. If $r=3$, a pencil of six requires at least four layers each costing ten by P3 and the preceding paragraph. Seven and eight are already excluded by P11 and P3. Thus the pencil cap is five. In particular any three slopes can be prioritized together in S3.
+
+\sect{3}{The finite reduction and the high-bit caveat}
+Use \texttt{enumerate36.py} with the included parent bounds. The tags 2 and 5 denote respectively $r=2$ and $r=3$ with pencil cap five. This is the N1 enumeration at $b=36$, with the trace equality \emph{retained}, the new independent pencil bound and a relaxation for five-faces. It runs over $10-r\le R\le35$ by P6--P7, enforcing the P8 trace and bit recurrence, rank-one cosets, the sorted rank tests of S2 and $S\le3R$ for $r=3$. For clarity the last bound follows by greedily omitting a direction basis weighted by $a_i$. Its weight is at least $S/3$ by the prefix count and at most $R$ by (P7).
+The empty face and $q,e,f,t,k$ faces of sizes one through five exhaust the binary lower ideal of size $R$. The shadow recurrence of S2 bounds each successive count. For a five-face we keep just five frequencies of at least sixteen. Otherwise the code enumerates possible sorted frequencies as in N1. A first triangle may be fixed if no four-face is present. Each early cap test assumes only the subsets of one required face.
+
+For $p=9-r$, the first $p$ sorted bit caps are the entries of the sorted lists at indices $1,\ldots,7$ in rank two or $1,2,3,5,6,7$ in rank three. Each additional cap is the largest of these. This follows by omitting the greedy basis and associating one low bit with each active slope. Sorted excess above these caps must be at most the bit slack
+\[
+                     q+2e+3f+4t+5k-(S-R).
+\]
+These tests give 219 raw rows and 141 distinct rank-list and face-count combinations including the lift tag and $(R,S)$. They are recorded before the following analytic deductions. The script \texttt{audit36.py} checks each numerical premise by row.
+
+All surviving cases have $k=0$, slack at most one and either $q=p$ or $q=p+1$. In the latter case $r=3$ and the bit slack is zero. No auxiliary can occur. A high bit of frequency $d$ requires a low bit of frequency at least $d$ of the same variable. Their frequencies add under one actual cap, since any double incidence in an index would lose a charge. At $R=23$ the four-face therefore requires four active slopes of rank at least eight. The actual caps admit only three. At the other extra-bit rows the largest cap is below four or the frequencies are $(1,1,1,1,4,4,4)$ or $(1,1,2,2,4,4,4)$ with largest cap four. In the latter lists the graph consists of a triangle and possibly one disjoint edge. Neither endpoint of that extra edge can represent a high bit, since replacing the high bit by the low bit requires another edge to its neighbour. Thus the high bit is always a singleton of frequency one. In ordinary differentiation it contributes a square. Replace $q$ by $q-1$, $e$ by $e+1$, and the slack by one.
+
+Henceforth $e,f,t$ count \emph{ordinary derivative orders} two, three and four. Write $b_*$ for the corrected slack. By S3 the degree counts and this slack are independent of tie order. There are no first-order auxiliary classes after the original column. In any total-degree order, the number of repetitions inside retained indices plus the excess of the slope frequencies over the actual ranks is at most $b_*$. Here the frequency counts a slope only once per index. This follows from the original determinant (P7), without binary encoding. At slack one every third derivative with a repeated index vanishes modulo lower orders. Indeed prioritize the repeated slope and then the other slope. A retained cube or repeated mixed third would already consume two losses including the square. In the mixed case the earlier cube is zero for this reason.
+
+\sect{4}{A support test for symmetric tensors}
+Let $Q,C_3,C_4$ denote the symmetric second, third and fourth products in the successive quotients $J_j/J_{j-1}$ of S3. All factor through the first slope classes $u_i$, and each map from products at one degree to products one degree higher with a fixed final argument is well defined by differentiation. The relations on the $u_i$ have matrix $D$ with columns $(t-z_i)d_i/\beta(d_i)$ as in E4. All tensor indices satisfy these relations. In particular, two of the relations after a common column rescaling are the rows $1,z$.
+
+For scalar symmetric tensors of order $j$, zero whenever two indices agree, restrict to a support of size $v$. Coordinates indexed by $j$-subsets satisfy two linear equations per $(j-1)$-subset, given by contraction with $1,z$. The following ranks follow by the exact modular eliminations in \texttt{support36.py}. The indicated nullities are upper bounds at independent real slopes.
+\[
+\begin{array}{ccc|c}
+v&j&\text{nullity}&\text{flattening rank if nonzero}\\\midrule
+6&3&0&-\\
+7&3&1&5\\
+8&4&0&-\\
+9&4&1&7
+\end{array}
+\]
+For the last column, if the generic kernel is nonzero it must be one-dimensional. Use the displayed specialization's pivot minor and set the free coordinate to one. Its rational kernel vector specializes to the vector used for the rank test. The nonzero flattening minor persists. Rank cannot exceed $v-2$ by the two contractions. Smaller supports extend by zeros. The original row rescaling is invertible in every slot, so all the conclusions apply to the original tensors. In particular a scalar cubic in rank three needs at least eight active indices, since seven active indices with flattening rank five would all lie in a pencil.
+
+In rank two the remaining fourth-order case at $R=23$ requires all nine indices. Prioritizing an active slope forces a retained four-face through it. The eight subsets containing that index require rank at least eight, impossible on its rank list. Here and below prioritizing a slope selects a basis of the products through it in each order because the tie rule puts all such products first. Denote their dimensions in orders two and three by $h_i,g_i$. Thus at cubic order
+\[
+                     1+h_i+g_i\le a_i+b_* .
+\]
+Indeed the left side counts selected indices through $i$, and any excess costs at least that many losses beyond the cap. For any scalar component the rank of its matrix contracted at $i$ is at most $h_i$.
+
+\sect{5}{Cubic orders}
+Suppose $f=1$ and $b_*=0$. Every active index has $a_i\ge4$ by the subsets of a selected triangle. In rank two there are fewer than seven such indices. In rank three only two strings have at least eight such indices, $344444444$ and $344444555$. In both, all eight available indices are active and $e\ge6$.
+
+At any rank-four active index $i$ the scalar contraction has rank two, since $h_i\le2$ and the nonzero matrix is symmetric with zero diagonal. By the elementary principal-pair calculation N4 its support graph is complete bipartite on parts $X,Y$, each of size at least three by the relations $D$. If both parts contain a rank-four index, choose one $x,y$ from each. The contraction at $x$ has $i$ adjacent to all of $Y$, so $(C_3)_{xyj}=0$ on $Y$. The contraction at $y$ gives the same on $X$. This leaves at most two indices for a nonzero relation, impossible.
+
+Consequently one part, say $Y$, is precisely the three high indices of the second string. For every active low index its contraction has this same all-high part. Put $L$ equal to the five active low indices. All triples with exactly two high indices or none vanish. Triples with three highs also vanish by contracting in two high positions and using $D$. For $y\in Y$, the scalar matrix $B_y=((C_3)_{yij})_{i,j\in L}$ is supported on $L$, killed by $D$ and has zero diagonal. At least one is nonzero. The order-two support lemma E4 forces the five points of $L$ into one pencil. The matrices are proportional. To see the dimension bound directly, after scaling to rows $1,z$, the matrices on five variables have dimension at most one by the same two-row test as in Section 4 (order two, five indices). Thus $B_y=w_y B$, and all $w_y$ are nonzero by the $D$ relations. The off-diagonal graph of $B$ is connected since every row is nonzero and has at least three neighbours.
+
+The map $Q_{ij}\mapsto ((C_3)_{ijk})_k$ on the span of products at a fixed active low index is injective, since the image has dimension two and $h_i\le2$. Thus the low-low $Q_{ij}$ span one common line, by the connectivity just proved. At a high index the image has rank at least three, because a rank-two $B$ would require six vertices. Since $h_y\le3$, the same injectivity holds at each high index. This makes high-high products zero, and all mixed products lie in the span of those at one fixed high index by low-index injectivity. The remaining inactive index can be eliminated from either slot by the $D$ relations. Therefore $e\le1+3=4$, a contradiction.
+
+For $f=1,b_*=1$ the ranks are at most four, with at most five fours. A nonzero triple has three distinct indices. Each participating index has rank at least three, and two rank-three indices cannot participate together. In fact the triple can be selected by putting its three indices first, since repeated thirds vanish, and the ranks must pay for all its subsets with at most one loss. At an active rank-three index the scalar contraction has rank at most two by the displayed cap of Section 4. It would need six neighbours, all rank four. This leaves at most five active indices, again impossible.
+
+For $f=2$ at most three indices have $a_i+b_*\ge6$. All others have $g_i\le1$, since the subsets containing $i$ of two triangles at $i$ number at least six. No two such low indices can have the same nonzero image line, as killing that line by a scalar functional would leave a nonzero cubic on at most seven indices. Consequently no triple can involve two low indices. A contraction at a low index would be a matrix confined to at most three neighbours and killed by $D$, hence zero. This excludes $f=2$.
+
+\sect{6}{The two dense cases}
+At $R=21$ the list is $666677777$, $e=10$, $f=4$ and $b_*=0$. In fact every $g_i\le2$. Otherwise $h_i\ge3$ by the triangle boundaries and $1+h_i+g_i\le7$ forces $h_i=g_i=3$. On the three-dimensional span of $Q_{ij}$ with $i$ fixed, the symmetric map
+\[
+                      (Q_{ij},Q_{ik})\longmapsto(C_3)_{ijk}
+\]
+is well defined by differentiation in both slots. Choosing three generators as a basis, the three off-diagonal values must be independent. All $Q_{ij}$ have square zero for this map and so each is on one of the three coordinate axes. Each axis must occur at least three times by $DQ=0$ and pairwise independence, impossible on eight neighbours.
+
+Fix any six active basis slopes. Each of the six occurs in exactly two of the four retained triangles, by the incidence total twelve. Each such slope corresponds to the pair of triangles in which it occurs. No pair occurs three times, and a repeated pair consumes two of the three positions in each of its triangles. Thus repeated pairs are disjoint as pairs of triangles. Of the twelve triangle-edge incidences at most ten distinct edges occur. Each repeated pair saves exactly one. There must be two disjoint repeated pairs. After relabeling, the four triangles are
+\[
+                    abu,\quad abv,\quad cdu,\quad cdv .
+\]
+Here $a,b,c,d,u,v$ denote slope labels. At each label its two displayed values span its cubic image since $g_i\le2$. Thus any other triple on this basis vanishes by intersecting the three spans in the four-dimensional space with the displayed basis. If $w$ is an omitted class, then $C_3(w,w,\cdot)=0$. In its basis expansion no two nonzero coordinates can be adjacent in a displayed triangle, by testing the remaining label of that triangle and taking its scalar component. The largest independent set has size two. This would give a first-order relation on at most three indices, whereas the rows of $D$ have nonzero combinations supported on at least four indices by the pencil cap.
+
+At $R=27$ all ranks are nine, $e=12$, $f=8$ and $b_*=0$. In the selected graph on six basis labels all frequencies are nine since their sum is $6+24+24=54$. Each vertex has degree at least four, since degree at most three would allow at most three triangles there. Thus each degree is four. For each vertex $i$ its four distinct selected incident second products span its whole second row. Indeed if $h_i>4$, prioritizing it would give at least five pairs together with at least four triangles already independent through $i$, exceeding the cap. For a missing edge the two row spans intersect in zero by independence of the twelve selected products. Consequently the square of each omitted class forces its support to be an independent set in the graph, of size at most two because the complement is a matching. This is the same contradiction as before.
+
+\sect{7}{Stress with a single lost charge}
+At $(R,S)=(12,27)$ the trace inequality is tight with $T=54$ and multiplier $54/12=9/2$. The constant correction in S2 is $9(81-81/4)/36$, nonintegral. This excludes the pair regardless of the lift rank.
+
+Consider now $r=3$, $f=t=0$, $e\ge2$, and either $b_*=0$ or $e\ge3$. We extend the stress injection S5 to the rows here with $b_*=1$. The stress space
+\[
+ {\cal L}=\{(v_i)\in\oplus A_{i,K}:\ \textstyle\sum v_i=\sum z_i v_i=0\}
+\]
+has dimension at least $d=S-2R+1$. As in S5 its elements yield skew matrices $F(v)_{ij}=(\partial_j B)(v_i)$ on the four-dimensional space $Z=\ker D_0\cap\ker(D_0\operatorname{diag} z)$ with $D_0$ having columns $d_i/\beta(d_i)$. In particular $v_i\in W_i=\ker(B|_{A_i})$, and the proof of skew symmetry and the support bound of five uses no tightness.
+
+Let $\rho_i$ be the rank on $W_i$ of $w\mapsto ((\partial_j B)(w))_j$. Omit a maximum-weight direction basis for \emph{these ranks}. At an omitted node $z_i$ all selected columns restrict to zero on $A_i$. At any other node their restricted rank is at most $1+\rho_i$ by the matching identities, including a factor two for a retained square. Summing the determinant orders in this one basis and using the prefix argument gives
+\[
+             6+2e-b_*=S-R\le6+\sum_{\rm active}\rho_i
+                       \le6+\tfrac23\sum_i\rho_i.
+\]
+Thus $\sum_i\rho_i\ge3e-b_*$ by integrality. The sum of the nullities is at most $S-9-3e+b_*\le4$ on the checked rows. Every nonzero stress has at least five nonzero components. This proves injectivity. There is no addition of losses estimated in different bases.
+
+We recall S6. On $Z$ the coordinate functionals $\tau_i$ are pairwise independent, any six span the dual, and any five span at least three dimensions. Moreover a dependent triple of coordinates implies that five of its complementary six directions lie in one pencil. Indeed, if no such five exist, the conics on those six have dimension at most one by the same argument as S6 (three collinear force a line factor, otherwise any five impose five independent conditions). The generic projection center avoids the possible unique conic. The stacked matrix on those six then has rank five, proving independence. Similarly four columns of the stacked matrix are independent unless the four directions lie in one pencil. In fact four projective points off a single line impose four independent conic conditions by products of lines. The additional generic center imposes a fifth, so restriction to conics through the center still has rank four.
+
+Take a $d$-dimensional subspace $L$ of the skew image in $\bigwedge^2 Z$. Contraction by $\tau_i$ has rank at most $a_i-1$ on $L$.
+\begin{itemize}
+\item If $d=6$, a rank at most three on the list violates the full contraction rank three. If $d=5$, a rank at most two is impossible because the full contraction kernel has dimension three. Otherwise at least eight ranks are three, forcing $L$ to contain the full kernels for a basis of coordinate forms. They span the exterior square.
+\item If $d=4$, a rank one is impossible, and two rank-two indices force two kernels of dimension three intersecting in dimension one. At least one of these tests applies.
+\item If $d=3$, a rank one forces $L$ to be its full kernel, inconsistent with any other rank at most two. Otherwise at least three indices have rank two. For three independent such coordinate forms S6 gives $L=b\wedge Z$ for some $b\ne0$. This also follows for a dependent triple. In a basis with the first two coordinate forms dual to $b_1,b_2$, their kernels in $L$ have intersection $\langle b_3\wedge b_4\rangle$. The remaining generators modulo that intersection are $b_1\wedge v,b_2\wedge w$ with $v,w\in\langle b_3,b_4\rangle$ nonzero. A third rank-one contraction at a combination with both coefficients nonzero forces $v,w$ proportional. Thus any $\tau_i$ nonzero on $b$ gives contraction rank three. This contradicts either maximum rank three or the presence of six rank-two indices, as checked.
+\item At $d=2$, $(9,19)$ is eliminated by the two-kernel argument S7 for two or more rank-one indices. For the remaining three strings, S7 and E4--E5 give the contradiction or the two five-direction pencils sharing one direction. These arguments apply with the unchanged cap of five. Section 8 below handles this last possibility, including any other instance of two five-direction pencils.
+\end{itemize}
+
+At $d=2$ with $(10,21)$, let $L$ be a skew pencil. If some element has rank four, the nonzero elements of rank two occupy at most two projective points by the quadratic Pfaffian. Each rank-two index has its coordinate form in the annihilator plane of the support of one such element. A rank-one index is already impossible here. A plane contains at most four coordinate forms by the five-coordinate bound. If it contains four, the five complementary directions must be collinear by the four-column test above. If each of the two planes carries at least three coordinates, take two disjoint triples. The resulting five-direction pencils are distinct, since their candidate sets of directions overlap in only three labels. Section 8 excludes this. Thus at most six ranks equal two. In the six case they split $4+2$, requiring a five-direction pencil containing all three high indices.
+
+If every element is singular, two independent decomposable bivectors in $L$ have intersecting support planes (their wedge vanishes). They share a nonzero factor $b$. Every rank-two or rank-one coordinate must vanish on $b$, since otherwise the contraction rank is two. Six such coordinates are impossible. With five, $b$ is supported on the remaining four indices, whose directions must form a pencil by the four-column test.
+
+
+\sect{8}{Two intersecting five-direction pencils}
+Suppose the two pencils occur. They share one direction and have no others in common. Each has five or six occupied parallel layers by P3. With five layers each, at least one layer has mass six or seven by averaging. It has at most five distinct positive observations in the shared direction by intersection with layers of the other pencil. This contradicts E6 or N3. If one has six layers, all its layers have mass six, forcing six distinct observations in each by E6. So the other pencil also has six layers. Every intersection then contains just one occurrence of each sign.
+
+We use two consequences of E6 at five independent slopes on a layer of mass six. The layer, after translation and fixing its matching pattern, is unique up to scaling. Indeed the only surviving six normalized patterns have specialized rank 21 in 22 unknowns and the actual configuration requires a nonzero kernel. Further, in each direction the six signed displacements do not have all ratios in the real algebraic constants. The checker \texttt{support36.py} tests the six exceptional patterns at three lists modulo 10007. In the displayed planar coordinates a displacement in row $i$ is a scalar times $(-z_i,1)$. The three lists of these scalars, for every one of the five rows, have rank at least two over the finite field. If their generic vector were proportional to a fixed constant vector, its ratios, being rational functions over the rationals, would be rational constants. Equivalently the two-list minors would vanish as rational identities in independent lists. One can compute a spanning kernel vector by signed maximal minors of any 21 independent rows. At a specialization choose such a nonzero minor separately for each list. The two-list cross products would vanish also modulo the prime, contrary to the check. This reasoning uses only rank lower bounds at specialization.
+
+Apply the generic physical projection to the plane. The restrictions on both kinds of layers are affine isomorphisms, since each pencil contains two directions with distinct images. Write $z_0$ for the common slope. Use new plane coordinates $X'=X+z_0Y$, $Y'=Y$, so that all other slopes become $z_i-z_0$. Call the two fields generated over $\F$ by the respective four shifted slopes $K_1,K_2$. Their intersection is $\F$ by algebraic independence.
+
+In each layer parallel to the first pencil, the six common observations $X'$ are indexed by the second layers. Differences between any two of these observations are the same in all first layers, since the common row kills the line of intersection and the parallel displacement between second layers has fixed image in the plane modulo this line. More explicitly, in physical space write points as coordinates on the common line together with coordinates $u,v$ on the two remaining basis vectors from the pencils. The common row has value $c u+d v$ with both coefficients nonzero. A first layer fixes $v$, and the second layers fix $u$.
+
+Fix any two different second layers. Divide each common signed displacement by the common nonzero difference of these two observations. In every first layer each quotient belongs to $K_1$ by the one-dimensional kernel assertion. Therefore ratios of the displacements within a second layer also lie in $K_1$. They lie in $K_2$ by the same kernel assertion on that layer without any scale choice. All these ratios would be constants. This contradicts the displacement test.
+
+\sect{9}{The single stress at $(8,16)$}
+Apply S7 and E3 to the single-stress branch. For precision, the kernel of the sum of the $W_i$ has dimension two, with basis $v,zv$ for a stress $v$. Varying the physical projection keeps this kernel fixed. The cross-ratio argument P9 puts the support on one pencil of exactly five directions $J$. Only indices of rank at least two can belong to $J$, eliminating five rank-one indices. Write $U=\sum_{i\in J} A_i$, $u=\dim U$, $a=\sum_{i\in J}a_i$. The E3 argument, which allows larger individual ranks as in S7, gives
+\[
+                       u\le a-5\le7 .
+\]
+All rank-one directions are outside $J$ and have nonzero image modulo $U$, by the physical pencil projection. There are at least two of them. Every occupied coset of $U$ costs at least six positives.
+
+Suppose $u\le5$. For a rank-one external direction, every class of occupied cosets parallel to its image has at least two members. If the quotient dimension is $d=8-u$, at least $d$ classes are needed to span affinely. Hence $d=3$, there are six cosets, all classes are pairs and each pair consists of negative translates by a fixed displacement, as in N5. Two different rank-one directions cannot induce the same pair. Their two perfect matchings on six vertices therefore form a single alternating six-cycle. The six quotient sites would lie in a plane, a contradiction.
+
+Suppose $u=6$. Then $a\ge11$, leaving at least three rank-one external directions. As in E3, at least six cosets are occupied. In detail, if the three image lines are distinct, apply the chamber bound in the quotient plane. Otherwise on each line parallel to a repeated image there are at least three occupied cosets by P3 upstairs, and at least two such lines by affine spanning. Consequently exactly six cosets occur.
+
+With three distinct image lines, all six sites must be vertices of their convex hull by equality in the chamber count. Each direction thus partitions them into pairs. The graph of three disjoint perfect matchings is connected on six vertices. The layers are translates of a single signed layer up to sign, and the graph is bipartite by the argument of N5. It is $K_{3,3}$. The translation vectors of the layers, counted with their two signs, give a signed measure of mass three per sign with disjoint projected supports, since opposite centers are paired along one of the three directions. The original measure is its convolution with the common layer. Projection along the fourth external direction cannot kill the common layer, since this direction is transverse to the physical pencil. Finite signed measures on a real vector space have no zero divisors under convolution, as seen by taking unique maximizers of a generic functional. Hence the six centers would collide at four independent planar slopes, impossible by P4. All projection statements here are taken first in the physical lift, then in a generic plane retaining the finitely many required distinctions. Equivalently all translations are actual $\F$-vectors and are defined by matched pairs.
+
+With a repeated image line, all three images cannot be equal since P3 would require two classes of size at least four. The two parallel triples are paired by the third rank-one direction. This uses a single translation between the triples, since the separation of the parallel lines fixes the scalar. One triple of layers is thus a signed configuration of mass eighteen per sign, and the other is its negative translate. The first triple retains the five inside matchings and the two repeated-image matchings. It must also collide at the fourth external direction by the convolution argument, since the translating vector is parallel to the third direction. This contradicts the eight-row bound at eighteen in P11.
+
+Finally $u=7$ and $a=12$. The four external spaces are lines. As in S8, for
+\[
+        b_i=7-\dim\sum_{j\in J\setminus\{i\}} A_j
+\]
+we have $\sum b_i\ge2$. In fact S8 proves $b_i\ge a_i-2$. Here is the endpoint adjustment. In the quotient by $U$ there are five or six occupied cosets by P3, and each is a physical pencil layer because the four external directions have nonzero normal components and the quotient is one-dimensional. With six layers all have mass six, so each remains connected on deletion of one matching, impossible. With five, only one layer can have mass at least ten. All smaller layers stay connected. In the possible exceptional layer of mass at most twelve, deletion leaves at most two components by the four-row bound. If initially disconnected, the two components already have mass six each and neither disconnects further, giving no new dimension. Consequently $b_i\le1$ for all $i$, and two different deletions $j,k$ must disconnect the same initially connected layer. By the two-partition argument S8--N2, distinct partitions must cross in four cells: if there are three nonempty intersections, one part of each partition splits into two masses at least three, leaving the other two parts of size at least five each in disjoint intersections and the third intersection at least three. That would cost thirteen. With two intersections the partitions coincide, contrary to connectivity. With four they all have mass three, the exceptional layer has mass twelve and the other four layers have mass six.
+
+Put $U_0=\sum_{i\in J\setminus\{j,k\}}A_i$. Each cell lies in one coset of $U_0$, because the three common matchings in it are connected by their mass bound. The four cosets are distinct. Indeed the two parts for deletion of $j$ have distinct images modulo the span excluding $j$, as otherwise $b_j=0$. The same holds for $k$. Each of the four good layers is also contained in one coset of $U_0$, since every triple of the five matchings in each exceptional pattern of E6 is connected. This last fact is checked in \texttt{support36.py}: a disconnection would be $3+3$ and map some three positive labels into just three negatives.
+
+Use one external rank-one direction. Between the exceptional layer and any given good layer the displacement is uniquely fixed by their heights. Each of the four cells needs an outside partner, and a good layer can serve only one cell by the distinct $U_0$-cosets. Thus each cell must be paired with a distinct good layer. To rule out partners between two good layers, project modulo $U_0$ and the selected external line. This projection is injective on the exceptional layer's four cosets, and each good layer has just one projected value. The four values must be distinct, so no two good layers can pair. All six positives of a good layer would now have to match the three negatives of one cell, a contradiction.
+
+\sect{10}{Rank-one cosets and translated hexagons}
+Consider $(8,15)$ and the two lift choices at $(9,18)$ with three rank-one directions. Use $W$ for the sum of the $p$ rank-one matching spaces and $s$ for its dimension. The P8 chamber and layer counts exclude $p=5$: $s\ge3$, and in dimension three each of at least six layers costs nine by P11 at five directions. Higher dimensions cost still more in total by the chamber bound. For $p=4$, $s=4$ costs at least $5\cdot8$. At $s=3$ only six layers are possible, hence their quotient images are affinely independent. By (P7) at most one of the remaining spaces meets $W$ nontrivially. A transverse rank-two space would have to partition the six vertices without singletons into at most three classes. The within-class differences span at least three dimensions by affine independence. A transverse rank-two space exists on the only relevant list $111122223$, a contradiction.
+
+It remains that $p=3$ and $s=2$ or 3. Set $d=R-s$ and write $q$ for the number of occupied cosets. Every transverse space of rank $a$ partitions these cosets into at least $d+1-a$ classes and has no singleton. Each two-element class gives a negative translation between layers. Such edges form a simple bipartite graph as in N5.
+
+If $s=3$, then $q\le9$ and at least four of the external spaces are transverse by (P7), including a rank-two one. This excludes $R=9$ since $q\ge10$ would be needed. At $R=8$ all external ranks are two, so $q=8$ or 9. With eight, the graph has minimum degree four and is connected. Equal masses would require eight to divide 36. With nine, each transverse space gives three pairs and a triple, hence at least twelve edges. The nine quotient points in dimension five have a three-dimensional space of affine relations. For each transverse space the four class images are affinely independent in the three-dimensional further quotient. In any basis matrix of relations, adjacent columns sum to zero, as do the three columns of a triple.
+
+Let $z$ columns vanish. There are at least three linearly independent nonzero columns. Group nonzero columns up to sign. Each group of size $u$ contributes at most $\lfloor u^2/4\rfloor$ edges, and the zero columns obey the same bound by bipartiteness. By convexity the total is at most
+\[
+                \lfloor z^2/4\rfloor+\lfloor(7-z)^2/4\rfloor .
+\]
+For $1\le z\le6$ this is below twelve. With $z=0$ equality requires one group of seven and two singleton groups. Those two columns are isolated, and hence belong to the same triple for any transverse space. Their sum cannot cancel a column of the large group by independence.
+
+Suppose $s=2$. All six other spaces are transverse by (P7), and $q\le12$ by the chamber bound. At $R=8$ the cases $q=10,11$ are excluded exactly by N5, independently of total mass. At $R=9$ a rank-two exterior space requires $q\ge12$. Hence $q=12$ and each layer has mass three per sign. All classes of any exterior space have size at most four: there are at least five classes and no singleton. We show they refine to pairs of negative translates.
+
+We first exclude an unpaired triple in any of these classes. Project along the transverse space. The layers within one class become translates in the same copy of $W$, with total signed sum zero. Give $W$ a Euclidean metric making its three fixed directions equally spaced projectively. Each layer has six vertices by the chamber argument. Its signs alternate because each exposed edge pairs the two opposite signs, and every direction has two such edges. In each direction the remaining middle chord is parallel to them. This makes each sign triangle equilateral, although the hexagon need not be regular. For verification, take axes at angle $60^\circ$ so the successive edge vectors are
+\[
+           (a,0),(0,b),(-c,c),(-d,0),(0,-e),(f,-f).
+\]
+The middle chords give $b=f$, $a=c$, $b=d$, and closure gives $e=a$. Starting at zero, one sign triangle has vertices $0,(a,b),(-b,a+b)$, and all three squared lengths equal $a^2+ab+b^2$. The equal-length assertion for the other follows by cyclically choosing the starting vertex. Both triangles have the same centroid, by balance in two directions, and the same circumradius. A single sign triangle determines the entire configuration, since the opposite vertex to be paired along the first direction is the other point of its circle on that line.
+
+If two layers have three common vertices with opposite signs at each, their circumcircles coincide, since the three vertices are distinct and noncollinear. An equilateral triangle inscribed in that circle through any one common vertex is uniquely determined by rotating the vertex about the center through $120^\circ$ and $240^\circ$. Thus one sign triangle agrees with reversed signs. Pairing along the first direction as above gives the other triangle with reversed signs as well. In a zero sum of three layers each vertex needs an opposite occurrence in one of the two other layers, forcing such an overlap by pigeonhole. But a negative pair leaves the third layer nonzero. This proves the exclusion.
+
+Thus an external direction gives six paired classes or four pairs and a quadruple. At $R=9$, at least three directions (the rank-two ones) give six pairs. At $R=8$, each direction with a quadruple has five classes whose images are affinely independent in dimension four. Its four paired edges therefore give opposite columns in a basis matrix of the affine relations on the twelve quotient sites, which has rank five. All these edges are in the same bipartite graph. As before, at most
+\[
+       \max_{0\le z\le7}\left(\lfloor z^2/4\rfloor+
+                                  \lfloor(8-z)^2/4\rfloor\right)=16
+\]
+such edges are possible. So at least two directions give six pairs.
+
+Group layers by their shape up to translation and sign. Each group has equal numbers of the two signs relative to one translated model, by any direction with six pairs. Each group has at least four members by the two such directions and simplicity of the edge graph. If there is more than one shape, the whole graph can have at most $2^2+4^2=20$ edges. In fact there are at least $6\cdot4=24$. Thus there is only one shape. Within any projected class, convolution by that common signed model is injective on finite signed measures. The projected signed translation vectors must therefore cancel in pairs. Lifting these pairings gives negative translates upstairs with differences in the corresponding transverse space.
+
+The resulting graph is six-regular bipartite on twelve vertices, hence $K_{6,6}$. In the physical plane the twelve translation vectors with their opposite signs give a collision of mass six at six directions: all opposite pairs have different positions because each is joined by an edge with nonzero displacement in an actual matching space. The displacements are $\F$-vectors since the layers were defined over $\F$. This contradicts Section 2.
+
+\sect{10a}{Checks and limits}
+For the preceding interval, S9 uses a prescribed seven-row collision of fifteen occurrences per sign and one translation in the kernel of the eighth row. The signs are reversed on the translated block. The seventh alternating power sum is nonzero at distinct slopes, and the two blocks can be made disjoint even for a zero eighth row. This gives a lower bound for every list through eight rows, extended to any larger mass by common padding. It is distinct from the existential upper bound at nine. The numerical endpoint in N9 at 35 uses $558/455>29/26$. At 36 its scalar estimate has discriminant $-1616$ and gives no exclusion. The all-twos list in either lift rank remains at this stage for Part VII. No rank list is evidence of an actual collision.
+
+The scripts in this directory are a finite part of the proof. Run \texttt{bash replay.sh} with Python 3.10 or later. The code uses the standard library and inherited P and E files. It tests both rank openings and adverse substitutions, including coincident slopes and repeated specialization. The E checker in \texttt{base} uses a local import path. In the printed enumeration a 5 tag denotes physical rank three. The residual check classifies the hypotheses of the ordinary arguments. It does not verify the ordinary arguments, and there is no claim of formalization of this proposition.
+\input{density}
+\end{document}
+

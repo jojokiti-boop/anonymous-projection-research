@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{RGB}{15,53,73}\definecolor{tone}{RGB}{18,102,102}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Part V\quad / \quad Planar projections}
+\fancyhead[R]{\small\color{navy}Research appendix \quad 1 January 2027}
+\fancyfoot[L]{\small\color{navy}Kotaro Tanzawa \quad $\cdot$ \quad Unrefereed \quad $\cdot$ \quad CC BY 4.0}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\sect}[2]{\section*{\color{tone}#1\quad\color{navy}#2}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{navy}#1}\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\newsect}[2]{\clearpage\sect{#1}{#2}}
+\linespread{1.09}
+\begin{document}
+{\color{tone}\large Part V \quad Planar endpoint}\\[3mm]
+{\color{navy}\LARGE\bfseries Varying the lifted projection\\[2mm]and recovering the fourth moment}
+
+\sect{N1}{The statement}
+\textbf{Theorem.} Nine planar rows with algebraically independent real slopes separate all real multisets through size $35$. The conclusion holds outside a proper algebraic subset of the unrestricted real row space. Consequently
+\[
+                         m_2(n)=9\qquad(30\le n\le35).
+\]
+The minimum uses the known seven-row lower construction and its dipole extension, checked for multisets in S9. Parts VI and VII treat mass $36$. The $36$ from LS Theorem 1.3 concerns failure of \emph{eight} rows, and $60$ there concerns failure of nine rows.
+
+This proof uses the included P1--P11, E1--E6 and S1--S9. It adds a fourth-moment argument to the second-moment method. Its essential point is that the first derivative spaces depend on a projection of the lift. Their union can be large enough to determine a polynomial even when each separate space is too small. We prove this in N6--N8. Earlier sections reduce to the parameters at which it applies. The proof uses ordinary mathematics and finite calculations.
+
+\sub{Where the numerical tests leave us}
+Assume failure. In the model of S1 it suffices to consider $b=35$ by S1. The same pencil and lift caps hold at this value. Run the tests of S2 at $35$, with the modifications below, using the script \texttt{check\_next.py}. We give the reduction details since allowing a single unit of slack changes which derivative orders are known.
+
+\clearpage
+For every profile of binary faces from the shadow test, enumerate the possible sorted frequencies on $q$ bits. If there are four-faces, fix one by symmetry, or two if there are at least two. In the latter case run over all intersection sizes from $\max(0,8-q)$ to three. Complete the forced edge and triangle sets in all ways, then choose additional four-faces from cliques with full triangle boundary. When there is a five-face, the code checks that its subsets together with the extra singleton bits already exhaust the counts. In the test of sorted excess from S2 use the previous $p=9-r$ bounds plus $q-p$ copies of their maximum. This is valid even for higher bits, by using one low bit for each active slope and relaxing all other bits separately.
+
+The program \texttt{check\_next.py} prints every surviving rank list and face count. They separate into the following cases.
+\[
+\begin{array}{cc|l}
+(R,S)&r&\text{possibilities}\\\hline
+(8,15)&2,3&111122223,\ 111222222\\
+(9,18)&2,3&122222223,\ 222222222\\
+\text{all others}&3&q=6,\quad c=t_4=t_5=0,\quad 0\le f\le2 .
+\end{array}
+\]
+In the first two lines each digit is one $a_i$. In the last line the letters refer to the counts of S2. There $e=R-7-f$ and $S=R+6+2e+3f$. The consequences of tightness for arbitrary orders in S3 apply only to this last line. The code checks the additional conditions on the last line used below. In particular one does not infer tightness at $(9,18)$ from a calculation using a different pair.
+
+\sect{N2}{Tight cases without third derivatives}
+When $f=0$, the code gives $1\le e\le5$. Apply S5--S6, so the space of skew forms has dimension at least $e$ in $\bigwedge^2 Z$ for $\dim Z=4$. The contraction rank at a coordinate is at most $a_i-1$.
+
+\clearpage
+For $e=5$ either there is a rank-two index, impossible since contraction has kernel of dimension only three in the full space, or at least eight indices have rank three. In the latter case the space must have dimension five and contain each of the eight full contraction kernels. Choose four of their coordinate forms forming a basis by S6. The four kernels span the full exterior square, a contradiction. For $e=4$ there is either a rank-one index or two rank-two indices, both excluded by S6. For $e=3$ the proof in S6 applies verbatim with its counted hypotheses. Either there is a rank-one and a rank-two index, or there are at least five rank-two indices and either no rank above three or at least six rank-two indices.
+
+For $e=2$ all cases with two or more rank-one indices fail by the two-kernel test in S7. The remaining three lists there are unchanged. The only adjustment concerns two five-point pencils sharing an index. Both still have exactly five occupied layers, each with at least six positives. If any layer has six positives the test of E6 still gives the contradiction. Otherwise each has seven. In a layer of one pencil there are at most five distinct positive observations in the shared direction, from the five layers of the second pencil. We rule this out in N3.
+
+For $e=1$ the proof in S7--S8 still applies, including exclusion of all lists with at least five rank-one indices. With four rank-one indices the layer of potentially disconnected deletion can now have ten or eleven positives. There is at most one such layer, and a split has sizes $5+5$ or $5+6$. For two such deletions each nonempty intersection of parts has at least three positives, because the three surviving matchings stay there. A part of size five cannot split. If it lay strictly inside the other partition's part of size six the remaining intersection would have size one. Thus the partitions agree and the connectivity contradiction persists. The same dimension bound follows.
+
+\newsect{N3}{A seven-point layer}
+A signed planar collision of positive mass seven at five algebraically independent slopes, after cancellation, cannot have five or fewer distinct positive values in one observed row.
+
+Label the matching of this row by the identity. Among its seven positive labels, after relabelling either $0,1,2$ have equal observations, or $0,1$ and $2,3$ are two tied pairs. Additional ties are allowed. No other matching can send a positive label to a negative one in its own displayed tie class, since it would then agree with this negative point in two independent observations. The other four matchings must also be pairwise disjoint as sets of edges.
+
+In \texttt{layers7.cpp} specialize the first slope to zero and the other four to $1,13,37,101$. Translate the first positive site to zero. The five displayed classes including singletons give four unknown first coordinates, shared across signs, and there are six positive and seven negative second coordinates. The code enumerates the four remaining permutations, with the partners of label zero strictly increasing by reordering slopes. In the zero-based loop for position $k$ the partner must be below $4+k$ to leave room for the later partners. It inserts the equality equations over the field modulo $10007$, stopping a branch once rank $17$ is reached. All nonzero inverses are checked by construction.
+
+Of $17\,280$ prefixes of length three in the triple case, $16\,632$ have full rank and none of the rest extends. In the two-pair case the corresponding counts are $840\,736$ and $835\,712$, with all $14\,216$ tested fourth extensions giving full rank. An artificial repetition of the four latter slopes yields an inconclusive branch as expected. A full-rank test after elimination of the first row gives full rank in the translated system with the original matching and tie equations specialized. Thus an integer minor survives, proving the assertion at independent real slopes. As in E6, the restriction of the original projection to the layer is an affine isomorphism.
+
+\newsect{N4}{Tight cases with third derivatives}
+Here $C$ denotes the trilinear map of S3 with values in $J_3/J_2$, whose dimension is $f$. Each nonzero scalar component has support on at least seven indices, by the contraction and pencil argument of S4.
+
+If $f=2$, at most one index has $a_i\ge6$. At every other index $i$, the values $C_{ijk}$ span at most a line. Indeed prioritizing $i$ would otherwise select two triangles through it. Their subsets containing $i$ number at least six, violating the rank cap. Group the nonzero rows at these indices by their lines. Mixed entries between different groups vanish, and each nonzero entry involves at least two such low indices. There are at least two groups since the values span a plane. If there are at least three groups, applying a scalar functional killing a largest group of size $g$ leaves a nonzero scalar tensor with support at most $9-g$. Hence $g\le2$. Each group has to contain at least three members, since with one exceptional index and a group of size at most two, contraction of a nonzero triple in two positions would have at most one possible remaining index, violating the relation matrix $D$. Thus at most two groups occur. Killing one of two would require the other to have at least six members, impossible for both.
+
+Suppose $f=1$. All nonzero rows occur at $a_i\ge4$, at most eight indices. At most two indices have $a_i\ge5$. For any active index $i$ of rank four the contraction $C_{i**}$ is a nonzero scalar symmetric matrix of rank at most two. Indeed prioritizing $i$ gives $h_i$ retained pairs and one retained triangle at $i$, so $1+h_i+1\le4$. A relation among the second derivatives passes to one among the third derivatives by differentiating modulo $J_2$, so the contraction rank is at most $h_i$.
+
+Such a zero-diagonal matrix has rank exactly two. Its nonzero rows split into two sets $X,Y$, with nonzero entries exactly across the two sets. Indeed a nonzero off-diagonal entry gives a nonsingular principal pair, and the other rows are combinations of the two with product of the two coefficients zero by the diagonal condition. Since $D$ kills this matrix, $|X|,|Y|\ge3$. Both sets avoid $i$.
+
+\clearpage
+Choose a rank-four $x\in X$ and a rank-four $y\in Y$, possible as there are at most two higher ranks. In the contraction at $x$, every element of $Y$ is adjacent to $i$, so all of $Y$ lie in a single part. Thus $C_{xyj}=0$ on $Y$. Using the contraction at $y$ gives the same on $X$. The vector $(C_{xyj})_j$ has support at most $8-6=2$. It is nonzero at $i$ and killed by $D$, impossible.
+
+\sect{N5}{The cosets at $(R,S)=(8,15)$}
+Let $W$ be the sum of the rank-one matching spaces and $s=\dim W$. The rank-one test in P8 excludes four such spaces directly. Indeed $s\ge3$. At $s=3$ the chamber bound gives six positives per occupied coset and at least six cosets. At $s=4$ the corresponding counts are eight and five.
+
+For three rank-one spaces $s=2$ or three and all other ranks equal two. Let $q$ be the number of occupied cosets, affinely spanning a quotient of dimension $d=8-s$. By (P7) as in P8, at least six of the other matching spaces meet $W$ in zero when $s=2$, and at least four when $s=3$. Call these spaces transverse. Each partitions the $q$ cosets into classes modulo its image in the quotient, with no singleton. With $l$ classes we have $d\le l-1+2$ by taking representatives. Thus $q\ge 2(d-1)$. The chamber count gives $q\le\lfloor35/3\rfloor=11$ at $s=2$ and $q\le\lfloor35/4\rfloor=8$ at $s=3$.
+
+Draw an edge for each two-element class of a transverse direction. One corresponding signed layer is the negative translate of the other. Indeed all matched differences between them use the same translation by transversality. Two different directions cannot give the same edge, since the two translations identifying the nonempty finite layers would have to agree, contrary to pairwise disjointness of the matching spaces. The graph is bipartite, since an odd cycle would identify a finite nonzero signed layer with the negative of its translate, which would force zero translation and then a zero layer.
+
+\clearpage
+At $q=2(d-1)$ all classes are pairs. At $s=2$ this would give minimum degree six on ten vertices, impossible. At $s=3$ we have minimum degree four on eight vertices, hence a connected graph. All layers would have equal positive mass, whereas eight does not divide $35$.
+
+The only remaining case is $s=2$, $q=11$. For each of the six transverse directions there are five classes, one triple and four pairs. The graph has $24$ edges. The space of affine relations among the eleven quotient sites has dimension $11-1-6=4$. For each direction the images of the five classes modulo its two-dimensional subspace affinely span dimension four. They are therefore affinely independent, so in every relation the coefficients on each class sum to zero. Take the four rows of a basis of relations. Adjacent vertices have opposite columns. If there are $z$ zero columns, then $z\le7$ and at least four distinct nonzero classes up to sign are needed. A class of size $u$ contributes at most $\lfloor u^2/4\rfloor$ edges. The sum is maximized by taking three singleton classes and one class of size $8-z$, by discrete convexity. Thus the total is at most
+\[
+             \max_{0\le z\le7}\left(\binom z2+
+                       \left\lfloor(8-z)^2/4\right\rfloor\right)
+                     =21,
+\]
+a contradiction.
+
+\sect{N6}{What must vanish at $(R,S)=(9,18)$}
+Only the two lists $122222223$ and $222222222$ remain. We first show that all signed moments of the sites in $V$ through degree four vanish, including the full tensor of degree four. We retain the notation of P6 for the field model. The finite output has $q=7$ with no slack at $r=2$. At $r=3$ either $q=6$ or $q=7$ with zero slack in the latter case. In all cases no first auxiliary derivative is retained. In fact there are $p=9-r$ active slopes, and if an extra bit with zero slack represented an auxiliary, it could not be charged. In particular the dimension of $J_1$ over $K(t)$ is $1+9-r$.
+
+\clearpage
+Let $M$ be the actual lifted $r$-by-$9$ matrix of the physical map on $V$, over the field of the lifted data. Let $D_*$ be its row space and $W=\ker M$. For a variable physical row $h$ consider the space in the dual of $V$
+\[
+       H(h)=D_*+\operatorname{span}\{h\,\delta M:\delta
+                           \text{ a derivation of the lifted data}\}.
+\]
+One may take a finite basis of derivations over that field by choosing a transcendence basis. All data lie in finitely generated fields over the real algebraic numbers, and we extend scalars when required. For $h=\alpha+t\beta$ this is $J_1$: varying the independent projection rows gives $D_*$, and derivations on the original field can be extended while fixing the projection variables. Conversely all derivatives are of these types in combination. The use of a full basis of slopes and auxiliaries is important. The entries of $h$ are generic over the lifted data.
+
+For each degree $1\le j\le4$ define the polynomial
+\[
+                     T_j(X)=\sum_v \epsilon_v X(v)^j
+\]
+in a covector on $V$, with sites counted by signed occurrences. It vanishes identically on $H(h)$ for generic $h$. To verify this, work over $K(t)$ on the generators of $J_1$. The polynomial tuple $P(t)$ evaluated on the sites is a spline of degree one. Each slope derivative multiplied by $t-z_i$ is a spline of degree at most two, and each auxiliary derivative is already a spline of degree at most one. Matched entries agree at their node. The signed sum of any product of $j$ such tuples has degree at most eight and nine distinct roots. It is zero. By multilinearity and scalar extension this gives the assertion on $J_1$. Since $H(h)$ was defined over the lifted data, this is a polynomial identity in a variable $h$.
+
+It remains to prove that these spaces together determine every polynomial on $V^*$. We give the details because first derivatives alone have codimension one or two at every single generic $h$.
+
+\newsect{N7}{Diagonal scalings of a fixed space}
+For each $i$ write $W_i$ for the kernel of the physical map on $A_i$ after field extension. As in P6 these $W_i$ span $W$. Indeed annihilating them is exactly the proportionality condition on the matching spaces, which cuts out $D_*$ by maximality of the lift. Restriction therefore embeds $V^*/D_*$ into $\bigoplus_i W_i^*$.
+
+Choose a fixed physical row $b_0$ over the lifted field with all $b_0(d_i)\ne0$, and normalize $d_i$ by $b_0(d_i)=1$. On an algebraic basis of $A_i$, the map $M$ is $d_i$ times a single linear form $p_i=b_0 M|_{A_i}$. Differentiate these coefficients first and then restrict to $W_i$. The term involving $\delta d_i$ vanishes there. Hence in the above embedding the space $H(h)/D_*$ is exactly
+\[
+          G(h)=\operatorname{diag}\big(h(d_i)\big)G,\qquad
+          G=\big\{((\delta p_i)|_{W_i})_i:\delta\big\},
+\]
+where scalings act on blocks. The dimension of $G$ is $10-2r$, namely six or four. At least eight blocks have nonzero projection of $G$. For any $a_i\ge2$, if the restriction were zero, every derivative of $p_i$ would be proportional to $p_i$, so the ratios of its nonzero entries would be real algebraic constants by P6. This contradicts injectivity of $p_i$ on the algebraic coordinate space, which follows from that of the actual lift and $b_0(d_i)\ne0$.
+
+Choose coordinates in the blocks, put a basis matrix for $G$ in columns and make a set of pivot rows the identity. Write the other rows as $(c_{lj})_j$, indexed by nonpivot coordinate $l$ and pivot coordinate $j$. A coordinate carries the label of its block. Write $d_l,d_j$ with this convention. The corresponding graph entries for $G(h)$ in the same pivot chart are
+\[
+                        c_{lj}\frac{h(d_l)}{h(d_j)}.
+\]
+Call a pair active if $c_{lj}\ne0$ and the labels differ. There is at least one such pair, since there are more nonzero blocks than pivots. In rank two this already shows that the hyperplanes $H(h)$ vary. No nonzero polynomial can vanish on infinitely many distinct hyperplanes, by divisibility by their linear equations. This completes N6 at $r=2$.
+
+\clearpage
+\sub{Rank three requires two independent variations}
+At $r=3$ there are four pivots. We claim that the two-dimensional spans of the direction vectors belonging to active pairs cannot all be the same pencil.
+
+Suppose otherwise. At least three nonzero blocks are outside this pencil by the five-direction bound. Each must supply a pivot and can interact only with its own block. Consequently $G$ splits as a sum of parts supported on the individual outside blocks and a part of dimension at most one on the pencil.
+
+Take a nonzero stress $v$ as in S5. One exists since $S=2R$ and the dual system has a nonzero solution. The map to skew matrices in S5, before its injectivity argument, uses no tightness. In this instance $F(v)$ is nonzero. At least five components of $v$ are nonzero, and all but at most one such component belong to blocks with $a_i=2$. On any one of these lines $W_i$, some derivative of $B$ is nonzero by the preceding ratio argument. Indeed for the generic $B=\beta M$ its derivative restricted to $W_i$ is $\beta(d_i)(\delta p_i)|_{W_i}$. The auxiliary derivatives kill $v_i$ by S5, so a slope derivative must detect it.
+
+The columns of $F(v)$ belong to the image of $G$ under
+\[
+             (g_i)_i\longmapsto (\beta(d_i)g_i(v_i))_i .
+\]
+The entire image has coordinate sum zero, since $\sum_i v_i=0$ and the same derivative of $B$ is being evaluated throughout. Thus every part supported on an individual outside block has zero image. This leaves rank at most one for a nonzero skew matrix, a contradiction.
+
+In the projective $h$-plane the differential of $h(d_l)/h(d_j)$ has as its kernel the tangent direction of the line joining $h$ to the common annihilator of $d_l,d_j$. Different pencils give distinct centers and hence independent differentials at a generic $h$. Thus $h\mapsto H(h)$ has differential of rank two in a basis chart, as does its restriction to the quotient by $D_*$. This is unchanged by the fixed injective embedding into the block coordinates.
+
+\clearpage
+\sub{The spaces also span the full ambient space}
+We show that the span of the $G(h)$ has dimension six. Its upper bound is $\dim W=6$. Modulo $G$ itself, which is obtained at $b_0$, its dimension is the dimension of the combined column span of the matrices with entries
+\[
+                        c_{lj}\,h(d_l-d_j).
+\]
+This follows by subtracting from each scaled pivot column its pivot value times the corresponding original column. If this dimension were at most one, the nonzero rows of the matrix obtained by concatenating these matrices over a basis of $h$ would all be proportional. There are at least four distinct nonpivot labels with no pivot in their block and a nonzero projection of $G$. Each supplies a nonzero row of the concatenation. These rows have identical active pivot positions. For a fixed active pivot $j$, all the differences $d_l-d_j$ there are proportional. In the affine chart $b_0(d)=1$ this puts all the participating nonpivot directions on a line with $d_j$. Any other participating pivot must lie on this same line by the two or more distinct nonpivot labels. This covers all active pairs, which was just excluded. The span therefore has dimension six. Equivalently the $H(h)$ span $V^*$.
+
+\sect{N8}{A polynomial cannot vanish on the whole family}
+We use a short general fact about a two-parameter rational family of subspaces of codimension two in characteristic zero. Suppose its span is full and the differential of its map to a matrix chart of subspaces has rank two. Then no nonzero polynomial vanishes on every member of the family.
+
+To prove it, let $E$ be the ambient space, $H$ the generic subspace and $u,v$ affine parameters. We work over the rational function field in $u,v$. The two derivatives of a basis give maps $L_1,L_2:H\to E/H$, independent by the rank hypothesis. Differentiating another choice of basis adds terms in $H$, so these maps are intrinsic. If a polynomial vanishes on the family choose a nonzero one of least degree. Its gradient at a generic vector $x$ of $H$ is nonzero, since otherwise some nonzero partial derivative would give a smaller degree. The gradient kills $H$ and also both variations $L_1x,L_2x$ by differentiating at fixed coefficients in the basis. Thus $L_1x,L_2x$ are dependent for every $x$, by a polynomial identity.
+
+\clearpage
+The images of the two maps must lie in a common line of $E/H$. Indeed if one has rank two, inputs with independent images and their sum show that the other is a fixed scalar multiple on their span. Adding each kernel vector to both inputs shows that it kills the kernel too. This would violate independence. If both have rank one an input outside both kernels proves the claim.
+
+Choose the nonzero covector $\lambda$ killing $H$ and that common image line, with rational entries normalized by one coordinate equal to one. Differentiating shows that both partial derivatives of $\lambda$ kill $H$. If $\lambda$ is constant this contradicts full span. Otherwise one derivative $\partial\lambda$ is nonzero, and it spans $H^\perp$ together with $\lambda$. Both partial derivatives are proportional because both vanish at the normalizing coordinate. Hence some nonzero rational linear combination $\delta$ of the parameter derivatives kills $\lambda$. It preserves $H^\perp$, since
+\[
+                  \delta(\partial\lambda)=[\delta,\partial]\lambda
+                              \ \in H^\perp .
+\]
+The commutator is again a rational linear combination of the parameter derivatives. By differentiating the annihilation equations this means the variation of $H$ in direction $\delta$ is zero, contrary to rank two. This proves the general fact.
+
+Apply the fact using N7. We have proved $T_j=0$ on the entire dual in N6 for $j=1,\dots,4$. All these identities persist after centering and the common invertible linear change used in P7, including translations because the lower moments and the signed mass vanish.
+
+\newsect{N9}{The two values forced by the trace are too few}
+Use $L,H$ for the whitened positive and negative matrices of P7 with orthonormal columns, writing their rows as $x_i,y_i$. Put $N=LH^\top$, $Q=C-(9/35)\mathbf1\mathbf1^\top$ for the sum $C$ of matching matrices. At $R=9$, $S=18$ we have
+\[
+       \langle N,Q\rangle\ge45,\qquad
+       \|N\|_F^2=9,\qquad \|Q\|_F^2=234.
+\]
+Therefore, writing $c=5/26$ and $D=N-cQ$,
+\[
+                    E=\|D\|_F^2\le 9-90c+234c^2=9/26.
+\]
+The entries of $cQ$ take two values $a=1/7$ and $b_0=-9/182$, with $a-b_0=c$. Set $p(u)=(u-a)(u-b_0)$. For row $i$, write $E_i=\sum_j D_{ij}^2$. The moment identities give
+\[
+ \begin{aligned}
+ p(\|x_i\|^2)
+ &\le\left(\sum_j p(x_i\cdot x_j)^2\right)^{1/2}
+  =\left(\sum_j p(x_i\cdot y_j)^2\right)^{1/2}\\
+ &\le c\sqrt{E_i}+E_i .
+ \end{aligned}
+\]
+Indeed each term before squaring on the right is $D_{ij}^2\pm cD_{ij}$, and the Euclidean norm of the squares is at most their sum. By convexity of $p$ and $\sum_i\|x_i\|^2=9$,
+\[
+       35p(9/35)\le c\sqrt{35E}+E < 4c+9/26=29/26 .
+\]
+But $35p(9/35)=4(9/35+9/182)>29/26$. This excludes the final cases. P11 gives the full row-list conclusion and S9 supplies the lower bound, proving N1.
+
+\clearpage
+\sub{A limit of this last numerical implication at size 36}
+Keep $R=9$, $S=18$, even granting all four moment identities. Replace $35$ by $36$ in the scalar implication of N9 and allow any nonnegative scale $c$. Using only the lower bound $45$ on the trace gives the error bound
+\[
+       E_0=9-90c+243c^2=2/3+243(c-5/27)^2.
+\]
+Here $a=3c/4$, $b_0=-c/4$. The left side $36p(1/4)$ equals $9(1-2c-3c^2)/4$. The upper estimate $E_0+c\sqrt{36E_0}$ is at least $E_0+4c$. Subtracting this smaller estimate from the left side gives
+\[
+                      (-27+326c-999c^2)/4<0
+\]
+because the discriminant is $-1616$. Thus optimizing the single scale in this particular implication cannot certify $36$. This is a limitation of a numerical inequality, with no geometric counterexample implied.
+
+\sub{Reproduction and limits}
+After the checks of S9 run \texttt{python3 -B check\_next.py}. It compares the finite enumeration to \texttt{next.json}, with optional \texttt{--generate} to write it. Compile \texttt{layers7.cpp} in C++17 mode and run the resulting executable. Its output gives the number of prefixes entered at each depth followed by the number stopped at full rank. The final \texttt{INCONCLUSIVE} belongs to the repeated-slope negative control, which must produce one such terminal branch. The calculation is a specialization test for the layer in N3 only. The profile filters and this finite test do not enumerate the full nine-row matching problem. They are combined with the ordinary proofs above. These arguments use ordinary proofs and finite checks.
+
+The proof at $34$ used an integer obstruction to equality in a norm estimate. At $35$ that particular equality fails to hold and the obstruction no longer applies. A surviving rank list such as nine twos does not give a configuration. The additional input is the vanishing of the full fourth moment, derived by varying the projection and using the rank-three stress argument. This argument depends on the specific codimensions, pencil cap and rank profiles proved here. It has no automatic consequence at size $36$ or for arbitrary dimensions.
+\end{document}

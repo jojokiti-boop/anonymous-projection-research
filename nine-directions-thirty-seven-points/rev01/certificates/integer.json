@@ -1,0 +1,47 @@
+{
+  "convention": "Each [a,k] in power_rows denotes the exact row (a, 2^k).",
+  "literal_rows": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "power_rows": [
+    [
+      1,
+      73
+    ],
+    [
+      1,
+      2701
+    ],
+    [
+      1,
+      99937
+    ],
+    [
+      1,
+      3697669
+    ],
+    [
+      1,
+      136813753
+    ],
+    [
+      1,
+      5062108861
+    ]
+  ],
+  "max_size": 37,
+  "height_bound": 4722366482869645213696,
+  "substitution_base": 9444732965739290427392,
+  "radix": 37
+}

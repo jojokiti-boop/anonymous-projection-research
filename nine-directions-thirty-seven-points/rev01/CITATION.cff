@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: >-
+  Cite the unrefereed preprint for the mathematics and this version for
+  the software and verification data. See RIGHTS.md for attribution.
+type: software
+title: "Nine fixed directions for planar multisets — verification package"
+version: "D37 Rev01"
+authors:
+  - family-names: "Tanzawa"
+    given-names: "Kotaro"
+    affiliation: "Independent Researcher, Japan"
+abstract: >-
+  The ordinary proof uses finite checks. The author's software is licensed
+  under MIT and the author's text and data under CC BY 4.0. Font licenses
+  and third-party rights are separate.
+preferred-citation:
+  type: unpublished
+  title: "Nine fixed directions for planar multisets"
+  version: "D37 Rev01"
+  year: 2027
+  authors:
+    - family-names: "Tanzawa"
+      given-names: "Kotaro"
+      affiliation: "Independent Researcher, Japan"
+  notes: "Unrefereed preprint dated 1 January 2027. See Section 11.3 for authorship and AI use."

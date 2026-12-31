@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[hypertexnames=false,colorlinks=true,allcolors=teal,pdftitle={Nine planar rows at mass 36},pdfauthor={Kotaro Tanzawa}]{hyperref}
+\definecolor{navy}{RGB}{15,53,73}\definecolor{tone}{RGB}{18,102,102}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Part VII\quad / \quad Nine planar rows at mass 36}
+\fancyhead[R]{\small\color{navy}Research appendix \quad 1 January 2027}
+\fancyfoot[L]{\small\color{navy}Kotaro Tanzawa \quad $\cdot$ \quad Unrefereed \quad $\cdot$ \quad CC BY 4.0}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\sect}[2]{\section*{\color{tone}#1\quad\color{navy}#2}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{navy}#1}\par}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\piv}{\mathcal B}
+\newcommand{\newsect}[2]{\clearpage\sect{#1}{#2}}
+\linespread{1.11}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{039B}{\ensuremath{\Lambda}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\epsilon}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_1}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{_2}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{220F}{\ensuremath{\prod}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2295}{\ensuremath{\oplus}}
+\begin{document}
+\section*{The endpoint at thirty-six}\label{the-endpoint-at-thirty-six}
+
+This is the final ordinary supplement to Part VI. The proof uses the finite reductions in the accompanying planar appendices. These new arguments have no Lean verification.
+
+\textbf{Theorem.} Nine generic planar rows separate every real multiset of at most 36 points. Thus the least fixed-list count is nine for every size from 30 through 36. Every nine-row list fails at 59. The main text treats mass 37 separately.
+
+\textbf{Proof order.} A counterexample at independent slopes can be cancelled and lifted as in P2. The P, E, S and N papers force mass 36 and P7.1--12 leave exactly the following necessary tests, without any assertion of realizability. In either physical rank two or three one must have coefficient dimension nine and matching dimensions 112222233, 122222223 or 222222222. The fourth moments vanish with all lower ones. Use the full fifth and sixth moment identities as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  In physical rank three, uniqueness of the stress first gives a hyperplane of quadratic tests. Treating a quadratic with two free slots, including its exceptional five-direction pencil, gives the first unrestricted identity. Two polynomial normal vectors then control the descent to the full sixth moment.
+\item
+  In physical rank two, the first derivatives already span a hyperplane. A primitive polynomial normal suffices. Interpolation at the nodes outside the stress support is essential when the normal has small degree.
+\item
+  Translation recovers the fifth moment. The last sections use only these identities, the lower moments, the subspace bounds and the actual matching differences. They apply in both ranks.
+\end{itemize}
+
+\textbf{Conventions.} We use the real algebraic numbers as coefficient field for the sites in an affine coordinate space \(V\). Copies carry signed integer multiplicities. We extend scalars to the field of the lifted map \(M\) and the generic projection of P6. Injectivity on algebraic points concerns \(M\) before scalar extension. A matching space \(A_i\) is spanned over the coefficient field by the actual matched differences for row \(i\). Write \(a_i=\dim A_i\). After scalar extension every \(A_i\) has physical image a line. Slopes \(z_i\) are algebraically independent and the two projected forms \(A,B\) satisfy \((A+z_iB)|_{A_i}=0\). Matching implies equality of the signed sums on every polynomial in covectors killing \(A_i\), in the sense that the positive and negative sums agree. All references P, E, S, N and P7 are to Parts II through VI respectively. Numbered sections 1 through 6 immediately below are local to the rank-three argument.
+
+\clearpage
+\section*{The physical rank three argument at mass 36}\label{the-physical-rank-three-argument-at-mass-36}
+
+This argument uses the reduction P7.1--12 and the indicated earlier lemmas in the volume. The steps here are ordinary proofs. In this supplement all vector spaces can be extended to an algebraic closure for polynomial calculations. The spaces of matching differences, the sites and their algebraic subspaces before extension are as in P6. We use physical projections only at generic parameters.
+
+\subsection*{1. The residual system}\label{the-residual-system}
+
+Suppose a failure at mass 36 has physical rank three. By P7.12 the coefficient space V has dimension nine, and the nine matching spaces A\ensuremath{_{i}} have total dimension 18 with ordered dimensions among
+
+\[112222233,\qquad122222223,\qquad222222222.\]
+
+The physical pencil cap is five. Let the physical map be M. Write W=ker M, W\ensuremath{_{i}}=A\ensuremath{_{i}}∩W after scalar extension. Their dimensions are 6 and a\ensuremath{_{i}}−1 respectively. Their sum is W by the maximal lift argument of P6. In particular
+
+\[\dim\Lambda=3,\qquad\Lambda=\ker(\bigoplus W_i\longrightarrow W).\]
+
+Write A,B for the independent generic projections, P(t)=A+tB, and z\ensuremath{_{i}} for the nine generic slopes. Thus P(z\ensuremath{_{i}}) kills A\ensuremath{_{i}}. The linear system on pairs of covectors is square with a nontrivial kernel. Its transpose kernel consists of stresses v with v\ensuremath{_{i}} in A\ensuremath{_{i}} and Σ v\ensuremath{_{i}}=Σ z\ensuremath{_{i}} v\ensuremath{_{i}}=0. As in S5, by differentiating the equations on fixed coefficient bases before inserting v, all components lie in W\ensuremath{_{i}}. Both v and zv lie in Λ, where z acts diagonally. Every nonzero stress has support at least five by specializing two groups of at most two slopes to zero and one, using disjointness of each pair of matching spaces.
+
+For a nonzero stress, the matrix with entries (∂\ensuremath{_{j}} B)(v\ensuremath{_{i}}) is skew by the second differentiation of S5, and every auxiliary derivative of B kills v\ensuremath{_{i}}. Take derivatives over the real finitely generated field of P6, before extending scalars to split polynomials. This matrix cannot be zero. Indeed at least one supported index has a\ensuremath{_{i}}=2, since the support excludes lines and there are at most two indices of rank three. The restriction of B to its plane is injective on the algebraic vectors. If all derivatives killed its one-dimensional kernel over the extension, the ratio of its two entries on an algebraic basis would be constant under every derivation, hence real algebraic by P6, a contradiction.
+
+In particular a stress v with zv also a stress must be zero. The matrices of v and zv are skew and the latter is obtained by multiplying the rows of the former by the distinct z\ensuremath{_{i}}. This forces every off-diagonal entry to vanish. The stress space is exactly one-dimensional. Otherwise a two-dimensional subspace L of stresses and zL intersect nontrivially inside Λ. Fix a nonzero stress v and its support J of size s.
+
+\subsection*{2. A hyperplane at polynomial degree two}\label{a-hyperplane-at-polynomial-degree-two}
+
+For b≥0 let M\ensuremath{_{b}} consist of covector polynomials Y of degree at most b with Y(z\ensuremath{_{i}}) killing A\ensuremath{_{i}} for every i. No constant solution exists by connectivity. We have dim M\ensuremath{_{1}}=1 and dim M\ensuremath{_{2}}=9. Indeed the degree-two transpose kernel would require a stress whose slope multiple is again a stress, so all 18 constraints are independent. The function-field span of M\ensuremath{_{2}} has dimension eight. Evaluate in an independent indeterminate t after scalar extension. Its kernel consists precisely of the degree-one solutions multiplied by the polynomial variable minus t. Indeed t differs from every node, so division preserves all tests. Thus the rank is 9−1. Define
+
+\[\lambda(t)=\sum_{i\in J}v_i\prod_{j\in J\setminus\{i\}}(t-z_j).\]
+
+Its degree is s−3, since Σ v\ensuremath{_{i}}=Σ z\ensuremath{_{i}} v\ensuremath{_{i}}=0 and Σ z\ensuremath{_{i}}²v\ensuremath{_{i}}≠0. It is primitive. At supported nodes it is nonzero, and a common zero t₀ elsewhere would give a new stress with components v\ensuremath{_{i}}/(t₀−z\ensuremath{_{i}}) on J and zero off J, by multiplying by z\ensuremath{_{i}} and using the two original relations. This is impossible by uniqueness. Its values span the span W₀ of the v\ensuremath{_{i}} by interpolation. Every Y in M\ensuremath{_{2}} annihilates λ(t), since the sum of Y(t)(v\ensuremath{_{i}})/(t−z\ensuremath{_{i}}) vanishes by the two relations after subtracting Y(z\ensuremath{_{i}}) termwise. Thus λ cuts out exactly the span of M\ensuremath{_{2}}.
+
+We need one detail about the outside indices. Denote by Λ\ensuremath{_{J}} the relations supported on J. If dim Λ\ensuremath{_{J}}=3, then W₀ has zero intersection with W\ensuremath{_{j}} for every outside j, since a nonzero intersection would give a relation using j. If dim Λ\ensuremath{_{J}}=2, then the physical directions in J are a pencil. Here is the argument to ensure the projection quantifier. The support J and the one-dimensional stress are defined by generic rank tests, so support is unchanged on replacing A by A+εC for an independent parameter ε and a complementary third coordinate C. The W\ensuremath{_{i}} do not change. The new stress and its new slope multiple again form a basis of Λ\ensuremath{_{J}}. Comparing the two bases shows that the new slopes on J are a single fractional linear transformation of the old ones. By the cross-ratio argument of P9 (or E3) the lifted directions in J lie in one pencil. Concretely if the new slopes are z\ensuremath{_{i}}+εc\ensuremath{_{i}}, invariance of cross ratios implies that on any four indices the two slopes of joins in each pairing of the points (z\ensuremath{_{i}},c\ensuremath{_{i}}) form the same unordered pair, by comparing polynomials of degree two in ε. Two joins through the first point have equal slope. The resulting triangle is collinear and then all four points are collinear.
+
+Hence s=5 by the pencil cap, and the physical image of the algebraic space U=\(\sum_{i\in J}\)A\ensuremath{_{i}} lies in the pencil plane. Any outside A\ensuremath{_{j}} is disjoint from U since the directions outside that plane meet it only at zero and the physical map is injective on the algebraic points. This disjointness persists after scalar extension. In both cases λ(z\ensuremath{_{j}}) is nonzero and outside A\ensuremath{_{j}} at every outside index.
+
+\subsection*{3. The first quadratic in two free slots}\label{the-first-quadratic-in-two-free-slots}
+
+Let T be the symmetric signed sixth moment tensor, multilinear on covectors. For Y in M\ensuremath{_{2}} the polynomial T(P(t)\ensuremath{^{4}},Y(t)\ensuremath{^{2}}) has degree at most eight and nine roots by the matching identities. Here powers denote repeated slots. By polarization the same vanishing holds on the function-field span. Consequently in a free covector variable Z,
+
+\[T(P(t)^4,Z^2)=Z(\lambda(t))Z(R(t))\]
+
+for a vector polynomial R of degree at most 7−s, by primitivity and Gauss\textquotesingle s lemma. Negative degree means zero. Moreover T(P(t)\ensuremath{^{5}},Z) is identically zero. Indeed its associated vector polynomial has degree at most five and at node i lies in A\ensuremath{_{i}}, by matching when Z kills A\ensuremath{_{i}}. For any vector polynomial f of degree at most five taking these nine constrained values, the tuple
+
+\[u_i=f(z_i)/\prod_{j\ne i}(z_i-z_j)\]
+
+satisfies Σ z\ensuremath{_{i}}\ensuremath{^{a}} u\ensuremath{_{i}}=0 for a=0,1,2 by interpolation of polynomials of degree at most seven. Both u and zu are stresses, so f is zero. Differentiating the identity with fixed algebraic Z shows that the quadratic vanishes in either slot against P and all its first derivatives. These span the space H(t) of N6, including the three physical covectors by variation of the projection. If the quadratic is nonzero both its factors vanish on H(t), since a quadratic independent of a coordinate has factors independent of that coordinate. In particular R(t) takes values in W.
+
+At each j outside J, matching on the annihilator of A\ensuremath{_{j}} forces R(z\ensuremath{_{j}})∈W\ensuremath{_{j}} by Section 2. If R is nonzero these 9−s values, of degree at most 7−s, give a nonzero relation by interpolation on those outside indices. Therefore dim Λ\ensuremath{_{J}}=2, and s=5 with J a physical pencil. Each supported matching rank is at least two. If there are two rank-one indices then at most two of the four outside W\ensuremath{_{j}} are nonzero, so their disjointness forbids the required relation. Only the all-twos and the one-line lists remain for this step.
+
+\subsection*{4. Why the pencil cannot supply the quadratic}\label{why-the-pencil-cannot-supply-the-quadratic}
+
+Write a=\(\sum_{i\in J}\) a\ensuremath{_{i}}, u=dim U. Then u=a−5. For the lower bound the five W\ensuremath{_{i}} span a space of dimension a−5−2 and the physical image of U has dimension two. For the upper bound use E3 as follows. The v\ensuremath{_{i}} span W₀ of dimension three with A\ensuremath{_{i}}∩W₀ exactly the line of v\ensuremath{_{i}} on J. An extra intersection would give an extra relation in Λ\ensuremath{_{J}}. All solutions on U of the five polynomial tests at degree one kill W₀ in both coefficients by differentiating against the stress. Their space has dimension 2u−a+1 by stress uniqueness. The image G of covectors on U killing W₀ in the sum of the duals of A\ensuremath{_{i}} modulo the lines of v\ensuremath{_{i}} has dimension u−3. It surjects onto each block separately. It is proper, since equality would imply that the full relation space on the five A\ensuremath{_{i}} has dimension two and is spanned by v,zv. A nonzero relation over the algebraic coefficient field would then be killed componentwise by B, impossible. Thus G is not invariant under diagonal multiplication by the slopes, by interpolation and block surjectivity. The solution pairs correspond exactly to g in G with zg in G. Hence 2u−a+1≤u−4 as desired.
+
+The occupied U-cosets each cost at least six positives by the five-row bound. Their images affinely span dimension 9−u. An outside direction has a transverse matching space. Classes of cosets modulo that projected space have size at least two and their number is at least 10−u−a\ensuremath{_{j}} by affine spanning.
+
+If a=10 then u=5. An outside line needs at least eight cosets, impossible. In the all-twos case each of the four outside directions needs at least three classes, hence exactly three pairs on six cosets. Each pair consists of negative translates via a unique vector in the outside matching plane by transversality. No two directions can give the same edge, and an odd cycle would make a nonzero finite signed layer the negative of a translate of itself. This is a simple bipartite graph of minimum degree four on just six vertices, impossible.
+
+Otherwise a=11, u=6 and the one outside line forces exactly six cosets, all of mass six. Fix one layer. Its physical configuration is a five-direction six-by-six matching pattern at independent slopes. E6 and P7.8, with the checks in support36.py, give three facts. The pinned planar kernel has dimension one. Any three of its five matchings connect the twelve labels. And in each of the five directions the displacement ratios are not all real algebraic. In particular its displacements in each of the four rank-two inside spaces already span that space over the algebraic coefficient field. Connectivity shows that all differences in this layer are in the sum of those four spaces. This holds in every layer. Thus the fifth matching space, generated by all its actual differences, also lies in that sum. The selected layer consequently spans U by differences. Evaluating any solution pair on U on that layer after translation gives an injective map into the pinned planar kernel. But the domain has dimension 2u−a+1=2. This contradicts dimension one and proves
+
+\[T(P(t)^4,V^*,V^*)=0.\]
+
+\subsection*{5. The two polynomial normal directions}\label{the-two-polynomial-normal-directions}
+
+We supply the degree control needed for differentiating this identity. Here the field contains the lifted data, generic projection coefficients and any algebraic extensions needed. The indeterminate t is separate. The annihilator N(t) of H(t) lies in W and has dimension two since the first increment is six. Under the constant embedding of W* into the sum of W\ensuremath{_{i}}* by restriction, H(t) modulo the physical covectors has the form
+
+\[\mathrm{diag}(t-z_i)G_0\]
+
+for a four-dimensional space G₀ independent of t, by the calculation in N7. Take G₀ to be the linear span of the lists of restrictions of δB to the W\ensuremath{_{i}} over a basis of field derivations before adjoining t. More explicitly, the restriction of δP to W\ensuremath{_{i}} is (t−z\ensuremath{_{i}})δB restricted there. The slope and auxiliary derivatives span all derivations, and varying the independent projection rows also gives every physical form.
+
+Take a basis of G₀. Wedge the four resulting linear columns. In the block coordinates each nonzero determinant is a constant times a product of four factors (t−z\ensuremath{_{i}}) with repetitions allowed. The minimum exponent of factor i is the dimension d\ensuremath{_{i}} of the part of G₀ supported only at i, by taking a maximal independent row set off that block and completing it. The same greatest common divisor degree holds in W* coordinates because the embedding is constant and has a constant left inverse on its image. The sum of d\ensuremath{_{i}} is at most two. Indeed under evaluation g ↦ (g\ensuremath{_{i}}(v\ensuremath{_{i}})) the image of G₀ has rank at least two by the nonzero skew matrix in Section 1. The image has coordinate sum zero by Σv\ensuremath{_{i}}=0, so every one-block part is in the kernel. Thus the primitive wedge has degree 4−Σ d\ensuremath{_{i}}≥2, with maximum degree attained since at least one minor is nonzero.
+
+The polynomial vectors taking values in N(t) over the function field have a polynomial basis n₁,n₂ with independent leading vectors, of degrees α≤β. To see this, start with a module basis over the polynomial ring, a principal ideal domain. If leading vectors are proportional, subtract a constant times a monomial multiple of the lower-degree column to reduce the sum of degrees. Saturation in the ambient free module implies the quotient is torsion-free, hence free. The basis therefore extends to a polynomial basis of the ambient module. In particular n₁,n₂ are independent at every finite node and their wedge is primitive. By complementary minors this wedge is proportional over the function field to the primitive four-column wedge just found. Both are primitive, so the ratio is constant. Thus α+β≥2.
+
+Every polynomial symmetric tensor with slots in N(t) has a polynomial expansion in the symmetric monomials in n₁,n₂, by completing the basis. A term of bidegree (i,j) with nonzero coefficient f costs degree deg f+iα+jβ. The maximum of the costs is the degree of the tensor, by independence of the leading vectors and their symmetric monomials.
+
+\subsection*{6. Finishing the descent}\label{finishing-the-descent}
+
+For k=3,2,1,0 in that order suppose the identity with k+1 copies of P and all remaining slots free holds. Differentiate on fixed algebraic covectors, holding t fixed. By symmetry the tensor
+
+\[B_k(t)=T(P(t)^k,-,\dots,-)\]
+
+has all 6−k slots in N(t), and degree at most k. At z\ensuremath{_{i}} its diagonal polynomial is identically zero on the annihilator of A\ensuremath{_{i}} by matching. We show B\ensuremath{_{k}}=0.
+
+If α=0, then β≥2. The degree bound implies every term contains at most one n₂. Thus B\ensuremath{_{k}} on the diagonal is Z(n₁)\ensuremath{^{5-k}} Z(f(t)) with f of degree at most k. The nonzero constant vector n₁ belongs to at most one A\ensuremath{_{i}}. At the other eight nodes f takes values in the corresponding A\ensuremath{_{i}}. Interpolating there as in Section 3 gives a stress and its slope multiple, since 3+2≤8−2. Hence f=0.
+
+If α≥1, the only possible nonzero case is k=3 and α=1. The cubic has constant coefficients in the degree-one basis vectors only. Over an algebraic closure it is a product of three factors Z(g\ensuremath{_{l}}(t)), with each g\ensuremath{_{l}} linear in t and nonzero at every finite node by the basis property. At each i assign the index to a factor with g\ensuremath{_{l}}(z\ensuremath{_{i}}) in A\ensuremath{_{i}}. These values belong to W\ensuremath{_{i}}. If a part has at least five members, interpolation of its degree-one vector polynomial on that part gives a nonzero stress and its slope multiple, impossible. Each part therefore has at most four indices. On a part of size p the displayed vectors give at least max(0,p−2) relations. Summing over the disjoint parts gives at least 9−6=3 independent relations in Λ. Its dimension is exactly three, so it is a direct sum of relation spaces supported on the parts. Then the restrictions of v and zv to each part still give relations, producing a nonzero stress on at most four indices. This contradicts Section 1.
+
+This proves the full sixth moment identity in physical rank three. The fifth identity follows already by applying the same reasoning in a translated coordinate system or directly as follows. The entire sixth-order argument concerned the tensors of actual signed sites, and all degree and matching identities used for those tensors persist under arbitrary translation in V over the algebraic coefficient field. Matching spaces and all preconditions are unchanged. Translate by a scalar multiple of a fixed vector. The coefficient of the first power of the scalar in the diagonal sixth identity gives the fifth, since the polynomial ring is an integral domain. All lower identities were proved in P7.11.
+
+\clearpage
+\section*{Physical rank two and the primitive normal}\label{physical-rank-two-and-the-primitive-normal}
+
+Use the preceding conventions, now in physical rank two. In particular \(A,B\) are generic physical projection forms pulled back to the coefficient space, \(W=\ker A\cap\ker B\), and \(W_i=A_i\cap W\), after extending scalars. The dimensions are now \(\dim W_i=a_i-1\), possibly zero or larger than one. Their sum is \(W\) by the annihilator argument of P6, and their dimensions add to \(18-9=9\). Since \(\dim W=7\), the kernel of their sum from the direct sum still has dimension two.
+
+Take a nonzero stress \(v=(v_i)\), which exists by the square system and its nonzero dual solution. Its components lie in the \(W_i\), by differentiating the matching equations against it. Its support \(J\) has cardinality \(s\ge5\) by the specialization to two groups of at most two. The two independent relations \(v,zv\) therefore span the entire kernel of the sum of the \(W_i\). In particular all rank-one indices are outside \(J\), and \[
+ W_0=\operatorname{span}\{v_i:i\in J\},\qquad
+ W_0\cap A_j=0\quad(j\notin J).
+\] Indeed any element of the intersection belongs to \(W_j\). A nonzero one would give a relation with nonzero component at \(j\), impossible by the two generators. This argument does not require the \(W_i\) to be lines.
+
+For independent formal parameters \(a,b\) put \(P_h=aA+bB\) and let \(H(h)\) be the span of \(P_h\) and all its first derivatives with \(h=(a,b)\) held fixed. By P7 the first-order increment is seven, so this is a hyperplane over the rational function field. The following calculation on the support of the stress gives a primitive normal \[
+ \lambda(a,b)=a^{-2}\sum_{i\in J}v_i
+                  \prod_{k\in J\setminus\{i\}}(b-a z_k)
+\] of degree \(s-3\). To check this directly, \((\delta P_h)(v_i)=(b-a z_i)(\delta B)(v_i)\) for any derivation, by differentiation before inserting \(v_i\). The two relations \(\sum v_i=\sum z_i v_i=0\) give the factor \(a^2\) and the normal property. At \(a=0\) the resulting vector is \(b^{s-3}\sum z_i^2 v_i\), nonzero for \(b\ne0\). Otherwise a zero at a supported node is ruled out by its single surviving term. At any remaining projective point a zero would make the list \(1/(b-a z_i)\), \(i\in J\), affine in the \(z_i\), impossible at five distinct nodes. The only relations on the \(v_i\) are the two already displayed. These facts remain true over an algebraic closure and give primitivity.
+
+The polynomial linear form \(Y(\lambda)\) in the free covector is primitive in the parameter variables. Vanishing on its hyperplane over their rational function field implies divisibility there and then in the polynomial ring by Gauss\textquotesingle s lemma. This also holds for powers of that form.
+
+Retain \(V,A,B,W,J,s,W_0\) from the preceding paragraph. In particular \(5\le s\le9\), \(P_h=aA+bB\), and \(H(h)\) is spanned by \(P_h\) and its first derivatives for the formal parameters \(h=(a,b)\) held fixed. The primitive normal \[
+ \lambda(a,b)=a^{-2}\sum_{i\in J} v_i
+                 \prod_{k\in J\setminus\{i\}}(b-a z_k)
+\] has degree \(d=s-3\ge2\) and no common projective zero among its components. It takes values in \(W_0\subset W\). In particular \[
+ P_h(\lambda(h))=0,\qquad
+ \lambda(1,z_j)\notin A_j \quad (j\notin J).
+\] Write \(T\) for the symmetric signed sixth moment as a multilinear form on covectors. In the formulas below powers in slots denote repetitions. Its coefficients are in the real algebraic field.
+
+The spline count \(4+2\cdot2=8\) at nine distinct nodes gives \(T(P_h^4,Y^2)=0\) on \(Y\in H(h)\). On the chart \(a=1,b=t\) the four original spline factors have degree one and the two derivative factors have degree at most two after node correction. In detail, a slope derivative \(\partial_iP(t)\) multiplied by \(t-z_i\) meets every node condition, and an auxiliary derivative needs no correction. The two types together with \(P\) give the claimed rank by P6. They span the asserted spaces over the rational function field. Homogeneity gives the two-parameter statement. The primitive linear form \(Y(\lambda(h))\) therefore divides the polynomial \(T(P_h^4,Y^2)\) already in the polynomial ring in \(a,b,Y\), by Gauss\textquotesingle s lemma.
+
+For \(s\ge8\), the degree \(d\) exceeds four, so this is the zero polynomial. Otherwise a possible nonzero identity has the form \[
+ T(P_h^4,Y^2)=Y(\lambda(h))\,Y(R(h))
+\] for a vector-valued homogeneous polynomial \(R\) of degree \(4-d=7-s\) in \(h\). At each outside index \(j\notin J\) specialize \(h_j=(1,z_j)\) and let \(Y\) run over the annihilator of \(A_j\). Both \(P_{h_j}\) and \(Y\) annihilate \(A_j\), so matching in row \(j\) makes the left side vanish. The first linear factor on the right does not vanish identically there. Consequently \(R(h_j)\in A_j\).
+
+Now \(P_h(R(h))\) is homogeneous of degree \(8-s\). It vanishes at the \(9-s\) distinct outside nodes, hence is identically zero. Polarize the displayed quadratic identity in \(Y\) and insert \(P_h\) in one of the two free slots. Both \(P_h(R(h))\) and \(P_h(\lambda(h))\) vanish, so \[
+                         T(P_h^5,Y)=0
+\] for every free covector \(Y\).
+
+\subsection*{Using symmetry after differentiation}\label{using-symmetry-after-differentiation}
+
+Freeze \(Y\) at any algebraic coordinate covector and differentiate the last identity in each field variable with \(a,b\) fixed. After scalar extension and linear combination with the undifferentiated identity this gives \[
+                   T(P_h^4,X,Y)=0\quad(X\in H(h),\ Y\in V^*).
+\] Here and below \(V^*\) denotes the scalar-extended dual. Symmetry now shows that the quadratic in the two free slots factors through the one-dimensional quotient by \(H(h)\). Thus \(Y(\lambda(h))^2\) divides \(T(P_h^4,Y^2)\) over the rational function field of \(h\), and again over the polynomial ring by primitivity. For \(s=6,7\) the degree \(2d>4\) makes this impossible unless the polynomial is zero. For \(s=5\) the quotient would be a constant independent of \(h,Y\). At any outside node \(h_j\) the square is nonzero as a polynomial on the annihilator of \(A_j\), whereas the left side is zero there. Thus the constant vanishes as well.
+
+We have proved \(T(P_h^4,V^*,V^*)=0\) for every \(s\). The remaining descent uses the same symmetry. If \(T(P_h^{k+1},(V^*)^{5-k})=0\) with all the displayed free slots unrestricted, differentiate at fixed algebraic basis covectors and extend scalars. The form in the \(6-k\) free slots after reducing the number of copies to \(k\) vanishes whenever any one of those slots lies in \(H(h)\). Indeed this holds for first derivatives by differentiation, for \(P_h\) by the original identity, and in each slot by symmetry. Consequently its diagonal polynomial is divisible by \[
+                           Y(\lambda(h))^{6-k}.
+\] For \(k=3,2,1,0\) one has \((6-k)d>k\), exceeding its degree in \(h\). Each polynomial is therefore identically zero, and polarization gives the unrestricted multilinear identity at that step. At \(k=0\) this proves \(T=0\).
+
+The interpolation at the outside nodes is essential in the small-support cases. Initial vanishing on the hyperplane alone only gives one factor of its linear equation. The second factor and the higher powers in the descent follow from the unrestricted identities and differentiation.
+
+The translation argument at the end of the rank-three proof now gives the fifth moment in rank two as well. All remaining steps hold simultaneously in both ranks.
+
+\clearpage
+\section*{Four independent matching planes}\label{four-independent-matching-planes}
+
+Suppose all nine matching spaces are two-dimensional, pairwise disjoint in dimension nine. By (P7), any algebraic four-space and five-space have intersection load at most eight and ten respectively. The planes together span by connectivity. Assume no four form a direct sum.
+
+Fix any two, with sum J of dimension four. At least three others project to planes modulo J since at most four can meet J. The projected planes meet pairwise by our assumption. They cannot have a common line. Its inverse image would receive four units from the fixed pair and one or more from every other plane, giving at least eleven units in dimension five. This includes originally smaller images, whose planes already met J. Hence all the projected planes fit in a single three-space. Indeed two distinct projected planes span a three-space and meet in a line. A third outside must meet that three-space exactly in the common line. Every member inside must then contain that line. When all are equal the containment needs no argument.
+
+Choose three original planes in direct sum, possible by the preceding projection count. Write U for their six-dimensional sum. For each of the three fixed pairs, the projected third plane belongs to the three-space just found. Consequently all outside planes which are still planes modulo that pair have images modulo U on one fixed line, depending only on the pair. An outside plane not contained in U meets at most one of the three pair sums nontrivially. Meeting two would give two different lines in that plane, since the pair sums intersect in one of the original planes disjoint from it. Thus every nonzero projected image modulo U is a line associated with at least two of the three pairs. Any two sets of two or more pairs intersect. All nonzero images therefore agree. They cannot span the three-dimensional quotient. This proves the four-plane assertion.
+
+\section*{Moment bounds for layers}\label{moment-bounds-for-layers}
+
+Use the four planes as coordinate factors, and a complementary line with scalar coordinate z. In each occupied layer the signed list has zero sum along every fiber of each factor by its matching. After merging copies it is a nonzero integer array. Its mass b is half the absolute weight. A nonzero j-factor array with these zero marginals costs at least 2\ensuremath{^{j-1}} per sign. Slice into at least two nonempty smaller arrays, starting at cost one in one factor. Each coordinate value in four factors therefore costs at least four. If each factor has just two values the array is a multiple of the alternating cube and its first nonzero moment has degree four, detected by a product of one linear form per factor. The corresponding statements hold with fewer factors.
+
+There are q=2,3 or 4 layers by affine spanning and total mass 36. Lagrange interpolation in z shows that the moments through 7−q vanish within each layer. Put t=8−q. Order-t tensors on the four factors are scalar multiples of a single tensor with all multipliers nonzero. In fact the relations with weights 1,z,...,z\ensuremath{^{q-2}} have a one-dimensional nullspace with no zero coordinate, by Vandermonde.
+
+When the values in one factor lie on an affine line, the leading polynomial of degree t in a dual variable vanishes on killing the direction of this line. Translate one factor value to zero using lower-order vanishing, then use the zero marginal. Thus the polynomial is divisible by the corresponding linear form on that block. Every monomial uses every factor. Since t≤6 a nonzero common polynomial cannot be divisible by two distinct line factors in each of four blocks. Whenever every layer is collinear in each block, at least one block has one fixed direction in all layers. Its matching differences span at most a line, contradicting rank two.
+
+\subsection*{Size tests}\label{size-tests}
+
+A slice separated by a degree-d polynomial in the chosen factor inherits vanishing through order h−d from vanishing through h. A nonzero array of mass b cannot vanish through b, by Newton identities after generic projection separating its sites.
+
+\begin{itemize}
+\tightlist
+\item
+  A three-factor array vanishing through three costs at least six. Below six each factor has at most two values by the two-factor bound, giving a cube with nonzero cubic moment.
+\item
+  A three-factor array vanishing through four costs at least eight. Below eight each factor has at most three values. Three values admit degree-two separation, so each two-factor slice vanishes through two, requiring at least three per slice by Newton. Otherwise the cube obstruction applies.
+\item
+  A four-factor array vanishing through five costs at least sixteen. Below sixteen each factor has at most three values. Three values force three slices vanishing through three, costing at least eighteen. Two values throughout are impossible.
+\end{itemize}
+
+\subsection*{Applying the tests}\label{applying-the-tests}
+
+If q=2 both layers have mass between sixteen and twenty, with one at most eighteen. A layer of mass at most eighteen cannot vanish through six. Any coordinate with four values would have four slices vanishing through three, requiring at least 24. Three values would require three slices vanishing through four, again at least 24. Two values throughout are impossible. Hence the common tensor is nonzero.
+
+Every factor in either layer has at most five values. Four noncollinear values admit a quadratic separating each one from the rest. Among the other three some pair has a joining line missing the target, or all four would be collinear. Multiply its equation by a linear equation through the remaining point missing the target. This requires four slices of mass at least six. With three noncollinear values use linear separation to require three slices of mass at least eight. Both exceed twenty. With five values the mass is exactly twenty, all slices costing four. Each slice is a three-cube with a nonzero cubic moment. Choose one homogeneous cubic test nonzero on all five slices by finite avoidance. The five nonzero resulting weights kill all quadratics on the five factor values by degree-five vanishing. The positive and negative weighted sums of outer products of their affine coordinate columns agree. Each side spans their joint column span by positive definiteness on that span. If the affine dimension were two each sign would require at least three sites, impossible. This proves collinearity in every block and gives the line contradiction.
+
+If q=3, each layer has some factor with at least three values by fourth-order vanishing. Hence each costs twelve and every coordinate has at most three values. Three noncollinear values admit linear separation, forcing three slices of mass at least six. Thus all blocks are collinear. The common fifth tensor is nonzero by the third size test, and the same line contradiction applies.
+
+If q=4, every layer costs at least eight and at most twelve. A layer of mass below twelve has only two values in every factor. Thus the common quartic is a nonzero product of four linear forms on the four blocks. There is at most one exceptional layer of mass twelve. In that layer a factor with three values has three slices of mass four. Each is a three-cube, a nonzero scalar multiple of a product of three differences of point masses on its three factors. Their sum as arrays is zero by the omitted factor\textquotesingle s marginal. If three nonzero simple tensors sum to zero, at most one factor can vary projectively among them. Indeed two independent factors in two slots would give a matrix of rank two on flattening one of those slots against the rest, whereas the sum is simple. Proportionality of the first two tensors forces proportionality of the third as well. Thus at least two other factors use the same binary value pairs in all three slices. If there is no ternary factor, all four are binary. Pick a factor binary in the exceptional layer and therefore binary in every layer. Its direction must agree in all layers by the common nonzero multilinear quartic. This again contradicts rank two.
+
+All three cases are excluded.
+
+\clearpage
+\section*{The two strings containing lines}\label{the-two-strings-containing-lines}
+
+\textbf{Short direct sums.} Four matching subspaces in direct sum cannot have total dimension at most seven. Indeed use their sum as four coordinate factors and take the layers in the quotient, as above. Each layer has positive mass at least eight, so there are at most four layers. They affinely span the quotient of dimension at least two. With three layers they are affinely independent and each can be selected by an affine equation. The sixth moment identities imply layer vanishing through degree five, requiring at least sixteen per layer by the size tests above. With four layers each has a quadratic selector. Among the other three some pair has joining line avoiding the chosen point, since the four are not collinear. Use a hyperplane through that pair missing the chosen point, and one through the last point missing it. Thus each layer vanishes through degree four, costing at least twelve since below twelve all four factors are binary and the signed cube has nonzero fourth moment. Both exceed the available mass.
+
+\textbf{Two lines.} In 112222233 put W equal to the sum of the two matching lines. The bound \(u+F_0(u)\) is 3 on W, so at least four of the five planes are transverse to W. If two such planes have disjoint images modulo W they give the prohibited direct sum with the two lines. Otherwise their images fit in a three-space or contain a common line, by the elementary observation above. A common line lifts to a three-space with load at least 2+4=6\textgreater5. A three-space lifts to a five-space with load at least 2+8+1=11\textgreater10, since the fifth plane is either also transverse and included, or meets W. Both are impossible.
+
+\textbf{One line.} In 122222223 write L for the matching line. The seven matching planes project to planes modulo L. Two of the projected planes must be disjoint, since a common line would lift to load at least eight in dimension two and containment in a three-space would lift to load at least fifteen in dimension four. Take two disjoint ones E,F. Suppose no three projected planes are independent in the sense of direct sum.
+
+The inverse image of E+F has dimension five and load at most ten. The fixed line and the first two planes cost five, while every one of the five other planes meets it. Thus each of the five projected planes cuts E+F in exactly a line with generator w\ensuremath{_{i}}=e\ensuremath{_{i}}+f\ensuremath{_{i}}, where e\ensuremath{_{i}} belongs to E and f\ensuremath{_{i}} to F. Its image modulo E+F is a line X\ensuremath{_{i}}. There are at least two different X\ensuremath{_{i}}, since otherwise the original seven planes and L fit in dimension six, giving load fifteen above thirteen.
+
+When X\ensuremath{_{i}} and X\ensuremath{_{j}} differ, e\ensuremath{_{i}} and e\ensuremath{_{j}} are dependent. Indeed independent E components would make the two projected planes independent together with F. First project any relation modulo E+F and then modulo F. The same argument gives dependence of f\ensuremath{_{i}} and f\ensuremath{_{j}}. The e\ensuremath{_{i}} span all of E. Otherwise all w\ensuremath{_{i}} lie in the sum of F and a single line in E. Its inverse image has dimension four and receives one unit from L, two from the plane over F, at least one from the plane over E and five from the remaining planes, exceeding eight. Likewise the f\ensuremath{_{i}} span F.
+
+Choose two independent e\ensuremath{_{i}}. They have the same X\ensuremath{_{i}}. Every other nonzero e\ensuremath{_{j}} must have this same X\ensuremath{_{j}}, since otherwise it would be proportional to both independent vectors. At most two e\ensuremath{_{j}} can be zero by applying the load bound five to the three-dimensional inverse image of F, where L and the plane over F already cost three. Thus at least three of the five labels share that X. Likewise at least three have nonzero f\ensuremath{_{j}} and all these have a common X. The two sets intersect, and their union is all five since w\ensuremath{_{j}} is nonzero. This forces every X\ensuremath{_{j}} equal, a contradiction. Hence three projected planes are in direct sum, giving the prohibited four factors with L upstairs.
+
+The same argument applies to both physical ranks now that the sixth moment has been proved in each. This excludes every remaining case.
+
+Finally P11 or the fixed-pattern specialization in Section 9 of the main text gives a nonempty Zariski open set at size 36, and in the plane normalizing general rows gives the same conclusion for the full matrix space. A common part pads all smaller sizes. The eight-row failure from 30 onward is the seven-direction construction with one large translation, as in S9. The nine-row universal obstruction from 59 is proved in Section 10 of the main text. The latter obstruction is independent of the least count on the stated interval.
+
+\end{document}

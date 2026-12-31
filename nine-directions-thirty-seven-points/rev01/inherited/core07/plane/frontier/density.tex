@@ -1,0 +1,132 @@
+\newpage
+\sect{11}{Strict subspace inequalities and a reduction to eight cases}
+
+\textbf{Theorem.} Under the hypotheses of Section 1, only $(R,S)=(9,18)$ remains. There are four possible sorted lists
+\[
+          112222224,\qquad 112222233,\qquad 122222223,\qquad 222222222
+\]
+in each of physical ranks two and three. All signed moments through order four vanish in the entire coefficient space. This is a necessary condition for an ambiguity. Part VII proves sufficiency at $36$ after the further reduction in P7.12.
+
+We prove the following strict inequality for each nonzero real subspace of the coefficient space after extending scalars:
+\begin{equation}
+       \sum_{i=1}^9\dim(A_i\cap U)<\frac94\dim U .
+       \tag{D1}
+\end{equation}
+The proof first treats subspaces defined over the real algebraic numbers $\F$. This restriction will allow differentiation of relations on the subspace. We will remove it before choosing a Euclidean metric.
+
+\paragraph{Restricting the derivative filtration.}
+Take any of the fourteen cases left by Sections 1--10. The entire dual is generated through derivative order two. The first-order increment is $9-r$, and the second-order increment is $e=R-1-(9-r)\le3$, by the ordinary degree counts after the bit correction of Section 3. Put
+\[
+ u=\dim U,\qquad b_i=\dim(U\cap A_i),\qquad s=\sum_i b_i .
+\]
+Restrict the filtration $J_j$ to $U$. The map from each original graded quotient onto its restricted counterpart is surjective. In particular the second-order increment $e_U$ on $U$ is at most $e$. The order-zero dimension is one, since the generic form is nonzero on every nonzero algebraic vector by P6. The first-order increment on $U$ is therefore $q=u-1-e_U$. Auxiliary first derivatives give zero in this quotient since they already did so before restriction.
+
+Write $x_i$ for the remaining first-order classes, those of slope derivatives. They span the first quotient even after deleting \emph{any two} indices. Indeed the original relations with matrix $D$ of Section 4 remain relations under restriction, and every two columns of $D$ are independent. The restricted classes may have additional relations.
+
+The determinant and bit estimates of P6--P7 give
+\[
+ s\le u+F_0(u),\qquad
+ s\le u+q+2e_U=2u-1+e_U\le2u+2 .
+\]
+The first upper bound for $1\le u\le6$ is respectively $1,3,5,8,10,13$, strictly below $9u/4$. For $u\ge9$ the second bound suffices. At $u=7,8$ failure of strictness forces
+\[
+ s=2u+2,\qquad e_U=e=3,\qquad q=u-4 .
+\]
+The only lists with $e=3$ are the two rank-three rows at $R=10$ and the rank-two row at $R=11$. In each, all $a_i\le3$.
+
+\paragraph{The exact second-order configuration.}
+Under this equality all determinant charges are attained in every total-degree order. Indeed the sum of the orders is $q+2e_U=s-u$. The count of distinct slope labels summed over retained indices is at most this value, and by (P7) must be at least this value even after imposing the individual caps $b_i$. Thus no repeated label can occur in any retained index, and no cap may be exceeded.
+
+The second-order quotient is the target of a surjective symmetric product $Q$ on the first quotient, by differentiation of first-order relations modulo order one as in Section 4. Here restriction commutes with differentiation because $U$ is defined over $\F$. Prioritizing any label $i$ gives
+\[
+ Q(x_i,x_i)=0,\qquad
+ 1+\rank Q(x_i,-)\le b_i\quad\text{if }x_i\ne0 .
+\]
+Indeed, if the earliest square were nonzero modulo order one it would be retained. All products through this label precede those avoiding it under descending lexicographic tie breaking with this label first. This counts a basis of its product row. We use a separate order for each row.
+
+In any basis of $q$ slope classes, choose three independent products of distinct basis labels. This is possible since the squares vanish and the target has dimension three. View the chosen products as edges. The degree of each basis label is at most the rank of its product row, hence at most $b_i-1\le2$.
+
+If $q=3$, the three edges form a triangle. Independence of its products and the vanishing of the square of every slope class imply that each nonzero slope class uses only one coordinate axis. At least three labels per axis are needed by the two-deletion property. Every such label has product rank two and costs at least three. This exceeds $s=16$.
+
+Let $q=4$. Call a label low if $b_i\le2$. If two independent low classes exist, extend them to a basis of slope classes. The degree caps now sum to at most six. Thus the only three-edge graph is a path $a,b,c,d$ with the two low labels at the ends. For brevity use the same letters for the four classes. The image of each product row is exactly the span of the chosen incident products, since its row rank has reached its cap. Two nonadjacent rows have disjoint spans by independence of the three products. Hence all nonedge products vanish.
+
+The square of each slope class now shows that its nonzero coordinates contain no adjacent pair. A class with nonzero $b$-coordinate has product rank at least two, as its products with $a,c$ have independent components on the first and middle chosen edges. The same holds with $c$ in place of $b$. Each of these two coordinates occurs at least three times and their index sets are disjoint. These six high labels alone cost $18$, leaving no budget for the two low endpoints.
+
+Otherwise the span $L$ of the low classes has dimension at most one. At least five high labels occur since deleting two of them must still span the quotient by $L$, of dimension at least three. There are at most six by the budget. With five, $L$ is a line generated by one low class, and any three projected high classes are independent in the three-dimensional quotient. Divide the product target by $Q(L,-)$, of dimension at most one. The product descends to the quotient of the source and still surjects as a linear map from the symmetric square onto a space of dimension at least two. Taking two independent scalar components gives two independent homogeneous quadrics vanishing at the five projected points. But each point is separated from the other four by a product of the lines through two disjoint pairs of the others. Thus the five evaluations are independent on a six-dimensional space of quadrics, a contradiction.
+
+With six high labels every one costs three and the remaining three cost zero. This requires $R=11$, with all six corresponding rank-three spaces contained in $U$. The quotient by $U$ has dimension three and the sites span it affinely, requiring at least four occupied cosets. Each coset is closed under those six matchings, so has at least ten positives by Section 2. Indeed, the original projection retains disjoint opposite supports and its six slopes are algebraically independent. This would cost at least forty positives.
+
+This proves (D1) over $\F$. For real subspaces, fix the proposed dimension and intersection lower bounds. Existence of such a subspace is an existential assertion in a real closed field, via a full-rank basis matrix and upper bounds on the ranks of its concatenations with the given bases of the $A_i$. All parameters are real algebraic. The transfer principle for real closed fields would therefore give an algebraic counterexample from a real one. This proves (D1) as stated.
+
+\paragraph{Choosing a metric.}
+Since there are only finitely many numerator and denominator pairs, choose $\lambda<9/4$ strictly larger than all ratios $s/u$. In any initial Euclidean coordinates let $B_i$ be a full-column basis matrix of $A_i$. On positive definite matrices $X$ bounded above by the identity, minimize
+\[
+ \Phi(X)=\sum_i\log\det(B_i^\top X B_i)-\lambda\log\det X,
+ \qquad 0<X\le I .
+\]
+We justify existence of the minimum. If $\Phi$ fails to tend to positive infinity as the least eigenvalue tends to zero, take a sequence bounded above in $\Phi$ and pass to convergent orthonormal eigenframes. Write the eigenvalues as $e^{-t_1},\ldots,e^{-t_R}$ with $0\le t_1\le\cdots\le t_R$. In the limiting frame choose the first independent rows of each $B_i$ greedily in that order. The chosen full minor stays bounded away from zero along the subsequence. After the first $j$ rows the number still to be chosen is exactly $\dim(A_i\cap U_j)$, where $U_j$ is spanned by the last $R-j$ vectors of the limiting frame. Cauchy--Binet using just these minors, followed by summation of the successive differences with $t_0=0$, gives a constant $C$ with
+\[
+ \Phi(X)\ge C+\sum_{j=0}^{R-1}(t_{j+1}-t_j)
+ \left(\lambda(R-j)-\sum_i\dim(A_i\cap U_j)\right).
+\]
+Every bracket is uniformly positive, so the right side tends to infinity with $t_R$. Compactness away from the singular boundary gives a minimizer.
+
+At a minimizer variations $X^{1/2}(I-\epsilon vv^\top)X^{1/2}$ are admissible for small positive $\epsilon$. The one-sided derivative gives
+\[
+ 0\le\lambda\|v\|^2-\sum_i v^\top\Pi_i v,\qquad
+ \Pi_i=X^{1/2}B_i(B_i^\top X B_i)^{-1}B_i^\top X^{1/2}.
+\]
+Thus the orthogonal projections onto the spaces $X^{1/2}A_i$ satisfy $\sum_i\Pi_i\le\lambda I$.
+
+Apply the same invertible map $X^{1/2}$ to the sites. For the resulting signed moment tensor $T_j$ of degree $j$, the matching in direction $i$ gives $(I-\Pi_i)^{\otimes j} T_j=0$. Since projections acting on distinct slots commute,
+\[
+ I-(I-\Pi_i)^{\otimes j}\le\sum_{h=1}^j\Pi_i^{(h)},
+\]
+where the superscript denotes the slot. Taking quadratic forms on $T_j$ and summing over the nine directions gives
+\[
+ 9\|T_j\|^2\le j\lambda\|T_j\|^2 .
+\]
+Hence all signed tensors through degree four vanish. Inverting the linear change preserves these identities, as do centering and whitening since mass and all lower moments agree.
+
+\paragraph{The final scalar check at mass 36.}
+Write $T=9R-2S$, $c=T/243$, $E=R-T^2/243$, and
+\[
+ L=36(R/36-3c/4)(R/36+c/4).
+\]
+To see the numerical implication explicitly, let $N$ be the cross Gram matrix of the two whitened lists with rows $x_i,y_i$ as in N9, and $C$ the matching sum. The centered matrix $C_0=C-\mathbf1\mathbf1^\top/4$ has squared norm $243$ and inner product at least $T$ with $N$ by (P8) and its trace proof. Hence $D=N-cC_0$ has squared norm at most $E$. Put $p(v)=(v-3c/4)(v+c/4)$ and $E_i=\sum_j D_{ij}^2$. The fourth-moment identities just proved give
+\[
+ p(\|x_i\|^2)
+ \le \left(\sum_j p(x_i\cdot x_j)^2\right)^{1/2}
+ =\left(\sum_j p(x_i\cdot y_j)^2\right)^{1/2}
+ \le E_i+c\sqrt{E_i},
+\]
+since $p(N_{ij})=D_{ij}^2\pm cD_{ij}$. Jensen's inequality on the left and Cauchy--Schwarz on the right require $L\le E+6c\sqrt E$. The exact values are
+\[
+\begin{array}{rrrrrr}
+ R&S&T&E&L-E&(L-E)^2-36c^2 E\\ \midrule
+ 10&21&48&14/27&245/243&17017/59049\\
+ 11&24&51&8/27&392/243&125920/59049\\
+ 9&18&45&2/3&14/27&-404/729
+\end{array}
+\]
+The first two rows are impossible. The final row survives this estimate. This proves the theorem.
+
+\newpage
+\sect{12}{Keeping all nine traces}
+The first string of Section 11 can also be eliminated. In the notation of P7 let $G=36 I-\mathbf1\mathbf1^\top$ be the Gram matrix of the nine centered matchings, $t$ their inner products with $N$, and $l_i=9-2a_i$. Then $t\ge l$ coordinatewise and
+\[
+ t^\top G^{-1}t\le9,\qquad
+ G^{-1}=I/36+\mathbf1\mathbf1^\top/972 .
+\]
+For $112222224$ the vector $l$ consists of two sevens, six fives and one one. Its sum is 45 and its squared norm is 249. Thus $l^\top G^{-1}l=9$ exactly. Positivity forces $t=l$, and equality in orthogonal projection forces $N$ to be the combination of centered matchings with coefficients $G^{-1}l$. By disjointness each row of $108N$ has entries
+\[
+           21\ (2\text{ times}),\qquad
+           15\ (6),\qquad 3\ (1),\qquad -5\ (27).
+\]
+Their squared sum is $108^2/4$. Since $NN^\top=LL^\top$ for the positive whitened matrix $L$, each $\|x_i\|^2=1/4$. Use $q(z)=(108z-15)(108z+5)$. The fourth moment comparison of Section 11 now requires
+\[
+       (12\cdot32)^2\le 2(6\cdot26)^2+(12\cdot8)^2,
+\]
+which is false.
+
+Consequently only $112222233$, $122222223$, $222222222$ are retained here for each of the two lift ranks. The file \texttt{density.py} checks the finite inputs and comparisons of Sections 11 and 12, including the failure of the unrefined scalar exclusion at rank nine. These six tagged possibilities are an upper bound on the remaining cases. Finding a string that passes numerical tests gives no lower bound on their realizability.

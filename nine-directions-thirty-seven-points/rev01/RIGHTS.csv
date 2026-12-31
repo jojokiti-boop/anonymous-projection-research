@@ -1,0 +1,95 @@
+path,category,credit_or_source,license_or_notice,scope_or_reference
+CC-BY-4.0.txt,license text,Creative Commons,CC BY 4.0 legal code,Unmodified legal code
+CITATION.cff,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+D37_Rev01_Release_EN.pdf,paper,Kotaro Tanzawa,CC-BY-4.0,Author content only. See THIRD-PARTY/NOTICES.md for font subsets
+FILES.csv,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+INHERITED.csv,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+LICENSE-CODE.txt,license notice,Kotaro Tanzawa,MIT,Software notice and terms
+README.md,text,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+REPRODUCE.md,text,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+RIGHTS.csv,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+RIGHTS.md,text,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+SHA256SUMS,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+THIRD-PARTY/GUST-FONT-LICENSE.txt,font notice,GUST,GUST Font License 1.0,Latin Modern subsets
+THIRD-PARTY/MSAM10-OFL.txt,font notice,American Mathematical Society,OFL-1.1,MSAM10 reserved name
+THIRD-PARTY/MSBM10-OFL.txt,font notice,American Mathematical Society,OFL-1.1,MSBM10 reserved name
+THIRD-PARTY/NOTICES.md,attribution,Kotaro Tanzawa,CC-BY-4.0,Original explanation only. Font notices retain their terms
+certificates/E6.json,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+certificates/branches36.csv,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+certificates/branches536.csv,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+certificates/decisions36.json,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+certificates/decisions37.json,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+certificates/endpoint36.csv,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+certificates/integer.json,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+certificates/load37.csv,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+certificates/routes52.csv,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+certificates/routing.json,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+certificates/rows36.json,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+certificates/rows37.json,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+controls/expected.csv,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+controls/expected.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+controls/replay.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+examples/overlap.json,data,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+examples/overlap.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+inherited/audit.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+inherited/build.sh,software,Kotaro Tanzawa,MIT,RIGHTS.md
+inherited/core06/plane/check_plane.py,software,Kotaro Tanzawa,MIT,INHERITED.csv
+inherited/core06/plane/edge/check_edge.py,software,Kotaro Tanzawa,MIT,INHERITED.csv
+inherited/core06/plane/edge/edge.json,data,Kotaro Tanzawa,CC-BY-4.0,INHERITED.csv
+inherited/core06/plane/edge/edge.tex,text,Kotaro Tanzawa,CC-BY-4.0,INHERITED.csv
+inherited/core06/plane/plane.json,data,Kotaro Tanzawa,CC-BY-4.0,INHERITED.csv
+inherited/core06/plane/plane.tex,text,Kotaro Tanzawa,CC-BY-4.0,INHERITED.csv
+inherited/core06/plane/stress/check_next.py,software,Kotaro Tanzawa,MIT,INHERITED.csv
+inherited/core06/plane/stress/check_stress.py,software,Kotaro Tanzawa,MIT,INHERITED.csv
+inherited/core06/plane/stress/fano.json,data,Kotaro Tanzawa,CC-BY-4.0,INHERITED.csv
+inherited/core06/plane/stress/fano.py,software,Kotaro Tanzawa,MIT,INHERITED.csv
+inherited/core06/plane/stress/layers7.cpp,software,Kotaro Tanzawa,MIT,INHERITED.csv
+inherited/core06/plane/stress/next.json,data,Kotaro Tanzawa,CC-BY-4.0,INHERITED.csv
+inherited/core06/plane/stress/next.tex,text,Kotaro Tanzawa,CC-BY-4.0,INHERITED.csv
+inherited/core06/plane/stress/replay.sh,software,Kotaro Tanzawa,MIT,INHERITED.csv
+inherited/core06/plane/stress/stress.json,data,Kotaro Tanzawa,CC-BY-4.0,INHERITED.csv
+inherited/core06/plane/stress/stress.tex,text,Kotaro Tanzawa,CC-BY-4.0,INHERITED.csv
+inherited/core06/plane/stress/verify_endpoints.py,software,Kotaro Tanzawa,MIT,INHERITED.csv
+inherited/core07/plane/frontier/audit36.py,software,Kotaro Tanzawa,MIT,INHERITED.csv
+inherited/core07/plane/frontier/base/check_edge.py,software,Kotaro Tanzawa,MIT,INHERITED.csv
+inherited/core07/plane/frontier/base/check_plane.py,software,Kotaro Tanzawa,MIT,INHERITED.csv
+inherited/core07/plane/frontier/base/edge.json,data,Kotaro Tanzawa,CC-BY-4.0,INHERITED.csv
+inherited/core07/plane/frontier/base/plane.json,data,Kotaro Tanzawa,CC-BY-4.0,INHERITED.csv
+inherited/core07/plane/frontier/density.py,software,Kotaro Tanzawa,MIT,INHERITED.csv
+inherited/core07/plane/frontier/density.tex,text,Kotaro Tanzawa,CC-BY-4.0,INHERITED.csv
+inherited/core07/plane/frontier/enumerate36.py,software,Kotaro Tanzawa,MIT,INHERITED.csv
+inherited/core07/plane/frontier/plane07.tex,text,Kotaro Tanzawa,CC-BY-4.0,INHERITED.csv
+inherited/core07/plane/frontier/raw.json,data,Kotaro Tanzawa,CC-BY-4.0,INHERITED.csv
+inherited/core07/plane/frontier/remaining.json,data,Kotaro Tanzawa,CC-BY-4.0,INHERITED.csv
+inherited/core07/plane/frontier/replay.sh,software,Kotaro Tanzawa,MIT,INHERITED.csv
+inherited/core07/plane/frontier/support36.py,software,Kotaro Tanzawa,MIT,INHERITED.csv
+inherited/core07/print/Supplement.tex,text,Kotaro Tanzawa,CC-BY-4.0,INHERITED.csv
+paper/Cover.md,text,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+paper/D37.tex,text,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+paper/Five.md,text,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+paper/Low.md,text,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+paper/Lower.md,text,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+paper/Main.md,text,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+paper/Nine.md,text,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+paper/Notes.md,text,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+paper/Through36.md,text,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+paper/Transfer.md,text,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+paper/head.tex,text,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+paper/pencils.md,text,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+paper/reduction.md,text,Kotaro Tanzawa,CC-BY-4.0,RIGHTS.md
+replay.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+tests/census.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+tests/eliminate.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+tests/generate.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+tests/independent.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+tests/integer.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+tests/ledger.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+tests/replay.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+tests/routing.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+typeset/bind.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+typeset/build.sh,software,Kotaro Tanzawa,MIT,RIGHTS.md
+typeset/check_print.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+typeset/main.sh,software,Kotaro Tanzawa,MIT,RIGHTS.md
+typeset/print.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+typeset/rows.py,software,Kotaro Tanzawa,MIT,RIGHTS.md
+verify.py,software,Kotaro Tanzawa,MIT,RIGHTS.md

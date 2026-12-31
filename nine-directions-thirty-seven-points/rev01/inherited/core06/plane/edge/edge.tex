@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{RGB}{15,53,73}\definecolor{tone}{RGB}{18,102,102}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Part III\quad / \quad Planar projections}
+\fancyhead[R]{\small\color{navy}Research appendix \quad 1 January 2027}
+\fancyfoot[L]{\small\color{navy}Kotaro Tanzawa \quad $\cdot$ \quad Unrefereed \quad $\cdot$ \quad CC BY 4.0}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\sect}[2]{\section*{\color{tone}#1\quad\color{navy}#2}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{navy}#1}\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\newsect}[2]{\clearpage\sect{#1}{#2}}
+\linespread{1.09}
+\begin{document}
+{\color{tone}\large Part III \quad Addendum to the plane appendix}\\[3mm]
+{\color{navy}\LARGE\bfseries Nine planar rows for thirty-three points}
+
+\sect{E1}{One step beyond the scalar tests}
+\textbf{Theorem.} Nine directions $(1,s_i)$ with algebraically independent real slopes separate all planar multisets of size through $33$. The conclusion also holds outside one proper algebraic set of unrestricted real row lists. Here $\lceil 2\log_2(2\cdot 33)\rceil=13$, so the saving against that ceiling is four rows. The lower bound for this size is given separately in S9.
+
+This proof continues P1--P11 in the accompanying plane appendix, using its definitions and numbered formulas. It does not assume that a scalar survivor is geometric. A remaining case forces the second derivatives of a projected solution to give two matrix directions. This forces two pencils of five directions. At that point the actual equality pattern inside a layer is decisive.
+
+Assume a signed collision component with $b\le33$. Use P2--P4 and the certified size table there. Rank $r\ge4$ is excluded by $B(9,4)\ge45$. At rank three the largest pencil has size $T\le5$ by (P2). Thus in any ordering each nonempty proper prefix of $j$ directions has rank strictly greater than $j/3$. The greedy omitted basis of P8 has weight at least $S/3$, with strict inequality unless all nine $a_i$ are equal. As its weight is at most $R$ by (P7), $S\le3R$ in rank three.
+
+The numerical tests in P6--P8 apply unchanged at $n=33$ with the above sharper pencil cap. In particular $2F_0(u)<7u$ through $u=64$. The additional verifier uses the rank, moment, trace, bit and rank-one layer tests, independently of the endpoint stress exclusion of P9. It then tests the possible counts of faces in the binary lower ideal of P7.
+
+\newsect{E2}{The remaining face counts}
+For $R\le26$ all faces have size at most four. Three distinct four-element faces need at least $16+8+4=28$ subsets in their union of power sets. Indeed each later face has a vertex outside each earlier face. Include these at most two vertices to obtain the stated new subsets. Write $(q,e,f,t)$ for the numbers of faces of sizes one through four. Thus $q\ge9-r$, $1+q+e+f+t=R$, $q+2e+3f+4t\ge S-R$ and $t\le2$. We need $f\ge4$ for $t=1$, $f\ge7$ for $t=2$. Bound $f$ above by the maximum triangle count on $e$ edges. The relaxation in the code deletes a nonisolated vertex of least degree $d$, losing at most $\binom d2$ triangles. Use $d\le2e/v$ with the least $v$ satisfying $\binom v2\ge e$, then recurse on $e-d$ edges.
+
+The tests before the face counts already exclude $R>26$ as checked in the code. The resulting necessary possibilities are
+\[
+\begin{array}{rrr|l}
+r&R&S&(q,e,f,t)\\\hline
+2&26&80&(7,9,7,2)\\
+3&8&16&(6,1,0,0)\\
+3&9&19&(6,2,0,0)\\
+3&14&36&(6,5,2,0)\\
+3&21&62&(6,8,5,1)\\
+3&23&69&(6,9,6,1)\\
+3&24&72&(6,9,7,1),\ (6,10,6,1).
+\end{array}
+\]
+Each $q$ is exactly $9-r$. The bits therefore correspond bijectively to active slope variables, all indices are squarefree and no auxiliary variable occurs. The total incidence count equals $S-R$ except in the first option at $R=24$, where it is one larger. At equality each frequency is at most the corresponding $a_i$ by (P7). These assertions hold for every order with auxiliary variables first and a greedy omitted direction basis last. When the prefix rank bound is available independently it bounds $S$ before any choice of order. For a different omitted basis see E4.
+
+\clearpage
+At $R=26$ the two four-faces share three vertices since there are only seven triangles. Their common vertices each have frequency at least $8+8-4=12$. At $R=14$ the two triangles share an edge, giving frequency six at its ends. At $R=21$ the extra triangle outside the four-face must share an edge with it because only two additional edges are available. The shared ends have frequency at least ten. In each case (P8) fails. In detail at least two ranks are at least $12,6,10$ respectively, and so are the two largest omitted ranks. Even two such ranks already violate (P8), as checked by fixing two to these lower bounds and balancing the rest by convexity.
+
+At $R=23,24$ equality $S=3R$ forces all nine ranks equal. This excludes $R=23$. At $24$ every rank is eight. A four-face already spends eight occurrences at each of four bits. Each of at least two further triangles uses one of those bits, as there are just six bits. Losing at least two occurrences contradicts the slack of at most one.
+
+\sect{E3}{The stress case at eight}
+For $R=8$, $S=16$, the positive integer ranks are either two ones and seven twos, or three ones, five twos and a three. For $R=9$, $S=19$, they are eight twos and a three, or one one, six twos and two threes. These are consequences of (P8), enumerated in the verifier.
+
+We give details for $R=8$ to account for the possible rank three in P9--P10. Over the reals put $W_i=\ker(B|_{A_i})$, of dimension $a_i-1$. These spaces are fixed by changing the projection, and together they span the annihilator of the physical lift, of dimension five. The relation space
+\[
+           \Lambda=\ker\Big(\bigoplus_i W_i \longrightarrow V_{\R}\Big)
+\]
+therefore has dimension $16-9-5=2$. As in P9 a nonzero stress $v=(v_i)$ exists and has $v,zv$ as a basis of $\Lambda$. The specialization to two groups of at most two directions gives support $J$ of size at least five, also for the larger rank. It uses only pairwise disjointness.
+
+\clearpage
+After replacing the first projection form by $A+\epsilon C$ as in P9, the new stress and its slope multiple give another basis of this very space. Each nonzero coordinate projection of $\Lambda$ has image the fixed line spanned by $v_i$. Taking these generators as coordinates gives the same fractional linear transformation and cross-ratio argument. Hence $J$ is a pencil of size exactly five.
+
+Write $U=\sum_{i\in J}A_i$, $u=\dim_F U$, $a=\sum_{i\in J}a_i\in\{10,11\}$. Put $W=\operatorname{span}_{\R}\{v_i:i\in J\}$. It has dimension three since exactly two relations exist. Moreover $A_{i,\R}\cap W=\R v_i$ for $i\in J$. Indeed any additional vector in this intersection belongs to $W_i$ and its expression in the generators gives a relation outside their coordinate lines.
+
+Exactly one stress survives on the five spaces by the Vandermonde argument of P10. All solution pairs annihilate $W$, by differentiating against that stress. The covectors annihilating $W$ restrict to a space $G$ of dimension $u-3$ in
+\[
+                  \bigoplus_{i\in J} (A_{i,\R}/\R v_i)^*.
+\]
+It projects onto every summand by the intersection property. It is proper, since equality would give $u-3=a-5$ and the entire space of relations among the $A_i$ would be spanned by $v,zv$. A nonzero relation over $F$ would then have every component killed by the $F$-injective $B$. This is impossible. Invariance of $G$ under multiplication by $z$ would give every coordinate projection by interpolation, also impossible. Consequently the dimension of the solution space is
+\[
+                       2u-a+1\le u-4,\qquad u\le a-5 .
+\]
+If $u\le5$, the rank-one quotient argument of P10 gives at least six occupied cosets of $U$, each with at least six positives. Indeed all rank-one directions are outside the pencil. This contradicts $b\le33$.
+
+\clearpage
+Otherwise $u=6$, $a=11$ and there are three rank-one directions outside $J$. Their images in the two-dimensional quotient by $U$ are nonzero lines. Here we use the real coordinate extension of the $F$-model. If all three lines are distinct, at least six cosets are occupied by the elementary chamber count in P4. Every projected site has a distinct partner in each projected direction, even if signs cancel on projection.
+
+If two of the lines agree, there are at least two occupied fibres parallel to that quotient line by affine spanning. Each has at least three projected sites. To see this apply the exponential argument of P3 within its preimage, using $U$ as the hyperplane and the two original rank-one directions as outsiders. Their lines upstairs are distinct, all their matchings stay in the preimage, and the signed measures on translates of $U$ are nonzero because opposite sites are disjoint upstairs. This includes the case when all three projected lines agree. In all cases six cosets give the same contradiction.
+
+\sect{E4}{The two second derivatives at nine}
+Consider $R=9$ and $S=19$. Now we can use \emph{any} omitted basis with the auxiliary derivatives ordered first. Indeed $S\le3R$ and all scalar restrictions on $R,S$ have already been proved using the greedy basis. The face tests of E2 for this pair use only $q\ge6$, $R=9$ and the required ten charges, and thus apply to every basis. Only $(6,2,0,0)$ is possible for each such order.
+
+Work over $K(t)$, and divide the dual of $V$ by the span of $P$ and all its first derivatives. This quotient $E$ has dimension two by the forced face counts. All first auxiliary derivatives were rejected after $P$ since they were tried first. Every higher derivative involving an auxiliary index is rejected as well. In particular a second derivative involving an auxiliary index lies in the span of earlier derivatives, and in fact vanishes in $E$ since a first auxiliary derivative is a multiple of $P$ and can be differentiated. Define
+\[
+                         Q_{ij}=[\partial_i\partial_j P]\in E
+\]
+for the slopes. The symmetric matrix of these vectors spans $E$ through its entries.
+
+\clearpage
+Let $D$ be the three-row matrix whose $i$th column is $(t-z_i)d_i/\beta(d_i)$, a nonzero rescaling of the physical direction in P6. The projection variations of P6 give first-derivative relations with these rows as slope coefficients, plus auxiliary derivatives. Differentiate each relation by a slope and pass to $E$. All derivatives of coefficients multiply first derivatives, and second derivatives involving auxiliary variables vanish there. Thus
+\[
+                             DQ=0 .
+\]
+One may choose any three prescribed distinct slopes to be early in the ordering after the auxiliaries. Indeed the remaining six contain a direction basis because $T\le5$. Use descending lexicographic priority on exponents in each total degree. Testing $i$ first shows $Q_{ii}=0$, since a nonzero entry would retain the square. Testing $i,j$ first shows that a rank-one $i$ has zero row. A nonzero $Q_{ij}$ would retain the mixed derivative, forcing two incidences of $i$ although all ten incidences must be charged. For a rank-two $i$, the entries in row $i$ span at most a line. Otherwise two independent entries $Q_{ij},Q_{ik}$ would be retained with priority $i,j,k$, requiring three charges for $i$. No earlier nonzero second derivative prevents these tests with the indicated ordering.
+
+\sub{A small support lemma}
+Any nonzero scalar symmetric matrix with zero diagonal killed on the left by $D$ has at least five nonzero rows. If exactly five, their directions are in one pencil. To prove this restrict to its support $I$ and write the matrix as $Z C Z^\top$, where the columns of $Z$ are a basis of $\ker D_I$ and $C$ is symmetric. This factorization follows by using a left inverse of $Z$ on both sides. If the kernel has dimension at most two, the rows of $Z$ must all be zeros of the nonzero binary or unary quadratic form of $C$. Since the rows span, the two-dimensional case with two distinct isotropic lines is the only possibility. There are then two nonzero vectors in $\ker D_I$ with disjoint supports, by taking the two linear forms vanishing on the respective lines. Each support has size at least three by pairwise independence. Thus $|I|\le5$ requires kernel dimension at least three. Rank is at least two, proving the lemma.
+
+\newsect{E5}{Two pencils}
+Let $H$ consist of the one or two rank-three indices. Group the nonzero rows outside $H$ by the line they span in $E$. Different groups have zero mutual entries by symmetry. There are at least two groups. Indeed restriction to rows outside $H$ determines the whole matrix by $DQ=0$ and independence of the columns in $H$, and the entries span $E$.
+
+For a nonzero row in a group of size $c$ at most $c-1+|H|$ entries can be nonzero. At least three are needed by $DQ=0$ and symmetry. If $|H|=1$ each group thus has at least three members and there are at most eight available rows. If $|H|=2$ each group has at least two members, and at most six rows are available because the rank-one row is zero. Two groups of size two are impossible here. In such a group each member has exactly the other member and the two high indices as nonzero neighbours. These three directions are dependent, so both members lie in the pencil of the two high indices. Two such groups violate $T\le5$. In either case exactly two groups remain.
+
+Taking the respective scalar coordinates in the basis of $E$ given by the two lines produces two nonzero scalar matrices to which the support lemma applies. Each is supported within its group together with $H$. Thus for $|H|=2$ both groups have size three, forcing two five-point pencils sharing both high indices. These pencils agree, impossible. For $|H|=1$ both groups have size four and we obtain two different five-point pencils meeting at the high index.
+
+\sub{The consequence in the actual lift}
+The two corresponding planes in physical three-space have a common direction $d_0$. For either plane, there are at least five occupied layers by P3 and at most five since each needs six positive copies and $b\le33$. Thus exactly five layers occur for each plane. Some layer of the first plane has exactly six positive copies by averaging. It also has six negative copies, and the five directions in this plane have all their matchings in it. Projection along $d_0$ inside it gives at most five distinct positive values, since the intersections with the five layers of the other plane are lines parallel to $d_0$.
+
+\newsect{E6}{The six-point layer check}
+\textbf{Lemma.} For five independent slopes in the plane, a disjoint signed collision of six positive and six negative copies has six distinct positive observations in each of its five rows.
+
+The five matchings are disjoint as sets of edges of the complete bipartite graph with parts of size six. Their complement is a perfect matching. Relabel to make this complement the identity and reorder the five rows by the partners of the first positive label. Every normalized pattern now occurs in the reduced squares enumerated by \texttt{check\_edge.py}. The code extends rows by all permutations having the prescribed first value and avoiding repetitions within every column, starting with the identity. There are $9\,408$ leaves.
+
+Translate the first positive point to zero. The equality system has 30 rows and 22 columns. Specialize the reordered slopes to $0,1,13,37,101$ and reduce modulo $10007$, verified prime by trial division. For $9\,402$ patterns the rank is 22. For the other six it is 21 and the single kernel generator has six distinct positive values in each direction. The latter test means that adjoining any positive tie equation gives rank 22. Every full-rank witness gives a nonzero integer polynomial minor and therefore full rank at independent real slopes. This proves the lemma without lifting a modular solution or inferring generic rank deficiency from a specialization.
+
+The layer of E5 projects to the original plane by the independent-slope projection. Its restriction to the layer is an affine isomorphism because two of its directions have independent images. Thus the lemma contradicts the tie along $d_0$. This completes the size proof. Apply the final minor argument of P11 for the full row-list statement.
+
+\sub{Verification and scope}
+Run \texttt{check\_plane.py} with \texttt{plane.json}, then run \texttt{python3 -B check\_edge.py} in this folder. The latter compares the survivors and six specialized rank-21 patterns with \texttt{edge.json}. It rejects a repeated-node test. The code verifies the finite cases described here. The differential, incidence and stress arguments are ordinary proofs. This addendum extends the scalar thresholds in the parent table only at nine rows. The next part treats size 34 separately.
+\end{document}

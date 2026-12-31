@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{RGB}{15,53,73}\definecolor{tone}{RGB}{18,102,102}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Part IV\quad / \quad Planar projections}
+\fancyhead[R]{\small\color{navy}Research appendix \quad 1 January 2027}
+\fancyfoot[L]{\small\color{navy}Kotaro Tanzawa \quad $\cdot$ \quad Unrefereed \quad $\cdot$ \quad CC BY 4.0}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\sect}[2]{\section*{\color{tone}#1\quad\color{navy}#2}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{navy}#1}\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\newsect}[2]{\clearpage\sect{#1}{#2}}
+\linespread{1.09}
+\begin{document}
+{\color{tone}\large Part IV \quad Further planar appendix}\\[3mm]
+{\color{navy}\LARGE\bfseries A skew form attached to each stress\\[2mm]and nine planar rows at size thirty-four}
+
+\sect{S1}{Scope and assumptions}
+\textbf{Theorem.} Nine rows $(1,s_i)$ with real slopes algebraically independent over the rationals separate every pair of unequal planar multisets of size at most $34$. This holds on a common nonempty Zariski open subset of the full space of nine real rows as well.
+
+This appendix continues the included P1--P11 and E1--E6. The main change at size $34$ is the use of both the symmetric second derivatives and a space of skew matrices arising by differentiating against a stress. Their ranks interact through the tight determinant bound. We also need a divisibility obstruction for equality in the trace estimate, and a small layer argument for the case of a single stress. With the verified lower construction in S9, this gives an exact minimum of nine for $30\le n\le34$. This is an ordinary proof with finite checks, unrefereed and without a priority claim.
+
+For clarity, write $b$ for the positive mass of one cancelled connected component, also its negative mass. As in P2 take the largest lift rank $r$ for its pattern, with directions $d_i$. The P6 model uses the span $V$ of its sites over the real algebraic numbers, of dimension $R$, with $A_i$ the space spanned by differences in matching $i$, $a_i=\dim A_i$, $S=\sum a_i$. These subspaces span $V$ and meet pairwise in zero. Write $A,B$ for the pullbacks of generic projection forms $\alpha,\beta$, with $z_i=-\alpha(d_i)/\beta(d_i)$. Thus $P(t)=A+tB$ satisfies $P(z_i)|_{A_i}=0$. All fields and partial derivatives are as in P6. Ordinary ranks can be taken over the coefficient field or after real extension. For derivative quotients involving an indeterminate we use $K(t)$.
+
+Suppose $b\le34$. The table of P11, with (P2), excludes $r\ge4$ and gives a largest pencil size at most five at $r=3$. The moment cutoff in P7 holds through $2b-2$. In particular $R\le b-1$.
+
+\newsect{S2}{An arithmetic obstruction at equality}
+In P7 let $L,H$ be the two centered matrices with orthonormal columns. Write $M=LH^\top$ and let $C$ be the sum of the nine matching matrices. Its entries are zeros and ones. Put $Q=C-(9/b)\mathbf1\mathbf1^\top$. By (P8),
+\[
+ T=9R-2S\le \langle Q,M\rangle \le \sqrt{9(b-9)R}.
+\]
+At $R=9,S=18$ the extremes coincide if $b=34$, and a smaller $b$ is impossible. Equality gives $Q=5M$ by the two norms. Since $MM^\top M=M$, centering back gives
+\[
+ CC^\top C=25C+\frac{9(81-25)}{34}\mathbf1\mathbf1^\top.
+\]
+The left side is integral and $34$ does not divide $504$. This eliminates this pair in both lift ranks. In general, with $m$ matchings, if equality gives $Q=cM$, the correction term is $m(m^2-c^2)/b$.
+
+\sub{The remaining finite filters}
+We describe the checker \texttt{check\_stress.py}. Begin with the coarse range, Gram tests, rank-one coset test and bit caps of P6--P8, using the certified smaller bounds from P11. We check positivity of $T$ on each range. At $r=3$ the omitted direction basis of maximum weight has weight at least $S/3$ by the prefix argument in E1. Its weight is at most $R$ by (P7), so $S\le3R$.
+
+Sort $a_1\le\cdots\le a_9$. Enforce $a_8+a_9\le R$, and $a_1+a_2\ge R+1-\lfloor34/2\rfloor$. Indeed the occupied cosets modulo $A_1+A_2$ affinely span the quotient, and each has both matchings, hence at least two positives. This test also arose in earlier work on eight planar rows. Among the remaining tests use the squared positive parts in (P8) directly on each integer rank list. In generating such lists balancing any unfinished tail bounds its cost below by convexity.
+
+\clearpage
+A maximum-weight greedy omitted basis contains indices $9,8$. At rank three the third index can be taken at least $4$ because six directions cannot all be in one pencil. Thus $a_9+a_8+a_4\le R$ in this case. For the $p=9-r$ active slopes, a componentwise upper bound $y$ on the sorted ranks uses indices $1$ through $7$ if $r=2$ and $1,2,3,5,6,7$ if $r=3$.
+
+After binary encoding of exponents as in P7, write $(q,e,f,t_4,t_5)$ for the numbers of faces of sizes one through five. Six is impossible since $R\le33$. We have $q\ge p$, total nonempty count $R-1$, and slack
+\[
+       c=q+2e+3f+4t_4+5t_5-(S-R)\ \ge0.
+\]
+The following elementary shadow estimate bounds the number of $(k+1)$-faces given $h$ faces of size $k$. Set $U(0,k)=0$, $U(h,1)=\binom h2$. For $k\ge2,h>0$ let $v$ be least with $\binom vk\ge h$. Choose a vertex of least positive degree in the $k$-faces. Its degree $d$ satisfies $1\le d\le kh/v$. By separating the faces touching it and taking the link there, we may use
+\[
+ U(h,k)=\max_d\big\{U(h-d,k)+U(d,k-1)\big\}.
+\]
+All surviving counts have $t_5=0$. Each bit can carry at most $\max y$ charges, including high bits of one slope. The sum of positive excesses above this cap among frequencies forced by the four-faces alone must be at most $c$. We test all choices of $t_4$ four-sets after fixing the first by a permutation, counting each subset of their union of power sets once. This test leaves only $q=p$. Consequently all retained derivatives are squarefree in the active slopes, without auxiliary indices.
+
+For each residual count, enumerate all graphs on these $q$ labels with $e$ edges, all choices of $f$ triangles and all selections of $t_4$ complete four-sets having their entire boundary. If $x$ is the sorted list of total frequencies, we require $\sum_i(x_i-y_i)_+\le c$. Sorting minimizes this cost by pairwise exchanges, since $(x-u)_+-(x-v)_+$ is nondecreasing in $x$ for $u\le v$.
+
+\newsect{S3}{Tightness in every order}
+The surviving numerical table consists entirely of $r=3$, $q=6$, $c=t_4=t_5=0$. Each digit in the last column is one rank.
+\[
+\begin{array}{rr|rr|l}
+ R&S&e&f&\text{sorted ranks}\\\hline
+ 8&16&1&0&111112333,\ 111122224,\ 111122233,\ 111222223,\ 112222222\\
+ 9&19&2&0&112222333,\ 122222224,\ 122222233,\ 222222223\\
+ 10&22&3&0&122233333,\ 222222334,\ 222223333\\
+ 11&25&4&0&223333333\\
+ 12&29&4&1&222344444\\
+ 13&32&5&1&233444444,\ 333344444\\
+ 15&39&6&2&444444456,\ 444444555
+\end{array}
+\]
+
+Use the filtration $J_j$ spanned by all derivatives of $P$ through order $j$, over $K(t)$. The numbers of retained derivatives of each total order are $\dim J_j-\dim J_{j-1}$, independent of tie priorities. In particular the total sum of their orders is $6+2e+3f=S-R$ for \emph{every} total-degree order with additive tie breaking. This remains true for an arbitrary omitted direction basis. The determinant inequality (P7) counts at most this sum. Thus no auxiliary variable or repeated exponent ever occurs in a retained index, and the number $e_i$ of retained indices involving slope $i$ is at most $a_i$. This transfer between orders uses the total degree, without keeping any individual edge fixed.
+
+Let $u_i$ be the class of $\partial_i P$ in $J_1/J_0$. Write $Q_{ij}$ and $C_{ijk}$ for the second and third partials modulo $J_1$ and $J_2$, respectively. They are the values of symmetric multilinear maps on the $u_i$. Indeed differentiation of a first-order relation, once or twice, gives the required relation modulo lower orders by the product rule. Auxiliary first derivatives are multiples of $P$ since they are tested before the slopes. The $u_i$ span dimension six. Their relation space is the row space of the matrix $D$ of E4 with columns $(t-z_i)d_i/\beta(d_i)$, by the variations in P6 and dimension.
+
+\clearpage
+Give any chosen slope highest priority among all slopes, using descending lexicographic exponents. Its square is rejected, so $Q_{ii}=0$. Also $C_{iij}=0$ by differentiation. For any three distinct slopes one can place these first, since the remaining six contain a direction basis. In particular
+\[
+ h_i=\dim\operatorname{span}\{Q_{ij}:1\le j\le9\}\le a_i-1 .
+\]
+Indeed on prioritizing $i$ all products involving $i$ precede all other slope products, so exactly $h_i$ such products are retained. If $C_{ijk}$ is nonzero, giving $i,j,k$ priority in this order retains that third derivative since all repeated products vanish in the graded quotient. Downward closure then gives $a_i,a_j,a_k\ge4$.
+
+\sect{S4}{The cases with third derivatives}
+At $R=12,13$, apply a scalar functional giving a nonzero scalar third derivative tensor. Its support in slope indices has size at most six by the ranks just proved. Fixing any index in its support gives a nonzero symmetric matrix with zero diagonal, killed by $D$, supported on the other indices. The small support lemma of E4 forces at least five such indices and a pencil if exactly five. Thus the support has size six and every five of the six lie in a pencil, impossible since two common directions determine the pencil.
+
+At $R=15$ fix a maximum-weight omitted basis and use all priorities among the other six indices. Their ranks are all four, as the table and the index bound in S2 show. The two selected triangles cannot have a common vertex. Such a vertex would occur more than four times among the forced subsets. Hence the graph on the six indices consists of two disjoint triangles in every such order. By prioritizing each index we see that $h_i=2$ on these six. In any one order the incident edges at each vertex therefore span its entire row. The selected six edges are independent. Between different triangles the row spaces intersect trivially, so each such cross product vanishes. This use of incident spans follows the earlier eight-row method.
+
+\clearpage
+Write the class of an omitted index as a sum of the six basis classes. Its square vanishes. Independence of all six selected products now says that at most one coefficient in each triangle is nonzero. This yields a nonzero first-order relation supported on at most three indices, whereas a nonzero row combination of $D$ can have at most five zeros. This contradiction finishes the third-order cases.
+
+\sect{S5}{From stresses to alternating tensors}
+In all remaining cases $f=0$, $R=7+e$ and $S=13+3e$. We establish an injection
+\[
+          \mathcal L\lhook\joinrel\longrightarrow\bigwedge^2 Z,\qquad
+          \dim\mathcal L\ge e,\qquad \dim Z=4 .
+\]
+Here $\mathcal L$ is the stress space
+\[
+ \left\{v\in\bigoplus_i A_{i,K}:\ \sum_i v_i=\sum_i z_i v_i=0\right\},
+\]
+with $A_{i,K}$ denoting scalar extension. The system defining it has a nonzero dual solution $(A,B)$, so $\dim\mathcal L\ge S-2R+1=e$. Every nonzero stress has support of size at least five, by specialization to two pairs as in P9. Differentiating the system solved by $(A,B)$ and testing against a fixed stress gives $B(v_i)=0$ for every $i$. Put $W_i=\ker(B|_{A_{i,K}})$.
+
+For $v\in\mathcal L$ put
+\[
+               F(v)_{ij}=(\partial_j B)(v_i).
+\]
+We differentiate only the covectors before inserting the $v_i$. Applying $\partial_j\partial_i$ to the equations on fixed algebraic bases of the $A_l$, then inserting $v_l$ and summing in $l$, gives $F(v)_{ij}+F(v)_{ji}=0$. Using a slope and an auxiliary derivative instead gives $(\partial_{\rm aux} B)(v_i)=0$. Thus $F(v)$ is skew.
+
+\clearpage
+Write $D_0$ for the matrix with columns $d_i/\beta(d_i)$ and set
+\[
+                    Z=\ker D_0\ \cap\ \ker(D_0\operatorname{diag}(z)).
+\]
+The lifted physical map annihilates $W_i$, because it maps $A_i$ to the direction line on which $\beta$ is nonzero. Varying $\alpha$ alone by a linear form $\gamma$ yields slope velocities $-\gamma D_0$ with $B$ fixed. Varying $\beta$ alone yields velocities $-\gamma D_0\operatorname{diag}(z)$ and a derivative of $B$ which kills $W_i$. These variations are linear combinations of the partials in P6, with all auxiliary contributions zero on the $v_i$. Thus every row of $F(v)$ belongs to $Z$, and by skew symmetry it belongs as a tensor to $\bigwedge^2 Z$.
+
+\sub{Why no stress is lost}
+For each $i$ the map
+\[
+        W_i\longrightarrow K^9,\qquad w\longmapsto
+                           ((\partial_j B)(w))_{j=1}^9
+\]
+has rank at least $h_i$. To see this, use the determinant of P6 on $V$, prioritizing $i$. Its degree is at most $R$. At $z_l$ the forced order is $a_l-e_l$, and these orders sum to $R$. Thus restricting its evaluated columns at $z_i$ to $A_i$ must have rank exactly $e_i$. Any loss would increase the forced order by at least one by the same constant row operations. All columns avoiding $i$ give zero there. The remaining columns restrict to $-B$ and the $h_i$ forms $-\partial_j B$ for retained pairs $ij$, by differentiating the node identity. Independence gives the stated rank after restriction to $W_i$.
+
+Omit a maximum-weight direction basis for the weights $h_i$. Its weight is at least one third of $\sum h_i$ by the pencil cap. Each of the $e$ independent selected edges has two ends among the six remaining indices, and each vertex there has degree at most $h_i$. Thus $\sum h_i\ge3e$. The sum of the nullities of the displayed maps is at most
+\[
+                  S-9-\sum_i h_i\le4 .
+\]
+Any stress in the kernel of $F$ would have at most four nonzero components. This proves injectivity.
+
+\newsect{S6}{Contraction ranks}
+The stacked matrix defining $Z$ has rank five even on any seven columns. Up to column scaling and row operations its rows there evaluate
+\[
+        \beta^2,\ \alpha\beta,\ \beta\gamma,\ \alpha^2,\ \alpha\gamma
+\]
+on the directions, where $\gamma$ completes $\alpha,\beta$ to a basis. Dependence means a nonzero homogeneous conic through the seven projective directions and the point $\ker\alpha\cap\ker\beta$. The conics through those seven span dimension at most one. Indeed if three are collinear their line is a factor, and at least two points off that line determine the other factor. Otherwise choose five points. Each can be isolated by the product of the lines through two pairs of the others, giving five independent evaluations. The possible unique conic is defined over the lifted data, so a generic center avoids it. This proves the rank statement and $\dim Z=4$.
+
+Let $\tau_i$ be the coordinate restrictions on $Z$. Every pair is independent by the seven-column rank. Any five span at least three dimensions, and any six span four, since any three stacked columns are independent by the Vandermonde rows $1,z,z^2$. Let $L=F(\mathcal L)$. Contraction by $\tau_i$ on $L$ has rank at most $a_i-1$, as the resulting row factors through $W_i$. Its kernel in the full exterior square is $\bigwedge^2\ker\tau_i$, of dimension three. The two such full kernels for different indices intersect in dimension one, by choosing a basis adapted to the two coordinate forms.
+
+At $R=11$, $\dim L\ge4$. At each of the two rank-two indices the contraction has rank at most one. This would force $\dim L=4$ and require $L$ to contain both full kernels. Their sum has dimension five.
+
+At $R=10$, $\dim L\ge3$. If there is a rank-one index then $L$ is the entire kernel at that index, so contraction by each other coordinate has rank two. This contradicts the presence of rank-two indices.
+
+\clearpage
+Otherwise at least five indices have rank two. Choose three independent coordinate forms among them and use a basis $b_1,\ldots,b_4$ of $Z$ for which they are the first three coordinate forms. If $\dim L\ge4$ the preceding two-kernel argument applies. Thus $\dim L=3$. Within $L$ each of the three kernels has dimension at least two, so $L$ contains all three pairwise intersections. They span $b_4\wedge Z$, hence $L=b_4\wedge Z$. Contraction by a form nonzero on $b_4$ has rank three. Such a coordinate exists and must have $a_i\ge4$. In the sole such list there are six rank-two indices, whose coordinate forms span the dual and cannot all vanish on $b_4$. This excludes $R=10$.
+
+\sect{S7}{The two smallest ranks}
+At $R=9$ the option $112222333$ is impossible because two rank-one indices put $L$ inside the one-dimensional intersection of their kernels, yet $\dim L\ge2$. For $122222224$ there is a single high index of rank four and one zero row in the symmetric matrix $Q$. Group the remaining nonzero rows by the lines they span in the two-dimensional space of second derivatives. Entries between different groups vanish by symmetry. At least two groups are needed, since the diagonal vanishes and the entries span the space. Each group needs at least three members, because a nonzero row has at least three neighbours by $DQ=0$ and only one high index is available. Thus there are exactly two groups among at most seven available rows. Taking scalar coordinates along the two lines gives matrices supported on one group and the high index. The small support lemma of E4 forces each group to have at least four members, a contradiction.
+
+The remaining $R=9$ options are $122222233$ and $222222223$. Exactly the argument of E4--E6 applies. For clarity, with two high indices there are at most six low nonzero rows. Each group needs at least two members, and two groups of size two would put their four members in the pencil through the two high indices. Thus there are exactly two groups, each of size three by the support lemma. The two forced five-point pencils share both high directions, impossible.
+
+\clearpage
+With a single high index there are two groups of four by the preceding count, hence two five-point pencils meeting in that index. Each plane has at least five layers and at most five, since $6\cdot6>34$. Some layer has exactly six positive copies since $7\cdot5>34$. Projecting it along the common direction gives at most five distinct positive observations, contrary to the full six-point layer test of E6. This is the one use of its $9\,408$-pattern verification.
+
+At $R=8$ use E3 with all five rank lists of S3. We spell out what must be checked on the additional lists. The kernel of the sum from $\bigoplus W_i$ has dimension $16-9-(8-3)=2$ by P6. A nonzero stress $v$ and $zv$ form a basis, including when an $A_i$ has dimension four. Projection variation preserves the $W_i$ and this relation space. Each nonzero component image of the relation space is just the line generated by $v_i$. The fractional linear argument of E3 and P9 now puts the support $J$ on a pencil, so $|J|=5$. Only indices with $a_i\ge2$ occur. This already excludes five rank-one indices.
+
+Put $U=\sum_{i\in J}A_i$, $u=\dim U$ and $a=\sum_{i\in J}a_i$. Here $10\le a\le12$. As in E3, $W=\operatorname{span}\{v_i:i\in J\}$ has dimension three and meets each extended $A_i$ on $J$ in just the line of $v_i$. On these five spaces there is only one independent stress, since a stress and its slope multiple belong to the same two-dimensional relation space and $v,zv,z^2v$ are independent. Differentiating any solution against the stress as in P10 shows that both covectors of every solution pair annihilate $W$.
+
+Restricting covectors on $U$ that kill $W$ gives a space $G$ of dimension $u-3$ in $\bigoplus_{i\in J}(A_{i,K}/K v_i)^*$. They project onto each block. This space is proper, for equality would leave only the two relations $v,zv$ among the $A_i$ on $J$, contrary to the existence of a nonzero algebraic relation and injectivity of $B$ over the algebraic numbers.
+
+\newsect{S8}{Two missing dimensions in a layer}
+The space $G$ is not invariant under blockwise multiplication by $z$, since interpolation would give every coordinate projection. Consequently
+\[
+           2u-a+1=\dim\{g\in G:zg\in G\}\le u-4.
+\]
+Thus $u\le a-5\le7$. For $u\le5$ at least one rank-one index outside the pencil yields $2(8-u)\ge6$ occupied cosets of $U$ by P8. For $u=6$, $a\ge11$ so at least three rank-one directions are outside. The final quotient argument in E3 gives at least six cosets. In brief their images are nonzero lines in a two-dimensional quotient. If three are distinct, all chambers give distinct projected sites. If two agree, there are at least two occupied fibres along that line and each has at least three projected sites by P3 upstairs. Each coset costs at least six positives, contradicting $b\le34$.
+
+It remains to exclude $u=7$, $a=12$. Now $\dim G=4$, $\dim(G+zG)=5$ by equality above. Let $c_i$ be the dimension of the subspace of $G$ supported on block $i$. The image of $(z-z_i)G$ avoids that block, while $G+zG$ projects onto its full dimension $a_i-1$. Therefore
+\[
+              4-c_i\le5-(a_i-1),\qquad
+              \sum_{i\in J}c_i\ge\sum_{i\in J}(a_i-2)=2 .
+\]
+On the other hand $c_i\le\dim U-\dim\sum_{j\in J\setminus\{i\}}A_j$. We bound these latter dimensions using actual matched edges.
+
+In physical three-space there are exactly five occupied layers parallel to the pencil, each of positive mass at least six, so no layer has mass above ten. Within every layer the graph of the five inside matchings is connected, as each component would cost six. After deleting one inside matching, any component costs five positives by the four-row bound. Thus only a layer of mass ten can disconnect, into two components each of size five per sign. At most one layer can have this mass.
+
+\clearpage
+Two different deletions cannot both disconnect that layer. Their two partitions have common refinement into unions of components of the three remaining matchings. Each nonempty intersection has at least three positives, so a part with five positives cannot split. The partitions therefore agree, contradicting connectivity before deletion.
+
+Finally, modulo the span of the other four matching spaces, the endpoints of any path in those four matchings agree. Thus deleted-edge differences contribute at most one dimension in the only possible exceptional layer, and zero everywhere else. The spaces $A_i$ here are generated by actual matched differences, exactly as in P6. This proves $\sum c_i\le1$, a contradiction.
+
+This finishes all cases. Apply the finite minor argument of P11 at size $34$ and pad by common copies for smaller sizes. This proves S1.
+
+
+\newsect{S9}{An independent check of the known lower side}
+For a list $D$ let $f(D)$ be the smallest positive mass per sign of a collision, and let $m_2(n)$ be the minimum number of fixed real planar rows sufficient at size $n$. Theorem 1.3 of Lester and S{\o}rensen (LS), arXiv:2611.06470v4, gives $f(D)\le36$ for every eight-row list and $f(D)\le60$ for every nine-row list. The first of these misses the size in S1.
+
+We use the known seven-row construction of K.~Tanzawa, \emph{Seven prescribed directions fail on ordinary sets of fifteen points}, Rev12, Theorem~0.1, DOI \texttt{10.5281/zenodo.25822571}. The earlier eight-row analysis suggested the parity, Fano switches and seventh moment used here. To make the present result self-contained, we reconstruct and verify only the multiset version below. This does not require the original's distinctness within each sign.
+
+For any seven rows discard zero rows and redundant projective directions. Add arbitrary extra distinct ones up to seven. An invertible coordinate change followed by rescaling makes these rows $(1,z_i)$ for seven distinct real $z_i$, indexed by $i=0,\ldots,6$. Use as triples the three-element subsets of indices such that the bitwise exclusive-or of the three integers $i+1$ is zero. Relabel by all permutations. There are thirty resulting triple systems $G$, with an unambiguous sign $\epsilon_G$ equal to the parity sign of any permuting label map, fifteen of each sign. Place one occurrence of this sign at
+\[
+   (X_G,Y_G)=
+   \left(\sum_{a\in G}\prod_{j\notin a}z_j,\
+         \sum_{a\in G}\prod_{j\in a}z_j\right).
+\]
+For label $i$ exchange the two other vertices of every triple containing $i$. These three disjoint swaps preserve those triples. On the remaining triples the swaps interchange a choice of one vertex from each of the three pairs with its complementary choice. Thus each switched triple preserves the sum of its two contributions to $X_G+z_iY_G$. The switch is involutive and changes sign. The finite file \texttt{fano.py} also checks all $210$ projected identities as multiset equalities of formal monomials, as well as signs and orbit counts.
+
+\clearpage
+The polynomial $\sum_G\epsilon_G Y_G^7$ is alternating and homogeneous of degree $21$, hence a constant times $\prod_{i<j}(z_j-z_i)$. Indeed every linear difference is a factor, and they are pairwise relatively prime. At $(0,1,\ldots,6)$ the signed sum is $-2\,612\,736\,000$ and the product $24\,883\,200$, giving factor $-105$. Thus the two multisets $U,V$ are unequal. Reverse the coordinate change to obtain a collision for every prescribed list of seven rows.
+
+Now take an eighth row. Choose $h$ in its kernel with the two blocks $U\cup V$ and $(U\cup V)+h$ disjoint. This avoids only finitely many differences, even if the last row is zero. Then $U\sqcup(V+h)$ and $V\sqcup(U+h)$ are unequal multisets with identical observations. This is the one-dipole product of LS Lemma 2.4, also used in the companion paper 8D29 Rev04, Section 19. Consequently every list of at most eight rows fails at size $30$ and, by padding, above. With S1 this establishes
+\[
+                 \boxed{m_2(n)=9\qquad(30\le n\le34).}
+\]
+
+Part III treated size $33$. The additional endpoint here is $34$. Both have $\lceil 2\log_2(2n)\rceil=13$. The lower implication uses the prescribed-list failure at 30. Neither implication requires the eight-row upper bound at 29.
+
+\sub{Reproduction}
+With the preceding plane files retained, run \texttt{check\_plane.py} from its directory and \texttt{check\_edge.py} from its subdirectory. Next run \texttt{python3 -B check\_stress.py} and \texttt{python3 -B fano.py} from the present subdirectory. The option \texttt{--generate} writes their JSON files before comparing. All finite arithmetic is integral. Tests include a weakened pencil threshold, a failed incidence budget and its sharp positive counterpart, an altered sign, and direct dot products at eight integer rows with a distinguishing ninth. The rank profiles are necessary conditions. Their survival alone never certifies a collision. This argument is an ordinary proof with finite checks. For the separate Lean result for the eight-row obstruction see the companion paper.
+\end{document}

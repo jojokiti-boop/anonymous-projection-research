@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{RGB}{15,53,73}\definecolor{tone}{RGB}{18,102,102}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Part II\quad / \quad Planar projections}
+\fancyhead[R]{\small\color{navy}Research appendix \quad 1 January 2027}
+\fancyfoot[L]{\small\color{navy}Kotaro Tanzawa \quad $\cdot$ \quad Unrefereed \quad $\cdot$ \quad CC BY 4.0}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\sect}[2]{\section*{\color{tone}#1\quad\color{navy}#2}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{navy}#1}\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\newsect}[2]{\clearpage\sect{#1}{#2}}
+\linespread{1.09}
+\begin{document}
+{\color{tone}\large Part II \quad Plane appendix}\\[3mm]
+{\color{navy}\LARGE\bfseries Signed projections, lifted directions\\[2mm]and two-dimensional spaces of relations}
+
+\sect{P1}{A finite theorem for the plane}
+For a fixed real row $d$ the observation of a point multiset is the multiset of scalar values $dx$, including multiplicity. Different rows need not report the same ordering.
+
+\textbf{Theorem.} For nine algebraically independent real slopes $s_i$ over $\Q$, the rows $(1,s_i)$ separate all planar multisets of size at most 32. The same conclusion holds off the zero set of a nonzero polynomial in the nine rows.
+
+For reference, the lower bounds on the mass per sign in a nonempty connected collision component at independent slopes are
+\[
+\begin{array}{c|rrrrrrrr}
+m&2&3&4&5&6&7&8&9\\
+\hline
+B(m,2)&2&3&5&6&9&14&21&33
+\end{array}
+\]
+Here $m$ is the number of rows of the subsystem. P2 defines $B(m,r)$ for lifts of dimension at least $r$. The final entry excludes a component of mass at most 32. These bounds need not be optimal.
+
+\sub{How the arithmetic relates to the geometry}
+Two different dimensions matter. The first measures how far all the pairings can be lifted while retaining their common directions. It bounds chamber counts from below. The second measures the span over a smaller coefficient field. It controls a derivative basis and a matching trace. At a small residual boundary the constraints leave a two-dimensional space of relations. Projecting the same lifted data in several ways forces the support of a relation into one pencil, which violates the layer bounds.
+
+This ordinary proof uses exact finite checks. It builds on derivative, incidence and trace arguments developed in the earlier eight-row project, together with the signed spline method. The comparisons are in P11. No threshold from another manuscript is assumed.
+
+\newsect{P2}{The signed model and maximal lifts}
+Suppose recovery fails. Cancel common copies and pair the remaining positive and negative copies with equal values in each row. Keep one connected component of these matchings. It has $b$ positive and $b$ negative occurrences for some $b\le n$. Opposite signs have disjoint supports. A positive and a negative copy can be paired in at most one row, so $b\ge m$. The direction of movement in the $i$th matching is the line with vector $(-s_i,1)$.
+
+Call a realization in $\R^r$ a lift if all the row-$i$ matched differences are nonzero multiples of a common $d_i$, the $d_i$ span $\R^r$, and some projection to the plane gives a configuration of the above kind with independent slopes. Require the projection to be injective on the distinct lifted sites. Copies of one sign may coincide. One may choose a generic projection whenever there is one with independent slopes and disjoint signs. Indeed every nonzero rational polynomial in the new slopes gives a nonzero polynomial condition after clearing denominators, witnessed by the old projection. There are countably many such tests, and only finitely many site distinctions. Coefficients independent over the field of the lifted data suffice.
+
+For the given connected matching pattern take the largest possible $r$, allowing any new sites and any independent slopes in this definition. It exists since $2\le r\le m$. Normalize the $d_i$ to have first two entries $(-s_i,1)$ after a coordinate change. Let $A_v,B_v$ be the first two coordinates at each copy. Then
+\[
+ \dim\{y\in\R^m:\exists C,\quad
+  C_v-C_w=y_i(B_v-B_w)\ \text{on every row-}i\text{ pair}\}=r.
+ \tag{P1}
+\]
+The $r$ coordinate lists of the directions belong to this space and are independent. Any extra independent list and its potentials would lift to dimension $r+1$. A generic projection avoids identifications even if it separates copies previously coinciding within a sign. Connectivity makes every potential unique up to a constant.
+
+Write $B(m,r)$ for a certified lower bound on $b$ when a lift of dimension at least $r$ is possible. To compute it, first lower bound $b$ when the maximum is exactly $r$, then take the minimum with $B(m,r+1)$ if $r<m$. In a layer with fewer directions we may retain one connected component. Its directions still span the prescribed subspace and its maximum lift rank can only be larger. This distinction is needed to use (P1) recursively.
+
+\newsect{P3}{Two layer bounds and a pencil budget}
+When $r\ge3$, let $T$ be the largest number of directions in a two-dimensional subspace, called a pencil. Then $2\le T\le m-r+2$. Consider first a hyperplane containing exactly $u$ directions. Its occupied parallel translates, or layers, number at least $m-u+1$. Use coordinates $(x,h_l)$ on each layer and normalize the outside directions to $(w_j,1)$. If there were $a\le m-u$ layers, choose $a$ outside directions. Choose a real functional $\xi$ separating their $w_j$ and separating sites within each layer. With the signed multiplicities denoted by $\mu_l$, the $a$ equations
+\[
+ \sum_l e^{-t\xi(w_j)h_l} F_l(t)=0,\qquad
+ F_l(t)=\sum_x\mu_l(x)e^{t\xi(x)}
+\]
+follow by projecting along each outside direction. For all large positive $t$ every $F_l(t)$ is nonzero by its unique leading term. The matrix is invertible for those $t$ by the same reasoning, since strict rearrangement gives a unique largest exponent in its determinant. This is impossible.
+
+Extend two directions of a largest pencil to a hyperplane with $r-1$ independent directions. Also project generically to dimension three, preserving the first two coordinates and avoiding all new dependencies among originally independent triples. A hyperplane there contains just the $T$ pencil directions. These two applications give
+\[
+ b\ge \min_{T+r-3\le u<m} (m-u+1) B(u,r-1),\qquad
+ b\ge (m-T+1) B(T,2).                                    \tag{P2}
+\]
+
+\sub{Independent constraints at independent abscissae}
+For each pencil $P$ containing at least three marked directions, choose two anchors $i,j$ and one equation for each further $l\in P$. Acting on a column $x$ the equation is
+\[
+ (s_j-s_l)x_i+(s_l-s_i)x_j+(s_i-s_j)x_l=0 .
+\]
+The resulting matrix $L$ kills every coordinate column of the $d_i$. Its rows are independent. To see this, take a third coordinate $c$ in the above three-dimensional projection and let $D$ be diagonal with entries the corresponding slope of $c$ against $s$ on the pencil of the equation. Differentiate $Lc=0$ with respect to $s_j$ over a transcendence basis extending the $s_i$. Since each row kills $\mathbf 1,s$ and on its support $c$ is affine in $s$, this gives $L\partial_j c=DL e_j$.
+
+\clearpage
+Thus every dependence is carried by $D$ to another dependence. A minimal support dependence would be an eigenvector of $D$, because the space of relations on its support has dimension one. Distinct parallel lines in the projected affine chart have disjoint marked points, while within each pencil the nonanchor positions prove independence. This proves
+\[
+              \sum_{P}(|P|-2)\le m-r,                         \tag{P3}
+\]
+summing over the different pencils spanned by at least two directions. Here and below the differentiations use only finitely generated characteristic-zero fields. Partial derivations on a transcendence basis extend uniquely over the finite algebraic extension by implicit differentiation of minimal polynomials, whose derivatives are nonzero at their roots. Their commutators vanish by uniqueness.
+
+\sect{P4}{Chambers and the initial sizes}
+Each chamber of the central arrangement of normals $d_i$ supplies a distinct exposed site. Choose a functional in it with a unique maximizing site. Two such functionals in different chambers cannot share that site, because on their joining segment the site would remain the unique maximizer, yet a crossed wall would tie its partner. In rank $s$ with $p$ nonparallel directions this gives at least $2^{s-1}(p-s+2)$ sites. Start with a basis. Each extra hyperplane splits at least $2^{s-1}$ chambers as the restricted normals span rank $s-1$. Different restricted chambers lie in different old chambers by convexity.
+
+In rank $r\ge3$ let $h=m-r$ and start with a basis. For each extra direction $x$ in sequence, the previous normals restrict to $q_x$ distinct projective directions of rank $r-1$ in $x^\perp$. The same elementary count gives at least $2^{r-2}(2+q_x-r+1)$ new chambers. If $r$ basis normals are inserted first, the sum of the restricted counts over those normals is $\binom r2$. Over all normals this sum is $\sum_P(|P|-1)$, as each pencil contributes once at each insertion after its first direction. Therefore
+\[
+ \begin{split}
+ Z&=\sum_{\text{extra }x}(q_x-r+1)
+ =\binom{h+1}{2}-\sum_P\binom{|P|-1}2\ge h(h+2-T)/2,\\
+ 2b&\ge 2^{r-2}(4+2h+Z)
+      \ge 2^{r-3}\big(8+4h+h(h+2-T)\big).
+ \end{split}\tag{P4}
+\]
+The inequality uses (P3). Take the maximum of (P2) and (P4) for each $T$, then the minimum over $T$.
+
+\clearpage\sub{Why $b=m$ fails at four and five}
+For $m=4,5$ a planar realization with $b=m$ would have exactly $2m$ hull edges, two in each direction, since each supporting extremum has a partner. There are only $2m$ occurrences. Thus all are distinct vertices, the signs alternate, and no three sites are collinear. For each direction the two extreme edges bound two strictly monotone chains in the corresponding scalar observation. Each intermediate level pairs one vertex from each chain, so the extreme edges are $m$ positions apart and the matching is the reflection $j\mapsto 2i+1-j$ in cyclic vertex indices for edge $(i,i+1)$. The union of any two consecutive matchings is connected by composing the reflections.
+
+Choose four consecutive edges. They have distinct directions. Specialize the matching equations to slope zero on the first two and slope one on the other two. This forces all first coordinates equal and all sums of coordinates equal. A maximal minor giving this rank remains nonzero at independent slopes. Only the linear constraints were specialized. This contradicts disjointness and proves $b\ge m+1$ here.
+
+\sect{P5}{The signed degree test}
+We give the spline calculation for the subsystem bounds. Let $M$ consist of polynomial tuples over a field of real coefficients with equal values on each pair at its own $s_i$. Scan the monomials $T^j e_v$ by increasing degree and a fixed label order, retaining independent columns under all row differences evaluated at their nodes. A skipped monomial remains skipped after multiplication by $T$ because differences are multiplied by row scalars. Write $b_v$ for the first skipped degree at a label. The product of all node factors gives $b_v\le m$. Each skip gives a spline $P_v$ with last monomial $T^{b_v}e_v$. Their monomial multiples through each cutoff form a basis of its truncated kernel by cancellation of successive last terms. In particular the columns $P_v$ are independent over the rational function field.
+
+Let $c_j$ count these degrees, $H(t)=\sum_{j\le t}c_j$ and $U(t)=\sum_{j\le t}j c_j$. The image of the leading coefficient at degree $t$ has dimension $H(t)$ by subtracting successive kernel dimensions. Normalize the tuple $f=A+TB$ by translation and scalar multiplication to make $B$ zero and one at the endpoints of a chosen edge. This keeps (P1) and gives $c_0=1$, $c_1\ge1$. For each $i$, $(T-s_i)\partial_i f$ belongs to $M$ by differentiation on all other rows.
+
+\clearpage
+A linear dependence of the $\partial_i B$ gives a vector in (P1) by differentiating $A_v-A_w=-s_i(B_v-B_w)$ along the dependence. These derivative columns vanish at the two normalized coordinates, so together with $\mathbf1,B$ they yield $H(2)\ge m-r+2$.
+
+For a node $i$ write $z_i(t)$ for $H(t)$ minus the rank of evaluation on the degree-$t$ truncation. The evaluated columns $P_v(s_i)$ with $b_v\le t$ span that image. Any nonzero maximal minor on the corresponding polynomial columns has degree at most $U(t)$ and a root of order at least $z_i(t)$ at $s_i$ by constant row operations. Thus $\sum_i z_i(t)\le U(t)$.
+
+Let $M^+$ omit row $i$. Dividing a tuple vanishing at $s_i$ by $T-s_i$ preserves every other pair equality, giving
+\[
+       z_i(t)=\dim M^+_{\le t-1}-\dim M_{\le t-1}.
+\]
+The deleted affine system has a tuple $q$ whose evaluations at $s_i$ differ on every omitted pair. Indeed take a basis over the other slopes. On each omitted pair some basis tuple has a nonzero polynomial difference, witnessed by $f$ after scalar extension. Transcendence and finite avoidance give $q$. Multiplication by $q$ from $M_{\le t}$ into $M^+_{\le t+1}$ modulo $M_{\le t+1}$ has kernel precisely the tuples vanishing at $s_i$. Thus $z_i(t+2)\ge H(t)-z_i(t)$ and
+\[
+                 U(t+2)+U(t)\ge mH(t).                         \tag{P5}
+\]
+Finally $c_j=c_{m-j}$. For the diagonal matrix of signs $J$, the Gram matrix $P^\top J P$ of the polynomial columns is nonsingular and each entry vanishes at all nodes. A nonzero determinant term pairs degrees with sum at least $m$. Their average paired sum is $m$ because $\sum_v b_v=mb$ by row interpolation, which realizes each of the $mb$ matching constraints independently. Thus each paired sum is $m$.
+
+For $6\le m\le9$ the supplied nonnegative integer weights verify, with $d>0$,
+\[
+ d(2b)=a c_0+b' c_1+g H(2)
+   +\sum_{t=0}^m w_t\big(U(t+2)+U(t)-m H(t)\big).                 \tag{P6}
+\]
+The check substitutes every reflected unit vector, a basis of the symmetric lists. Hence $b\ge\lceil(a+b'+g(m-r+2))/(2d)\rceil$. This is the size bound in the first column of each rank record.
+
+\newsect{P6}{Differentiation after projecting an actual lift}
+We now use a different rank. Let $F$ be the field of real algebraic numbers. Translate a lifted site to zero and take the $F$-span $V$ of the actual lifted sites in $\R^r$. Write $R=\dim_F V$. Let $A_i\subset V$ be the $F$-span of the matched differences in row $i$, and put $a_i=\dim A_i$, $S=\sum_i a_i$. Every $a_i\ge1$, these subspaces meet pairwise in zero, and their sum is $V$ by connectivity. In coordinates of an $F$-basis of $V$ the sites are $F$-vectors. After scalar extension the physical map $V\to\R^r$ need not be injective.
+
+Use independent generic real linear forms $\alpha,\beta$ on $\R^r$ over the lifted data and write their pullbacks on $V$ as $A,B$. Set
+\[
+        z_i=-\alpha(d_i)/\beta(d_i),\qquad P(t)=A+tB .
+\]
+Thus $P(z_i)$ kills $A_i$. The $z_i$ are algebraically independent over $F$ by the projection observation in P2. The single form $B$ is injective on $V$ over $F$, since the lifted $F$-span is actual and the projection coefficients are independent. Normalizing one entry of $A,B$ to one leaves the $m$ slopes as ratios on nonzero witnesses from the $A_i$, so $2R-1\ge m$.
+
+Use the field $K$ generated over $F$ by the lifted data and the projection coefficients. Extend the $z_i$ to a transcendence basis. Call the additional variables auxiliary. Hold the indeterminate $t$ fixed in the partial derivations. For any $F$-subspace $U\subseteq V$ of dimension $u$, all iterated derivatives of $P(t)|_U$ span the full $K(t)$-dual of $U$. In fact the derivative span is stable under all the partials. Normalize a basis to the identity in pivot coordinates. Derivatives of the normalized columns are in the span with zero pivot coordinates, hence vanish. Constants in $K$ are $F$, by characteristic zero and relative algebraic closedness in the reals. Explicitly a transcendental element could itself be chosen as the first basis variable, and its derivative would then be a combination of the given partials. Constants in $K(t)$ are $F(t)$ by using a coprime numerator and monic denominator. The original entries have no $F(t)$-relation, by clearing denominators and comparing the highest coefficient against $B$.
+
+\clearpage\sub{Choosing which slope variables disappear}
+Retain a basis greedily by total order of differentiation, with lexicographic ties compatible with addition of multi-indices. A rejected index has all its successors rejected by differentiating the relation to earlier columns. Thus the retained indices form a lower ideal $I$ of size $u$. If $e_i$ counts indices involving slope $z_i$, the determinant of the chosen columns has degree at most $u$ in $t$. At node $z_i$, columns avoiding that variable still kill $U\cap A_i$. Beginning a basis of $U$ with this subspace charges at least $(\dim(U\cap A_i)-e_i)_+$ roots there, including multiplicity. In particular
+\[
+   \sum_i\dim(U\cap A_i)-u\le
+              \sum_i\min(e_i,\dim(U\cap A_i)).                   \tag{P7}
+\]
+
+For $U=V$ the first-order slope columns modulo $P$ and the auxiliary first derivatives have rank exactly $m-r$. Moreover any basis of the $d_i$ can be omitted. For the upper rank bound, vary $\alpha,\beta$ infinitesimally by $-t v,v$ for a row $v$ on the lift, keeping the lifted data fixed. This derivation with values in $K(t)$ kills $P(t)$ and varies the slopes by
+\[
+                   (t-z_i)\,v(d_i)/\beta(d_i).
+\]
+It is a linear combination of the chosen partials over $K(t)$. These relations give arbitrary coordinates on any specified basis of directions.
+
+Conversely take a relation including the first derivatives and $P$, holding its coefficients in $K(t)$ fixed and replacing only the polynomial argument by $T$. The resulting affine tuple is $(T-t)C$ for a covector $C$. At $T=z_i$ restriction to $A_i$ gives
+\[
+               (z_i-t)C|_{A_i}=-\gamma_i B|_{A_i}
+\]
+for slope coefficients $\gamma_i$. The space of covectors with all these proportionality conditions has dimension $r$. It contains the coordinate lifts. Any independent extra covector gives extra potentials in (P1), since $A_i$ span $V$ and each matched difference maps along the prescribed direction. The same dimension holds by linear elimination after field extension. Thus the possible lists $\gamma$ have dimension at most $r$. Order the auxiliaries first, the nonbasis slopes next and the omitted basis last. Exactly $m-r$ slope variables occur in $I$. In particular $R\ge m-r+1$.
+
+\newsect{P7}{Two dimensions, one trace bound}
+Encode each multi-index by the bits of all its exponents, distinguishing variables and bit positions. The encoded subsets are closed under deleting bits. The number of occurrences of variables is at most the total number of bits over the family. For a lower ideal of $u$ subsets this total is at most
+\[
+              F_0(u)=\sum_{v=0}^{u-1}\operatorname{popcount}(v).
+\]
+Indeed $F_0(a+b)\ge F_0(a)+F_0(b)+\min(a,b)$ follows by induction on $a+b$. Use $F_0(2a)=2F_0(a)+a$ and $F_0(2a+1)=F_0(a)+F_0(a+1)+a$. For two even arguments double the induction inequality. For mixed parity add those at $(a,b),(a,b+1)$ with the odd argument second. For two odd arguments use $(a,b+1),(a+1,b)$ and add one to their combined difference. The zero and $(1,1)$ cases are immediate. Split the family by one bit and use the inequality with the slice containing it no larger than the other.
+
+Suppose $b\le n$ and $2F_0(u)<(m-2)u$ for $1\le u\le2n-2$. The first signed moment on $V$ lies in every $A_i$ and vanishes. Center the two lists by the common mean. If the signed second moment matrix had a nonzero image $U$, its dimension $u$ would be at most $2(b-1)$. On the dual of $U$ it induces a nondegenerate symmetric form, since its kernel is the annihilator of its image. Forms on $V$ killing $A_i$ give a totally isotropic subspace by pair balance. Their restrictions are precisely the forms killing $U\cap A_i$, by linear extension. Therefore $\dim(U\cap A_i)\ge u/2$. This contradicts (P7) and the bit bound.
+
+The centered lists now have the same positive definite Gram matrix on their columns by the affine spanning property. Whiten them to $b$ by $R$ matrices $L,H$ with orthonormal columns orthogonal to $\mathbf1$. Thus $R\le b-1$. For matching matrices $P_i$ the rank of $L-P_iH$ is at most $a_i$. The contraction $L^\top P_i H$ fixes its kernel, so its trace $t_i$ is at least $R-2a_i$, by completing an orthonormal basis of the kernel.
+
+\clearpage
+The centered matching matrices $P_i-\mathbf1\mathbf1^\top/b$ have Frobenius Gram matrix $b I-\mathbf1\mathbf1^\top$ since their supports before centering are disjoint. Their inner products with $LH^\top$ are $t_i$ and its squared norm is $R$. Put $T_0=mR-2S$ and assume $T_0>0$, as checked in the finite range. Then $b>m$, since for $b=m$ their sum is zero. Applying Cauchy--Schwarz to their sum, and using the inverse Gram matrix for all traces, gives
+\[
+ T_0^2\le m(n-m)R,\qquad
+ T_0^2\le(n-m)\left(nR-\sum_i(R-2a_i)_+^2\right).                 \tag{P8}
+\]
+Indeed the inverse gives $\sum t_i^2+(\sum t_i)^2/(b-m)\le bR$. Only positive lower bounds can be squared. Replacing $b$ by $n$ weakens both tests.
+
+\sect{P8}{A recurrence with rank caps}
+Choose the omitted direction basis greedily in decreasing order of $a_i$. It contains the first two, since any two lift directions are independent. For $(m,r)=(9,3)$ and $n\le32$, (P2) excludes pencils with seven or eight points by the earlier size bounds. In each prefix of $j$ directions the rank is at least $j/3$ (use two for $2\le j\le6$). Thus by taking differences of successive weights the omitted basis has weight at least $S/3$. Equation (P7) yields $S\le3R$ in this case.
+
+For general parameters allocate exactly $\min(a_i,e_i)$ charges for each slope to distinct occurrences of that variable in the lower ideal, one per chosen index. Place the charge on any present bit of that variable. The total is at least $S-R$ by (P7). In a slice using $p$ bits, the surviving charges on these bits belong to at most $j=\min(p,m-r)$ nonomitted slopes. They have total at most the sum $s$ of the $j$ largest nonomitted ranks. For $j=0$ use zero. Otherwise
+\[
+              s+2\lceil s/j\rceil +m-j-2\le S                 \tag{P9}
+\]
+because the first two omitted ranks are each at least the largest selected rank.
+
+\clearpage
+Apply (P8) also with the smallest possible squared sum for $j$ positive ranks of total $s$ and $m-j$ of total $S-s$. Within each group balance the integers as evenly as possible by convexity. Denote the largest $s$ passing these necessary tests by $A(p)$, using zero if no value passes.
+
+Write $C(u,p)$ for the following upper bound on retained charges in an ideal of size $u$ on exactly $p$ bits. Impossible parameters $u<p+1$ or $u>2^p$ are excluded, and $C(1,0)=0$. Otherwise set
+\[
+ C(u,p)=\min\left(F_0(u), A(p),
+     \max_e\{C(u-e,p-1)+e+F_0(e)\}\right),
+\]
+where $1\le e\le\min(\lfloor F_0(u)/p\rfloor,\lfloor u/2\rfloor,u-p)$. Slice on a least frequent bit. The zero slice retains all other singleton bits. Discard the other slice at cost at most $e+F_0(e)$ including its marked bit. This proves the recurrence without assuming the different maxima can occur together. Thus
+\[
+                         S-R\le\max_{m-r\le p<R}C(R,p).           \tag{P10}
+\]
+The preliminary bound \texttt{coarse} uses at least $p$ bits, omits $A(p)$ and the $2^p$ cutoff, and uses $F_0(u)$ at $p\le1$. This bounds the search in $S$.
+
+\sub{When some ranks equal one}
+For $S<2m$, let $p\ge2m-S$ ranks equal one and let $W$ be their sum of dimension $s$. Then $p\le2s-1$ by the ratio argument in P6 restricted to $W$. Within each occupied coset there are at least $\lceil 2^{s-1}(p-s+2)/2\rceil$ positive copies by the chamber bound on the $s$-dimensional coordinate representation over $F$. This includes $p=1$. For $2\le p<m$ also use $B(p,s)$ there. The matching differences in these coordinates lie on the one-dimensional $F$-spaces of the chosen rows and span dimension $s$. The physical projection preserves the slope conditions. For $p=m$ we have $s=R$.
+
+\clearpage
+At most $g=\min(m-p,s+F_0(s)-p)$ of the other subspaces meet $W$ nontrivially, by (P7). If $g<m-p$, some outside space meeting $W$ trivially has rank
+\[
+                 a\le \left\lfloor\frac{S-p-2g}{m-p-g}\right\rfloor .
+\]
+Indeed all omitted ranks are at least two, and the bound increases with $g$ since $S-p\ge2(m-p)$. The number $q$ of occupied cosets of $W$ is at least $R-s+1$ by affine dimension. The image of this outside space partitions the quotient sites into classes of size at least two by pairing. Their differences within classes span dimension at most $a$ in total. Representatives add at most $\lfloor q/2\rfloor-1$, giving $q\ge2(R-s+1-a)$. Multiply the stronger applicable count by the mass bound per coset.
+
+\sect{P9}{A stress space of dimension two}
+At the last small boundary consider $(m,n)=(9,32)$ and $r=3$, $R=m-1$, $S=2R$. Then exactly two ranks equal one and all others equal two. Indeed (P8) allows a squared sum less than eight above the balanced one. Any other allocation has a rank at least three and a rank one. Transferring a unit from the former to the latter decreases the squared sum by at least eight for $R=8$. Also $T\le5$ by (P2) and the earlier size bounds.
+
+Work over the reals in the coordinate model of P6. The space $D$ of covectors whose restrictions on each $A_i$ are proportional to $B|_{A_i}$ has dimension three and is exactly the pullback of covectors on the physical lift, by the maximality argument of P6. In every rank-two $A_i$ choose a generator $w_i$ of the kernel of $B$ on it. The $m-2$ such vectors span $D^\perp$, of dimension $R-3=m-4$. Their relation space
+\[
+                    \Lambda=\{\lambda:\sum_i\lambda_i w_i=0\}
+\]
+has dimension two. The lines of the $w_i$ are unchanged by varying the generic planar projection, since they are precisely the kernels of the map from the rank-two spaces into the lifted direction lines.
+
+\clearpage
+The matching equations $(X+z_i Y)|_{A_i}=0$ on covectors $X,Y$ form a square system with $2R=S$ scalar equations, with a nonzero solution $A,B$. Thus there is a nonzero row dependence, or stress, consisting of vectors $v_i\in A_i$ with
+\[
+                      \sum_i v_i=\sum_i z_i v_i=0 .
+\]
+Differentiate the equations of the solution in $z_j$ and apply the stress to the resulting equations. This gives $B(v_j)=0$. No derivative of a stress is taken. Hence all rank-one entries vanish, and $v_i=\lambda_i w_i$ at rank two, with both $\lambda$ and $z\lambda$ in $\Lambda$ (coordinatewise product). Their nonzero support $J$ has size at least five. Indeed on at most four rows split the indices into two groups of at most two, specializing the slopes to zero and one respectively. Within each group the spaces are independent by pairwise disjointness. There is no row dependence at that specialization, and the corresponding nonzero minor persists at independent slopes. Since the slopes are distinct, $\lambda,z\lambda$ are independent and span $\Lambda$.
+
+\sub{The relation forces a common pencil}
+Choose a third projection coordinate $C$ completing $A,B$ on the lift. Put $c_i=-C(d_i)/\beta(d_i)$, where $C$ on the direction vector means the corresponding physical linear form. Replace $A$ by $A+\epsilon C$ and keep $B$ unchanged, with $\epsilon$ transcendental over the data. The slopes become $z_i+\epsilon c_i$, still algebraically independent by specialization to zero. The same argument yields a new basis of the same $\Lambda$. Every coordinate pair on $J$ is nonzero as a pair, so the support remains $J$. The two bases express the new slopes on $J$ as a common invertible fractional linear transformation of the old ones.
+
+For completeness this forces $c_i$ affine in $z_i$ on $J$. For any four distinct indices on $J$ the cross ratio is constant as a rational function of $\epsilon$. Put $d_{ij}=(c_i-c_j)/(z_i-z_j)$. Comparing the products $(1+\epsilon d_{ij})(1+\epsilon d_{kl})$ for the three pairings gives the same unordered pair of $d$-values for each pairing. Two of the three values through one index must agree. This makes a collinear triple, and then each joining line to the fourth point has the same slope as the other joins to that point. The four are collinear. This applies to every quadruple, proving the claim. Thus the directions in $J$ lie in a pencil. Since $T\le5$, exactly five directions are present and all are in $J$.
+
+\newsect{P10}{The dimension of the stressed subsystem}
+Put $U=\sum_{i\in J}A_i$ over $F$, $u=\dim U$. Restrict to these five rank-two spaces. Every stress on the restricted system is a scalar multiple of the stress just found. Indeed the differentiation argument places its coefficient vector $\mu$ and $z\mu$ in $\Lambda$. Writing $\mu$ in the basis $\lambda,z\lambda$, the coefficient of $z\lambda$ must vanish since $z^2\lambda$ is independent of those two by the Vandermonde determinant. Thus on $U$ the system has rank nine and solution dimension $2u-9$. In particular $u\ge5$.
+
+For \emph{every} solution on $U$ both covectors kill every $w_i$ on $J$. For the second covector this follows by differentiating the solution against the fixed stress. One can first do so on a basis over $F(z_i:i\in J)$ and then extend scalars. For the first it follows from the equations. The five $w_i$ span dimension three. Covectors killing them thus form a space of dimension $u-3$, represented faithfully by a subspace $G\subset\R^5$ of proportionality coefficients against the nonzero restrictions $B|_{A_i}$. It contains the all-ones vector.
+
+If $G=\R^5$, then $u=8$. The space of relations among the five rank-two spaces, namely the kernel of the sum from their direct sum, has dimension $10-u=2$. It is spanned by the tuples $(\lambda_i w_i)$ and $(z_i\lambda_i w_i)$. But this kernel is defined over $F$ and so has a nonzero tuple over $F$. Every component of that tuple is killed by $B$, contradicting $F$-injectivity. Thus $G$ is proper. It cannot be invariant under coordinatewise multiplication by $z$, since powers of the diagonal applied to the all-ones vector would span $\R^5$. Solution pairs are in bijection with $g\in G$ satisfying $zg\in G$. Consequently
+\[
+                        2u-9\le u-4,\qquad u=5 .
+\]
+Both rank-one directions are outside the pencil. A rank-one space therefore meets $U$ trivially, by projection to the physical lift. The quotient count from P8 gives at least $2(R-5)$ occupied cosets of $U$, each with at least $B(5,2)\ge6$ positive copies. This requires at least $2(8-5)\cdot6=36>32$ positive copies, a contradiction. The stress step is complete.
+
+
+\newsect{P11}{Verification, scope and comparison}
+The file \texttt{check\_plane.py} uses only integer arithmetic. It checks four fixed weight vectors in (P6) on all reflected basis vectors and computes the 36 entries for $2\le r\le m\le9$. The program compares its result with \texttt{plane.json} in memory by default. The option \texttt{--generate} writes the file. The numerical summary gives $m$ and $B(m,2)-1$.
+
+Within a rank record the entries are the dual bound, layer bound, trace-based bound, combined lower bound after allowing higher ranks, and details of the trace check if used. The latter check applies only for $6\le m\le9$, $r\le5$ and small $n$. The code verifies the moment cutoff, enumerates $R$ from $\max(m-r+1,\lceil(m+1)/2\rceil)$ through $n-1$, uses the preliminary bit count to bound $S$ above and (P8) to bound it below, and tests the remaining inequalities. The three counts give candidates entering the loop, surviving through P9--P10, and surviving (P10), respectively. Here the first reference is to the stress sections and the second to the numbered bit inequality. At $(m,r,n)=(9,3,32)$ the stress argument covers every $b\le32$. We verify the sixteen trace cutoffs below directly, before combining the bounds. Where the next point lies in the test range, it serves as a control. A surviving numerical tuple gives no collision. Four altered identities must be rejected.
+\[
+\begin{array}{c|rrrr}
+m\backslash r & 2&3&4&5\\\hline
+6&8&8&8&8\\
+7&13&12&15&16\\
+8&20&19&20&24\\
+9&32&32&29&27
+\end{array}
+\]
+
+For the full row statement, the polynomial test is finite. At fixed $m,n$ freeze all matching permutations. Their linear equality kernel at independent slopes lies in the union of the global permutation subspaces. Over the reals one of those subspaces contains this kernel by avoidance of finite unions of proper subspaces. Thus adding its equations does not increase rank. Both ranks are generic since matrix entries are polynomial in the independent slopes with rational coefficients. Take nonzero rank minors across all patterns and clear the denominators $s_i=d_{i,2}/d_{i,1}$ on the chart of nonzero first entries. Include these entries as factors. Outside the resulting zero set the same containments hold. Repetitions are allowed since matchings always exist with multiplicity, and padding by common copies gives every smaller input size.
+
+\clearpage\sub{Relationship to earlier work}
+The coefficient spans, lower ideals of partial derivatives, projected determinant charges, second moments and matching trace build on the framework developed in earlier work on eight planar rows. The same line of work suggested the layer argument and the use of differential independence for collinearities. For the companion paper see 8D29 Rev04, cited in Section 11 of the main text. For related derivative methods compare Q.~Zhao, \emph{Fixed Sampling of Unlabeled Polynomial Trajectories}, version 1, Lemmas 3.1--3.3 and supplementary results on determinants and support.
+
+The signed spline reflection, low-degree derivative bound and chamber expansion also draw on earlier arguments in this project. Here the rank charges are coupled to a maximal lift, including arbitrary omitted bases of the lifted directions. The derivative space uses a varying projection of that lift. The stress proof uses a common space of relations for two projections, followed by restriction to the resulting pencil.
+
+This calculation gives a sufficient bound of 20 points for eight directions. The mass bounds on smaller subsystems used throughout this paper are proved here. In particular the upper result of 8D29 Rev04 at 29 points is never needed.
+
+The size lower bounds concern a nonempty signed collision component at general directions. They yield upper bounds on sufficient row counts. They do not imply that every list with one fewer row fails. None of the geometric proof in this appendix is claimed to have been checked in Lean.
+\end{document}
