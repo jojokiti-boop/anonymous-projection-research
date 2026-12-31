@@ -1,0 +1,16 @@
+Fano.all_rows_finset (a b : Fin 7 → ℝ) :
+  ∃ U V,
+    U.card = 15 ∧
+      V.card = 15 ∧
+        U ≠ V ∧
+          ∀ (i : Fin 7),
+            Multiset.map (fun p => a i * p.1 + b i * p.2) U.val = Multiset.map (fun p => a i * p.1 + b i * p.2) V.val
+Fano.padded_finset (a b : Fin 7 → ℝ) (r : ℕ) :
+  ∃ U V,
+    U.card = 15 + r ∧
+      V.card = 15 + r ∧
+        U ≠ V ∧
+          ∀ (i : Fin 7),
+            Multiset.map (fun p => a i * p.1 + b i * p.2) U.val = Multiset.map (fun p => a i * p.1 + b i * p.2) V.val
+'Fano.all_rows_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fano.padded_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
