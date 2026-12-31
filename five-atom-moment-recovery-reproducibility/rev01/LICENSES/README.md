@@ -1,0 +1,10 @@
+# File-specific license and attribution
+
+Author: Kotaro Tanzawa, independent researcher, Japan. Copyright (c) 2026 Kotaro Tanzawa, to the extent of his rights. License grants for this supplement take effect only upon the author's authorized public release of this exact revision. ChatGPT substantially assisted proof development, formalization, drafting and code; Codex-supported tools assisted reproduction and package checks. The work is unrefereed.
+
+- **CC BY 4.0**: author's content in README.md, ERRATUM.md, CLAIMS.md, JA.md, ClaimMap.pdf, verification/ and this notice; attribute Kotaro Tanzawa, title, revision, source DOI when available, and indicate modifications. CC-BY-4.0.txt. The exact previously published `paper/Five_Rev04.pdf` retains its original public license terms. No copyright claim over mathematical facts or third-party content.
+- **MIT**: author's own Lean and Python/Bash source under proof/ and calculations/. MIT.txt. The proof source is an import closure of earlier work by the same author; all earlier terms and third-party rights are unaffected.
+- Public mathlib toolchain/manifest/import pins and hash lists are factual integrity or upstream metadata; no additional rights asserted. Compiler and mathlib source/binaries (and transitive packages) are not distributed. Upstream mathlib terms: Apache-2.0, see MATHLIB-APACHE-2.0.txt and https://github.com/leanprover-community/mathlib4/tree/v4.24.0. Python standard library and SymPy 1.14.0 (BSD-3-Clause) are external dependencies; no code from them is redistributed.
+- Embedded fonts in the fixed earlier PDF retain their own licenses: Latin Modern under GUST Font License 1.0 (LPPL 1.3c or later), AMSFonts under SIL OFL 1.1. Included license texts preserve these terms, independent of the manuscript grant. No font software supplied as standalone files. ClaimMap.pdf uses conventional PDF base-14 fonts, without redistribution of standalone font binaries.
+
+The supplied license texts retain their own terms. No license or machine check establishes correctness, priority or human peer review. All other fixed editions remain unchanged.

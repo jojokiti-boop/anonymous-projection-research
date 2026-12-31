@@ -1,0 +1,7 @@
+'F25.leastClaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.finishClaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.planeClaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.terminalClaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.designMinorClaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.completionClaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+All scoped declarations: 1575  Theorem types: 1254  Aggregate axiom set: [Quot.sound, Classical.choice, propext]
