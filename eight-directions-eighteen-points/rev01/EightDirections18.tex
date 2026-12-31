@@ -1,0 +1,1430 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{lmodern}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\popcount}{\operatorname{popcount}}
+\newcommand{\one}{\mathbf 1}
+
+\title{Eight Fixed Planar Projections Separate\\
+Real Multisets of at Most Eighteen Points}
+\author{Kotaro Tanzawa\\Independent researcher, Japan}
+\date{31 December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We give a self-contained ordinary proof that eight planar linear
+projections with algebraically independent slopes distinguish every
+real multiset of at most eighteen points from every other such multiset.
+The same property holds on a nonempty Zariski open set of ordered
+eight-tuples of directions; in particular, a common fixed list of eight
+rational directions exists.
+
+The proof uses a rational lift of a hypothetical collision, a
+dimension inequality obtained by differentiation and a binary
+digit-count estimate, and a trace inequality for permutation matrices.
+The final exclusion combines a small exact rank and frequency
+calculation with differential and quotient dimension arguments.
+Combined with the separately documented fifteen-point collision
+construction for arbitrary lists of seven directions, the result
+would establish that the minimum number of fixed directions is
+eight for all sizes fifteen through eighteen.
+
+The proof uses no projective normalization. This manuscript makes
+no claim to first discovery or first public priority; its relation
+to the cited literature is described below.
+The upper-bound proof has not been formalized in Lean, and the
+manuscript has not been peer reviewed.
+\end{abstract}
+
+\section{Problem and statement}
+
+For a finite multiset \(X\) in \(\R^2\) and a row \(d\in\R^2\),
+write
+\[
+ \pi_d(X)=\{\!\{d\cdot x:x\in X\}\!\}.
+\]
+The braces retain multiplicities. The order of entries within each
+projection is immaterial, and no correspondence between observations
+in different directions is supplied.
+
+A list \(D=(d_1,\ldots,d_m)\) \emph{separates} multisets of size
+\(n\) if
+\[
+ \bigl(\pi_{d_i}(X)=\pi_{d_i}(Y)
+           \text{ for every }i\bigr)
+         \Longrightarrow X=Y
+\]
+for every pair of real multisets \(X,Y\) of size \(n\).
+
+Let \(m_2(n)\) denote the minimum length of a fixed separating list.
+The list must be selected independently of the unknown multiset.
+
+\begin{theorem}\label{thm:main}
+Let \(s_1,\ldots,s_8\) be algebraically independent real numbers
+over \(\Q\). The eight rows
+\[
+ d_i=(1,s_i),\qquad 1\le i\le8,
+\]
+simultaneously separate all real multisets of every size
+\(1\le n\le18\).
+
+There is also a nonempty Zariski open subset of
+\((\R^2)^8\) on which this same simultaneous separation property
+holds. Consequently, a fixed list of eight rational rows with this
+property exists.
+\end{theorem}
+
+Repeated points within a multiset are allowed. The theorem is not
+a claim that every list of eight distinct projective directions
+separates these multisets.
+
+We first prove the dimension estimate needed for the upper bound.
+
+\section{A combinatorial dimension estimate}
+
+The binary digit-count estimate below is a form of the classical
+edge-isoperimetric bound for the discrete cube, associated with
+Harper, Lindsey, Bernstein and Hart; see~\cite{Harper,Hart}.
+A self-contained proof is supplied for the precise form needed here.
+
+Define
+\[
+ F(u)=\sum_{j=0}^{u-1}\popcount(j)
+ \quad (u\ge0),
+\]
+where \(\popcount(j)\) is the number of ones in the binary
+representation of \(j\), and the empty sum is zero.
+
+\begin{lemma}\label{lem:binary}
+For nonnegative integers \(a,b\),
+\[
+ F(a+b)\ge F(a)+F(b)+\min(a,b).
+\]
+\end{lemma}
+
+\begin{proof}
+The binary representations of \(2j\) and \(2j+1\) give
+\[
+ F(2a)=2F(a)+a,
+ \qquad
+ F(2a+1)=F(a)+F(a+1)+a.
+\]
+
+We use strong induction on \(a+b\). The assertion is immediate
+if either argument is zero.
+
+If both arguments are even, write \(a=2x\) and \(b=2y\).
+The desired inequality follows by applying the induction hypothesis
+to \(x,y\) and then doubling it:
+\[
+ F(2x+2y)-F(2x)-F(2y)
+ \ge 2\min(x,y).
+\]
+
+If one argument is even and the other odd, write
+\(a=2x\), \(b=2y+1\). The recurrence gives
+\begin{align*}
+ F(a+b)-F(a)-F(b)
+   &=
+   F(x+y)-F(x)-F(y)\\
+   &\quad+
+   F(x+y+1)-F(x)-F(y+1).
+\end{align*}
+By induction this is at least
+\[
+ \min(x,y)+\min(x,y+1)
+   =\min(2x,2y+1).
+\]
+
+Finally, let \(a=2x+1\) and \(b=2y+1\), with \(x\le y\).
+The case \(x=y=0\) is immediate from \(F(2)=1\).
+In all other cases the recurrence and the induction hypothesis
+applied to \((x,y+1)\) and \((x+1,y)\) give
+\begin{align*}
+ F(a+b)-F(a)-F(b)
+ &=F(x+y+1)-F(x)-F(y+1)\\
+ &\quad+F(x+y+1)-F(x+1)-F(y)+1\\
+ &\ge \min(x,y+1)+\min(x+1,y)+1\\
+ &\ge 2x+1.
+\end{align*}
+This equals \(\min(a,b)\), completing the induction.
+\end{proof}
+
+A finite subset \(I\) of \(\mathbb N^p\) is a
+\emph{lower ideal} if
+\[
+ \alpha\in I,\quad 0\le\beta\le\alpha
+        \quad\Longrightarrow\quad \beta\in I,
+\]
+where the comparison is coordinatewise.
+
+For a multiindex \(\alpha\), put
+\[
+ |\supp(\alpha)|=\#\{j:\alpha_j>0\}.
+\]
+
+\begin{lemma}\label{lem:ideal}
+If a finite lower ideal \(I\subseteq\mathbb N^p\) has
+cardinality \(u\), then
+\[
+ \sum_{\alpha\in I}|\supp(\alpha)|\le F(u).
+\]
+\end{lemma}
+
+\begin{proof}
+We induct on \(p\). The case \(p=0\) is immediate.
+
+Slice \(I\) according to the last coordinate. Its nonempty slices
+\(I_0,\ldots,I_q\), regarded as lower ideals in
+\(\mathbb N^{p-1}\), are nested. Write \(n_j=|I_j|\), so
+\[
+ n_0\ge n_1\ge\cdots\ge n_q>0,
+ \qquad \sum_{j=0}^q n_j=u.
+\]
+
+By induction,
+\[
+ \sum_{\alpha\in I}|\supp(\alpha)|
+ \le \sum_{j=0}^q F(n_j)+\sum_{j=1}^q n_j.
+\]
+Repeated application of Lemma~\ref{lem:binary}, combining the
+slice sizes in their displayed order, bounds the right-hand
+side by \(F(u)\).
+\end{proof}
+
+\begin{lemma}\label{lem:smallF}
+For \(1\le u\le36\),
+\[
+ F(u)\le \frac52u.
+\]
+\end{lemma}
+
+\begin{proof}
+All integers \(0\le j<u\le32\) use at most five binary positions.
+
+In any given binary position, the sequence of digits starts with
+a block of zeros, followed by a block of ones of the same length,
+and then repeats. Every initial segment therefore contains at most
+as many ones as zeros in that position. Hence that position
+contributes at most \(u/2\) to \(F(u)\).
+
+Summing over the five positions proves the claim for \(u\le32\).
+The four remaining values are \(F(33)=81,\ F(34)=83,
+F(35)=85,\ F(36)=88\), obtained by adding the corresponding
+binary weights to \(F(32)=80\). Each satisfies the same inequality.
+\end{proof}
+
+\section{The differential dimension inequality}
+
+The following lemma is stated in a form suited to the rational
+lift of a collision.
+
+\begin{lemma}\label{lem:dimension}
+Let \(V\) be a finite-dimensional vector space over \(\Q\), and
+let
+\[
+ M:V\longrightarrow\R^2
+\]
+be an injective \(\Q\)-linear map.
+
+Let \(s_1,\ldots,s_8\) be algebraically independent real numbers,
+and define
+\[
+ A_i=\ker_{\Q}\bigl((1,s_i)M\bigr).
+\]
+
+For every rational subspace \(U\subseteq V\), with
+\(u=\dim_{\Q}U\) and \(a_i=\dim_{\Q}(A_i\cap U)\),
+one has
+\[
+ \sum_{i=1}^8 a_i\le u+F(u).
+\]
+\end{lemma}
+
+\begin{proof}
+The case \(u=0\) is immediate. Fix a rational basis of \(U\), and
+write \(W_i=A_i\cap U\).
+
+We distinguish the given real slopes from independent formal
+variables by writing the latter as \(z_1,\ldots,z_8\).
+Set
+\[
+ r_i=z_i-z_1,\qquad i=1,\ldots,8.
+\]
+In particular \(r_1=0\).
+
+Over the rational function field
+\[
+ K_0=\Q(r_2,\ldots,r_8),
+\]
+consider the space of covector-valued linear polynomials
+\[
+ Q(T)=Q_0+TQ_1
+\]
+satisfying
+\[
+ Q(r_i)|_{W_i}=0,\qquad i=1,\ldots,8.
+\]
+These constraints are linear in the coordinates of \(Q_0,Q_1\);
+the \(W_i\) have rational bases.
+
+Choose a basis \(Q^{[1]},\ldots,Q^{[h]}\) of this solution
+space over \(K_0\). Introduce independent auxiliary variables
+\(\lambda_1,\ldots,\lambda_h\), and define the generic solution
+\[
+ Q(T)=\sum_{\ell=1}^h\lambda_\ell Q^{[\ell]}(T).
+\]
+We work over
+\[
+ K=\Q(z_1,\ldots,z_8,\lambda_1,\ldots,\lambda_h).
+\]
+Put
+\[
+ P(t;z,\lambda)=Q(t-z_1).
+\]
+Its degree in \(t\) is at most one, and
+\[
+ P(z_i;z,\lambda)|_{W_i}=0.
+\]
+
+\smallskip
+\noindent
+\textit{Step 1: No nonzero rational vector is killed identically.}
+
+The real slopes are algebraically independent, so all ranks of
+the rational-function constraint matrices agree with the ranks
+obtained by substituting the real slopes.
+
+After this substitution, the two coordinate covectors of
+\(M|_U\) provide a real solution of the original linear system:
+\[
+ P_{\mathrm{physical}}(t)=(1,t)M|_U.
+\]
+Equivalently, the translated polynomial
+\(P_{\mathrm{physical}}(T+s_1)\) satisfies the constraints at
+the translated slopes \(s_i-s_1\).
+
+If a nonzero \(v\in U\) with rational coordinates satisfied
+\[
+ P(t;z,\lambda)v=0
+\]
+identically, independence of the auxiliary variables would imply
+that every basis solution annihilated \(v\) identically.
+
+Since the solution basis extends to a basis after evaluation at
+the algebraically independent real slopes, the physical solution
+would also annihilate \(v\) identically. This would give
+\(Mv=0\), contradicting injectivity.
+
+\smallskip
+\noindent
+\textit{Step 2: Independence of the components over \(\Q(t)\).}
+
+The construction has the exact translation identity
+\[
+ P(t;z,\lambda)
+   =P(0;z-t\one,\lambda).
+\]
+Indeed, translating all the \(z_i\) by \(-t\) does not change their
+differences, while the argument of \(Q\) changes from \(-z_1\)
+to \(t-z_1\).
+
+Suppose there is a nonzero linear relation between the \(u\)
+components of \(P\) over \(\Q(t)\). Clearing denominators, we
+obtain a nonzero polynomial vector \(v(t)\in\Q[t]^u\) such that
+\[
+ P(t;z,\lambda)v(t)=0.
+\]
+
+Make the invertible rational change of independent variables
+\(z'_i=z_i-t\). The relation becomes
+\[
+ P(0;z',\lambda)v(t)=0.
+\]
+The first factor is independent of \(t\), so comparison of
+coefficients of \(t\) yields
+\[
+ P(0;z',\lambda)v_0=0
+\]
+for some nonzero constant vector \(v_0\in\Q^u\).
+
+The translation identity then gives
+\(P(t;z,\lambda)v_0=0\), contrary to Step 1.
+Thus the components of \(P\) are linearly independent over
+\(\Q(t)\).
+
+\smallskip
+\noindent
+\textit{Step 3: The span of partial derivatives.}
+
+Let \(H\) be the \(K(t)\)-linear span in \(K(t)^u\) of all
+iterated partial derivatives of \(P\) in the variables \(z,\lambda\),
+including \(P\) itself. The variable \(t\) is held fixed.
+
+The space \(H\) is stable under all these partial derivatives.
+Suppose its dimension is \(b<u\).
+Choose a basis of \(H\), viewed as a \(u\)-by-\(b\) matrix, and
+normalize an invertible \(b\)-by-\(b\) selection of its rows to
+the identity matrix.
+
+The derivative of any normalized basis column lies in \(H\)
+but has zero entries on the selected rows. Since those rows give
+an injective coordinate map on \(H\), that derivative is zero.
+
+Every entry of this normalized basis is therefore constant with
+respect to all the variables \(z,\lambda\). In characteristic
+zero, the common constant field of these partial derivatives
+on \(K(t)\) is \(\Q(t)\).
+
+Since \(b<u\), there is consequently a nonzero vector in
+\(\Q(t)^u\) that annihilates every column of the normalized
+basis, and hence annihilates \(P\). This contradicts Step 2.
+Thus \(H=K(t)^u\).
+
+\smallskip
+\noindent
+\textit{Step 4: A lower ideal of derivatives.}
+
+Order multiindices by total degree, breaking ties
+lexicographically. This is a well-order compatible with
+addition of a common multiindex.
+
+Process all derivatives in that order, retaining a derivative
+if and only if it is outside the span of the previously retained
+ones. By Step 3, exactly \(u\) derivatives are retained.
+
+If the derivative with multiindex \(\alpha\) is not retained,
+it is a linear combination over \(K(t)\) of earlier derivatives.
+Differentiating such a relation shows that the derivative with
+multiindex \(\alpha+e_j\) is likewise in the span of earlier
+derivatives. The derivatives of coefficients introduce additional
+terms whose multiindices are still earlier.
+
+Iterating this argument shows that all successors of a rejected
+multiindex are rejected. Hence the retained multiindices form
+a lower ideal \(I\) of cardinality \(u\).
+
+\smallskip
+\noindent
+\textit{Step 5: Counting determinant zeros.}
+
+Form the square matrix whose columns are the retained
+derivatives, viewed as coordinate vectors of covectors on \(U\).
+Its determinant \(\Delta(t)\) is nonzero by construction.
+
+Every entry has degree at most one in \(t\), so
+\[
+ \deg_t\Delta\le u.
+\]
+
+For each \(i\), let \(e_i\) count the retained multiindices
+which use the variable \(z_i\) at least once.
+
+The relation \(P(z_i)|_{W_i}=0\) remains valid after taking
+partial derivatives that do not use \(z_i\).
+Choose a rational basis of \(U\) whose first \(a_i\) vectors
+span \(W_i\). In these coordinates the first \(a_i\) entries
+of every such derivative column are divisible by \(t-z_i\).
+
+In every determinant term, at least
+\(\max(0,a_i-e_i)\) of the entries selected from those first
+\(a_i\) rows belong to columns not using \(z_i\).
+It follows that
+\[
+ (t-z_i)^{\max(0,a_i-e_i)}\mid\Delta(t).
+\]
+
+The \(z_i\) are distinct elements of \(K\). Comparing the degree
+of \(\Delta\) with its eight root multiplicities gives
+\[
+ \sum_i\max(0,a_i-e_i)\le u.
+\]
+In particular,
+\[
+ \sum_i a_i\le u+\sum_i e_i.
+\]
+
+The count \(\sum_i e_i\) includes only the eight slope variables
+and is at most the total number of occupied coordinates of all
+multiindices in \(I\), including the auxiliary variables.
+Lemma~\ref{lem:ideal} therefore yields
+\[
+ \sum_i a_i\le u+F(u),
+\]
+as asserted.
+\end{proof}
+
+\subsection{A prescribed derivative and the capped estimate}
+
+Retain the notation of Step 5 of the preceding proof.
+For any of its derivative lower ideals we have, more precisely,
+\[
+ \sum_i a_i-u\le\sum_i\min(a_i,e_i).
+\]
+This is just the displayed estimate with
+\(\max(0,a_i-e_i)=a_i-\min(a_i,e_i)\).
+In the case \(U=V\) put \(S=\sum_i a_i\) and
+\[
+ B(I)=\sum_{\alpha\in I}|\supp(\alpha)|.
+\]
+The complete chain is therefore
+\begin{equation}\label{eq:capped}
+ S-u\le \sum_i\min(a_i,e_i)
+ \le \sum_i e_i\le B(I)\le F(u).
+\end{equation}
+
+When all \(A_i\) are nonzero, for \(U=V\) any designated slope
+variable \(z_i\) can be made to occur in the retained derivative
+ideal. To see this, first observe that the physical solution
+\((1,t)M\) has two independent coefficient covectors over the reals.
+Indeed nonzero vectors from two distinct \(A_i\) have nonzero
+physical images on distinct lines. Hence the physical matrix
+has real rank two.
+
+The generic \(P(t;z,\lambda)\) used in the proof of the
+dimension lemma consequently has two entries that are linearly
+independent as polynomials of degree at most one over \(K\).
+Otherwise all the two-by-two minors of its pair of coefficient
+covectors would vanish identically; by evaluation at the
+algebraically independent slopes and choice of the auxiliary
+coefficients for the physical solution, the real rank would
+be at most one. The two independent polynomial entries are
+coprime over \(K\), and at least one has degree one.
+
+Suppose \(\partial_{z_i}P=c(t)P\) for \(c(t)\in K(t)\).
+Since the products by the two coprime entries are polynomials,
+the denominator of \(c(t)\) must be constant. Since these products
+have degree at most one and one entry has degree one,
+\(c(t)\) is constant in \(t\).
+Choose a nonzero rational vector \(w\in A_i\).
+The identity \(P(z_i;z,\lambda)w=0\) differentiates to
+\[
+ (\partial_{z_i}P)(z_i;z,\lambda)w+
+          (\partial_tP)(z_i;z,\lambda)w=0.
+\]
+The first term vanishes by the supposed equality, so the second
+is zero. The polynomial \(P(t;z,\lambda)w\) is linear in \(t\);
+its value and its \(t\)-derivative vanish at \(z_i\).
+It therefore vanishes identically, contrary to Step 1.
+Thus \(\partial_{z_i}P\) is not proportional to \(P\).
+In the greedy derivative order we may put this derivative first
+among derivatives of total degree one and choose the remaining
+coordinate priorities arbitrarily. It must be retained, and the
+lower-ideal argument remains valid. In particular \(e_i>0\)
+for this choice. This construction uses only the translation-
+normalized polynomial of the preceding proof.
+
+\section{A rational lift of a collision}
+
+Suppose that two distinct real multisets have identical
+projections in all eight directions of Theorem~\ref{thm:main}.
+Cancel every common point with its minimum multiplicity in the
+two multisets.
+
+The resulting signed measure is nonzero and may be written
+\[
+ \mu=\sum_{x\in X_+} \delta_x
+       -\sum_{y\in X_-}\delta_y,
+\]
+where \(X_+\) and \(X_-\) are lists, each of length \(n\le18\).
+Repetitions within either list are permitted; their supports
+are disjoint.
+
+Equality of projections is preserved by cancellation. It is
+also preserved by translating both multisets by the same vector.
+Translate one remaining support point to the origin.
+
+Let \(V\) be the rational linear span of the remaining physical
+support points, and let \(R=\dim_\Q V\).
+Choose a rational basis of \(V\), so that the supports are
+represented by vectors in \(\Q^R\).
+
+The physical embedding
+\[
+ M:\Q^R\longrightarrow\R^2
+\]
+is injective as a rational linear map. Its extension as a real
+matrix need not be injective.
+
+For each direction define
+\[
+ A_i=\{v\in\Q^R:(1,s_i)Mv=0\},
+ \qquad r_i=\dim_\Q A_i,
+ \qquad S=\sum_i r_i.
+\]
+
+\begin{lemma}\label{lem:Lifting}
+The following properties hold:
+\begin{enumerate}
+\item \(A_i\ne\{0\}\) for every \(i\).
+\item \(A_i\cap A_j=\{0\}\) for \(i\ne j\).
+\item The signed sum of \(\mu\) on each coset of every \(A_i\)
+      vanishes.
+\item \(R\ge5\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Every positive occurrence is matched with some negative
+occurrence in each observed direction.
+The paired points are physically distinct because all common
+points have been cancelled. Their difference is a nonzero
+rational vector in \(A_i\). This proves the first assertion.
+
+For the second, a vector in \(A_i\cap A_j\) has physical image
+annihilated by the two independent rows \((1,s_i)\) and
+\((1,s_j)\). Its physical image is zero, and rational
+injectivity of \(M\) implies that the vector itself is zero.
+
+Two rational support vectors belong to the same coset of \(A_i\)
+exactly when their \(i\)-th projected values are equal. The
+equality of the projected multisets thus proves the third claim.
+
+For the last claim, choose \(0\ne v_i\in A_i\).
+Writing \(Mv_i=(a_i,b_i)\), the equations
+\[
+ a_i+s_i b_i=0,\qquad Mv_i\ne0
+\]
+imply that \(b_i\ne0\) and \(s_i=-a_i/b_i\).
+Each slope is therefore a ratio of rational linear combinations
+of the \(2R\) entries of the physical matrix.
+
+Scale the entire matrix by the inverse of one of its nonzero
+entries. This leaves all slope ratios unchanged and makes one
+entry equal to one. The field generated by the remaining entries
+has transcendence degree at most \(2R-1\), but contains all eight
+algebraically independent slopes. Consequently
+\[
+ 8\le2R-1,
+\]
+which implies \(R\ge5\).
+\end{proof}
+
+\section{Equality of rational first and second moments}
+
+Write the rational first and second signed moments as
+\[
+ T_1=\sum_x\mu(x)x,\qquad
+ T_2=\sum_x\mu(x)xx^{\mathsf T},
+\]
+where the sum is over the distinct rational support vectors,
+and \(\mu(x)\) is their signed integer multiplicity.
+
+The vanishing of the signed measure on the cosets of \(A_i\)
+implies
+\[
+ T_1\in A_i
+\]
+for every \(i\). By Lemma~\ref{lem:Lifting}, two of the \(A_i\)
+have trivial intersection, so \(T_1=0\).
+
+\begin{lemma}\label{lem:T2}
+Under the collision hypothesis, \(T_2=0\).
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise. Regard the symmetric rational matrix \(T_2\)
+as a map \(V^*\to V\), and let
+\[
+ U=\operatorname{im} T_2,\qquad
+ u=\dim_\Q U>0.
+\]
+Since \(T_2\) is a sum of at most \(2n\) rank-one matrices,
+\[
+ u\le2n\le36.
+\]
+
+The kernel of this symmetric map is exactly
+\(\operatorname{Ann}(U)\). Thus its bilinear form on \(V^*\)
+descends to a nondegenerate symmetric bilinear form on
+\(U^*\).
+
+For each \(i\), the annihilator \(\operatorname{Ann}(A_i)\)
+is totally isotropic for the form induced by \(T_2\).
+Indeed, two rational covectors which annihilate \(A_i\) are
+constant on its cosets. The sum of their products against
+\(\mu\) vanishes by the third part of
+Lemma~\ref{lem:Lifting}.
+
+The restrictions to \(U\) of the covectors annihilating \(A_i\)
+form precisely
+\(\operatorname{Ann}_{U^*}(A_i\cap U)\).
+The equality follows from the elementary extension property
+for linear functionals on subspaces.
+
+Let
+\[
+ a_i=\dim_\Q(A_i\cap U).
+\]
+The resulting totally isotropic subspace of \(U^*\) has
+dimension \(u-a_i\). For a nondegenerate bilinear form on a
+space of dimension \(u\), a totally isotropic subspace \(E\)
+satisfies \(E\subseteq E^\perp\), and hence
+\[
+ 2\dim E\le u.
+\]
+It follows that \(a_i\ge u/2\), and consequently
+\[
+ \sum_{i=1}^8 a_i\ge4u.
+\]
+
+On the other hand, Lemmas~\ref{lem:dimension}
+and~\ref{lem:smallF} give
+\[
+ \sum_i a_i\le u+F(u)\le\frac72u.
+\]
+This contradicts \(u>0\).
+\end{proof}
+
+\section{A trace inequality for the matching matrices}
+
+The equality of the first moments means that the positive and
+negative point lists have a common rational mean \(\bar x\).
+Center both lists by subtracting \(\bar x\), and put their
+vectors into two \(n\)-by-\(R\) matrices \(B_+\) and \(B_-\).
+
+Their common centered Gram matrix is
+\[
+ G=B_+^{\mathsf T}B_+
+   =B_-^{\mathsf T}B_-,
+\]
+where equality follows from Lemma~\ref{lem:T2} and equality
+of the means.
+
+The matrix \(G\) is positive definite. Indeed, a real vector in
+its kernel would be orthogonal to every row of both centered
+point lists. Those rows span \(\R^R\): the original combined
+support has rational linear span of dimension \(R\) and contains
+the origin, so its affine span is also of dimension \(R\).
+Hence the vector must be zero.
+
+Since the columns of \(B_+\) are perpendicular to \(\one\),
+positive definiteness gives
+\[
+ R\le n-1.
+\]
+
+Whiten the two point lists by defining
+\[
+ L=B_+G^{-1/2},
+ \qquad
+ H=B_-G^{-1/2}.
+\]
+Then
+\[
+ L^{\mathsf T}L=H^{\mathsf T}H=I_R,
+ \qquad
+ \one^{\mathsf T}L=\one^{\mathsf T}H=0.
+\]
+
+\begin{lemma}\label{lem:trace}
+Under the collision hypothesis,
+\[
+ 8R-2S\le\sqrt{8(n-8)R}.
+\]
+\end{lemma}
+
+\begin{proof}
+For each \(i\), choose a matching between the positive and negative
+occurrences with equal \(i\)-th projected values. Let \(P_i\) be
+its permutation matrix, arranged so that \(P_i H\) lists the
+matched negative occurrences in the positive order.
+
+The eight permutation matrices have pairwise disjoint supports.
+If an entry position occurred in two matrices, the same positive
+and negative occurrence would be matched in two distinct directions.
+Their physical points would coincide, contrary to disjointness
+of the two supports after cancellation.
+
+In particular, each row of the eight matrices requires eight
+distinct column positions. Thus \(n\ge8\).
+
+Before whitening, every row of \(B_+-P_i B_-\) is a member of
+\(A_i\) in rational coordinates. Since its real rank equals its
+rational rank, multiplication on the right by the invertible
+matrix \(G^{-1/2}\) gives
+\[
+ \rank(L-P_i H)\le r_i.
+\]
+
+Define
+\[
+ C_i=L^{\mathsf T}P_i H.
+\]
+Both \(L\) and \(H\) have orthonormal columns, and \(P_i\)
+is orthogonal. Thus \(C_i\) is a contraction for the Euclidean
+operator norm.
+
+If \(v\in\ker(L-P_i H)\), then
+\[
+ C_i v=L^{\mathsf T}P_iHv=L^{\mathsf T}Lv=v.
+\]
+This kernel has dimension at least \(R-r_i\).
+Choose an orthonormal basis extending a basis of the kernel.
+The diagonal entries of \(C_i\) on the first \(R-r_i\)
+basis vectors equal one, while every remaining diagonal entry
+is at least minus one. Therefore
+\[
+ \tr(C_i)\ge R-2r_i.
+\]
+Summing gives
+\[
+ \sum_i\tr(C_i)\ge8R-2S.
+\]
+
+Let
+\[
+ J=\one\one^{\mathsf T},\qquad
+ P=\sum_{i=1}^8P_i-\frac8nJ.
+\]
+With the Frobenius inner product,
+\[
+ \sum_i\tr(C_i)=\langle P,LH^{\mathsf T}\rangle_F.
+\]
+Here the centered correction contributes zero because all columns
+of \(L\) and \(H\) are perpendicular to \(\one\).
+
+The disjoint supports give
+\[
+ \left\|\sum_iP_i\right\|_F^2=8n.
+\]
+Also
+\[
+ \left\langle\sum_iP_i,J\right\rangle_F=8n,
+ \qquad
+ \|J\|_F^2=n^2.
+\]
+Consequently
+\[
+ \|P\|_F^2=8n-64=8(n-8).
+\]
+Finally,
+\[
+ \|LH^{\mathsf T}\|_F^2
+ =\tr(L^{\mathsf T}LH^{\mathsf T}H)=R.
+\]
+
+The Frobenius Cauchy--Schwarz inequality proves
+\[
+ 8R-2S
+ \le\langle P,LH^{\mathsf T}\rangle_F
+ \le\sqrt{8(n-8)R}.
+\]
+\end{proof}
+
+\section{Exclusion of all remaining ranks}
+
+Apply the dimension and trace bounds to the rational lift of
+a collision with at most eighteen occurrences per sign.
+By the preceding sections,
+\[
+ 5\le R\le n-1\le17,\qquad
+ \left\lceil\frac{8R-\sqrt{80R}}2\right\rceil\le S\le R+F(R).
+\]
+Write \(S_{\min}(R)\) for the displayed lower bound.
+It is computed exactly by replacing the square root with its
+integer part and then taking the ceiling, since \(8R-2S\)
+is an integer. The resulting possibilities are as follows.
+
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+\(R\)&\(S_{\min}(R)\)&\(R+F(R)\)& & Status\\
+\midrule
+5&10&10&&remaining\\
+6&14&13&&excluded\\
+7&17&16&&excluded\\
+8&20&20&&remaining\\
+9&23&22&&excluded\\
+10&26&25&&excluded\\
+11&30&28&&excluded\\
+12&33&32&&excluded\\
+13&36&35&&excluded\\
+14&40&39&&excluded\\
+15&43&43&&remaining\\
+16&47&48&&remaining\\
+17&50&50&&remaining\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We exclude the five remaining ranks separately.
+
+\subsection*{Rank five: differential constraints}
+
+Here \(S\ge10\) and all eight \(r_i\) are positive.
+Consequently either some \(A_i\) has dimension at least three,
+or two distinct \(A_i,A_j\) have dimension at least two.
+
+Normalize the physical \(2\)-by-\(5\) matrix \(M\) by dividing
+all entries by one of its nonzero entries, so that entry is
+one. This preserves every slope and kernel. For two independent
+rational vectors \(v,w\in A_i\), the polynomial constraint
+\[
+ f(M)=\det(Mv,Mw)=0
+\]
+holds. Write \(Mw=cMv\); the real number \(c\) exists and is
+unique because \(Mv\ne0\) and the two images lie on the same
+line. On an arbitrary real matrix perturbation \(Y\), the
+differential of this constraint at the normalized \(M\) is
+\[
+ df_M(Y)=\det(Yv,Mw)+\det(Mv,Yw)
+         =\det(Mv,Y(w-cv)).
+\]
+Since \(Mv\) is a nonzero multiple of \((-s_i,1)\), this
+linear functional on \(Y\) is a nonzero scalar multiple of
+\((1,s_i)Y(w-cv)\).
+
+If \(A_i\) has rank at least three, choose independent rational
+vectors \(v,w_1,w_2\in A_i\) and use the two pairs
+\((v,w_1),(v,w_2)\). The vectors \(w_1-c_1v,w_2-c_2v\)
+are linearly independent over the reals because the original
+three rational vectors are independent. Hence the two
+differentials are independent. If instead two distinct
+rows have rank at least two, use one independent pair in
+each. The two row covectors \((1,s_i),(1,s_j)\) are linearly
+independent and the corresponding corrected vectors are
+nonzero, so the resulting two rank-one linear functionals
+on the matrix space are again independent.
+
+Both differentials vanish on the radial direction \(M\), since
+the constraints are homogeneous quadratics vanishing at \(M\).
+They remain independent on the affine chart where the normalized
+entry of \(M\) is one: a dependence on its tangent hyperplane
+would make a linear combination of the two differentials a
+multiple of the selected-entry coordinate functional. Evaluating
+on \(M\) forces that multiple to be zero, and full-space
+independence then forces both coefficients to be zero.
+
+Let \(E\subset\mathbb R\) be the field generated over \(\mathbb Q\)
+by the nine remaining normalized entries of \(M\). It contains
+all eight slopes: each arises from the ratio determined by
+a nonzero rational witness in \(A_i\), as in the earlier lift.
+The dimension over \(E\) of the space of \(\mathbb Q\)-derivations
+\(E\to E\) equals \(\operatorname{trdeg}_{\mathbb Q} E\).
+Indeed derivations take arbitrary values on a transcendence
+basis; they extend uniquely through the finite algebraic
+extension of its rational function field, which is separable
+in characteristic zero.
+
+A derivation is determined by its values on the nine generators.
+Differentiating the two rational polynomial constraints
+therefore places these nine values in the common kernel of
+the two independent differentials just identified. Their
+coefficients are in \(E\), and independence over the reals
+implies independence over \(E\).
+Thus \(\operatorname{trdeg}_{\mathbb Q}E\le9-2=7\).
+But \(E\) contains eight algebraically independent slopes, a
+contradiction. This excludes rank five.
+
+\subsection*{An integer bound for derivative frequencies}
+
+Let a coordinate of a retained derivative lower ideal \(I\)
+of size \(R\) be active, and let \(e\) be the number of
+multiindices using that coordinate. We have \(1\le e<R\)
+because the zero multiindex is in \(I\).
+The zero-coordinate slice has size \(R-e\). All positive
+slices are lower ideals in the remaining coordinates, nested
+in the zero slice, so each has at most \(R-e\) elements,
+and their total size is \(e\).
+
+For positive integers \(a\) and nonnegative integers \(t\),
+define
+\[
+ D(a,0)=0,\qquad
+ D(a,t)=\max_{1\le b\le\min(a,t)}
+               \{F(b)+D(a,t-b)\}\quad(t>0).
+\]
+This is the maximum of the sum of \(F\) over all positive
+compositions of \(t\) with parts at most \(a\). By applying
+the lower-ideal bound to the slices, and including the extra
+occupied coordinate in each positive slice, we obtain
+\[
+ B(I)\le e+F(R-e)+D(R-e,e).
+\]
+The capped inequality~\eqref{eq:capped} at \(U=V\)
+gives \(B(I)\ge S-R\ge S_{\min}(R)-R\).
+Hence every active coordinate must have frequency in
+\[
+ {\cal E}_R=\{1\le e<R:
+     e+F(R-e)+D(R-e,e)\ge S_{\min}(R)-R\}.
+\]
+The recurrence permits more slice-size compositions than a
+lower ideal need realize; that only enlarges the permitted
+set and is safe for these necessary conditions.
+
+For the four remaining ranks other than five, exact evaluation
+gives the following rows:
+\[
+\begin{array}{c|c|c}
+ R&{\cal E}_R&F(R)-(S_{\min}(R)-R)\\ \hline
+ 8&\{4\}&0\\
+15&\{7\}&0\\
+16&\{8\}&1\\
+17&\{1,8,9\}&0
+\end{array}
+\]
+There is no numerical approximation or unbounded search
+in the recurrence.
+
+\subsection*{Ranks eight, fifteen and sixteen}
+
+The sum of the losses due to capping the slope frequencies
+is bounded:
+\[
+ \sum_i(e_i-\min(e_i,r_i))
+ \le F(R)-(S-R)\le F(R)-(S_{\min}(R)-R).
+\]
+Choose any designated slope derivative first among the
+first-order derivatives, as justified above for \(U=V\).
+Its frequency \(e_i\) is then positive. For \(R=8,15,16\)
+its only allowed frequency is \(4,7,8\), respectively,
+and its own loss is at most \(0,0,1\).
+Hence its rank is at least \(4,7,7\), respectively.
+We may make this choice separately for each slope. Thus
+the same rank lower bound holds for all eight \(A_i\);
+the ranks themselves do not depend on the derivative order.
+It follows that \(S\) is at least \(32,56,56\) in the three
+cases. These bounds exceed the respective upper bounds
+\(20,43,48\) in the rank table. All three ranks are excluded.
+
+\subsection*{Rank seventeen: a quotient dimension bound}
+
+Now \(S=50\), so \(S-R=33=F(17)\).
+Every step of~\eqref{eq:capped} is an equality. Thus no
+auxiliary coordinate is active, the slope frequencies sum
+to \(33\), and \(r_i\ge e_i\) for every \(i\).
+The allowed positive frequencies are \(1,8,9\).
+Even if all eight slope coordinates are active, at most three
+frequencies of size at least eight would allow a total
+of at most \(3\cdot9+5=32\). Therefore at least four
+of the eight \(r_i\) are at least eight.
+
+We also have a general pairwise bound on the ranks.
+Fix any \(i\) and look at the set of occupied cosets of
+\(A_i\) in \(V/A_i\), namely the images of the distinct
+original support sites. Its affine span has dimension
+\(R-r_i\), since the original support contains the origin
+and spans \(V\) over \(\mathbb Q\).
+Every occupied coset of \(A_i\) contains both signs, by the
+zero signed sums on its cosets. As the total multiplicity of
+either sign is at most \(n\), there are at most \(n\le18\)
+such quotient sites.
+
+For any other direction \(j\), every quotient site
+has a distinct quotient partner in the same coset of the
+image of \(A_j\). Indeed choose an original support point
+\(x\) representing the site and choose an opposite-sign
+point \(y\) in its \(A_j\)-coset. Their difference is
+nonzero and belongs to \(A_j\); because \(A_i\cap A_j=0\)
+it does not belong to \(A_i\). They are therefore distinct
+in the quotient. Thus every occupied coset of the image of
+\(A_j\) contains at least two quotient sites. There are at most
+nine such classes.
+
+Choose one representative from each such class. Differences
+within classes belong to the image of \(A_j\), of dimension
+\(r_j\). Differences between representatives span at most
+eight additional dimensions. It follows that
+\[
+ R-r_i\le r_j+8,\qquad i\ne j.
+\]
+In rank seventeen we therefore have \(r_i+r_j\ge9\)
+for every distinct pair.
+
+Choose four ranks at least eight, and let \(a\) be the
+smallest of the remaining four ranks. If \(a\le4\), the
+other three remaining ranks are at least \(9-a\) by the
+pairwise bound. Consequently
+\[
+ S\ge 32+a+3(9-a)=59-2a\ge51.
+\]
+If \(a\ge5\), we instead have \(S\ge32+4\cdot5=52\).
+Both contradict \(S=50\). This excludes rank seventeen.
+
+All possible ranks have been excluded. This proves the
+algebraically independent slope assertion of
+Theorem~\ref{thm:main} through eighteen.
+
+For completeness, the exact integer arithmetic used in
+this section can be reproduced by the following code.
+It verifies the finite bounds, not the ordinary proof.
+
+\begin{verbatim}
+from math import isqrt
+from functools import cache
+F = lambda n: sum(j.bit_count() for j in range(n))
+assert all(2*F(u) <= 5*u for u in range(1,37))
+@cache
+def D(a,t):
+    if t == 0: return 0
+    return max(F(b)+D(a,t-b)
+               for b in range(1,min(a,t)+1))
+kept = {}
+for R in range(5,18):
+    lo = (8*R-isqrt(80*R)+1)//2
+    hi = R+F(R)
+    if lo <= hi:
+        E = [e for e in range(1,R)
+             if e+F(R-e)+D(R-e,e) >= lo-R]
+        kept[R] = (lo,hi,E,F(R)-(lo-R))
+assert kept == {
+    5:(10,10,[1,2,3],0),8:(20,20,[4],0),
+    15:(43,43,[7],0),16:(47,48,[8],1),
+    17:(50,50,[1,8,9],0)}
+\end{verbatim}
+
+\section{Specialization to a common Zariski open set}
+
+We now show that algebraic independence is sufficient for the
+preceding proof but is not necessary for the theorem.
+
+Fix \(1\le n\le18\).
+Represent the two ordered point lists by a vector
+\[
+ w=(x_1,\ldots,x_n,y_1,\ldots,y_n)\in\R^{4n}.
+\]
+
+For a tuple of permutations
+\[
+ \rho=(\rho_1,\ldots,\rho_8),\qquad
+ \rho_i\in\mathfrak S_n,
+\]
+let \(A_\rho(z)\) be the matrix of all linear equations
+\[
+ (1,z_i)\cdot
+       \bigl(x_j-y_{\rho_i(j)}\bigr)=0,
+ \quad
+ 1\le i\le8,\quad 1\le j\le n.
+\]
+Its entries belong to \(\Q[z_1,\ldots,z_8]\).
+
+For each global permutation \(\sigma\in\mathfrak S_n\), let
+\(Z_\sigma\) be the linear subspace defined by the equations
+\[
+ x_j=y_{\sigma(j)},\qquad1\le j\le n.
+\]
+Two ordered lists define the same multiset exactly when their
+combined vector belongs to at least one of the \(Z_\sigma\).
+
+At an algebraically independent real slope tuple \(s\), the
+already established result gives
+\[
+ \ker A_\rho(s)\subseteq\bigcup_{\sigma\in\mathfrak S_n}Z_\sigma.
+\]
+A finite union of proper linear subspaces cannot cover a
+finite-dimensional real vector space: choose a nonzero linear
+functional vanishing on each proposed proper subspace and take
+their product, which is a nonzero polynomial.
+
+It follows that there is some \(\sigma=\sigma(\rho)\) with
+\[
+ \ker A_\rho(s)\subseteq Z_{\sigma}.
+\]
+Write \(E_\sigma\) for a matrix of the defining equations of
+\(Z_\sigma\). The inclusion is equivalent to
+\[
+ \rank A_\rho(s)=
+ \rank\begin{pmatrix}A_\rho(s)\\E_\sigma\end{pmatrix}.
+\]
+
+Since the \(s_i\) are algebraically independent, each of these
+ranks equals the generic rank of its corresponding polynomial
+matrix. The equality therefore holds on a nonempty Zariski open
+set: choose a nonzero maximal minor of \(A_\rho(z)\), and require
+that it remain nonzero. The stacked matrix cannot exceed its
+generic rank, which is the same.
+
+There are only finitely many permutation tuples at a given
+\(n\), and finitely many sizes \(n\le18\). Intersect all the
+resulting open sets. Their intersection is nonempty because
+a finite product of nonzero polynomials is nonzero.
+We can also require that all slopes be pairwise distinct.
+
+This establishes a common nonempty Zariski open set of slope
+tuples separating every multiset size through eighteen.
+
+For arbitrary rows \(d_i=(a_i,b_i)\) with \(a_i\ne0\), put
+\(z_i=b_i/a_i\). Scaling each direction by a nonzero scalar
+preserves projection equality. Clearing denominators in the
+open conditions and requiring \(\prod_i a_i\ne0\) transfers
+the result to a nonempty Zariski open subset of \((\R^2)^8\).
+
+Finally, rational tuples are dense in \(\R^8\), while the
+complement of the zero set of a nonzero real polynomial is a
+nonempty Euclidean open set. Thus there is a rational slope
+tuple satisfying all the conditions. It yields a common fixed
+list of eight rational rows.
+
+This completes the proof of Theorem~\ref{thm:main}.
+
+\section{The lower bound and its precise scope}
+
+The separate manuscript cited in~\cite{F8} gives a
+construction with the following claimed quantifiers:
+
+\[
+ \begin{gathered}
+ \text{For every list of seven real rows, there are two}\\
+ \text{distinct fifteen-point multisets having equal projections}\\
+ \text{on every row of that list.}
+ \end{gathered}
+\]
+
+In its stronger set-valued version, the constructed objects
+are ordinary sets. For the present multiset problem, only the
+multiset consequence is required.
+
+This result is logically independent of the upper bound proved
+above. In particular, an obstruction for seven directions does
+not prove sufficiency of eight.
+
+If the stated fifteen-point collision result is accepted, it
+gives \(m_2(15)\ge8\).
+Adding one, two or three identical extra occurrences to both sides preserves
+the distinctness of the multisets and equality of all seven
+projections. Thus \(m_2(16),m_2(17),m_2(18)\ge8\) as well.
+Lists with fewer than seven rows can be extended to seven, or
+handled by repeating rows, so the lower bound applies to them
+also.
+
+Theorem~\ref{thm:main} consequently gives the following
+conditional combination of the independent lower and upper
+results.
+
+\begin{corollary}\label{cor:threshold}
+Subject to the fifteen-point collision theorem
+of~\cite{F8}, one has
+\[
+ m_2(15)=m_2(16)=m_2(17)=m_2(18)=8.
+\]
+\end{corollary}
+
+The proof of the eight-direction upper bound makes no use of
+the collision construction in~\cite{F8}, nor of its correctness.
+
+\section{Relation to earlier work and verification status}
+
+The fixed-list quantifier is the planar reconstruction problem of
+Matou\v{s}ek, P\v{r}\'\i v\v{e}tiv\'y and \v{S}kovro\v{n}~\cite{MPS}.
+Their results establish asymptotic bounds and the linear-algebraic
+and graph-theoretic connection. The same fixed-list problem is
+treated explicitly for multisets in~\cite{LS}.
+Neither their asymptotic estimates nor the general-position linear
+bound by themselves give the finite conclusion proved here.
+Alpers and Larman~\cite{AlpersLarman} and
+Alpers~\cite{Alpers2026} study the minimum size of switching
+components over the existence of particular direction lists in real and lattice spaces; the latter work treats
+lattice settings and obtains a quadratic asymptotic lower
+bound by arithmetic catalecticant estimates. This extremum differs
+from the fixed-list existence considered here. Ghiglione~\cite[Sections 3.4, 3.8, 3.10]{Ghiglione}
+reviews both quantifiers, with algebraic characterizations and
+constructions of small lattice switching components. In particular,
+the eight-direction construction in her Table 3.4 concerns a
+particular list of lattice directions, not arbitrary or generic
+eight-direction lists.
+
+Lester and S{\o}rensen~\cite[Remark 3.4]{LS}
+report an exhaustive computer-assisted exclusion of generic
+seven-direction collisions of size at most fourteen.
+Section 7 of that version identifies sizes fifteen and sixteen
+as the next possible sizes for a collision obstruction holding
+for arbitrary lists of seven directions.
+
+Our upper-bound argument does not import that exhaustive
+exclusion. It proves separation through eighteen by a different
+chain of rational-dimensional, differential, and trace estimates.
+
+Sato~\cite[Theorem 1]{Sato} considers ordinary subsets of
+the integer lattice and seven pairwise nonparallel lattice
+directions. In that setting, the claimed minimum size of a
+switching component over some choice of those directions is ten.
+That problem differs from both a universal collision construction
+for arbitrary prescribed real directions and the existence of
+one fixed list separating all real multisets.
+
+Lester and S{\o}rensen's Lemma 2.7 and Section 6 also give a
+matching-rank criterion and generic specialization method. The
+specialization step used here should be read in that context.
+
+Qipeng Zhao~\cite{Zhao} studies fixed sampling of unlabeled
+polynomial trajectories, a formulation that includes affine
+trajectories as planar projections. In the public version of
+30 December 2026, the lower derivative ideal in Lemma 3.1,
+determinant root multiplicities in Lemma 3.3, and the support-count
+recurrence in Supplement S3, Section 3.1, Lemma 3.1 are closely
+related to the differential dimension argument used here.
+We do not claim novelty for these ingredients.
+A bounded primary-source comparison on 31 December 2026 did not
+identify an explicitly identical planar eight-direction result
+through eighteen in Zhao's stated results, but has not excluded
+an equivalent formulation, an implication, or other earlier work.
+The adaptive-sampling companion~\cite{ZhaoAdaptive} has a different
+choice-of-directions quantifier.
+
+The observation that a collision exists for particular
+directions is not inconsistent with separation by another
+fixed list or by a generic list.
+
+This manuscript retains the following distinctions.
+
+\begin{itemize}
+\item \textbf{Fixed versus arbitrary directions.}
+The upper bound supplies a fixed list of eight directions,
+and additionally a nonempty Zariski open family of qualifying
+lists. It does not assert separation for every eight-direction
+list.
+
+\item \textbf{Rational and real inputs.}
+Rationality is used for the lifted span and its coordinates,
+rather than imposed on the physical unknown points.
+The claim concerns arbitrary real multisets, including
+multiplicities.
+
+\item \textbf{Ordinary proof versus machine verification.}
+The upper bound in this manuscript is an ordinary mathematical
+argument supplemented by exact integer rank and frequency checks.
+No new Lean proof is supplied or claimed.
+The formal verification included with~\cite{F8} concerns
+its stated lower-bound construction and its explicitly
+documented scope; it does not formally verify this upper bound.
+
+\item \textbf{Novelty and external evaluation.}
+The comparison above is limited to the cited versions.
+The absence of an earlier equivalent upper bound has not been
+established by an exhaustive search. The mathematical argument
+and its relation to prior work have not been evaluated through
+independent human peer review.
+\end{itemize}
+
+This is an unrefereed manuscript. The exact finite checks do not
+constitute machine verification of the full proof.
+
+\section*{AI assistance and responsibility}
+
+AI assistance has been used in the development and editing of
+the underlying candidate, in the simplification of the argument,
+and in internal mathematical checks. The research direction and
+evaluation were human-directed, with substantial AI assistance in
+proof development, mathematical checks, exposition and computation.
+The named human author is responsible for the manuscript and
+for addressing corrections.
+
+The present draft does not claim that a Lean kernel has verified
+the upper-bound theorem. The final finite arithmetic check is
+explicitly reproducible. Independent human mathematical review remains outstanding; the
+manuscript is an unrefereed preprint, not a certified
+or peer-reviewed proof.
+
+\section*{License}
+
+Copyright \copyright\ 2026 Kotaro Tanzawa.
+The manuscript is licensed under Creative Commons Attribution
+4.0 International (CC BY 4.0);
+\url{https://creativecommons.org/licenses/by/4.0/}.
+The accompanying arithmetic checker is licensed separately under
+the MIT License. Embedded third-party fonts retain their own licenses.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{MPS}
+J. Matou\v{s}ek, A. P\v{r}\'\i v\v{e}tiv\'y and P. \v{S}kovro\v{n},
+\newblock \emph{How Many Points Can Be Reconstructed from
+\(k\) Projections?}
+\newblock SIAM J. Discrete Math. 22(4), 1605--1623 (2008).
+\newblock \url{https://doi.org/10.1137/080715706}.
+
+\bibitem{AlpersLarman}
+A. Alpers and D. G. Larman,
+\newblock \emph{The smallest sets of points not determined by their X-rays}.
+\newblock arXiv:1406.0781v3 (2014).
+\newblock \url{https://doi.org/10.1112/blms/bdu111}.
+
+\bibitem{Alpers2026}
+A. Alpers,
+\newblock \emph{A quadratic lower bound for lattice sets not determined by their X-rays}.
+\newblock arXiv:2612.15212v1 (9 December 2026).
+\newblock \url{https://arxiv.org/abs/2612.15212v1}.
+
+\bibitem{Ghiglione}
+V. Ghiglione,
+\newblock \emph{Switching Components in Discrete Tomography:
+Characterization, Constructions, and Number-Theoretical Aspects}.
+\newblock PhD thesis, Technische Universit\"at M\"unchen (2019).
+\newblock \url{https://d-nb.info/118325928X/34}.
+
+\bibitem{Harper}
+L. H. Harper,
+\newblock \emph{Optimal assignments of numbers to vertices}.
+\newblock J. SIAM 12 (1964), 131--135.
+\newblock \url{https://doi.org/10.1137/0112012}.
+
+\bibitem{Hart}
+S. Hart,
+\newblock \emph{A note on the edges of the n-cube}.
+\newblock Discrete Math. 14 (1976), 157--163.
+\newblock \url{https://doi.org/10.1016/0012-365X(76)90058-3}.
+
+\bibitem{LS}
+C. G. Lester and R. H. S{\o}rensen,
+\newblock \emph{How many sorted projections determine any
+\(n\) points in \(\mathbb R^k\)?}
+\newblock arXiv:2611.06470v4, 24 November 2026.
+\newblock
+\url{https://arxiv.org/abs/2611.06470v4}.
+
+\bibitem{Sato}
+D. Sato,
+\newblock \emph{The smallest switching components for seven
+lattice directions}.
+\newblock arXiv:2612.31774v1, 19 December 2026.
+\newblock
+\url{https://arxiv.org/abs/2612.31774v1}.
+
+\bibitem{Zhao}
+Q. Zhao,
+\newblock \emph{Fixed Sampling of Unlabeled Polynomial Trajectories},
+\newblock version 1, Zenodo, 30 December 2026.
+\newblock \url{https://doi.org/10.5281/zenodo.25794612}.
+
+\bibitem{ZhaoAdaptive}
+Q. Zhao,
+\newblock companion work on adaptive sampling (Optimal Finite Menus),
+\newblock version 1, Zenodo, 30 December 2026.
+\newblock \url{https://doi.org/10.5281/zenodo.25794446}.
+
+\bibitem{F8}
+K. Tanzawa,
+\newblock  \emph{Seven prescribed directions fail on ordinary sets of
+fifteen points}, Revision 10.
+\newblock Zenodo, 31 December 2026.
+\newblock \url{https://doi.org/10.5281/zenodo.25818394}.
+\newblock See also Revision 12, Zenodo (31 December 2026), \url{https://doi.org/10.5281/zenodo.25822571}, and the fixed GitHub source at
+\href{https://github.com/jojokiti-boop/anonymous-projection-research/tree/4466135e40bd8bad51854b8a779ea7c01754f90a/seven-directions-fifteen-points/rev12}{immutable GitHub version (commit 4466135e40bd)}.
+
+\end{thebibliography}
+
+\end{document}
