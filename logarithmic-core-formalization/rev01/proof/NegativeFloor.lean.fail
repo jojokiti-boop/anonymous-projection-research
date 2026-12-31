@@ -1,0 +1,4 @@
+import Finish
+-- A strict sibling sum alone cannot propagate g_4(1/2).
+example : (1:ℚ) + 1/2 + 1/4 + 1/8 ≤ 29/32 + 3/4 + (1/8)*(1+1/2) := by
+  norm_num

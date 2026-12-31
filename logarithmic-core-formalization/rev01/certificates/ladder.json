@@ -1,0 +1,125 @@
+{
+  "certificates": [
+    {
+      "k": 2,
+      "n": 12,
+      "m": 9,
+      "N": 24,
+      "F6_ceiling": 10,
+      "t": "1/7",
+      "terms_used": 3,
+      "root_bracket": [
+        "101/1000",
+        "51/500"
+      ],
+      "derivative_signs": [
+        "positive",
+        "nonpositive"
+      ],
+      "three_term_gain_floor_1e20": 285861600661094400,
+      "two_term_deficit_floor_1e20": 1476343859691368220
+    },
+    {
+      "k": 2,
+      "n": 47,
+      "m": 13,
+      "N": 94,
+      "F6_ceiling": 14,
+      "t": "1/10",
+      "terms_used": 3,
+      "root_bracket": [
+        "9/125",
+        "73/1000"
+      ],
+      "derivative_signs": [
+        "positive",
+        "nonpositive"
+      ],
+      "three_term_gain_floor_1e20": 369632692538317337,
+      "two_term_deficit_floor_1e20": 197525786188634918
+    },
+    {
+      "k": 3,
+      "n": 3254,
+      "m": 38,
+      "N": 6508,
+      "F6_ceiling": 39,
+      "t": "1/19",
+      "terms_used": 3,
+      "root_bracket": [
+        "5249/100000",
+        "21/400"
+      ],
+      "derivative_signs": [
+        "positive",
+        "nonpositive"
+      ],
+      "three_term_gain_floor_1e20": 1241083562531663,
+      "two_term_deficit_floor_1e20": 734806249217383
+    },
+    {
+      "k": 3,
+      "n": 32787,
+      "m": 48,
+      "N": 65574,
+      "F6_ceiling": 49,
+      "t": "1/24",
+      "terms_used": 3,
+      "root_bracket": [
+        "4159/100000",
+        "26/625"
+      ],
+      "derivative_signs": [
+        "positive",
+        "nonpositive"
+      ],
+      "three_term_gain_floor_1e20": 174952046239773,
+      "two_term_deficit_floor_1e20": 477150619090744
+    },
+    {
+      "k": 4,
+      "n": 8388672,
+      "m": 96,
+      "N": 16777344,
+      "F6_ceiling": 97,
+      "t": "1/32",
+      "terms_used": 3,
+      "root_bracket": [
+        "31249/1000000",
+        "312491/10000000"
+      ],
+      "derivative_signs": [
+        "positive",
+        "nonpositive"
+      ],
+      "three_term_gain_floor_1e20": 202263980855,
+      "two_term_deficit_floor_1e20": 53060989014
+    },
+    {
+      "k": 5,
+      "n": 2901628655222,
+      "m": 212,
+      "N": 5803257310444,
+      "F6_ceiling": 213,
+      "t": "1/53",
+      "terms_used": 3,
+      "root_bracket": [
+        "188679221/10000000000",
+        "94339611/5000000000"
+      ],
+      "derivative_signs": [
+        "positive",
+        "nonpositive"
+      ],
+      "three_term_gain_floor_1e20": 4145413,
+      "two_term_deficit_floor_1e20": 2542071
+    }
+  ],
+  "negative_control": {
+    "k": 2,
+    "n": 12,
+    "m": 9,
+    "t": "1/2",
+    "rejection": "three-term witness fails"
+  }
+}

@@ -1,0 +1,2 @@
+export LEAN_PATH=.:.lake/packages/batteries/.lake/build/lib/lean LEAN_SRC_PATH=.:$(echo .lake/packages/*|tr ' ' ':') MATHLIB_CACHE_DIR="$PWD/.lc"
+lean --run FetchLean.lean get Mathlib.Analysis.SpecialFunctions.Pow.Deriv Mathlib.Tactic.Linarith Mathlib.Tactic.FieldSimp Mathlib.Tactic.Positivity Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.Analysis.Calculus.LocalExtr.Basic Mathlib.LinearAlgebra.Lagrange Mathlib.LinearAlgebra.Dimension.Constructions Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.LinearAlgebra.Matrix.Rank Mathlib.LinearAlgebra.Dimension.RankNullity

@@ -1,0 +1,3 @@
+import Endpoint
+-- The first charge cannot be paid.
+example : 2 * F6.h [0,1] 0 ≤ F6.U [0,1] 2 + F6.U [0,1] 0 := by decide +kernel

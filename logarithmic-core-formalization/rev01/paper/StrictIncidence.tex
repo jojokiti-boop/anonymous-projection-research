@@ -1,0 +1,583 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[hypertexnames=false,colorlinks=true,allcolors=teal,pdftitle={Strict incidence bounds for sorted projections},pdfauthor={Kotaro Tanzawa}]{hyperref}
+\definecolor{navy}{RGB}{15,53,73}\definecolor{tone}{RGB}{18,102,102}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}F6Core02\quad / \quad Strict incidence bounds}
+\fancyhead[R]{\small\color{navy}Kotaro Tanzawa \quad 31 December 2026}
+\fancyfoot[L]{\small\color{navy}Unrefereed research note \quad $\cdot$ \quad Research preprint}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\sect}[2]{\section*{\color{tone}#1\quad\color{navy}#2}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{navy}#1}\par}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\piv}{\mathcal B}
+\newcommand{\newsect}[2]{\clearpage\sect{#1}{#2}}
+\linespread{1.11}
+\begin{document}
+{\small\bfseries\color{tone}DISCRETE TOMOGRAPHY \quad / \quad FINITE BOUNDS}\par
+{\LARGE\bfseries\color{navy}Strict incidence bounds for sorted projections\par}
+{\large A strict geometric sum for every finite configuration,\\ with exact tests for saving a direction\par}
+{\small Kotaro Tanzawa, independent researcher, Japan\par}
+\medskip
+The decisive case is equality at the direction count. We prove a strict inequality with an adjustable base, transfer it to real inputs, and optimize it. For every fixed dimension at least two the improvement over the ceiling occurs infinitely often. A separate calculation identifies when even the best two-term estimate fails.
+\sect{1}{Result and quantifiers}
+A row $u\in\R^k$ reports the multiset of $ux$ over the input, with multiplicity. Let $k\ge2$, $d=k-1$, $m\ge1$. Given $N\ge2$ distinct vectors $x_v$, put
+\[
+ V_i=\{v:\exists w\ne v,\ u_i x_v=u_i x_w\},\qquad
+ D_v=\#\{i:v\in V_i\},\qquad \kk=\sum_v 2^{-D_v/k}.
+\]
+A label contributes once per incident row, regardless of block size.
+
+\textbf{Theorem 1.} For each $k,m$ and finite cap $N_{\max}\ge2$, on a nonempty Zariski open set of real $m\times k$ matrices all such configurations with $2\le N\le N_{\max}$ satisfy
+\begin{equation}
+ \kk\ \ge\ \frac{1+t^{k-1}}{(1+t^k)^{m/k}}\quad(0<t<1),
+ \qquad \kk>1. \tag{1}
+\end{equation}
+The same assertions hold on a nonempty Zariski open set of node lists for the rows $\nu(s_i)=(1,s_i,\ldots,s_i^d)$.
+
+\textbf{Corollary.} For $n\ge1$, one suitable fixed list of $\lceil k\log_2(2n)\rceil$ rows separates every real multiset of size at most $n$. The list may be chosen before seeing the points. Neither a universal assertion about all lists nor a minimum count is implied. In dimension one a single nonzero row suffices.
+
+\sub{What is being checked}
+The starting point is the 30 December revision [F]. Sections 2--5 below prove (1) from the row conditions. Section 6 isolates the integer obstruction. Section 7 checks the moving shifts of [F] directly. Sections 8--9 examine what the two list-recovery papers imply. Section 10 gives controls. Sections 11--12 strengthen the bound to a finite geometric sum and give a strict comparison with the two-term test. Sections 13--24 give the new audit, second proof and optimization. This unrefereed note makes no priority claim.
+
+\sub{Reading the bound}
+The extra term $t^{k-1}$ in (1) comes from the nonconstant data, while the cost of all incident rows first appears at order $t^k$. Keeping these two orders separate supplies the strictness. For example the same estimate gives 11 rows for 23 points in the plane, one below the ceiling of 12.
+
+\newsect{2}{One row removed}
+Work over an infinite field $F$ with distinct nodes $s_i$. Identify each vector with the polynomial of degree at most $d$ having its entries as coefficients. Fix the partitions by values at the nodes. For this part, even prescribed equalities suffice. Let $C$ map polynomial tuples to the differences within the prescribed blocks, comparing each nonrepresentative to its representative. Write $M=\ker C$. This is an $F[T]$-module because multiplication by $T$ multiplies each row's differences by $s_i$.
+
+\sub{Two hypotheses}
+We need a tuple $f\in M$ of degree at most $d$ with at least two different components. We also need, for each $i$, a tuple $q_i$ of degree at most $d$ respecting all other rows whose evaluation at $s_i$ is nonconstant on each nonsingleton block of row $i$. A row with no such block imposes no test.
+
+When the nodes are algebraically independent over the ground field and the original messages are pairwise distinct, both hypotheses follow. Freeze the partitions. After removing row $i$, the bounded-degree system is linear over the field of the other nodes. A basis there remains a basis over the data field by elimination. For each pair in a block, at least one basis tuple has a nonzero polynomial difference, since $f$ distinguishes the pair. This difference has coefficients in the smaller field and cannot vanish at $s_i$. The failed tests are finitely many proper linear subspaces. A product of their nonzero linear forms cannot vanish everywhere over an infinite field. This supplies a single $q_i$ for all tests, even when the original messages depend on every node.
+
+\sub{The exact loss}
+Fix $0<t<1$ and assign $T^j e_v$ score $t^j y_v$, where $y_v=(1+t^k)^{-D_v/k}$. Let $S_z$ consist of the tuples in $M$ supported on monomials of score at least $z>0$, and let $S_z^{+i}$ omit row $i$. All these spaces have finite dimension. Define
+\[
+ h_z=\dim S_z-\dim S_{z/t},\quad c_{iz}=\rk(\mathrm{ev}_{s_i}|_{S_z}).
+\]
+The evaluation kernel equals $(T-s_i)S_{z/t}^{+i}$. In each nonzero component multiplication raises degree by one, including at $s_i=0$. At every other node division rescales all entries by a common nonzero scalar. Rank--nullity gives
+\[
+ h_z-c_{iz}=\dim(S_{z/t}^{+i}/S_{z/t}).
+\]
+For $z'=z/t^k$, multiply a tuple in $S_{z'}$ componentwise by $q_i$ and pass to this quotient. The score cutoff is valid since $t^d z'=z/t$. The kernel is exactly the tuples vanishing on $V_i$ at $s_i$. On each active block a scalar times a nonconstant vector is constant exactly when that scalar is zero. Thus
+\begin{equation}
+ h_z-c_{iz}\ \ge\ \rk(\mathrm{ev}_{s_i}|_{S_{z'}}\text{ restricted to }V_i). \tag{2}
+\end{equation}
+This calculation requires neither a chosen complement nor nonzero entries of the multiplier.
+
+\newsect{3}{A finite scan and a dimension bound}
+Order the monomials by decreasing score, breaking ties by a fixed order of labels. The leader is last. Multiplication by $T$ preserves comparisons. Each monomial has finitely many predecessors. Scan the columns $C(T^j e_v)$ in this order, keeping independent increments. Any skipped column is a combination of earlier kept columns. Multiplying its relation by $T$ shows all higher powers at that label are skipped. Exponents $j\ge m$ can be omitted since reduction modulo $\prod_i(T-s_i)$ preserves the image and uses only earlier powers. In fact $\prod_{i:v\in V_i}(T-s_i)e_v\in M$, so kept exponents are $0,\ldots,b_v-1$ with $b_v\le D_v$. This includes $b_v=0$.
+
+The first skipped column gives a tuple $P_v\in M$ with leader $T^{b_v} e_v$ and coefficient one. Write $w_v=t^{b_v}y_v$ and $I_z=\{v:w_v\ge z\}$. The tuples $T^j P_v$ for $j\ge0$, $t^j w_v\ge z$, form a basis of $S_z$. A relation cannot have a kept monomial as leader. Repeated cancellation therefore terminates, and distinct leaders give independence. In particular $h_z=|I_z|$ since precisely the unshifted copies remain after taking the dimension difference. The evaluation image is spanned by the $P_v(s_i)$ with $v\in I_z$, since additional powers only rescale.
+
+\sub{An alternative to counting determinant roots}
+For \emph{any} subset $J$, restrict the columns $P_v$, $v\in J$, to coordinates in $J$ to obtain the square polynomial matrix $P_J$. Let $z_i(J)$ be its nullity at $s_i$. Then
+\begin{equation}
+ \sum_i z_i(J)\le \sum_{v\in J} b_v. \tag{3}
+\end{equation}
+Indeed evaluate $F[T]^J$ in $\bigoplus_i F^J/\im P_J(s_i)$. The map is onto by separate interpolation of each coordinate at the distinct nodes. Explicitly, the polynomial $\prod_{j\ne i}\frac{T-s_j}{s_i-s_j}$ selects the $i$th summand. Every multiple of a restricted column maps to zero. Its leader survives restriction. Reduce powers $T^j e_v$ with $j\ge b_v$ successively, beginning with the latest reducible term. The images of just $\sum_{v\in J} b_v$ lower powers span. Squareness identifies each quotient dimension with the corresponding nullity. For $J=\varnothing$ both dimensions are zero.
+
+\sub{Two adjacent cutoffs}
+Restriction gives $h_z-c_{iz}\le z_i(I_z)$. At $z'$, restricting the square matrix further to $I_{z'}\cap V_i$ loses at most $|I_{z'}\setminus V_i|$ rows of rank. Consequently (2) gives
+\begin{equation}
+ z_i(I_z)+z_i(I_{z'})\ge |I_{z'}\cap V_i|,\qquad
+ U_z+U_{z'}\ge\sum_{v\in I_{z'}}D_v,\quad U_z=\sum_{v\in I_z} b_v. \tag{4}
+\end{equation}
+The second inequality sums the first using (3). This proof of the degree bound works even when individual determinants have multiple roots.
+
+\newsect{4}{The finite minimum and strictness}
+Let $\piv$ consist of the initial-segment column bases with exponents $b_v\le D_v$. It is finite, nonempty and independent of $t$. For $b\in\piv$ write
+\[
+ F_b(t)=\sum_v t^{b_v}(1+t^k)^{-D_v/k},\qquad H(t)=\min_{b\in\piv} F_b(t).
+\]
+At every cutoff the scan selects as many columns as the rank of the prefix. It thus maximizes the total selected score. To see this, multiply the counts above each distinct positive score by its gap from the next lower score, ending at zero, and sum. The total for $b$ is $(\sum_v y_v-F_b(t))/(1-t)$. Hence the scan attains the minimum, ties included.
+
+\textbf{Slope on one selected branch.} Apply exactly the same summation to (4) at the distinct positive values $w_v,t^k w_v$. Each indicator $[z\le a]$ contributes $a$. With $p=t^k/(1+t^k)$ this proves
+\[
+ (1+t^k)\sum_v b_v w_v\ge t^k\sum_v D_v w_v,
+ \qquad t F_b'(t)=\sum_v(b_v-pD_v)w_v\ge0.
+\]
+Here $b$ is held fixed during differentiation. No assertion about the derivative of an arbitrary minimizing branch at $1$ is needed.
+
+\textbf{One-sided minimum principle.} On $[a,c]\subset(0,1)$ minimize $F_b(x)+\epsilon x$ over all $x$ and all $b$, where $\epsilon>0$. If the minimizer has $x>a$, choose a scanned branch there. It still attains the minimum, but its perturbed derivative is positive. Moving slightly left lowers its value, a contradiction. Thus $H(a)\le H(c)+\epsilon(c-a)$ for every $\epsilon>0$. This proves monotonicity. All branches are continuous at $1$ with common value $\kk$.
+
+\textbf{Two short coordinates in every basis.} Some $b_i=0$, since the constant columns sum to zero. For this $i$, subtract $f_i$ from every component of $f$. The resulting nonzero relation uses no column at $i$ and has degree at most $d$. Therefore some $j\ne i$ has $b_j\le d$. These two coordinates alone give
+\[
+ \kk\ge H(a)\ge(1+a^{k-1})(1+a^k)^{-m/k}\qquad (0<a<1).
+\]
+Choose $a=\min(1/2,k/(2m))$, and set $x=a^{k-1}$. Since $\log(1+a^k)<a^k$ and $\exp(-u)\ge1-u$, the last factor exceeds $1-x/2$. Therefore
+\begin{equation}
+ \kk>(1+x)(1-x/2)\ge1+x/4>1. \tag{5}
+\end{equation}
+The weak inequality uses $0<x\le1/2$. This proves the moment case over independent nodes. The appendix \texttt{alternative.md} gives a finite binomial comparison avoiding differentiation as well.
+
+\newsect{5}{From moment rows to all row parameters}
+\textbf{One split suffices for induction.} Start with $m$ rows with independent indeterminate entries over $\Q$. Any realized system of equalities with distinct messages over an extension can be realized over the row field by elimination and finite avoidance, as in section 2. For each pair retain one nonzero coordinate difference. Extra equalities can only decrease $\kk$.
+
+Substitute $u_i=\nu(s_i)+\epsilon Z_i$, with all nodes, entries of $Z$ and $\epsilon$ independent. The change is invertible affine in $Z$ over $\Q(s,\epsilon)$, hence injective on the original rational function field. Clear a common denominator, subtract the first vector from every vector and divide all by the largest common power of $\epsilon$. The vectors are polynomial in $\epsilon$, and at least two have different constant terms. Partition labels into classes $B$ of equal constant terms.
+
+Let $E_B$ count the moment rows on which the constant vector of $B$ has a partner among the other classes. Let $D_v^B$ count the original rows on which $v$ has a partner within $B$. Taking constant terms in a cross-class equality proves
+\[
+ D_v\le E_B+D_v^B,\qquad
+ \kk\ge\sum_B 2^{-E_B/k}\sum_{v\in B}2^{-D_v^B/k}.
+\]
+Each inner sum is one for a singleton and exceeds one for every larger class by induction on the number of labels, since the original perturbed rows are still independent. The outer sum alone satisfies (1) and (5) by the moment result over the extension field. This proves both estimates and avoids a separate analysis of successive split orders. Unfolding the induction gives the tree used in the formalization. A row may be charged more than once, which only decreases a path weight.
+
+\sub{Uniformity over real input data}
+For a fixed size there are finitely many partition systems. For each write the required equalities as $A(u)X=0$, using either family of row parameters. If no distinct symbolic solution exists, finite avoidance forces the kernel into a single pair diagonal. Append all coordinate tests of that pair. The rank remains $r=\rk A$ over the rational function field, so every augmented $(r+1)$-minor vanishes identically. Keep one nonzero $r$-minor of $A$ nonvanishing, using 1 if $r=0$. This forces the same pair on the resulting open set.
+
+Multiply those minors over all excluded systems and sizes through the cap. The product is a nonzero polynomial, also after imposing distinct nodes or nonzero rows. Its real nonvanishing locus is nonempty by the univariate root bound and induction. Each realized pattern there therefore has a symbolic witness, possibly with additional matches. This transfers the lower bounds in the required direction.
+
+\textbf{Cancellation.} Subtract multiplicities and combine equal atoms. A nonzero residual has $2\le N\le2n$ because total mass is zero. Every remaining label needs a partner in each row. Hence $1<\kk=N2^{-m/k}\le1$ when $(2n)^k\le2^m$, proving the corollary.
+
+\newsect{6}{An integer proof of the boundary case}
+This separate proof starts with unshifted degrees for a moment pattern and uses no real powers. Put $D=\min_v D_v$. Use the scan with every $y_v=1$. For the list $b$ of $N$ pivot degrees define $h(r)=\#\{v:b_v\le r\}$ and $U(r)=\sum_{b_v\le r} b_v$. Equations (2)--(4) at ordinary degrees and the two short coordinates give
+\[
+ h(0)\ge1,\quad h(k-1)\ge2,\quad U(r+k)+U(r)\ge D h(r)\quad(r\in\mathbb N).
+\]
+\textbf{Proposition 2.} These three conditions alone imply
+\begin{equation}
+ (D+1)2^D\le D N^k+1,\qquad N^k>2^D. \tag{6}
+\end{equation}
+
+\textbf{Power the list of degrees.} If two lists satisfy the recurrence with parameters $D,E$, the list of all pair sums with multiplicity satisfies it with parameter $D+E$. Fix an entry $x$ of the first list and apply the second recurrence at $r-x$ for $x\le r$. These terms charge the second coordinate of each pair. For $x>r$ the right side is zero and the unused upper costs are nonnegative. Interchange the lists and add. Thus the $k$-fold sum list $p$ has length $N^k$ and parameter $Dk$. Its two initial inequalities persist by using a zero in each of the other factors. No product of geometric configurations is required.
+
+\textbf{Retain the first unit of slack.} Write $h_p,U_p$ for the counts of $p$. Set $H_0=1$, $H_j=h_p(jk)$ for $j>0$, and $P_j(H)=\sum_{a<j}H_a$. Counting the time each entry spends below the cutoff gives
+\[
+ U_p(r)+\sum_{a<r}h_p(a)=r h_p(r).
+\]
+For $j>0$ the prefix sum at $r=jk$ is strictly greater than $kP_j(H)$. Each block contributes at least its first count times $k$, and the first block contributes at least $k+1$, even if $h_p(0)>1$. At $r=0$ the corresponding cost equality holds. Apply the recurrence at $jk$, divide by $k$, and use integrality to get, for $0\le j<D$,
+\[
+ (j+1)H_{j+1}\ge (D-j)H_j+P_{j+1}(H)+P_j(H)+1.
+\]
+Let $B_j=\sum_{i=0}^j\binom Di$. It satisfies equality with the final 1 removed, by $(i+1)\binom D{i+1}=(D-i)\binom Di$ and summation. For $D>0$ the sequence $Q_j=((D+1)B_j-1)/D$ satisfies equality \emph{including} the 1, by substitution. Since $Q_0=1$ and all coefficients are nonnegative in the indicated range, $H_D\ge Q_D$. This proves (6), with $D=0$ immediate from $N\ge2$.
+
+The list $[0,k]$ with parameter $D=k$ saturates the recurrence and has $N^k=2^D$. It violates precisely the second short-coordinate condition. The proof pinpoints why that condition cannot be discarded. The quantitative integer result here applies to the moment profile. Section 5 uses the variable-frequency estimate for unrestricted rows.
+
+\newsect{7}{Checks on the original moving shifts}
+\textbf{Direct reconstruction.} Use the original shifted order $j+a_v$ with $a_v\ge0$ and fixed label priority. An exponent at most $m$ is always available. Choose a monic tuple with smallest leader exponent $b_v$ on each label. The preceding cancellation proof applies to any shifts, with $r_v=b_v+a_v$. The shifted space of level $r$ has basis $T^jP_v$ for $0\le j\le r-r_v$. If $r<0$ the space is zero. The jump from $r-1$ to $r$ counts precisely $r_v\le r$, including integral endpoints. This also equals the rational-function span dimension, since a rational dependence among the columns clears to a polynomial dependence with distinct largest terms.
+
+For any principal restriction to $J$, a determinant term has degree at most $\sum_{v\in J} b_v$ because the shifts cancel under a permutation. Equality in a nonidentity term would force equal shifted degrees and strict priority descent around a nontrivial cycle. The determinant is monic. At a node of nullity $z$, constant invertible row operations make $z$ rows vanish at the node. Factoring one node factor from each such row proves multiplicity at least $z$. Distinct nodes add their multiplicities, with empty determinant one. For example two disjoint pairs on a single row give nullity two and a double root. Counting only distinct roots fails.
+
+Integrating the step functions of [F] against $(-\log t)t^r$ is valid because each is bounded, has finitely many jumps and vanishes at negative levels. The lower cutoff $r-k$ introduces $t^k$ exactly. Setting $a_v=\lambda D_v$ gives $t^{a_v}=y_v$ with
+\[
+ \lambda=\frac{\log(1+t^k)}{-k\log t}.
+\]
+This is strictly increasing from zero to infinity by positivity and monotonicity of numerator and denominator. Comparisons among exponents up to $m$ are affine in $\lambda$. Persistent ties keep the same priority. Higher powers can be reduced modulo the node product without changing an eligible leader, so there are finitely many switches.
+
+If shifts change in sup norm by $\delta$, shifted spaces at $r$ embed in the other at $r+\delta$ both ways. Comparing their rational-function span dimensions gives a $\delta$ bound on each \emph{ordered} shifted degree. This proves continuity in the interior. At $1$ bounded $b_v$ gives the limit termwise. At zero the estimate from section 4 suffices. No derivative at a switch is required.
+
+\sub{A real corner}
+For the tree of six pair equalities $01,02,13,14,25,26$ on seven labels, the two active branches differ by
+\[
+ (1-t)(1+t^2)^{-3/2}\big(t\sqrt{1+t^2}-1\big).
+\]
+Their difference has positive derivative at $t^2(1+t^2)=1$. The minimum is continuous there with unequal one-sided derivatives. The explicit polynomials and matrices are in \texttt{Switch\_geometry.md}. The Lean test covers both sides and the tie.
+
+\newsect{8}{How much follows from list recovery?}
+References [A] and [B] use the versions specified in section 10. Write $\log_2$ for entropy units. For a residual pattern let $\ell_i$ be the number of row blocks. Since $\ell_i\le\lfloor N/2\rfloor$, a zero-error list-recovery bound with input cap $\ell=\lfloor N/2\rfloor$ and output cap $L=N-1$ would suffice, applied separately for every residual size.
+
+\textbf{The exponent is already present.} For block width $s$, message dimension $K$ and length $m$, [A, Theorem 3.1] uses the design conditions and the strict comparison
+\[
+ \frac{K-1}{m(s-L+1)}< 1-\frac{\log_2\ell}{\log_2(L+1)}.
+\]
+Its proof requires a positive denominator over the tested span dimensions. In particular the formal substitution $s=1$ with $L\ge2$ cannot certify an arbitrary span. For even $N$ and $\ell\ge2$ the right side is $1/\log_2 N$. For $K=ks$ and $m=k\log_2 N$ the displayed comparison would require $1>k(L-1)$. The refined design of [B, Theorem 6.1] at test dimension $a\ge2$ still gives a ratio at least $k$ after dividing the design budget by $a$, since $(ks-a)/(s-a+1)\ge k$ and $ak$ is integral. Nor does sending $s$ to infinity give a strict comparison. The case $\ell=1$ is elementary for injective scalar encoders.
+
+\textbf{A finite deduction.} Over $\F_q$ let $L_i$ denote the block-constant subspace of $\F_q^N$. For any $U$ separating the $N$ coordinate evaluations, put $X$ uniform on those evaluations in the dual $U^\vee$. Restrict to $(U\cap L_i)^\vee$ via $\pi_i$. The entropy of $X$ is $\log_2 N$ and that of each image is at most $\log_2\ell_i$. Set
+\[
+ \eta=1-\frac{\sum_i\log_2\ell_i}{m\log_2 N}.
+\]
+Some nonzero $S\subseteq U^\vee$ has $\sum_i\dim\pi_i S\le m(1-\eta)\dim S$. Otherwise the minimum ratio of the sum of image dimensions to $\dim S$ is strictly larger. Using its reciprocal as every weight in the discrete entropic Brascamp--Lieb theorem [A, Theorem 1.8] contradicts the entropy bounds.
+
+Take $W=S^\perp$ in $U$. Then $\dim\pi_i S=\dim(U\cap L_i)-\dim(W\cap L_i)$ by extension of linear functionals. For $\Phi(U,R)=(R-1)m\dim U+\sum_i\dim(U\cap L_i)$ this says $\Phi(U,\eta)\le\Phi(W,\eta)$, precisely the test in [B, section 2.1] for every separating $U$. Hence $R_{\mathcal V}\ge\eta\ge1/\log_2 N$. The fixed-profile probability in [B, Theorem 2.4(2)] is bounded by $q^{k-m\eta+N^2}$ for $k/m<\eta$. Taking large primes gives the sufficient scalar count $m>(k+N^2)\log_2 N$. A symbolic real obstruction would persist with probability tending to one by reduction of nonzero minors modulo large primes. See \texttt{prior.md} for the transfer and a sharper recount.
+
+\newsect{9}{A lossless finite transfer can fail}
+The inference “generic scalar codes avoid a fixed profile whenever $k/m<R_{\mathcal V}$” is false, even with balanced multisets. This is an obstruction to that inference only. Neither [A] nor [B] states it. It explains why the probability loss cannot simply be deleted in every finite application.
+
+Take $k=2,m=5$. By an invertible coordinate change and row scalings normalize generic forms to $x,y,x+y,x+s y,x+t y$ with $s,t$ algebraically independent. Indeed use the first two forms as a basis and absorb the coefficients of the third into that basis. The last two ratios vary freely. Use monomial supports
+\[
+ P=(s,t,st,s^2,s^2t),\qquad Q=(1,s,t,s^2,st)
+\]
+for the two entries. On the ten coefficients take the grid $\{0,\ldots,M-1\}^{10}$, $M=2^{16}$. Add every binary sum of $M$ times the vectors
+\[
+ (0,s^2),\quad(s^2t,0),\quad(-st,st),\quad(-s,1),\quad(-t,1).
+\]
+They are independent over $\Q$ by inspection of their coefficient positions. Reduction modulo $M$ recovers the grid part and independence recovers the bits, so $N=32M^{10}$. Each row annihilates its corresponding vector. Flipping the bit pairs even with odd parity, preserving each observation.
+
+For the grid alone the first two projections have $M^5$ values each. The overlaps $|P\cap aQ|$ for $a=1,s,t$ are $4,4,3$. Each overlap yields $2M-1$ possible coefficients and each other position gives $M$. The cube multiplies each count by at most 16. Therefore
+\[
+ \prod_i\ell_i\le16^5 M^{18}(2M-1)^{11}<2^{31} M^{29}=N^3.
+\]
+Thus $\eta>2/5$ and $R_{\mathcal V}>2/5$ by section 8, yet the pattern exists generically. The same symbolic pattern survives with probability tending to one over large primes. For a common list cap one can cyclically rotate the roles of the five rows in five copies and add the copies using independent coefficients. The detailed justification is in \texttt{prior.md}. At this $N$, the F6 row requirement is far above five.
+
+\sub{What remains of the comparison}
+[A, Corollary 3.2] uses slack and large parameters. [A, Theorem 2.5] and [B, Corollary 4.3] have a rate debit $(L^2+2L+2)/m+\varepsilon$ and positive-radius hypotheses. At equality there is no rate room. The direct profile argument avoids the radius issue, but its finite probability term still matters. These checks rule out the indicated black-box deductions. They leave open other uses of the literature, in particular ones exploiting the relation $m\ge k\log_2 N$ itself.
+
+\newsect{10}{Controls, scope and references}
+\textbf{Distinct nodes do not imply deletion mobility.} Use $k=2$ and messages $0,T,(T-1)/2,2-T$. After dropping the equality of the last two at $5/3$, retain the other matches at $0,1,2,-1$. Subtract the first component. The next three must be $aT,b(T-1),c(T-2)$ with $b=a/2$ and $c=-a$, so the dropped match persists. Four labels are minimal here. With at most three affine labels a member of a dropped block has at most one other incident row. A linear factor vanishing there, or the constant one if absent, supported on that member supplies the test. Finite avoidance combines the tests.
+
+\textbf{A collision at the exact ceiling for special rows.} For $k=2,m=n=8$, arrange 16 points at angles $\alpha+(j+1/2)\pi/8$ and directions at $\alpha+r\pi/8$, $\alpha=\pi/32$. Reflection $j\mapsto2r-1-j$ modulo 16 pairs opposite parities. All slopes are finite and distinct. Thus $\kk=1$. In the plane, any collision with distinct projective rows requires $m\le n$, since one surviving positive label needs a different negative partner per row. This makes eight the smallest $n$ for such a failure at the proposed planar ceiling. The same pattern's equality matrix has rank 28 here and generic rank 30, witnessed by a minor equal to $-8323200$ at the nodes in \texttt{generic.json}.
+
+\textbf{Additional sufficient counts.} Comparing (1) with $2n\,2^{-m/k}$ at $t=(k-1)/m$ gives the following strict separations by rational arithmetic after taking $k$th powers.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & $n$ & F6 ceiling & Sufficient $m$ & $t$\\\midrule
+2 & 23 & 12 & 11 & $1/11$\\
+3 & 323 & 29 & 28 & $1/14$\\
+4 & 4871 & 54 & 53 & $3/53$\\\bottomrule
+\end{tabular}
+\end{center}
+These are consequences of retaining [F]'s lower estimate. They make no optimality claim.
+
+\textbf{Provenance.} Sections 1--12 adapt earlier work; the necessary companion notes and exact controls are supplied separately. Sections 13 onward give the revised proof and verification scope. Kotaro Tanzawa initiated and directed the research. ChatGPT substantially assisted proof development, drafting and code; Codex-supported tools assisted reproducibility checks. The named author is responsible for the claims. This is an unrefereed mathematical preprint.
+
+{\footnotesize
+\textbf{Sources.} [F] K. Tanzawa, \emph{How many sorted projections suffice?}, 30 December revision,
+\href{https://github.com/jojokiti-boop/anonymous-projection-research/tree/67e1d3dd52ada554604ada478a36f31ac9425f93/corrections/F6-Literature-20261230}{commit 67e1d3dd}, sections 2--5.
+[A] J. Brakensiek, Y. Chen, M. Dhar, Z. Zhang, \emph{Combinatorial Bounds for List Recovery via Discrete Brascamp--Lieb Inequalities}, \href{https://arxiv.org/abs/2510.13775v2}{arXiv:2510.13775v2}.
+[B] Same authors, \emph{From Random to Explicit via Subspace Designs With Applications to Local Properties and Matroids}, \href{https://arxiv.org/abs/2510.13777v1}{arXiv:2510.13777v1}.
+[L] M. Levi, J. Mosheiff, N. Shagrithaya, \href{https://arxiv.org/abs/2406.02238v7}{arXiv:2406.02238v7}, Theorem 4.4.
+\par}
+
+\newsect{11}{A strict inequality with a variable base}
+The two short coordinates are part of a longer sequence. We can retain all its terms and allow the base of the incidence sum to vary. This refinement uses pairwise distinctness of the messages in full.
+
+\textbf{Theorem 3.} On the same type of uniform open sets as in Theorem 1, for $0<a<1$ write
+\[
+ \lambda=\left(\frac{1+a^k}{2}\right)^{1/k},\qquad
+ w=a^d,\qquad g_N(w)=\sum_{j=0}^{N-1}w^j.
+\]
+For all $N\ge2$ up to the fixed cap,
+\begin{equation}
+ \sum_v\lambda^{D_v}>g_N(w),\qquad
+ \kk>\frac{g_N(w)}{(1+a^k)^{m/k}}. \tag{7}
+\end{equation}
+The second estimate follows from the first since $D_v\le m$. All parameters $a$ use a single choice of rows. We prove (7) first for independent moment nodes.
+
+\textbf{All ordered degrees.} Sort any initial-segment basis as $b_{(0)}\le\cdots\le b_{(N-1)}$. Let $0\le j<N$ and take the first $j$ labels as $S$. The polynomial tuple
+\[
+ p_v=\prod_{i\in S}(f_v-f_i)
+\]
+respects all rows, vanishes on $S$ and is nonzero at every label outside $S$. The empty product is one. Its degree is at most $jd$ in every component. If $b_{(j)}>jd$, this is a nonzero relation among kept columns. Thus $b_{(j)}\le jd$ for all $j$. In particular every initial-segment basis has $\sum_v a^{b_v}\ge g_N(w)$.
+
+\textbf{Start the minimum at $a$.} In sections 2--4 use the parameter $x$ from $a$ to 1 and use label weights
+\[
+ y_v(x)=\left(\frac{1+a^k}{1+x^k}\right)^{D_v/k}.
+\]
+All score and threshold arguments apply unchanged. The new factors constant in $x$ leave the logarithmic derivatives unchanged, so the minimum is nondecreasing. At $a$ the weights are one. At 1 the sum is exactly $\sum_v\lambda^{D_v}$. This proves the weak comparison.
+
+\textbf{Exclude equality.} Equality would force the minimum to be constant on $[a,1]$ and some basis to satisfy $b_{(j)}=jd$ for every $j$. Its size is $d\binom N2$. Interpolation makes the rank of $C$ equal to $\sum_{i,B}(|B|-1)$ over all row blocks. This is at most $\sum_{i,B}\binom{|B|}2\le d\binom N2$ since distinct polynomials meet at most $d$ times. Equality forces pair blocks or singletons and exactly $d$ meetings per pair. Hence $D_v=(N-1)d$ for all $v$. Every basis has the same size and saturates every ordered bound. Constancy would now give the polynomial identity
+\[
+ \left(\sum_{j=0}^{N-1}x^{jd}\right)^k
+     = c(1+x^k)^{(N-1)d}
+\]
+on an interval, for a positive constant $c$. The coefficient of $x^d$ is $k$ on the left and zero on the right. This proves strictness.
+
+\newsect{12}{Keeping the extra terms at a split}
+Use the induction of section 5, with $r\ge2$ different constant vectors, child sizes $n_B\ge1$ and sibling incidences $E_B$. Set $h_B=\lambda^{E_B}$. The moment result gives $\sum_B h_B>g_r(w)$. Each pair of siblings meets in at most $d$ rows. Thus $E_B\le(r-1)d$, and $\lambda>a$ implies
+\[
+ h_B\ge w^{r-1}.
+\]
+The inductive estimate inside each class is at least $g_{n_B}(w)$, with equality for a singleton. The path inequality of section 5 applies since $0<\lambda<1$. It follows that
+\begin{align*}
+ \sum_v\lambda^{D_v}
+ &\ge\sum_B h_B g_{n_B}(w)
+ =\sum_B h_B+\sum_B h_B w g_{n_B-1}(w)\\
+ &>g_r(w)+w^r\sum_B g_{n_B-1}(w)
+ \ \ge\ g_r(w)+w^r g_{N-r}(w)=g_N(w).
+\end{align*}
+The last comparison uses $g_{u+v}=g_u+w^u g_v\le g_u+g_v$. This proves (7) over independent unrestricted rows. Extra matches decrease the left side for every $a$, so the very same finite-pattern specialization works. The local lower bound on each $h_B$ matters. For $w=1/2$ the three weights $7/8,3/4,1/8$ sum to $g_3$ but with sizes $1,1,2$ give less than $g_4$. Increasing the first weight by $1/32$ still fails despite strict excess in the sum.
+
+\sub{An exact test beyond the two-term estimate}
+For $N_*=2n$ it suffices that $N_*\lambda^m\le g_{N_*}(w)$ for one $a$. Indeed $g_N(w)/N$ is the average of an initial segment of a decreasing sequence, hence nonincreasing. This handles cancellation to fewer labels. In particular one may use just the first three terms at $N_*\ge3$.
+
+For $(k,n,m)=(2,12,9)$ and $a=1/7$ this gives the strict comparison
+\[
+ 24^2 < (57/49)^2(49/25)^9,\qquad 2^9<24^2<2^{10}.
+\]
+The two-term expression $(1+a^d)/\lambda^m$ has maximum strictly below 24. For $m\ge k$, the derivative of its logarithm has the sign of $d-ma-(m-d)a^k$, strictly decreasing with a unique zero. Here that zero lies in $[101/1000,102/1000]$, and
+\[
+ (1+102/1000)^2\left(\frac{2}{1+(101/1000)^2}\right)^9<24^2.
+\]
+The files \texttt{ladder.py} and \texttt{ladder.json} give six rational certificates including $(k,n,m)=(3,3254,38)$. These comparisons concern the two estimates here. They make no claim of a record in a special dimension.
+
+
+\newsect{13}{Equality forces saturation, in the right space}
+Here is an independent check of the equality step in section 11. Let the ambient field contain the distinct nodes, let $N\ge2$, and use the actual value partitions of pairwise distinct messages of degree at most $d=k-1$. In this paragraph the rank is that of the map on \emph{all} polynomial tuples. The message degree bounds apply to the given data. They do not truncate the columns used for the rank computation.
+
+\sub{Rank and pairs}
+Evaluation of arbitrary tuples onto the $m$ copies of the label space is onto. Given the desired values separately for every label, use the $m$ Lagrange polynomials. In a row, each block of size $s$ then contributes exactly $s-1$ independent differences. All pairwise differences, as used in the formal scan, span the same space. Write $c_{uv}$ for the number of distinct row indices of agreement of an unordered pair. Then
+\[
+ R=\sum_{i,B}(|B|-1)
+ \le\sum_{i,B}\binom{|B|}2
+ =\sum_{\{u,v\}}c_{uv}
+ \le d\binom N2.
+\]
+Each deficit is nonnegative. On a block it is $(s-1)(s-2)/2$. On a pair it is $d-c_{uv}$ by the root bound for a nonzero difference, even if there are multiple roots. Thus $R=d\binom N2$ forces block sizes one or two and $c_{uv}=d$ for every pair. For fixed $v$ the sets of meeting rows of the other $N-1$ labels are now disjoint, so $D_v=d(N-1)$. In particular $m<d(N-1)$ would already be impossible under saturation.
+
+\sub{Where full rank comes from}
+If the endpoint were at most $g_N(w)$, monotonicity and the initial bound force equality throughout. A minimizing independent prefix at $a$ must have every $b_{(j)}=jd$ by termwise comparison and $0<a<1$. Its size alone gives $R\ge d\binom N2$. This works even if the finite family contains independent prefixes smaller than bases. For every interior parameter the scan spans the whole column image, hence selects $R$ columns. Every such scan has the saturated list, irrespective of ties.
+
+Consequently $g_N(x^d)^k=c(1+x^k)^{d(N-1)}$ on an open interval, with $c=g_N(a^d)^k/(1+a^k)^{d(N-1)}$. This is an identity of real polynomials. To get degree $d$ on the left, exactly one of the $k$ factors must supply its degree-$d$ monomial. The coefficient is $k$. The right side has exponents divisible by $k$, and $0<d<k$. This contradiction uses no integrality of $k\log_2 N$. No assertion of rank saturation is needed for an arbitrary system of unrestricted rows.
+
+\newsect{14}{Strictness without the rank equality case}
+\textbf{Finite-family lemma.} Fix integers $k,N\ge2$, $0\le D_i\le m$, $0<a<1$ and a finite nonempty family of nonnegative integral profiles $b$. For each profile there is an enumeration with $b_{(j)}\le jd$, $0\le j<N$. Put
+\[
+ u_i(x)=x^{b_i}\left(\frac{1+a^k}{1+x^k}\right)^{D_i/k},\qquad
+ F_b(x)=\sum_i u_i(x),\quad H(x)=\min_b F_b(x).
+\]
+If $H$ is nondecreasing on $[a,1]$, then $H(1)>g_N(a^d)$.
+
+\textit{Proof.} Set $L=g_N(a^d)$. Every $F_b(a)\ge L$. Failure of strictness forces $H=L$ on $[a,1]$. A single branch must equal $L$ at points accumulating \emph{inside} the interval. For example choose distinct points tending to its midpoint and take an infinite subsequence with a common minimizing index. Each branch is real analytic on $(0,\infty)$, since its real powers have positive bases. The identity principle gives $F_b(x)=L$ there. This continuation concerns the branch alone. The scan need not select it at any other point.
+
+At $x=a$ the termwise comparison forces $b_{(1)}=d$. More generally, one coordinate with $1\le b_i\le d$ is enough. For $0<x\le a$ its weight is at least $x^d$. Differentiating the constant branch gives
+\[
+ x^d\le\sum_i b_i u_i(x)
+   =\frac{x^k}{1+x^k}\sum_i D_i u_i(x)
+   \le x^k m L .
+\]
+Choose $x>0$ with $x\le a$ and $xmL<1$. Since $d=k-1$, this is impossible. \hfill$\square$
+
+\sub{Checks against hidden assumptions}
+No common rank, differentiability of the minimum, interval of constant greedy order, or uniformity of the incidences enters the lemma. Integrality of the exponents can even be relaxed if one has the required positive short term and the bound at $a$. The order constraint alone would fail without monotonicity. With $k=N=2$, $b=(0,1)$ and $D=(10,10)$, the endpoint at $a=1/2$ is $2(5/8)^5<1$. A selected slope must come from a minimizing branch. An unrelated branch with positive slope gives no control on the minimum.
+
+The finite form of this lemma in \texttt{Rigid.lean} proves monotonicity from finite score counts and the row budget. It works for the entire capped family of independent prefixes, as well as for the smaller family of bases. This removes the equality-case rank calculation from the formal path to the real theorem.
+
+\newsect{15}{A simultaneous rank argument for the actual scan}
+This is the local argument used in the end-to-end proof. It avoids computing the kernel of the full evaluation map and dividing polynomial tuples in the filtered module. Use any positive weights $y_v$, $0<x<1$, and write $F_z$ for the score space of section 2 with $t=x$. For the actual scan let
+\[
+ S=\{v:x^{b_v}y_v\ge z\},\qquad
+ T=\{v:x^{b_v}y_v\ge z/x^k\}.
+\]
+Let $e$ evaluate $F_z$ at row $i$ on $S$, and $r$ evaluate $F_{z/x^k}$ there on $T$. Write $W=T\setminus V_i$. Take a deletion multiplier $q$ as in section 2. In this section $X$ denotes the polynomial variable.
+
+\textbf{Two evaluations together.} Put $U=F_{z/x}$, $V=F_{z/x^k}$. Define
+\[
+ R:U\oplus V\longrightarrow\ker e\oplus F^W,\qquad
+ (p,h)\longmapsto\big((X-s_i)(p+qh),h(s_i)|_W\big).
+\]
+Products of tuples are componentwise. Multiplication costs at most one degree on $p$ and $k$ on $h$ including the common factor. A zero component passes the support test vacuously. Other rows are respected and row $i$ vanishes identically upon evaluation.
+
+On $\ker R$ one has $p=-qh$, hence projection onto $h$ is injective. On every active block both $h(s_i)$ and $(qh)(s_i)$ are constant and $q(s_i)$ varies, forcing $h(s_i)$ to vanish there. Its entries on $W$ vanish separately, so the projection lands in $\ker r$. Rank--nullity now gives
+\[
+ \rk e+\rk r+\dim U\le\dim F_z+|W|.
+\]
+At either cutoff the allowed columns form a finite prefix, including the whole final tie. Its rank counts exactly the accepted columns in it. Thus $\dim F_z$ counts allowed powers $j\ge b_v$. Shifting by one gives $\dim F_z-\dim U=|S|$. The restricted triangular columns lie in the respective evaluation ranges, so $|S|\le z_i(S)+\rk e$ and $|T|\le z_i(T)+\rk r$. Substitution proves (4).
+
+\textbf{A single deletion multiplier.} With $L$ the field of the other nodes, pick a differing coefficient per pair and an $L$-linear functional on the data field to $L$ nonzero on these finitely many differences. Dual separation and finite avoidance give it. Applying it coefficientwise preserves every retained equality, preserves distinctness and never increases degrees. The omitted node is transcendental over $L$, so the new evaluations even separate all pairs there. This proof allows arbitrary dependence of the input on the omitted node.
+
+\newsect{16}{One open set for all parameters and inputs}
+\textbf{Theorem 4.} Fix $m,k$ and a finite cap $C$, $k\ge2$. There exists a nonzero real polynomial in the $mk$ row coordinates whose nonvanishing implies the first inequality of (7) for \emph{every} $2\le N\le C$, every set of $N$ distinct real labels and every $0<a<1$. Its nonvanishing locus meets every product of infinite real coordinate sets.
+
+\textbf{A deformation needing no independent auxiliary rows.}
+Work over $K=\R(u_{ij})$ in independent row variables. Use column zero for the nodes $s_i=u_{i0}$. Map the row entries to
+\[
+ \nu(s_i)+\epsilon\,(u_i-\nu(s_i)).
+\]
+Evaluation at $\epsilon=1$ recovers the original variables, proving injectivity on the polynomial ring before extending to the fraction field $K(\epsilon)$. No denominator is evaluated at zero. Clear a single common denominator for all labels and coordinates. Distinctness and every projection equality survive. The new labels belong to $K[\epsilon]^k$.
+
+On any nonsingleton subset take the \emph{least} order $r$ with unequal coefficient vectors. The coefficient at order $r$ of a projected difference is its moment projection at $s_i$, since the preceding difference is zero. Group the labels by their order-$r$ vector, represented as a polynomial $p$ of degree at most $d$. Different siblings $p,q$ agree at at most $d$ nodes by the root count applied to $p-q$. For a label $v$ in child $B$, each incident row has a witness $v'$ in the same child or outside it. Consequently
+\[
+ I_{\rm parent}(v)\subseteq I_{\rm sibling}(B)\cup I_B(v).
+\]
+The sizes strictly decrease. Iteration gives path containment with possible repeated charges, and the sibling cap $|I_{\rm sibling}(B)|\le (r'-1)d$ for $r'$ children. The moment result applies to their actual polynomials over $K$. Section 12 completes the induction even for singletons inside an unbalanced split.
+
+\textbf{All real data.} For each excluded equality pattern take one forced diagonal as in section 5. Express its coordinate tests in the span of the constraint rows and clear the finitely many denominators. The product over sizes and patterns depends only on the cap and dimensions. Outside its zero set a real configuration has an injective symbolic realization with at least the recorded equalities. Extra incidences can only lower $\lambda$-mass, simultaneously for every $a$. Coordinatewise polynomial interpolation proves the assertion about infinite sets. One can further impose nonzero rows by multiplying by the product of their first coordinates. \hfill$\square$
+
+\newsect{17}{Where the optimal parameter lies}
+For the rest of the paper $N=2n$. Set $p=m/k$, $B=2^p$, $w=a^d$, and
+\[
+ F_N(a;m)=g_N(w)\left(\frac{2}{1+a^k}\right)^p,\qquad M_0=k\log_2 N .
+\]
+The scalar test is $F_N\ge N$ at some $0<a<1$. It is sufficient, with equality allowed. The endpoint $a=1$ gives $F_N=N$ for every $m$ and supplies no test. Here we optimize this specific sufficient condition.
+
+\textbf{Tail lemma.} If $N\ge16$ and $m\le M_0$, then $F_N<N$ on $1/2\le w<1$. In fact $g_N(w)<(1+w^2)^{\log_2 N}$. At $N=16$ expand
+\[
+ (1+u)^{15}\big((1+w^2)^4-g_{16}(w)\big),\qquad w=(1/2+u)/(1+u).
+\]
+After multiplying by $2^{15}$ the coefficients in ascending order are
+{\small
+\[
+\begin{array}{rrrrr}
+14465&279456&2468960&13280000&48747328\\
+129526912&257488256&389781632&452296192&401006592\\
+267821056&130859008&44285952&9306112&917504
+\end{array}
+\]}
+and a final zero. For real $N\ge16$ use $g_N=(1-w^N)/(1-w)$. With $s=-N\ln w>0$,
+\[
+ \frac{\partial\ln g_N}{\partial\ln N}=\frac{s}{e^s-1}<e^{-s/2}
+ =w^{N/2}\le w^2\le\log_2(1+w^2).
+\]
+Use $2\sinh(s/2)>s$ and concavity in $w^2$. Now $a^k=w^{k/d}\ge w^2$ gives the claim.
+
+\textbf{Unique interior candidate.} Suppose $7k/2\le m\le M_0$. On $0<w\le1/2$ the sign of $F_N'$ is that of
+\[
+ D(a;m)=A(a;m)-\frac{dNw^{N-1}(1+a^k)}{g_N(w)},\qquad
+ A=d-ma+(m+d)a^k .
+\]
+This follows by logarithmic differentiation. The strictly convex $A$ starts at $d$ and is negative at $a=2^{-1/d}$ since $m>d(1+2\cdot2^{1/d})$, using $2^{1/d}\le1+1/d$. It decreases up to its unique zero $r$ in this cut. The subtracted term is strictly increasing because $g_N(w)/w^{N-1}$ decreases. Hence $D$ has exactly one zero $a_m$ in the cut, before $r$. If $F_N(a_m;m)\ge N$ it is the unique global maximizer. Otherwise the supremum is $N$, unattained.
+
+\newsect{18}{The real threshold and an integral limitation}
+\textbf{Theorem 5.} For $k\ge2$, $N\ge16$, define the real cost
+\[
+ M_*=\inf_{0<a<1}\frac{k\ln(N/g_N(a^d))}{\ln(2/(1+a^k))}.
+\]
+Then $M_0-1<M_*<M_0$. The infimum is attained at exactly one $a_*$, specified by $D(a_*;M_*)=0$, $F_N(a_*;M_*)=N$, $0<a_*^d<1/2$. Thus this method gives either the original ceiling or one fewer direction. It gives the original ceiling at every integral $M_0$ in this range.
+
+\textit{Proof.} First test $m=M_0-1\ge 7k/2$. For $w\le1/2$,
+\[
+ (1-w)(1+a^k)^p\ge 1-w+\tfrac74 w^{1+1/d}
+ \ge 1-\frac1k\left(\frac{4d}{7k}\right)^d\ge 1-\frac{2}{7k}.
+\]
+The first inequality uses Bernoulli and $p\ge7/2$. Minimize the middle function at $w=(4d/(7k))^d$ on the nonnegative axis. Then use $(1+1/d)^d\ge2$. The $k$th power of the right side is at least $5/7>1/2$. Since $B=N2^{-1/k}$, even the infinite sum $1/(1-w)$ fails on this cut. The tail fails by section 17.
+
+At $m=M_0$, $F_N/N=1+a^d+o(a^d)$ as $a\downarrow0$. The maximum over the compact cut $0\le a\le2^{-1/d}$ is continuous and strictly increasing in $m$, since each value is. Thus it crosses $N$ once between the two tests. The crossing occurs at the unique stationary candidate, and monotonicity at every interior $a$ excludes any smaller cost. \hfill$\square$
+
+\sub{Exact certificates for both optimization questions}
+For fixed integer $m$, clearing $g_N$ in $D$ gives an integer polynomial. The brackets in \texttt{bands.json} have width $2^{-64}$ for the first three large examples. The sign of $F_N-N$ there can also be decided at an algebraic root by root isolation and a polynomial gcd, including ties. For the real cost, \texttt{continuous.json} encloses $(M_*,a_*)$ with rational endpoints. At a lower trial cost, bracket $r$ and bound the infinite peak from above. At an upper cost, evaluate a truncated series from below. For $\ln t$, reduce to $1\le t\le2$ and use $z=(t-1)/(t+1)$. The first 19 odd terms of $2\operatorname{artanh} z$ leave at most $2z^{39}/(39(1-z^2))$. The optimizer interval follows from the signs of $D$ at the opposite cost endpoints.
+
+\newsect{19}{Exact bands and two infinite improvements}
+Fix $k\ge2$ and let $m$ run through the integers. The band for saving one row is
+\[
+ B<N\le 2^{1/k} B,\qquad N=2n,\quad B=2^{m/k}.
+\]
+Inside it the successful even $N$ form an initial segment because $g_N(w)/N$ strictly decreases at every interior $w$. For $N\ge16$ the exact test is $F_N(a_m;m)\ge N$ from section 17. For smaller $N$ one can test whether
+\[
+ P(a)=N^k(1+a^k)^m-2^m g_N(a^d)^k
+\]
+has a nonpositive value inside $(0,1)$ by isolating all its real roots and testing the complementary intervals, excluding both endpoints. This is a finite decision for each band.
+
+\textbf{Explicit enclosure.} In large bands let $r$ be the first zero of $A$ and $C_m=B(1-r^d)^{-1}(1+r^k)^{-m/k}$. Then
+\[
+ N\le C_m(1-r^{d\lceil B\rceil})\ \Longrightarrow\ \text{success}
+ \ \Longrightarrow\ N<C_m.
+\]
+The lower test uses $a=r$. For the upper test use the strict increase from the finite to the infinite sum and maximize the latter on the cut. The tail is excluded. The two edges differ by $o(1)$, so eventually at most one integer needs the exact boundary test.
+
+\textbf{Count of improvements.} Put $h=d/m$. The root lies between $h$ and $2h$ for large $m$ by evaluating $A$. The root equation then gives $r=h(1+O_k(h^d))$. Taylor expansion gives
+\[
+ \ln(C_m/B)=r^d-\frac{m}{k}r^k+O_k(h^{2d})
+             =h^d/k+O_k(h^{2d}).
+\]
+In particular the upper edge lies strictly within the band. Counting the even numbers introduces an error of at most a constant. The number of improved $n$ is asymptotic to $B h^d/(2k)$, tending to infinity in every sufficiently late band.
+
+\textbf{Beyond the optimized two terms.} Write $T_m$ for the maximum with $g_N$ replaced by $1+w$. Its optimizer $s$ solves $d-ms-(m-d)s^k=0$, so $s\sim h$. Comparing the objectives at $s$ and at $r$ sandwiches $C_m-T_m$ between the values of
+$B(1+x^k)^{-m/k}x^{2d}/(1-x^d)$ at $s$ and $r$, respectively. Each is asymptotic to $B h^{2d}$. Hence even the number passing the full test and failing the optimized two-term test is asymptotic to $B h^{2d}/2$, again divergent.
+
+\newsect{20}{First successful sizes, certified with integers}
+Here $m=\lceil k\log_2(2n)\rceil-1$. First means least $n$ passing this scalar test. The last column also requires failure of every two-term parameter at the same $m$. A dash denotes a search not undertaken.
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+$k$ & First $n$ & $m$ & First beyond two terms $(n,m)$\\
+\midrule
+2&3&5&$(12,9)$\\
+3&323&28&$(3254,38)$\\
+4&4871&53&$(8\,388\,672,96)$\\
+5&602\,249&101&$(2\,901\,628\,655\,222,212)$\\
+6&47\,453\,133&159&$(1\,027\,136\,290\,653\,248\,918,365)$\\
+7&1\,761\,656\,763&222&---\\
+8&388\,736\,063\,997&316&---\\
+9&20\,521\,795\,890\,437&407&---\\
+10&14\,632\,238\,358\,242\,939&547&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $k=2$ the small successful sizes are exactly $n=3,6$ below 8. The first at or above 8 is $n=12$. For $k=3,\ldots,10$ none below 8 pass. Each first successful large band in the middle columns contains one successful even $N$.
+
+\textbf{Proof by certificates.} On the small inputs, give an interior dyadic witness with $P\le0$, or cover $[0,1]$ by dyadic subintervals. On each $[u,v]$ expand $(1+t)^L P((u+vt)/(1+t))$ for $L\ge\deg P$. Nonnegative coefficients with some positive imply positivity inside. Check internal joins separately. For large bands use the least eligible even $N$, found by integer powers. Enclose $r$ in $[l/b,(l+1)/b]$ by opposite signs of $A$. For a negative record use the infinite geometric sum at the upper endpoint and the normalization at the lower endpoint. For a positive one use a truncated sum at the lower endpoint. All comparisons reduce to integer powers. Test the next even number after a success.
+
+For the last column bracket the two-term maximizer using the derivative in section 12. Certify the greatest even number at most $T_m$ by lower and upper rational comparisons. Test the next eligible even number, using the same monotonicity to exclude the rest if it fails. The separate checkers verify all intervening bands. For illustration, at $(k,N)=(2,24)$ the real minimum is in $(8.98534551,8.98534553)$ at $a_*\in(0.13010290,0.13010293)$. At $m=9$ the maximizer is instead in $(0.12984378,0.12984380)$.
+
+\newsect{21}{Comparison and scope of verification}
+\textbf{What the saving compares.} For the original sorted projections, Dym, Wellershoff, Tsoukanis, Levy and Balan, \href{https://arxiv.org/abs/2510.22186v3}{arXiv:2510.22186v3}, Theorem 4, give $n(k-1)+1$ full-spark rows. This already gives four at $(k,n)=(2,3)$ where our new test gives five. At $(3,323)$ the same comparison is 647 versus 28. Lester and S{\o}rensen, \href{https://arxiv.org/abs/2611.06470v4}{arXiv:2611.06470v4}, Theorem 1.1, use finite pinning bounds, including a balanced-block minimum and a closed sufficient expression $(4k-2)\ln(2n)\ln(k\log_2(2n))+k+1$. Their uniform order is $O(k\log n\log\log n)$. The theorem numbering here follows the public November text consulted. The individual balanced minimum needs its own computation. Hair and Sahai, \href{https://arxiv.org/abs/2605.30101}{arXiv:2605.30101}, Theorem 1.2, fix dimension and slack, and obtain a range of list sizes exponential in the length divided by its logarithm.
+
+Q. Zhao, \emph{Fixed Sampling of Unlabeled Polynomial Trajectories}, v1, \href{https://doi.org/10.5281/zenodo.25794612}{DOI 10.5281/zenodo.25794612}, treats fixed sampling, derivative reductions and finite sufficient counts in a related measurement model. A comparison with the degree-one results and quantifiers is recorded in the accompanying literature note.
+
+The latest versions located of [A] and [B] are v2 (11 October 2026) and v1 (15 October 2025). Sections 8--9 separate their finite statements from their asymptotic corollaries. At the one-row saving the scalar rate is even higher than at the old boundary. The strict rate comparison and finite loss issues persist. We find no direct implication of the new finite result in those statements. This is a scoped comparison, with no claim of exhaustive priority.
+
+\sub{What Lean verifies}
+The formal statement \texttt{F6.Geo.simultaneous} includes a single polynomial for all parameters and real sets up to a cap. \texttt{separate\_strict} takes the scalar inequality as an input and proves generic separation of real multisets. The proof of \texttt{sample} discharges that inequality for 9 rows on 12 planar points. \texttt{separate\_dyadic} proves separation from $(2n)^k\le2^m$. A further route in \texttt{Certify.lean} constructs the list certificate itself and keeps the actual incidence lists up to a permutation, including repeated lists.
+
+A second formal proof, \texttt{separate\_rank}, uses section 13, including the coefficient contradiction. To avoid a separate interpolation equality it uses only a one-sided rank bound. Each block has one representative. An arbitrary difference is the difference of two differences to this representative, with its own entry zero. This factors every constraint column through a space of dimension $\sum_{i,B}(|B|-1)$. Counting every accepted position at unit score proves equal sizes for any two scans. These facts suffice for the entire saturation proof. The optimizations and the later rank refinement use ordinary proofs and exact arithmetic certificates. No conclusion about the least possible number of separating rows follows from rejection of a scalar test.
+A separate execution of the pinned standard Lean kernel completed all 34 project modules, 29 positive checks and five intended rejections, with all 290 axiom reports matching. It resumed the unfinished part after a timeout in the same verified dependency environment. The accompanying verification summary reports the exact replay scope; no second kernel implementation is claimed.
+\newsect{22}{Small sizes, endpoints and falsification tests}
+\textbf{A rule valid also below the large-size cut.}
+For any fixed $N,k\ge2$ and integer $m\ge0$ form the polynomial
+\[
+ d(1+a^k)\sum_{j<N}j a^{dj}-ma^k g_N(a^d).
+\]
+Its first nonzero term is $da^d$. Its sign on $(0,1)$ is that of the derivative of the fixed-count objective. Compare $F_N^k$ at its finitely many interior roots and at both endpoints using exact real algebraic arithmetic. Retain interior maximizers if present. If only an endpoint wins, the supremum is unattained. Comparing with $N^k$ requires the same caution. In particular for $N=2$, $m=d$, strict convexity of the power mean gives $(1+a^d)/2<((1+a^k)/2)^{d/k}$, so there is no saving.
+
+\textbf{Real optimization for small sizes.}
+Let $U=k\ln(N/g_N)$ and $V=\ln(2/(1+a^k))$. The endpoint costs for $U/V$ are $M_0$ and $d(N-1)$ at zero and one, respectively, the latter by differentiating once. On $(0,1)$ put $J=U'/V'$, a rational function with leading behaviour $d/a$ at zero. The derivative of the cost has the sign of $U-JV$, whose derivative is $-J'V$. Partition at real roots of the numerator of $J'$. This gives an exact finite specification of the optimal parameters by the partition points, at most one root of $U-JV$ per open piece, and the endpoint limits. Take all interior candidates attaining the least value. For certified bounds on that value bisect the cost. A rational trial $m=p/q\ge0$ succeeds precisely when
+\[
+ N^{kq}(1+a^k)^p-2^p g_N(a^d)^{kq}\le0
+\]
+somewhere inside. Polynomial isolation decides this, including any interior equality. An unattained endpoint infimum calls for a strict cost increase.
+
+\sub{Two small ways the proof could fail}
+With $k=2$ and $N=2$, if both messages may coincide then both have $D_v=m$. At $a=1/2,m=2$ the mass is $5/4<3/2$. This is minimal in the number of labels within the theorem's range. The product tuple of section 11 would vanish identically. If one takes a later coefficient at a split, the row $(1,\epsilon)$ annihilates $(\epsilon^2,-\epsilon)$. The first difference at order one is killed by $(1,0)$, yet the coefficient at order two is not. The common past is exactly what justifies path containment.
+
+\newsect{23}{A quantitative obstruction to saturation}
+There is a stronger check on the equality case. We use characteristic zero and algebraically independent moment nodes. Keep one star per block, with an arbitrary member as center. For each unordered pair $uv$ let $e_{uv}$ count its appearances as a star edge. Thus $R=\sum e_{uv}$, and $e_{uv}\le d$. Form a simple graph $G$ from just the pairs with $e_{uv}=d$.
+
+\textbf{Theorem 6.} Set $r=2$ if $d\ge2$ and $r=3$ if $d=1$. Then $G$ has no $(r+1)$-clique. Consequently
+\[
+ R\le d\binom N2-\Delta_N,\qquad
+ \Delta_N=\binom N2-\left\lfloor\frac{(r-1)N^2}{2r}\right\rfloor .
+\]
+This is a deficit from the degree ceiling. No attainability of the resulting rank bound is asserted.
+
+\textit{Proof.} Each edge of $G$ uses its entire root allowance. Every meeting of its endpoints must therefore be a selected edge. A block cannot contain three members of a clique, because its star omits at least one of their three pairs. In particular two edges of a clique sharing a vertex have disjoint meeting sets.
+
+If $d\ge2$ and there is a triangle, its three consecutive polynomial differences add to zero. Each difference is a nonzero scalar multiple of the monic product of the $d$ distinct linear factors from its meeting set. The three products are independent even over the coefficient field. Indeed specialize the nodes of the three disjoint sets to $0,1,2$, respectively. The top three coefficient rows of the resulting powers $(X-t)^d$ give a Vandermonde determinant times nonzero factors $-d$ and $\binom d2$. Hence the minor polynomial is nonzero at the independent nodes. This contradicts the relation.
+
+If $d=1$, suppose four labels form a clique. Subtract label zero and retain the two coefficients of each of the other three messages. The six edges give six homogeneous linear constraints. A node may be reused only by opposite edges. Specialize the pairs $(01,23)$ to 0, $(02,13)$ to 1 and $(03,12)$ to 2. This substitution is consistent with \emph{every} allowed identification. In the indicated edge order, with lower label minus higher label and constant term first, the determinant is 4. Hence the symbolic system has zero kernel. This contradicts distinctness.
+
+These determinant tests use coincident nodes only to prove nonvanishing of polynomials. Finally, Tur\'an's bound follows by putting mass $1/N$ on each vertex and moving the full mass of one of any two nonadjacent support vertices to the other, choosing the direction that does not decrease the sum of edge products. That sum is linear along the move. At a clique it is at most $(1-1/r)/2$ by Cauchy--Schwarz. Every nonedge costs at least one unit of rank. \hfill$\square$
+
+\newsect{24}{A positive remainder after specialization}
+For each $s\ge2$ write $\Delta_s$ for the deficit of section 23. Define the strictly positive number
+\[
+ E_s(a)=
+ \begin{cases}
+  2\lambda^d-1-a^d & s=2,\\
+  (1-a)^2/2 & s=3,\ d=1,\\
+  \Delta_s(1-a)a^{(s-1)d-1} & \text{otherwise}.
+ \end{cases}
+\]
+\textbf{Corollary 7.} On the uniform open set obtained by the symbolic pattern construction, for all $0<a<1$,
+\[
+ \sum_v\lambda^{D_v}\ \ge\ g_N(a^d)+\min_{2\le s\le N}E_s(a).
+\]
+
+\textit{Proof.} Two messages have at most $d$ meetings, giving the first remainder, positive by strict power means. Three affine messages have $D_v\le2$ and $3\lambda^2-g_3(a)=(1-a)^2/2$. In all other cases $s>r$ and $\Delta_s>0$. For every capped independent prefix on $s$ messages,
+\[
+ \sum_{j=0}^{s-1}(jd-b_{(j)})\ge\Delta_s.
+\]
+Decreasing an exponent by one from a value at most $(s-1)d$ increases the initial sum by at least $(1-a)a^{(s-1)d-1}$. The nondecreasing minimum carries this additive gain to the endpoint. This argument proves strictness on the moment family without either equality proof.
+
+At a split with $s$ children, retain the full extra $E_s$ on the sibling sum and use only the weak geometric bound within each child. The calculation in section 12 leaves the extra term unscaled since every child contributes a constant term one. Taking the indicated minimum covers the unknown first split. The real specialization has the same inequality by inclusion of incidence sets. \hfill$\square$
+
+\textbf{Controls and interpretation.} The determinant and graph tests are in \texttt{rigidity.py}. With the four affine messages of section 10, the actual five distinct nodes give six star edges, and the full rank is 6. Restricting the unknown polynomial tuples to degree one gives rank 5, unchanged on deleting the match at $5/3$. This simultaneously refutes unrestricted use of the graph bound at special nodes and an incorrect truncated interpolation argument. The fourth label is essential for this affine obstruction.
+
+Sections 23--24 are ordinary mathematical proofs with finite controls. They provide a third strictness argument. The first-size and optimization claims in sections 17--20 concern exactly the scalar test from section 12. They do not include the new remainder.
+\end{document}
