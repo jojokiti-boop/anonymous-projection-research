@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=14pt]{geometry}
+% Keep the byte stream independent of the temporary output directory.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+% Unicode for the remaining large parentheses and the vertical bar in this paper.
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{angbracketleftBigg}{27E8}
+\pdfglyphtounicode{angbracketrightBigg}{27E9}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\pdfglyphtounicode{vextendsingle}{007C}
+% End delimiter mappings.
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,lmodern,microtype}
+\usepackage[hidelinks,pdftitle={Eight fixed planar projections separate real multisets through twenty-nine points},pdfauthor={Kotaro Tanzawa},pdfsubject={Independent Researcher, Japan. Rev04, 1 January 2027. Unrefereed preprint. Original text CC BY 4.0.},pdfkeywords={discrete tomography, planar multisets, unlabeled projections, fixed directions, AI-assisted research}]{hyperref}
+\definecolor{ink}{HTML}{15374B}
+\definecolor{accent}{HTML}{126A6D}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}8D29\quad / \quad Fixed planar projections}
+\fancyhead[R]{\small\sffamily\color{ink}1 January 2027\quad / \quad Revision 04}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Kotaro Tanzawa \quad\textbullet\quad Unrefereed preprint}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\head}[1]{\par\smallskip{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\start}[1]{\par\bigskip\section{#1}}
+
+\newtheorem{proposition}{Proposition}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+{\sffamily\color{accent}\bfseries DISCRETE TOMOGRAPHY\quad / \quad UNREFEREED PREPRINT\par}
+\vspace{9pt}
+{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont Eight fixed planar projections separate\\real multisets through twenty-nine points\par}
+\vspace{6pt}
+{\sffamily\large Kotaro Tanzawa\quad\small Independent Researcher, Japan\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+We consider planar point multisets whose one-dimensional projections are observed without labels. We give an ordinary proof with finite checks that one list of eight integer rows distinguishes all such multisets of size at most 29. A separate construction from seven rows gives a collision at size 30 for every list of eight rows. The upper argument studies one least ambiguity, retaining its rational sites and the same matchings while varying the observation parameters.
+
+\head{Observation and statements}
+For a list $D$ of eight real rows of length two, let $\mathcal O_D(X)$ record eight multisets $\{ux:x\in X\}$ with multiplicities, one for each row $u$. There is no matching information between rows. In this paper size means total multiplicity. For a signed ambiguity, mass is the size of \emph{one} side.
+
+\begin{theorem}[Separation by eight fixed rows]\label{thm:main}
+If $z_1,\ldots,z_8$ are algebraically independent over $\Q$, then for all finite real planar multisets $X,Y$ of size at most $29$,
+\[
+       \mathcal O_{((1,z_i))_i}(X)=\mathcal O_{((1,z_i))_i}(Y)
+                         \quad\Longrightarrow\quad X=Y.
+\]
+The property holds on a nonempty Zariski open subset of the full space of lists. One integer list consists of the coordinate axes and the six rows
+\[
+  (2^{\max(0,-b)},2^{\max(0,b)}),\quad
+  b=51(w-89066),\qquad w\in\{0,1,67,642,12284,178133\}.
+\]
+\end{theorem}
+\begin{corollary}[With the separate seven-row lower bound F8]
+The minimum number of fixed rows is eight for every size $15$ through $29$. For every eight-row list there are two distinct ordinary sets of size $30$ giving the same data. Thus the first mass at which every eight-row list fails is exactly $30$.
+\end{corollary}
+
+\head{Proof structure}
+The rational dimension $R$ controls polynomial identities. The dimension $d$ of a real lift controls which derivatives are available together. Sections 1--6 constrain both. Section 7 turns moment identities into mass bounds. Sections 8--16 exclude the remaining cases. Section 17 assembles the proof, Section 18 gives integer rows, and Section 19 proves the obstruction at thirty. The upper bound uses neither F8 nor a previous eight-row separation theorem.
+
+\head{Verification and authorship}
+This preprint has not been peer reviewed. The ordinary proof uses finite checks. The Lean theorem for the longer integer schedule assumes an unproved geometric premise. The thirty-point obstruction is formalized independently of it.
+
+The author directed the research and takes responsibility for this paper. OpenAI ChatGPT provided substantial assistance with proof development, counterexample searches, verification, programming and writing.
+
+{\small\copyright\ 2027 Kotaro Tanzawa. Original text under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Third-party materials retain their own terms.\par}
+
+\clearpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+\head{Reading the forward references}
+Section 5 uses the geometry and cubic spanning of Sections 11.1--11.3. The numerical restrictions from Section 5 enter the projected argument only in Section 11.4. Section 6 uses only the local contraction calculation of J1 before imposing the sign of the excess. Section 9 is a conditional result about simultaneous vanishing. The proof for sizes through 28 can omit the cases requiring mass 29.
+
+\clearpage
+\input{core}
+\input{layers}
+\input{cubic}
+\input{blocks}
+\input{cost}
+\input{fiber}
+\input{arrays}
+\input{H}
+\input{D}
+\input{L}
+\input{end}
+\end{document}

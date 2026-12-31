@@ -1,0 +1,10 @@
+PASS incidence keys 2533 175 38 15 overlap, endpoints Counter({'Hmass': 132, 'Odd': 39, 'D4 Proj': 10, 'Graph Normal': 10, 'Split Nonbinary': 10, 'L4 Proj': 7, 'E14': 4, 'E13': 1})
+PASS complete dependency graph 46 nodes 88 edges
+PASS screened prerequisites 14 and local paths for 213 records, alternatives 11
+PASS local TwoFactor losses 188 versus 213 including screen
+PASS rank strings: only records 201,203 have a two-digit final rank
+27 {'tiny': 13, 'lift-ordinary': 316, 'planes9': 1, 'fixed9': 8, 'five-moving': 4, 'five-fixed': 32, 'H-fourth+strict': 27, 'positive': 99, 'individual': 32}
+28 {'tiny': 22, 'lift-ordinary': 585, 'planes9': 5, 'fixed9': 13, 'five-moving': 16, 'five-fixed': 63, 'H-fourth+strict': 86, 'positive': 202, 'individual': 332, 'matched28': 186}
+29 {'tiny': 28, 'lift-ordinary': 872, 'L-low+projectors': 7, 'L-lift+projectors': 10, 'planes9': 8, 'fixed9': 17, 'five-moving': 39, 'five-fixed': 91, 'H-fourth+strict': 180, 'equality13': 1, 'positive': 292, 'equality14': 4, 'individual': 720, 'matched29': 264}
+REJECT a cycle, swapped lift, dropped H and duplicated row
+REJECT Budget on Odd or View, missing D4 screen, missing TwoFactor edges, omitted Tiny, mixed scopes

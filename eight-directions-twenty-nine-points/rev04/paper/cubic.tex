@@ -1,0 +1,74 @@
+\section{Vanishing through degree three}
+Return to eight directions. We know $6\le R\le28$. Write $C=T_3$ and order the labels by increasing $r_i$ for this proof only. We prove $C=0$.
+Use one increasing-degree order with descending lexicographic ties, placing the first six slopes first, then all auxiliary variables, then the remaining two slopes. The final two labels are omitted by the universal relations, including when the first six are dependent. More explicitly, with $P(T)=a+Tb$, write $L_\lambda$ for the $K(t)$-span of the auxiliary derivatives. The rows of coefficients $z_i-t$ and $z_i(z_i-t)$ give relations among the eight $P'_i$ modulo $L_\lambda$. Indeed for $q=b,a$ take coefficients $\gamma_i$ defined by
+\[
+                 -\gamma_i b|_{A_i}=(z_i-t)q|_{A_i}.
+\]
+The homogeneous polynomial solution $\sum_i\gamma_iP'_i(T)-(T-t)q$ lies in the span of the auxiliary derivatives as polynomials in $T$. Evaluate at $T=t$. The two rows thus obtained have every two-column minor nonzero. In particular
+\begin{equation*}\tag{C1}\label{c7}
+ P'_7\equiv \sum_{i=1}^6 c_i P'_i\pmod{L_\lambda},\qquad c_1\cdots c_6\ne0.
+\end{equation*}
+Nonzero coefficients follow by eliminating column eight and taking minors. This does not assert uniqueness of the representation.
+
+For any three derivative columns the value of $C$ on them is a polynomial of degree at most three in $t$. At $t=z_i$ all derivatives avoiding $z_i$ annihilate $A_i$. Products of their three values are constant on its cosets. Thus
+\begin{equation*}\tag{C2}\label{roots3}
+ C(P_\alpha,P_\beta,P_\gamma)=0
+ \quad\text{if at most four slope labels occur in }\alpha+\beta+\gamma .
+\end{equation*}
+There are at least four distinct roots. Arbitrary auxiliary derivatives are allowed.
+
+Suppose $C\ne0$. The jets span the full space over $K(t)$. Choose the earliest multi-index $\delta=\alpha+\beta+\gamma$ with a nonzero value. Every nonzero value at this index has all three indices in the same retained ideal $I$. Otherwise substitute the earlier-column relation for a rejected index. The new combined indices are earlier by additivity, so all the resulting terms vanish. In particular $\delta$ uses at least five of the first six slope labels, although it could also use auxiliaries.
+
+
+\head{Translation in the three slots}
+Define
+\[
+ \Phi(X,Y,Z)=
+ \sum_{\alpha+\beta+\gamma=\delta}
+ C(P_\alpha,P_\beta,P_\gamma)
+ \frac{X^\alpha Y^\beta Z^\gamma}{\alpha!\,\beta!\,\gamma!}
+\]
+in three blocks of formal variables, using the product of component factorials. This polynomial is symmetric in the blocks and invariant under simultaneous translation of the three blocks by the same vector. Indeed each coefficient in
+$(\partial_{X_i}+\partial_{Y_i}+\partial_{Z_i})\Phi$
+is, up to the factorials, a derivative of a zero identity at $\delta-e_i$. Here the trilinear form itself has rational, hence constant, coefficients. Characteristic zero gives translation invariance. Consequently $\Phi$ is determined by $\Phi(0,Y,Z)$. Write
+\[
+ A_b=C(P,P_b,P_{\delta-b})\qquad (0\le b\le\delta)
+\]
+with componentwise inequalities. These numbers are not all zero. Comparing coefficients in $\Phi(0,X,Y)=\Phi(X,0,Y)=\Phi(0,-X,Y-X)$ gives
+\begin{equation*}\tag{C3}\label{coeff3}
+ A_b=A_{\delta-b},\qquad
+ A_b=(-1)^{|b|}\sum_{u\le b}\binom bu A_u .
+\end{equation*}
+Here the multi-index binomial is the product of the component binomials. We have $A_0=0$, since $\delta\in I$ would force at least $2^5$ indices. Equation~\eqref{coeff3} then gives $A_b=0$ for $|b|=1$. Both members of any nonzero complementary pair have degree at least two.
+
+\head{Eliminating order five}
+If $|\delta|=5$, a nonzero complementary pair must split five different slope labels into a pair $i,j$ and a triple. Let $D=\{1,\ldots,6\}\setminus\{i,j\}$. Write $P_{ij}$, $P_{k77}$ etc.\ for the corresponding iterated derivatives. For every $k\in D$, equation~\eqref{roots3} gives
+\[
+          0=C(P,P_{ij},P_{k77})
+           =\sum_{a,b=1}^6 c_a c_b C(P,P_{ij},P_{kab}).
+\]
+The second equality follows by differentiating \eqref{c7} twice to substitute for each occurrence of $7$. Terms with any derivative on a coefficient have total order below five and vanish by the choice of $\delta$. Terms with an auxiliary label vanish by \eqref{roots3}. These arguments concern the total degree and do not require the same tie order after substitution. Repeated labels also give zero. Put
+\[
+ x_l=\left(\prod_{a\in D\setminus\{l\}}c_a\right)
+        C(P,P_{ij},P_{D\setminus\{l\}}),\qquad l\in D .
+\]
+After multiplying by $c_k/2$ the four equations say $\sum_{l\in D\setminus\{k\}}x_l=0$. Subtraction makes the four numbers equal and then zero. This contradicts the chosen pair and triple.
+\head{A finite check of higher orders}
+Here is the exact finite calculation used for this step, implemented in \texttt{code/cubic.py}. It concerns exponent patterns alone. Delete zero positions of $\delta$ and sort the positive exponents. This relabelling is only for checking \eqref{coeff3} and sizes of coordinatewise lower closures, which are permutation invariant. Let $v(a)=\prod_j(1+a_j)$. For a nonzero pair $(a,b)$, $a+b=\delta$, the ideal contains both boxes $[0,a],[0,b]$. Thus
+\[
+ |\delta|\le 2(28-1),\quad v(\delta)\le v(a)v(b)\le28^2,\quad
+ v(a)+v(b)-v(\min(a,b))\le28 .
+\]
+The minimum is coordinatewise. List every nondecreasing signature with length at least five, total from six through 54 and volume at most 784, by appending each integer at least the last and respecting these two upper bounds. For each signature take all complementary pairs of degree at least two on both sides satisfying the last inequality, counting an unordered pair once. Enumerate all nonempty subsets of these pairs by adding them in increasing index order, keeping the union of their boxes of size at most 28. Once exceeded, this bound cannot be restored by adding pairs.
+
+For each subset keep a single unknown for each pair and put all other unknowns zero. Use every equation in \eqref{coeff3}. In the row for $b$ the entry for a pair $B$ is
+\[
+             \sum_{u\in B}\left([u=b]-(-1)^{|b|}\binom bu\right),
+\]
+with a zero binomial when $u\not\le b$. Column elimination over the rationals gives full column rank except for three supports. Each has six columns of rank five at signature $(1,1,1,1,2)$. In all three cases the union of boxes has size 27. It consists of the subsets of the edges of a four-cycle, including the empty set and its four vertices, times the exponents $0,1,2$ of the fifth variable. Its five frequencies are $9,9,9,9,18$. The three choices correspond to the three labelled four-cycles. The higher-order exclusion here includes this finite check.
+
+For completeness, all five labels in this signature must be slopes. On the first six each rank is at most $\lfloor R/2\rfloor$ by the upper pair bound. For $R=28$ at most one further term occurs. This term can be a singleton in a new variable, a missing edge, a square of a vertex variable or the cube of the fifth variable, by lower closure. Thus
+\[
+ S-R\le36+r_6+2(R-27).
+\]
+Put $m=S-R-36-2(R-27)$. The scalar inequality at $n\le29$ gives $S\ge4R-\lfloor\sqrt{42R}\rfloor$. Since $m\le r_6\le R/2$, the remaining $(R,S)$ are $(27,75),(27,76),(28,78),(28,79),(28,80)$. The smallest five ranks sum to at most $S-3m$. Put $d=5R-2(S-3m)>0$. Cauchy and the trace Gram bound at 29 require $d^2/5\le29R-(8R-2S)^2/21$. Multiplying the left minus right by 105 gives $7794,16406,3716,12120,21236$ respectively. This contradiction proves cubic vanishing.

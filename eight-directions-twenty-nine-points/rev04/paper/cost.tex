@@ -1,0 +1,92 @@
+\section{Product costs and the complete arithmetic range}
+\head{Double cubics at arbitrary rank}
+Suppose $d=2$. Put $E=J_2/J_1$, $G=J_3/J_2$, with dimensions $e,q$. Call a product low if it uses at most two distinct slope labels. Write $l$ for the dimension spanned by second products with at most one label, $b_3$ for the codimension of low products in $G$, and $g$ for the analogous fourth codimension. A scalar test in $G^*$ killing low products is called double. It kills auxiliary slots, hence is a cubic $D$ on the six-dimensional first quotient modulo auxiliaries. In the fixed coordinates of that quotient put $v(x)=(1,x,\ldots,x^5)$, $v_i=v(z_i)$, so $D_i[P_i]=v_i$ with $D_i=(z_i-t)p'(z_i)$, $p(x)=\prod_i(x-z_i)$. The test kills $v_i^2$ and $v(t)^2$ in the first two slots by the label and vertical square identities.
+
+The diagonal $D(v(x)^3)$ has nine double zeros at degree at most fifteen. Hence $D(v(x)^2,-)$ annihilates both $v(x)$ and $v'(x)$ by the diagonal identity and its derivative. After dividing the row by $p(x)(x-t)$ it has form $a+xb$ with constant rows in the variable $x$. Differentiating its pairing with $v(x)$ gives $bv(x)=0$, so both rows vanish. Thus
+\[
+ D(v(x),v(y),v(z))=(x-y)^2(x-z)^2(y-z)^2H(x,y,z),
+\]
+where $H$ is symmetric of separate degrees at most one. We use binary homogeneous coordinates when a point is at infinity.
+
+Here is a direct dimension calculation. Put $s=x+y,\ u=xy$. Divide out the common $(x-y)^2$ from the pair tests obtained by contracting in $z$. For $H=1,s+z,u+sz,uz$ respectively, the remaining coefficients in ascending powers of $z$ are the rows below, by multiplying by $(u-sz+z^2)^2$.
+\[
+\begin{array}{c|rrrrrr}
+0&u^2&-2us&s^2+2u&-2s&1&0\\
+1&su^2&u^2-2us^2&s^3&2u-s^2&-s&1\\
+2&u^3&-u^2s&2u^2-us^2&s^3&u-2s^2&s\\
+3&0&u^3&-2u^2s&u(s^2+2u)&-2us&u
+\end{array}
+\]
+A nonzero binary cubic over the algebraic closure is projectively equivalent up to scalar to the diagonal of one of $1,s+z,uz-1$, by root multiplicities. Polarization determines $H$. The table gives dimensions $5,6,6$ respectively. For the last difference of rows, the columns of indices $1,2$ are forced independent by degrees six and five, then indices $0,3$ by degree four, and finally $4,5$ by the remaining terms. Thus rank five requires a pure cubic, with radical exactly the line of its root on the quintic. For a pencil, take an echelon basis ordered by increasing degree of $H$. Dilating all parameters together and dividing off lowest powers gives two distinct rows in the limit. Their combined dimensions, read separately by total degree in $x,y$, are $9,10,9,9,10,9$ in lexicographic order of the two indices. For example rows 0 and 3 contribute $1,1,2,1,2,1,1$ in degrees zero through six. Rank cannot increase at this limit. All these tests on pairs factor through $E$ and kill its low second span on at most one label. Consequently $e-l\ge5$ for one nonzero double cubic and $e-l\ge9$ for two independent ones.
+
+For a marked first argument the slice has the rank of
+$(y-z)^2(A+B(y+z)+Cyz)$, removing the two injective linear-factor multipliers. Its coefficient determinant is $(AC-B^2)^2$. A nonzero singular factor separates, giving rank three. A nonpure cubic has no zero slice and has rank four except at most twice, since its binary slices form a pencil and a line is not contained in the conic of squares. A pure one has rank three except at its single root.
+
+
+For $d=3$ the same test would descend through the extra quotient and therefore kill its center. That center is off the quintic, as proved in the projected section below using only the lift, triple and no-four facts. The argument there through cubic spanning is independent of any numerical profile bounds. Thus $b_3=0$ in that case.
+
+\head{Upper bounds for the signed excess}
+Here are coarse upper bounds on $\sigma$ in increasing order of rank.
+\[
+\begin{array}{c|ccc}
+ &R\le12&13\le R\le16&17\le R\le18\\\hline
+ d=2&0&1&2\\
+ d=3&1&1&2
+\end{array}
+\]
+For $R\le12$ there are no fourth savings and no double cubic since it would require $d=2$, $e\ge5$, $q\ge1$. For $R\le16$ note that the only possible higher saving is one from a fourth box on three slopes, requiring a square. Also $b_3\le1$ by $7+9+2>16$. In the projected case a fourth saving costs at least one square. These arguments use $h\ge1$ only. At $R\le18$ the bound on two independent double cubics forces $b_3\le2$, and if $b_3=2$ then $d=2,e\ge9,q\ge2$ with no higher piece. In a greedy order the sum of positive savings $s-2$ above degree three is at most two. Indeed a four-label box uses sixteen entries plus missing singletons, leaving at most one extra entry, insufficient to add another saving. A new repeated label would also require its square. A box with three slopes in degree at least five would require at least sixteen entries plus two singletons, with equality only for type $(3,1,1)$. This minimum already accounts for two savings (and in the planar case one more singleton is needed). In degree four a three-slope box with an auxiliary uses all available entries after missing singletons. Otherwise the boxes are of type $(2,1,1)$. Two on different triples need at least eighteen entries before missing singletons (their intersection has size at most six). Three on one triple need twenty. This proves the assertion.
+
+Use low-support bases through degree three and the greedy ones higher. If any higher saving occurs then $l\ge1$, except possibly for a four-label box made of distinct slopes. In that case $l=0$ would force $q=b_3$ since all repeated and auxiliary products vanish, whereas $q\ge4$. Thus a higher saving requires $l\ge1$. At $d=2$ its total contribution together with $b_3-l$ is at most two. At $d=3$ there is no double cubic and the total contribution is at most one. This proves the table.
+
+A saving means a contribution $s-2>0$. In (1) choose a basis of the low second span then complete it, and do the same with support at most two in degree three. For the upper estimate only, higher bases can be taken greedy. A pure square or an auxiliary second product required by a divisor gives $l\ge1$. If $l=0$ then no repeated or auxiliary higher product survives. A four-slope box would force $q=b_3\ge4$ although three double cubics would already need $7+9+3>18$.
+
+The scalar bound gives $\sigma\ge-2$. Equality is possible only at mass 29. For $N=28$ it would require $(R+10)^2\le40R$, hence $R=10$ and equality in Cauchy, impossible at average rank $20/8$. By (2) and the block bound $R=18$ now requires $r_i=6$ for every $i$ and $\sigma=2$.
+
+\head{A finite index, independent of realizability}
+For $6\le R\le18$ take all weakly increasing positive eight-tuples with entries below $R$, pair sums between $R-13$ and $R$, and scalar, Gram, capacity and signed excess bounds above with $N=29$. This includes every possible smaller mass. The census has 2,533 such keys including the lift dimension. Put $L=R-13$, $a=\max(1,\lceil L/2\rceil)$, $b=\lfloor R/2\rfloor$. At most one entry below $a$ and one above $b$ can occur. Fix them if present, test their mutual sum, and shrink the remaining interval to respect both. For the interior use
+\[
+ \prod_{j\ \mathrm{in\ interval}}(1-X Y^j Z^{(R-2j)_+^2})^{-1}.
+\]
+The exponents track length, sum and Gram contribution, including ties. Add the outliers and filter. The number of distinct listed tuples passing the tests equals the coefficient count in each cell. The two earlier columns are optional restrictions with $N=27,28$ and their own pair bounds. At 27, saturating (2) at $R\ge17$ gives $\dim H=13$, $d_i\ge5$. The same odd argument costs at least $3\cdot6+3>13$, so all ranks at $R\ge17$ must be at least $R-11$. For $R=17,18$ this gives $S\ge8(R-11)>3R-6$, whereas $\sigma\le2$ gives $S\le3R-6$. The 29-column alone suffices.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Argument applied &27&28&29\\ \midrule
+Individual rank (2)&32&332&720\\
+Saturated matching, even or odd&0&186&264\\
+Projected lift, ordinary&316&585&872\\
+Projected lift at $-2$&0&0&10\\
+Planar low at $-2$&0&0&7\\
+Planar through eight&13&22&28\\
+Rank nine, fixed or layers&9&18&25\\
+Fifth, fixed or moving at ranks ten to twelve&36&79&130\\
+Planar positive budget&99&202&292\\
+Fourth with strict mass bound&27&86&180\\
+Equality at thirteen or fourteen&0&0&5\\ \midrule
+All&532&1510&2533\\ \bottomrule
+\end{tabular}
+\end{center}
+For ease of tracing individual cases the certificate marks 213 keys in \texttt{focus29.csv}. Respectively $21,92,213$ keys in the three columns have these parameters after ignoring the cap. In the matching \texttt{sector} column of \texttt{proof213.csv}, H denotes the planar keys with $R\ge13$ except the isolated equality $34444444$ at thirteen. L is the complement. The H counts are $39+132+4$ (saturated, strict, equality at fourteen), and the L counts are $17+20+1$ (double deficits, fifth tests, equality at thirteen). The full census above provides coverage. The selection of examples carries no geometric inference.
+
+In \texttt{sorted\_ranks} in \texttt{proof213.csv} read the first seven digits separately and the entire remainder as the last rank. Only records 201 and 203 have two-digit endings. Record numbers start at one after the header. The file \texttt{focus29.csv} gives eight separate rank fields in the same order.
+
+The 264 keys include both lift dimensions. For a smaller mass always use (2) first and the block argument with the actual length.
+\start{Positive excess in the planar lift}
+We first dispose of $d=2$, $13\le R\le18$, $\sigma>0$, by the direct positive-budget argument given here. Use $l$ for the dimension spanned by second products using at most one slope, $b_3$ for the codimension in $G$ of products using at most two, and $g$ for the analogous fourth codimension. In (1), savings from higher pieces are bounded using a graded monomial basis closed under divisors, with six independent slope generators and auxiliary generators. Such a basis bounds how many high-support terms can be needed after choosing the low-support ones first. Through rank 17 the box counts explained above give
+\[
+         g\le1,\quad b_3\le1,\qquad l-b_3-g\le2-2h-\sigma .
+\]
+
+
+First let $R\le17$. A fourth saving forces a square. At positive budget this would force $l=b_3=g=1$, $h=1$. The fourth test in the J1 argument below (the contraction calculation uses only these dimensions) has contraction rank at most $q-1\le2$ since $e\ge5+l$ and $q\le3$. Its contractions with two equal labels require rank at least three there. Thus $g=0$.
+
+At eighteen a squarefree four-label box could fit in $16+2$ places. But a test killing all triple types and nonzero on four labels would yield four independent double cubics, by evaluation on complementary triples. This leaves $g\le1$ with $l\ge g$. Thus $\sigma=2$ requires two double cubics. They cost $e-l\ge9$, hence $h=1,e=9,q=2,l=0$ with no fourth piece. At all but two labels both cubic columns can be taken through the label. Otherwise a binary cube with that marked root occurs in the pencil, and three distinct pure cubes are independent. At each such live label the binary quadratic slices span a pencil, containing a nonsingular element. Its slice on the first space has rank four, since after a binary change of variables the divided expression is $(x-y)^2(x+y)$ up to the common factors of the slice. The first column, four pairs and two triples require rank seven at a six.
+
+Thus at $R\le17$ positive budget leaves $h=1$, $\sigma=1$, $l=0$, $q=b_3=1$. Indeed all repeated triples vanish when the squares do, and any surviving fourth term would save. The normalized joint minors of pairs and a triple have degree zero by (1) at equality. All $e=R-8$ quadratic tests are fixed in $t$. A nonpure binary cubic requires $S\ge6\cdot6+2\cdot5=46$ by the slice ranks above. A pure one has at least seven live labels of rank at least five. If all eight are live choose any seven. This forces $S\ge36$, excluding thirteen and fourteen. At fifteen through seventeen at least
+\[
+                  j=42-S+(R-13)
+\]
+of the seven have rank five, using (2) at the omitted label. Write each scalar test as $(x-y)^2D(x,y)$ in homogeneous binary coordinates, with $D$ symmetric of separate degree three. At each such five the three-dimensional slice already fills the star of pairs. All these pairs vanish against the radical mark $a$ of the pure cubic, so $D(z_i,a)=0$. This leaves $e\le6+\max(0,4-j)<R-8$, impossible.
+
+
+At eighteen a fourth test vanishing on all three-label products and nonzero on four yields four independent double cubics by pairing each singleton with the complementary triple. Thus fourth products are spanned on at most three labels. If $l=0$, repeated and auxiliary terms vanish and the same argument rules out any fourth term. For the marked counts a cubic slice of rank $u$ detects $u$ independent second products through that label by pairing with all first arguments. At exact budget these and the live cubic columns can be completed in their respective grades. With one double cubic, all higher products are zero when $l=0$ and $g=0$, and the joint array of maximal normalized minors is a product in the second and third grades up to common scale. Degree zero fixes both row spaces. In the pure case the cubic contractions give five second tests with divided pair factors vanishing at $a$ in either slot. At a live mark their row rank is three. All divided tests on such a star therefore vanish at $a$ when its rank is at most three. The kernel of evaluation at $a$ on the ten-dimensional symmetric pair space has dimension six. For $\sigma=1$ at ranks 15 through 17 the omitted rank is at least $R-13$ and $j$ can be taken at least $6,4,2$ respectively.

@@ -1,0 +1,143 @@
+\section{Ranks from the same matching}
+\head{The individual constraint}
+For the $i$th matching the differences of the values of affine functions on matched pairs form a code $D$ of dimension $d_i\le r_i$. Common values when differences vanish form a code $H$ of dimension $R+1-d_i$. Products $HD$ are orthogonal to $H$ by vanishing through degree three. Multiplication by a full-support word of $D$ is injective, since every pair is distinct and the field infinite. Thus
+\[
+                 r_i\ge R+1-\lfloor n/2\rfloor.                 \tag{2}
+\]
+
+At $21\le R\le28$ we already have $S\ge 8(R-13)>R+F(R)$ (the gaps are $1,5,9,12,17,21,25,28$). Hence $R\le20$. In this range we have
+\[
+                    T_4(P,P,P,-)=0 .
+\]
+For $T_4(P,P,P,P_\alpha)$ only a squarefree four-set of slopes can escape the unused roots in a retained column. A higher column with four slopes costs at least 24. For each $a,b$ distinct among the six, expand the zero for $\alpha=ab77$ as in the cubic proof and multiply by $c_ac_b/2$. The numbers
+$X_D=(\prod_{i\in D}c_i)T_4(P,P,P,P_D)$ on all four-sets have zero sum through each pair, hence through each singleton and in total. By inclusion-exclusion the sum avoiding any pair kills its unique complement. Thus $T_4(P^3,-)=0$, and the homogenized statement follows from $T_3=0$. Indeed the constant last slot in the homogeneous model gives precisely $T_3(P^3)$, separately from the calculation on $V^*$. The two omission relations, including (C1), suffice even when the six chosen first classes are dependent. Neither the contraction nor the parity argument requires $d=2$. This step also proves vanishing on four first columns by the identical pair sums with two slots equal to $P_7$ (any $P$ correction with three first slots vanishes by roots).
+
+Here the last argument ranges over the entire dual. In expanding the two 7's, all terms of order less than four vanish by roots alone, as do those using an auxiliary in order four.
+
+We only have to rule out $r_i=R-13$ at $R\ge17$. Indeed if all $r_i\ge R-12$ then at twenty $S\ge64>60$. At nineteen $S\ge56=R+F(R)$ forces all sevens. A greedy basis omitting two labels has to use all six others, since $5\cdot7<37$. In its binary encoding a four-face uses sixteen places, with at least two extra singletons, leaving at most one more face of size at most two. The resulting support sum is at most $32+2+2=36$. Without such a face write $m,e',q'$ for singleton, edge and triangle counts. Then $m+e'+q'=18$, $36-m+q'\ge37$, so $q'\ge7$ with at most five edges, impossible.
+
+\head{A two-factor rank bound}
+The connected two-factor estimate is Lovitz--Petrov [LP, Theorem~6]. See also their Definition~3 and Theorem~4. In the coordinatewise product formulation [MZ, Lemmas~2.7 and 2.10, Theorem~3.3], the stabilizer has dimension one on a nonsplitting full-support block. We include the merging proof to keep track of the matching blocks.
+
+For arbitrary nonzero columns $x_p,y_p$, repeated labels allowed, suppose the indexed family $x_p\otimes y_p$ does not split into two nonempty parts whose spans are in direct sum. Its rank is at least the sum of the two factor ranks minus one. Start with a basis of actual columns in separate blocks. Add a dependent column and merge the blocks used by its basis expansion and the new site. Neither factor span increases, by contraction. In the abstract direct sums of the two sets of factor spaces, the block diagonal tensor for a merger of $k$ old blocks has rank at least $k$, since each participating block is nonzero. Summation in the two factors gives rank one. The two dimension losses thus sum to at least $k-1$, preserving the bound by induction from singleton blocks. Indecomposability leaves a single block.
+
+For distinct affine sites put $v_p=(1,p)$ and decompose the columns $v_p^{\otimes a}$ into indecomposable direct-sum components. On a component of homogeneous rank $h$ (rank of the $v_p$), column rank is at least $a(h-1)+1$. A direct split at a lower tensor power persists at every higher power, so induction gives the bound. This argument is independent of the numerical screen, saturation and parity. It is the input called \texttt{TwoFactor} in the dependency table.
+
+\head{The matched equality with either parity}
+By (2) at $r_i=R-13$ we have $n=28$ or $29$ and $d_i=r_i$. Thus $\dim H=14$, the displacements span $A_i$ and $H$ consists precisely of affine evaluations from $V/A_i$.
+Use the nonsplitting product blocks of the columns of $HD$.
+These can be taken to be the finest direct summands of the
+product columns. In the basis construction there, each nonbasis
+column and the basis elements occurring with nonzero coefficient
+form a minimal dependence. Merging along these dependences gives
+precisely those summands, since no direct split can separate a
+minimal dependence and different final blocks use disjoint basis sets. On each
+block $B$ put $m_B=\dim H|_B$, $d_B=\dim D|_B$ and $L_B=|B|$.
+The product code splits directly over the blocks and
+\[
+ L_B\ge m_B+\dim(HD)|_B\ge 2m_B+d_B-1.
+\]
+As $\sum m_B\ge14$ and $\sum d_B\ge d_i$, we have $\sum m_B=14$,
+and $H$ itself splits. The inequality on each block holds because restricting the product code and extending by zero is allowed by direct decomposition of its columns. Orthogonality can then be tested against any restricted evaluation. At 28 all blocks are regular. At 29 there is one exceptional block of length
+$2m_B+1$ with $d_B\le2$. Every other block is regular of length
+$2m_B$ with $d_B=1$. In particular a word in $H|_B$ extends by zero
+to the other blocks. Its representing affine functional takes zero
+on both signs outside $B$.
+
+\paragraph{A small exceptional block.}
+If $d_B=2$ on the exceptional block, then $m_B\ge3$. Here are details
+for the new boundary $m_B=2$, also treating $m_B=1$. Write $m=m_B$,
+$L=2m+1$. On the span $W_B$ of the homogeneous labels in the block the
+restrictions from $H$ form an $m$-space $U$ containing the constant.
+Its annihilator $E_B$ is $W_B\cap(0\oplus A_i)$, of dimension
+$e_B\ge2$. The cubic vanishes locally with one slot in $U$, by extension
+by zero. In particular the two Gram matrices of linear evaluations
+coincide and are positive definite on $W_B^*$, giving $m+e_B\le L$.
+
+For $m=2$, equality would give two square orthogonal evaluation
+matrices after whitening. Their transition matrix commutes with the
+diagonal matrix of every $f\in U$ by the local cubic equation in the
+slot $f$. Thus it also commutes with the diagonal indicators of the
+levels of any such $f$, by polynomial interpolation. The two second
+moments agree on each level, requiring at least three pairs there
+by Newton identities and disjoint signs. At least two levels occur
+for nonconstant $f$, contradicting $L=5$. Consequently $e_B=2$ in
+either small case.
+
+The local cubic now lies in $\operatorname{Sym}^3 E_B$ and vanishes
+on $P$ by testing the global quartic contraction with the block
+indicator. The ratio of the two $P$-values in a rational basis of
+$E_B$ is transcendental. Indeed it is nonconstant by rational
+injectivity and belongs to a purely transcendental field over the
+rationals. Hence the local cubic is zero. This rules out $L=3$
+by Newton identities. At $L=5$ split the homogeneous square columns into nonsplitting components. The cubic relation contracts to give zero signed first moment on each component separately, since the square columns split. To see local cubic balance directly observe that the signed tensors $\sum\pm v^{\otimes2}\otimes v$ themselves split, hence vanish separately. Thus each costs at least four pairs by Newton, giving a single component. Its quadratic evaluation rank is at least $2(2+2)-1=7$
+and at most $2L-(2+2)=6$ by signed orthogonality, a contradiction.
+
+\paragraph{A regular block requires $m_B\ge6$.}
+Write $m=m_B$, $H_0=H|_B$, and write the homogeneous pair entries
+as $p_j\pm\lambda_j v/2$, with $p_j$ the midpoint,
+$0\ne v\in 0\oplus A_i$ fixed and each $\lambda_j\ne0$ rational.
+The space $H_0$ is totally isotropic for the nondegenerate weighted
+pairing $\sum_j\lambda_j f_j g_j$ by the cubic. It equals its own
+orthogonal complement since the length is $2m$. Every midpoint
+evaluation $M(Y)=(Y(p_j))_j$ lies in $H_0$. Indeed the cubic with
+one supported slot $u\in H_0$ and the other two slots $Y,Y$ gives
+$2Y(v)\sum_j\lambda_j u_j M(Y)_j=0$, whence the assertion by
+polynomiality. If $m=1$, the two midpoints coincide and the two
+weights are opposite since the constant belongs to $H_0$. This
+violates disjoint signs.
+
+On $L=H_0/\langle\mathbf1\rangle$ consider
+\[
+ C(f,g,u)=\sum_j\lambda_j f_jg_ju_j .
+\]
+It descends by isotropy. It is nonzero. Otherwise $H_0H_0\subseteq H_0$
+by self-orthogonality, and a nonconstant word would give a proper
+nonempty level indicator by interpolation. This splits $H_0$ and
+also $(HD)|_B=\operatorname{diag}(\lambda)H_0$, contrary to
+nonsplitting.
+
+Let $x(t)$ denote the class of $M(P(t))$ in $L$ and put
+$s=z_i$, $x(t)=x_0+(t-s)x_1$, $P(t)(v)=(t-s)c$, $c\ne0$.
+As the parameters vary, $x_0$ spans $L$. To see this, $P(z_i)$
+on $V/A_i$ has no rational annihilator other than zero. Otherwise
+comparing the independent solution scales and specializing to the
+original slopes would enlarge the original kernel. The evaluations
+from this quotient, with constants adjoined, give all of $H_0$.
+These spanning statements persist after scalar extension by using
+rational specializations away from poles.
+
+Test $T_4(P,P,P,-)=0$ with the supported slot $u\in H_0$ and divide
+the difference of the cubes by $P(t)(v)$. This gives
+\[
+ 3C(x(t),x(t),u)+\tfrac14(t-s)^2 c^2\sum_j\lambda_j^3u_j=0.
+\]
+For the constant slot this also gives $\sum_j\lambda_j^3=0$.
+The first two coefficients give $C(x_0,x_0,-)=C(x_0,x_1,-)=0$.
+Taking $u=x_0$ in the quadratic coefficient, using any lift, and
+then using spanning gives $\sum_j\lambda_j^3u_j=0$ on all of $H_0$.
+In particular
+\[
+                         C(x(t),x(t),-)=0.                 \tag{O}
+\]
+
+For clarity, any nonzero rational cubic $C$ singular along a spanning
+rational family $x$ has ambient dimension at least five. At generic
+$x$, $C(x,-,-)$ is nonzero by spanning. Its quadric vanishes on a
+fresh, independently parametrized copy of the family, so has rank at
+least three. A smaller rank would factor over an algebraic closure
+and force a linear equation on the spanning family, by the integral
+domain property. Its kernel contains $x$ and all its parameter
+derivatives by differentiation. These span at least two dimensions,
+since otherwise projective ratios would all be constant in
+characteristic zero and the family could not span. Apply this to
+(O), in dimension $m-1$, to obtain $m\ge6$.
+
+\paragraph{Consequence.}
+For $R\ge17$ and $d_i=R-13\ge4$, an exceptional block of
+$d_B=1$ would require at least three regular blocks, costing
+at least $18$ dimensions of $H$. An exceptional block of $d_B=2$
+requires at least two regular blocks and costs at least
+$2\cdot6+3=15$ in total. Both exceed $14$. This excludes every
+$r_i=R-13$ at these ranks.
+At 28 there must be at least four regular blocks, also impossible. Consequently $R\le18$ and at $R\ge17$ every $r_i\ge R-12$.

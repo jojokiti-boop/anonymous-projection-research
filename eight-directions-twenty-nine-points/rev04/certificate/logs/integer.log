@@ -1,0 +1,2 @@
+{'terms': 237336, 'coefficient': 1609341595560000, 'base': 2251799813685248, 'weights': (0, 1, 67, 642, 12284, 178133), 'radix29': [51, 1479, 42891, 1243839, 36071331], 'signed_exponents': [-4542366, -4542315, -4538949, -4509624, -3915882, 4542417], 'sums_sha256': 'de31cfd195e57d244bd666f1d192cbbd1bcb3af3379a0ddce8db4073516a4c4f', 'only_zero_relation': 1, 'negative_weights': (0, 1, 28, 642, 12284, 178133), 'collision': '28*1=28+27*0'}
+PASS powers, coefficient and collision controls

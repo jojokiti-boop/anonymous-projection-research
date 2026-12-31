@@ -1,0 +1,3 @@
+PASS 48 ordered signed choices, eight length templates, Laurent monomials at 13 samples.
+Counter({0: 252})
+PASS all triangle chain tests on 252 two-dimensional kernels.

@@ -1,0 +1,64 @@
+\section{One rational array and one degree budget}
+Use $p$ algebraically independent slopes $z_i$, normally eight. Cancel common occurrences, take a least nonzero failure at those slopes. There are $n$ occurrences per sign.
+Translate a site to zero and take the rational span $V$ of dimension $R$ of the sites. Each true rational observation kernel $A_i$ has rank $r_i$ and has zero intersection with every other kernel. Signed mass is zero in each coset. Choose a matching per slope. A disconnected union would give a smaller collision, so the kernels span $V$. Write $T_j$ for the signed tensor of degree $j$, $S=\sum r_i$, $\sigma=S-3R+8$.
+Precisely, if $M:V\to\mathbb R^2$ is the rational embedding, $A_i=\ker_\Q((1,z_i)M)$, and
+$T_j=\sum_{x\in X}x^{\otimes j}-\sum_{y\in Y}y^{\otimes j}$ in rational coordinates. Embedding means injectivity on rational vectors. After extension to the real numbers the matrix of $M$ need not be injective. We also use this notation for $T_j,S$ at smaller $p$. Multiplicities are retained even when sites repeat. No opposite pair repeats in two rows, so $n\ge p$, $1\le r_i<R$, $r_i+r_j\le R$. In $V/A_i$ the occupied sites span affinely and number at most $n$. Each coset of the image of $A_j$ meeting them contains at least two by matching and disjointness. Representatives contribute at most $\lfloor n/2\rfloor-1$ dimensions. Thus $r_i+r_j\ge R+1-\lfloor n/2\rfloor$. Balance gives $T_0=T_1=0$, the latter since it belongs to every kernel. Hence $R\le2n-2$. Also $p\le2R-1$ by recovering the slopes from the physical matrix up to scale using nonzero rational kernel vectors.
+
+\head{Pencils, jets and fresh specializations}
+Over $\Q(z)$ choose a basis of the $h$-dimensional space of pencils $P(T)=a+Tb$ satisfying $P(z_i)|_{A_i}=0$. Combine the basis using independent coefficients $\lambda$ over $\Q(z)$, and put $K=\Q(z,\lambda)$. Evaluation at the original slopes preserves every rational pivot, and the specialized solutions include the physical pencil. Thus $h\ge1$, $P(z_i)$ has rational kernel exactly $A_i$, and $b|_{A_i}$ has no nonzero rational kernel. No nonzero rational vector is killed identically by $P(T)$. Rational specializations of parameters and argument off poles consequently span $V^*$, also after scalar extension.
+
+Use slope and auxiliary derivatives at fixed independent $t$. Their spans $J_j$ through order $j$ exhaust $V^*$ over $K(t)$. Indeed a vector $Y$ in the scalar extension of $V$ killing all Taylor coefficients would kill the family at fresh parameters at the same $t$ by rationality. Translating all fresh nodes by $s$ replaces every fresh pencil by its translate $P(T-s)$ up to an invertible change of basis, so the argument is fresh as well while $Y$ stays fixed. For precision, write a proposed annihilator as $Y(t)$ over the original parameter field. In the translated identity it is held fixed as $P_{\rm fresh}(t-s)$ varies. With $s$ independent, the new argument is free over the field containing $Y(t)$. A rational coefficient family spanning over $\Q$ still spans after this scalar extension, by a nonzero minor. Equivalently clear denominators and extract a nonzero rational coefficient of a polynomial annihilator of the unrestricted fresh family. This forces $Y(t)=0$. The same argument works on restriction to any rational subspace. Products on consecutive graded quotients add derivative indices, since derivatives on relation coefficients have lower order.
+
+Evaluation at $t$ is injective on the pencil space over $K(t)$, as $(T-t)c$ solving the system forces $c=0$. The auxiliary span includes $P$ and has dimension $h$. Modulo it the relations on $P_i=\partial_i P$ have coefficients $-(z_i-t)c_i$ where $c|_{A_i}=c_i b|_{A_i}$. Indeed lift a relation to $T$, obtaining $(T-t)c$ after subtracting a solution, and restrict at $z_i$. The converse follows by subtraction. Denote this space of covectors $c$ by $\mathcal D$. It has dimension $d\ge2$, since it contains the independent $a,b$. Thus $\dim J_1=p-d+h$. Write $U=J_1/J_0$, $E=J_2/J_1$, $G=J_3/J_2$, $e=\dim E$, $q=\dim G$. Each fresh choice varies parameters on the same rational array and kernels. The two universal relations from $a,b$ have every two-column minor nonzero. Modulo auxiliaries the slope classes $u_i$ therefore have coordinates
+\[
+ D_i u_i=v(z_i),\quad v(x)=(1,x,\dots,x^{p-3}),\quad D_i=(z_i-t)f'(z_i),\quad f(x)=\prod_i(x-z_i)
+\]
+followed by a further quotient of dimension loss $d-2$. This follows by interpolation, summing $z_i^j/f'(z_i)$ for $j\le p-2$. We also write $p(x)$ for $f(x)$ when $p=8$. The path $P(T)+s b$ at nodes $z_i-s$ lifts by a basis minor. Its derivative has class $[b]=-\sum_i u_i=v(t)/f(t)$ modulo auxiliaries. Its second derivative gives $[b]^2=0$ before projection. Every second test killing auxiliary products therefore kills $v(t)^2$.
+
+A raw derivative $P_\alpha$ omitting $i$ annihilates $A_i$ at $t=z_i$. Thus $T_k$ on $k$ columns vanishes if they jointly omit more than $k$ labels, by polynomial degree at most $k$. Six zeros in degree six will never suffice.
+
+\head{One determinant}
+On any rational $v$-space $W\subset V$ take a basis of restricted derivative columns. Put $a_i'=\dim(W\cap A_i)$ and let $n_i$ count its columns using slope $i$. The determinant has degree at most $v$ and order at least $(a_i'-n_i)_+$ at $z_i$ by restriction to $W\cap A_i$. Thus
+\begin{equation*}\tag{Cap}\label{cap}
+ \sum a_i'\le v+\sum_i\min(n_i,a_i').
+\end{equation*}
+In a graded monomial order the greedy independent columns form a lower ideal. Rejection implies rejection after any further derivation by additivity of the order. We use descending lexicographic ties scanning the designated variables first. The two universal relations still allow any two last labels to be omitted on restriction. An arbitrary graded basis need not be a lower ideal.
+
+For eight rows take $h$ auxiliary columns including $P$, $8-d$ slopes, and bases of products in each higher grade. With $s$ the number of distinct slope labels in a product, the same inequality reads
+\begin{equation*}\tag{1}\label{budget}
+  \sum_{\deg\ge2}(2-s)+\sum_i(n_i-r_i)_+\le d-2h-\sigma .
+\end{equation*}
+For scaled columns $P_\alpha\prod_{i\in\mathrm{supp}_z(\alpha)}D_i$, divide their determinant by $\prod_i(t-z_i)^{r_i}$. The result is polynomial with degree at most the right side of (1) minus the first sum. This applies to every maximal minor formed with fixed base columns. Common polynomial factors can only reduce the projective degree. No frequencies from different bases are added.
+\head{A support count and its binary encoding}
+For an integer $u\ge0$ let $F(u)=\sum_{j=0}^{u-1}\operatorname{popcount}(j)$, the total number of ones in these binary expansions. For a finite lower ideal $I\subset\mathbb N^p$ (closed under coordinatewise decrease, including zero), write $B(I)=\sum_{\alpha\in I}|\{i:\alpha_i>0\}|$. Use $\mathbb N=\{0,1,\ldots\}$. A variable is active if its frequency $e$, the number of indices containing it, is positive.
+
+\begin{lemma}\label{digits}
+For $a,b\ge0$,
+$F(a+b)\ge F(a)+F(b)+\min(a,b)$.
+Consequently $B(I)\le F(|I|)$. For $1\le u\le56$, $2F(u)<6u$.
+\end{lemma}
+\begin{proof}
+Set $H(a,b)=F(a+b)-F(a)-F(b)$. Pair consecutive integers to obtain
+$F(2x)=2F(x)+x$ and $F(2x+1)=F(x)+F(x+1)+x$.
+Then
+\[
+\begin{aligned}
+ H(2x,2y)&=2H(x,y),\\
+ H(2x,2y+1)&=H(x,y)+H(x,y+1),\\
+ H(2x+1,2y+1)&=H(x,y+1)+H(x+1,y)+1 .
+\end{aligned}
+\]
+Induct on the argument sum, starting with a zero argument and $(1,1)$. In the mixed case the two minima add to $\min(2x,2y+1)$. In the odd case take $x\le y$ by symmetry. The minima plus one give at least $2x+1$.
+
+Slice an ideal by one coordinate. The nonempty slices are nested lower ideals on the other coordinates, with sizes $n_0\ge n_1\ge\cdots$. Induction on $p$, starting at $p=0$, bounds the count by $\sum_j F(n_j)+\sum_{j>0}n_j$. Merge in order by the first inequality to get $F(|I|)$. For $u\le32$, each of five bits is one at most half the time in an initial segment. For $33$ through $48$ the values are $81,83,85,88,90,93,96,100,102,105,108,112,115,119,123,128$. In fact for $1\le u<64$ each of six bits occurs at most half the time, strictly less for the highest bit. $F(49)=130$, $F(50)=133$. The stronger bound $2F(u)\le5u$ fails already at $43$.
+\end{proof}
+
+Consequently $\sum\dim(W\cap A_i)\le v+F(v)$. Encoding powers by binary bits turns the ideal into a hereditary set family since erasing a bit reduces the exponent. Counting all bits including auxiliaries can only increase the support sum.
+
+\head{Isotropy and Gram}
+If $T_2$ has nonzero image $W$ of dimension $v$, on its dual the induced form is nonsingular. The restrictions of $\Ann A_i$ give $\Ann(W\cap A_i)$ there, totally isotropic by balance. Thus $p\lceil v/2\rceil\le v+F(v)$, impossible at eight since $v\le56$. Whenever $T_2=0$, center both label matrices in rational coordinates. Equality of their positive definite Gram forms gives $R\le n-1$. Whiten them by the same change of basis to $L,H$ with orthonormal columns. Then $X=LH^t$ has squared Frobenius norm $R$ and its inner products with the centered matchings are at least $b_i=R-2r_i$ by agreement on $R-r_i$ dimensions. The matching Gram is $nI-\one\one^t$ since entries do not overlap. For $N\ge n,\ N>p$, replace it by its upper bound $NI-\one\one^t$ before inverting. This is legitimate even at $n=p$ by the operator norm bound on the synthesis map composed with the inverse square root. The sum of the actual inner products is at least $T=pR-2S\ge0$ by the pair bounds. Hence
+\[
+ \sum_i(b_i)_+^2+T^2/(N-p)\le NR,\qquad T^2\le p(N-p)R
+\]
+by the inverse formula and by testing the sum. At eight this gives
+$4R-\lfloor\sqrt{2(N-8)R}\rfloor\le S\le R+F(R)$.

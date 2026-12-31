@@ -1,0 +1,12 @@
+one_0 5 4
+one_1 6 -2
+one_2 6 -3
+one_3 5 4
+three_roots 6 -4
+two_01 9 -32
+two_02 10 20
+two_03 9 -8
+two_12 9 9
+two_13 10 10
+two_23 9 -16
+PASS 10 local controls. H equalities in focus29 CSV lines [41, 52, 91, 92]

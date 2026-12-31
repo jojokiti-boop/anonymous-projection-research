@@ -1,0 +1,6 @@
+PASS abstract rank-six product, totally isotropic stars, dead marks 1
+PASS abstract rank-six product, totally isotropic stars, dead marks 0
+REJECT six distinct roots as a degree-six identity
+REJECT inferring zero after cancellation at a simple zero
+REJECT triangle step without distinct lines
+PASS eight special real directions, ordinary disjoint 29-point signs

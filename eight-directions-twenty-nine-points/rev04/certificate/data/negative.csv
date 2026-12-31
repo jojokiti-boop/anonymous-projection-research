@@ -1,0 +1,11 @@
+step,rejected_inference,witness,reason
+O,Regular dimensions alone contradict the totals,6 6 2 | 12 12 5,Exceptional d=2 m=2 must be ruled out
+J1,The fourth box cutoff holds also at 18,16+2=18,Restrict to R at most 17 for J1
+D2,A moving row never has a base zero,"(t,t^2) vanishes at 0",No-common-zero argument uses degree one
+J3,Exchange alone removes the fifth term,z^5+(z+e)^5 has coefficient 1,Lower orders must vanish as identities
+J4,A third diagonal direction is harmless,binary symmetric square and determinant,The diagonal spans 3 and the pairing is nonzero
+P,Equal row ranks follow from symmetry,I6 plus hyperbolic plane,Extension in (H-c) requires equal ranks
+X,Eight quartic points force the ninth,0 -5040 13068 -13132 6769 -1960 322 -28 1,Ascending coefficients give 40320 at 8. Only six diagonal tests in the marked case
+P5,C commutes with slope differentiation,C beta_prime=0 but C beta_second=2,Differentiate the relation before applying C
+F4,Equality gives an immediate contradiction,41 52 91 92,These four need the five-space load argument
+Density,All squares span at most one dimension,quintic diagonal zero | e0+e2 and e0+e3 give rank two,Only the curve squares are restricted

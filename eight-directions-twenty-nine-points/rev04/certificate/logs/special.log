@@ -1,0 +1,5 @@
+PASS same fixed matching on the rational graph by formal switches and deletion
+PASS R29 selected CSV, 15 overlapping keys
+PASS 232 edges and transverse rank modulo 1013 113 114
+omitted pivot column, solution coefficient, determinant derivative 113 14 253
+REJECT coordinate reuse under changed slope

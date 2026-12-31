@@ -1,0 +1,6 @@
+(7,) 579 54720
+(5, 2) 580 55040
+(4, 3) 578 54528
+(3, 2, 2) 580 55296
+PASS all 219584 full rank. REJECT using one repeated specialization.
+PASS signed six-site specialization, kernel dimension one, chord classes 5*6 + 15*2 + 6.

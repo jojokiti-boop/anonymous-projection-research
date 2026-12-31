@@ -1,0 +1,206 @@
+\section{The high planar window}\label{hcheck}
+Here $U$ is identified with the normalized six-space after quotient by the auxiliary classes. Throughout J1 and J2 use the notation $l,b_3,g,e,q$ of Sections 1 and 5. A star is the image of a bilinear map with one argument fixed. We distinguish two rank maps and track the mass in both. In particular the local fourth-moment proof below does not require a six- or seven-direction separation theorem.
+
+\head{Inputs for the nonpositive window}
+We now assume $13\le R\le17$, $-2\le\sigma\le0$, $n\le29$, and the common jet, balance, rank and determinant bounds. In particular the low moments through three vanish and $T=T_4$ satisfies $T(P^3,-)=0$. From the Gram and scalar counts, at $\sigma=-2$ the only strings in this window are $33344444$ at thirteen and $34444445,44444444$ at fourteen. At $\sigma=-1$ the largest rank is at most seven and the second largest at most six. At fifteen we also use the individual bound $r_i\ge R+1-\lfloor n/2\rfloor\ge2$, even at $\sigma=0$.
+
+\head{Range of the calculation}
+After (2) and the saturated matching exclusions, the nonpositive planar window $13\le R\le17$ comprises $27,86,185$ profiles for the respective mass caps $27,28,29$. Count each cap separately. At 29 the last group consists of 180 strict fiber bounds and five equalities. For comparison, the restricted domain labelled H1 in the tables uses the 136 selected H records passing the matching tests at 29. Passing to the common argument adds the cases $(R,\sigma)=(13,-1),(13,0)$, with 13 and 36 profiles at cap 29. Exactly one of these 49 belongs to the selected file, L record 37. The positive case $R=18,S=48$ belongs to Section 6.
+
+\head{J1. Counting and choosing bases}
+The dimension of $J_1$ is $6+h$. A graded greedy lower ideal on six first slopes and $h-1$ auxiliary classes bounds codimensions. Its fourth terms using at least three slopes can only have type $i^2jk$. Indeed four distinct slopes cost $16+2$ slots with the missing first labels, and three slopes with an auxiliary cost $16+3$. Two different boxes of type $i^2jk$ each cost twelve before missing singletons. Their intersection has size at most eight on the same triple, six for two common labels, and three for one. Including missing singletons, the union costs at least nineteen. A fifth term using three or more slopes costs at least $16+3$, attained at type $(3,1,1)$, and any higher term of this support has such a fifth-order divisor in the sense of using at least three slopes. Thus $g\le1$, with no savings above order four. The double cubic calculation gives $b_3\le1$ since $7+9+2>17$.
+
+For the actual determinant take a new basis. Select the $l$ one-label-or-fewer seconds first. In degree three take $q-b_3$ independent columns supported on at most two labels and then the completing triples. In each higher grade select a basis of its low span before completing. If $g=1$ complete the fourth grade by one three-label column, available since the greedy basis spans. For $n_i$ columns using $i$ the simultaneous inequality gives
+\[
+ l-b_3-g+\sum_i(n_i-r_i)_+\le2-2h-\sigma . \tag{H-a}
+\]
+A selected pure label cube or a selected pure fourth power costs another unit each. No divisor property is asserted for this basis.
+
+We record the limiting-minor rule used below. When $h=1$ or the auxiliary products vanish, let $W$ be the scalar second tests killing the low second span on at most one label. Normalize each column by the product of $D_i$ over its distinct slope labels. Hold the one-label-or-fewer seconds and the higher basis fixed while varying the completing mixed pairs. Dividing the full determinants by $\prod_i(t-z_i)^{r_i}$ gives polynomials of degree at most $2-2h-\sigma+b_3+g-l$, reduced by any extra unit above. By passing to graded quotients their array gives the maximal minors of $W$ in the fixed evaluation coordinates on mixed pairs, up to common scalar. These coordinates determine $W$ since the label squares are zero on it. In particular this normalization does not require a square to be a fixed vector in $E$.
+
+For a minor array of degree at most $b$ on an $m$-space at least $m-b$ independent rows are fixed in $t$. Indeed the polynomial rows in the rational row space form a saturated free module over $K[t]$, with primitive wedge by Smith reduction. A basis of minimum degree sum has independent leading vectors by elimination. Its degree sum equals the primitive wedge degree, at most $b$. Every fixed test kills the full diagonal by the vertical square at $t$.
+
+At degree zero, or degree at most one for a moving $W$, any such nonzero array has no common finite zero. Suppose $c_i$ supporting columns, including first columns, use label $i$. At the node $z_i$ the rank of the star of fixed tests is then at most $r_i-c_i$. Indeed use a nonvanishing limiting minor to take a regular row frame. Its limiting space contains the fixed tests. More independent mixed columns through $i$ could be extended to a nonzero limiting minor. But normalized columns through $i$ vanish individually there, giving an extra determinant zero after division. This is a test on one basis at a time. In the same two cases, if $b_3=1$, varying also the completing triple yields a fixed double cubic up to scalar. The joint array is projectively the product of the mixed minors and the double cubic evaluations on distinct triples, which determine the cubic by vanishing on repetitions. A line of decomposable tensors cannot move in both factors, since a sum with both pairs of factors independent has rank two.
+
+Suppose $g=1$. The required box gives $R\ge15$, $q\ge3$, $e\ge4$, $l\ge1$, so $\sigma\ge-1$. Take a nonzero scalar fourth test $Q$ killing low products and write $a$ for its contraction rank. If $b_3=1$, then $e\ge5+l$, $e+q\le9$, so $a\le q\le3$. Every cubic contraction has rank at most $a$ and hence the contraction image misses the double line. Therefore $a\le q-1$. For either value of $b_3$ no nonzero contraction is double. In particular auxiliary contractions vanish. On the effective $a$-space the matrices $M_i=Q(u_i^2,-,-)$ have zero common radical, since a vector there contracts to a double cubic or to zero. A nonzero $M_i$ kills its own nonzero label and has rank at least two by vanishing quadratically on all spanning labels. Hence $a\ge3$, excluding $b_3=1$. At least two $M_i$ are independent, since otherwise the nonzero one has a nontrivial radical common to all. Thus $l\ge2$.
+
+Now (H-a) forces $h=1,l=2,\sigma=-1$, with equality. The minor rule fixes $W$ and every $M_i$ belongs to its scalar extension. Nonzero $M_i$ has rank at least three, since a quadric of rank at most two factors and cannot vanish on a spanning irreducible curve. The pairing on $E$ from $Q$ restricts on $B(u_i,U)$ to rank at least three with the nonzero square in its radical. This star thus has dimension at least four. Take the first label, its square, two further pairs there modulo the two-dimensional square span, three independent cubics $u_i^2u_j$ detected by $M_i$ and a fourth column detected by $Q$ through $i$. All choices fit the stated basis convention and give eight occurrences, impossible against $r_i\le7$. Hence $g=0$. For $h\ge2$ equation (H-a) forces $h=2,l=0$, since the only alternative $b_3=1,\sigma=-2,l=1$ would require $R\ge8+6+1=15$. Then all squares and auxiliary products vanish, $q=b_3$, and generation stops by degree three.
+
+\head{J2. Repeated cubic products}
+Take $h=1$ and suppose $q\ge2$. Then $q>b_3$, so $l>0$. Put $\delta=b_3-l-\sigma$. The possible windows from (H-a) and $e-l\ge5$ when $b_3=1$ are
+\[
+\begin{array}{c|ccc|ccc}
+ b_3&0&0&0&1&1&1\\
+ \sigma&-1&-2&-2&0&-1&-1\\
+ (l,\delta)&(1,0)&(1,1)&(2,0)&(1,0)&(1,1)&(2,0).
+\end{array}
+\]
+In particular $b_3=1$ at $-2$ here would require $R\ge7+6+2=15$. For a nondouble scalar cubic $D$ put $Z(x)=D(v(x),v(x),-)$. Suppose its marked rows span a line $\langle L\rangle$ and $W$ is fixed. Every contraction by a vector in $\ker L$ belongs to $W$ and vanishes along the entire diagonal. Thus $Z(x)=a(x)L$. With $f=L(v(x))$, differentiation gives $(af)'=3af'$, hence $a=cf^2$ with $c\ne0$ in characteristic zero. This forces a nonzero label cube.
+
+Conversely if a label cube is nonzero, select it in the repeated basis. Then $\delta=1,l=1$ and $W$ is fixed. When $b_3=0$, contraction by a chosen nonzero square embeds the scalar cubic space into $U^*$, since every square is proportional to it. Take two independent cubics and their sum, choosing $L$ to be that contraction for each cubic. For the same marked square take $L_1,L_2,L_1+L_2$ and obtain
+\[
+             c_1 f_1^3+c_2 f_2^3=c_3(f_1+f_2)^3,\qquad c_1c_2c_3\ne0.
+\]
+After division by $f_2^3$ this is a polynomial in the nonconstant rational function $f_1/f_2$, transcendental over the coefficient field. Its mixed coefficient $-3c_3$ cannot vanish. This argument does not require subtracting a pure cube in the third dual. When $b_3=1$, choose a nondouble test. Because $f(t)=0$, at least four marked $f(z_i)$ are nonzero. At least three of these labels have nonzero slice in the double cubic. At each such label a first column, its square, three independent pairs modulo squares detected by that slice, its cube and a completing live triple require seven occurrences with zero overflow. At most one rank reaches seven. Thus all label cubes vanish.
+
+For $l=1$ the line calculation now forces $\delta=1$ and moving $W$. For $l=2$ each nondouble test induces an injection from the square span to $U^*$ since the marked rows cannot span just one line when $W$ is fixed. This injection is automatic for $l=1$. Consequently every active square (one that is nonzero) generates the entire repeated cubic span on multiplication by $U$, by duality. In either case at least $e-2$ fixed second tests kill the whole diagonal. Thus all $Z(x)$ of any one nondouble test lie in a space of dimension at most two. Its scalar diagonal cannot vanish identically. Otherwise $Z(x)$ kills both $v(x)$ and $v'(x)$, contradicting spanning in the line case or the nonzero Wronskian of two independent polynomials in the plane case. With $a$ active marks this nonzero diagonal has $18-a$ roots with multiplicities, counting $t$ and inactive marks twice. Thus $a\ge3$.
+
+If $b_3=1$, at least two active labels have nonzero double slice. At each such label choose the first, square, $q-1$ repeated columns through that square and a completing triple there. The double cubic is fixed up to scalar by the joint minor rule. Its fixed contractions contribute star rank at least three, so $r_i\ge2+(q-1)+1+3\ge7$. Two such ranks are impossible at $\sigma=-1$.
+
+The remaining $b_3=0$ case requires $\sigma=-2$. Write $d_i^0$ for the star rank of $e-2$ fixed tests. Here $e\ge2$ since $l=2$ or $l=1$ with moving $W$. At each active label choose the first, its square, and the entire repeated cubic basis there, so $r_i\ge2+q+d_i^0$. At least two active ranks are at most four, forcing $q=2$. If a fourth piece survives, it is spanned by products of two squares, since $g=0$ and cubes vanish. For $l=1$ such products vanish. For $l=2$ a nonzero fourth test has a nonsingular pairing on the square span since it vanishes quadratically on two independent squares. It adds a low fourth column at every active label, exceeding a rank four. Therefore $e-2=R-11$.
+
+Write the fixed tests in two curve variables as $(x-y)^2D(x,y)$ with $D$ symmetric of separate degree at most three. A zero star puts the corresponding cubic-curve point in the kernel of every divided matrix. At thirteen all three selected active stars must be zero. Three independent kernel points leave at most one test against $e-2=2$. At fourteen two must be zero and the third has rank at most one. But $e-2=3$ independent tests with two kernel points are all symmetric forms on the remaining two-space. Any third mark projects nontrivially, giving rank two there. This excludes $q\ge2$.
+
+If $q=1$, a surviving fourth test would have proportional cubic contractions and by symmetry be a fourth power. A nonzero pure label fourth power and its cube would cost two extra units beyond $l\ge1$ when $b_3=0$, and contradict double vanishing when $b_3=1$. If $q=1,b_3=0$ then $\sigma=-2$, since $\sigma=-1$ forces $l=1$, fixed $W$ and no cube, contradicting the line calculation. At $q=0$ higher pieces vanish by generation. This proves $J_3=V^*$ and $q\le1$. Products from degree two on descend past the auxiliaries, so below $U$ denotes the six-space and $B$ its product onto $E$.
+
+\head{P. Two ranks in one fourth tensor}
+Let $A=T(P,P,-,-)$ and $H=V^*/J_1$ over $K(t)$. Differentiating $T(P^3,-)=0$ against fixed arguments gives $A(J_1,-)=0$. Suppose
+\[
+ k=\rk A|_{E\times E}>0,\qquad k'=\rk A|_{E\times H}.
+\]
+Let $r'$ be the common radical codimension on $U$ of the forms $A(B(-,-),w)$ for all $w\in H$. Then $k\le k'\le\min(e,k+q)$.
+
+On symmetric pairs set
+\[
+ \Gamma(v_i v_j,v_l v_m)=D_iD_jD_lD_m\,A(P_{ij},P_{lm})/p(t).
+\]
+This is the pullback of $A|_{E\times E}/p(t)$ by $B$. It is independent of $t$ since repeated indices give zero by the five unused roots, and with four different indices the unscaled polynomial has degree at most four and vanishes at the other four marks. Pass to the nondegenerate quotient $(W_*,Q_*)$ of dimension $k$, with product $F$. The vertical square gives $F(v(t),v(t))=0$ and hence full diagonal vanishing by constancy. Write $F(v(x),v(y))=(x-y)^2D(x,y)$ with each variable of degree at most three after division. Every star $L_x=\operatorname{span}_y D(x,y)$ is totally isotropic. Indeed this holds at each mark by repeated indices and spanning in the other two slots, and the paired expression has degree at most six in $x$. A nonzero star cannot have dimension one or two. Otherwise for fixed such $x$ two generic evaluations $D(x,y),D(x,z)$ span it. Both are orthogonal to $D(y,z)$, whereas the latter vectors over varying generic pairs span $W_*$. Thus $k\ge6$.
+
+Affine evaluations have dimension $R+1$ and are orthogonal to themselves and all quadratic evaluations under the signed occurrence pairing. The quadratic flattening therefore satisfies
+\[
+         2+2r'+2k'\le \rk T_{2,2}\le2(n-R-1)\le56-2R. \tag{H-b}
+\]
+To see the lower bound, assign weights $0,1,2$ to $P$, other first representatives and a complement representing the whole of $H$, including the third piece. All slots below total weight four vanish by roots and the identities for $P,A$. The entries on four first representatives vanish as well. Those with auxiliaries or repeated marks have five unused roots. In the other case express the seventh first class in six independent ones with coefficients $c_i\ne0$. For two distinct $a,b$ expand the zero with slots $a,b,7,7$ and multiply by $c_ac_b/2$. The entries on four-sets of the six labels, weighted by the product of their $c_i$, sum to zero through every pair. They thus sum to zero through every singleton and in total. Inclusion-exclusion gives zero for the unique four-set avoiding each pair.
+
+Differentiation gives $2T(P,P_i,P_j,w)=-A(P_{ij},w)$. The opposite blocks of weights $(0,4),(1,3)$ have ranks at least $1,r'$ and likewise for their transposes. At $(2,2)$ take first pairs and $P$ times $H$. The first diagonal block is zero, the cross block has rank $k'$, so an invertible minor there and its transpose give rank at least $2k'$ regardless of the other diagonal block. Assemble opposite minors in triangular order to get (H-b).
+
+The $k$ restricted tests factor through $r'$ coordinates and kill the full curve diagonal. Products of $r'$ independent polynomials span at least $2r'-1$ dimensions by products with the lowest and highest rows in an increasing-degree basis. Thus $k\le(r'-1)(r'-2)/2$, giving $r'\ge5$. By (H-b), $R\le16$. If $k\ge7$, then $r'=6$, so $R\le14$. Since $e=R-6-h-q$, this allows only $R=14,q=0,k=7$. If $k'>k$, then $q=1,k=6,k'=7,e\ge7$ and $R\ge15$. The lower bound is at least 26 against at most 26. Consequently
+\[
+        R=15,\quad h=1,\quad e=7,\quad r'=5,\quad q=b_3=1,\quad n=29.
+\]
+We handle this equality separately below.
+
+\head{A reproducible count of the hypotheses}
+The counts below concern weak necessary conditions. They index the preceding arguments, and supply no tensors or sites. Let $f_{\ge4}=R-6-h-e-q$ be the remaining dimension. In the two domains of $(R,\sigma)$ just described, enumerate $(h,e,q,f_{\ge4},b_3,g,l)$ with $h\ge1$ and the other entries nonnegative. Require $q=0$ if $e=0$, $f_{\ge4}=0$ if $q=0$, and
+\[
+ b_3\le\min(1,q),\quad g\le\min(1,f_{\ge4}),\qquad
+ \mathbf1_{\{q>b_3\ \mathrm{or}\ g>0\}}\le l\le
+ \min(e-5b_3,2-2h-\sigma+b_3+g).
+\]
+For $g=1$ also require $R\ge15,e\ge4,q\ge3$. These tests use generation, the double cubic bound, the fourth box and (H-a) with overflow dropped. In order, set aside the cases disposed of in J1 and J2 with $g>0$, $h>1$ and $f_{\ge4}>0$, $q\ge2$, $f_{\ge4}>0$, or $q=1,b_3=0,\sigma\ne-2$. The survivors are inputs to the contrary assumption $k>0$. Project onto distinct
+\[
+                  (R,\sigma,h,e,q,b_3,k,k',r')
+\]
+using $6\le k\le k'\le\min(e,k+q)$, $r'=5,6$, the product bound and (H-b) with the common ceiling $56-2R$. This forgets $l$.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Domain & $(R,\sigma)$ & Weak choices & Inputs & Projected choices\\ \midrule
+Restricted H1 &10&336&51&38\\
+Common argument &12&356&56&42\\ \bottomrule
+\end{tabular}
+\end{center}
+Of the 20 additional weak choices, ten leave at $q\ge2$, four at the remaining tail and one at the single nondouble line. The five extra inputs all have $h=1$, $g=f_{\ge4}=0$. In the order $(\sigma,e,q,b_3,l)$ they are
+\[
+ (-1,5,1,1,0),\ (-1,6,0,0,0),\ (-1,6,0,0,1),\
+ (0,5,1,1,0),\ (0,6,0,0,0).
+\]
+Both with $e=5$ fail $k\ge6$. The two $l$ values at $(-1,6)$ give the same projection. The four new projected choices have $e=k=k'=6$ and $(\sigma,r')\in\{-1,0\}\times\{5,6\}$. They will be contradicted below. The 42 projected choices contain just two unequal-rank tuples. Separately, 42 \emph{profile records} at rank fifteen (IDs 92--133) must allow for the unequal-rank argument before the actual ranks are known. The two counts index different sets. See \texttt{review8.py}.
+
+\head{Equal ranks and the differentiated restriction}
+Only now assume $k'=k$. The two maps from $E$ to $H^*$ and $E^*$ have the same kernel by inclusion and dimension. Thus for every $w\in V^*$ we can define $N(t)w$ by
+\[
+       Q_*(N(t)w,F(v_i,v_j))=D_iD_j A(w,P_{ij}). \tag{H-c}
+\]
+Indeed a linear combination giving zero in $W_*$ represents an element of the left radical on $E\times E$, hence on $E\times H$. The products on the left are fixed and span, so $N$ is polynomial of degree at most five in fixed coordinates. It kills $J_1$ and
+\[
+        N(t)P_{ij}(t)=\frac{p(t)}{D_iD_j}F(v_i,v_j),
+\]
+giving surjectivity over $K(t)$. At each node $N(z_i)$ takes values orthogonal to $L_{z_i}$ by (H-c). Consequently
+\[
+             Q_*(N(t)w,D(t,y))=p(t)C_w(y)                   \tag{H-d}
+\]
+for $w$ constant, with $C_w\in K[y]_{\le3}$, by eight roots at degree at most eight.
+
+Let $\mathcal W$ be the image of the linear map $C$. Surjectivity of $N$ shows that its dimension equals the generic star dimension $s$ and that all scalar coordinates of $D(t,y)$ as polynomials in $y$ belong to $\mathcal W\otimes_K K(t)$. Applying constant functionals killing $\mathcal W$ gives the same statement coefficientwise in $t$. Thus $k$ independent coordinates belong to $\operatorname{Sym}^2\mathcal W$ by symmetry. The inequalities $2s\le k\le s(s+1)/2$ with $6\le k\le7$ imply $s=3,k=6$. Choose a polynomial basis $f=(f_1,f_2,f_3)^\top$ of $\mathcal W$. In suitable symmetric matrix coordinates
+\[
+                D(x,y)=f(x)f(y)^\top+f(y)f(x)^\top .
+\]
+At each live label, meaning $f(z_i)\ne0$, the star is maximal isotropic. If every label were live, a nonzero linear-polynomial vector $\ell$ with $\ell^\top f=0$ exists by six unknowns against five equations. Hence $\ell(t)^\top (N(t)w)\ell(t)$ vanishes at all eight nodes since $N(z_i)w$ belongs to the star. Its degree is at most seven. This contradicts surjectivity over $K(t)$. The three independent cubics can have at most one common marked root, so there is exactly one dead mark.
+
+For every $i$, $N(z_i)$ kills $\operatorname{Ann} A_i$ by (H-c) on pairs avoiding $i$, which still span, and by coset balance. At a live mark the scalar multiplying $F(v_i,v_j)$ in $(NP_{ij})(z_i)$ is $-1/D_j(z_i)\ne0$ for $j\ne i$, since $D_i=(z_i-t)p^\prime(z_i)$. These pairs span the three-dimensional star, giving rank at least three. Also $Nb=0$ since $b\in J_1$. Thus $r_i\ge4$ at each live mark.
+
+At the dead mark $a=z_i$ divide (H-d) by $t-a$ before evaluation. Explicitly
+\[
+  p'(a) C_w(y)=Q_*\left(N(a)w,\left.\frac{D(t,y)}{t-a}\right|_{t=a}\right).
+\]
+Since $p'(a)\ne0$ and $N(a)$ kills $\operatorname{Ann} A_i$, the map $C$ factors through $A_i^*$ with rank three. This rank is the dimension of $\mathcal W$ already computed over $K$. No constancy of the rank of the specialized first frame is assumed. It kills $P$ and $P_j$ by (H-d), hence $b,b_j$ by coefficient comparison. Already the induced rank-three map kills $\beta=b|_{A_i}\ne0$. Thus even the dead mark costs at least four, giving $S\ge8\cdot4=32$ before differentiating the restrictions. This suffices at $R=13$, where $S=31+\sigma\le31$. We derive a stronger estimate for the other ranks under the same nonzero-rank hypothesis. Moreover
+\[
+ C(P_{jl}(t))(y)=\frac{Q_*(F(v_j,v_l),D(t,y))}{D_jD_l}
+                 =(t-a)C(b_{jl})(y).
+\]
+Indeed coincident indices or one equal to $i$ give identically zero. Otherwise the denominator is a unit at $a$ and the numerator vanishes there. The left side is affine in $t$.
+
+Set $m=\dim\operatorname{span}\{\partial_j\beta\bmod\beta\}$. Differentiate a relation $\sum c_j\partial_j\beta=c\beta$ over $K$ in $z_l$ before applying the induced map $C$ on $A_i^*$. Terms from the derivatives of coefficients and the first derivatives of $\beta$ disappear, giving $\sum c_j C(b_{jl})=0$. Thus the matrix $(C(b_{jl}))$ descends in both slots to the $m$-space. This uses no constancy of $C$ in slopes. Over $K(t)$ the same matrix is the pullback by $e_j\mapsto v_j/D_j$ of the three coordinates of $Q_*(F(-,-),D(t,y))/(t-a)$ in $\mathcal W$. They are independent by the generic star rank and spanning of $F$, and vanish diagonally on the curve. By the increasing-degree estimate above their common radical codimension is at least four. The pullback is surjective on arguments, so $m\ge4$. Since $C$ kills $\beta$ and its first derivatives, $r_i\ge1+m+3\ge8$.
+
+\head{Closing all four extra choices}
+For $R=13,\ \sigma\in\{-1,0\}$ under $k>0$, one can also read off
+$6\le k\le e\le13-6-h-q\le6$, so $e=k=k'=6$, $h=1$ and $q=0$. The preceding derivation used a fixed \emph{pairing} on products. It did not assume $l=0$, a fixed space of all second tests, or a choice between $r'=5$ and $6$. For each of the seven live labels $i$ the other seven label vectors span, and the specialized $NP_{ij}$ give the three-dimensional star. The rank of $A_i$ is at least four. At the dead mark the rank-three map $C$ already kills $\beta\ne0$, so even before the derivative test one has $S\ge8\cdot4=32$. Including the same derivative test gives
+\[
+     S\ge7\cdot4+(1+4+3)=36,\qquad
+     S=3R-8+\sigma=31+\sigma\in\{30,31\}.
+\]
+This contradiction excludes $k>0$ in all four cases. It only proves the required restriction on $E\times E$ at this stage. We still use J3 and J4 for fourth vanishing.
+
+In the rest of the equal-rank argument the dead mark costs at least eight. The bounds $S\ge36$ and (H-b) leave fifteen and sixteen, necessarily with $\sigma=0$ since the largest rank at $-1$ is at most seven. At least three live labels have rank four, since with $j$ such fours $S\ge8+4j+5(7-j)=43-j$ while $S\le40$.
+
+If $q=0$ then $h=1,l=0$ by (H-a), and all $e=R-7$ tests are fixed. After division by $(x-y)^2$ the kernel of evaluation at $a$ on the symmetric polynomials of separate degree three has dimension six and is filled by the six tests of $F$. At a live four the star rank is at most three by the minor rule and is filled by $F$. All divided tests therefore vanish at $(z_j,a)$ for such a label $j$. Evaluation at $a$ in one slot gives at least $e-6$ independent one-variable cubics vanishing at all live fours, permitting at most $10-e$ such marks. This contradicts the count.
+
+If $q=1$, then $h=b_3=1$. A rank-four cubic slice at any four costs a first column, four pairs and a triple through that mark. This overflows by two against at most one available. It excludes nonpure cubics, which have at most two exceptional slices. For a pure one choose two fours with nonzero slices. Move the root to infinity. The two slice images in the last variable are the quartics divisible by the respective squared linear factors. Their intersection is the line of the common pair. Choose that pair and two further pairs through each of the two labels, independent by contraction. Complete in $E$ and take first columns at both marks and a triple containing both plus another live label. Each four occurs five times in this one basis. Even without a low-priority choice in degree two the sole triple saves at most one, again impossible.
+
+\head{Unequal ranks and the rational line}
+At $(k,k',r')=(6,7,5)$ the full row map $E\to H^*$ is injective since $e=7$. The common radical in (H-b) is therefore exactly the radical of $B$, a line. By associativity this line lies in the radical of the nonzero double cubic giving the third product. Its rank is at least five and now at most five, so it is pure with radical $\langle v(a)\rangle$ for a projective parameter $a$.
+
+The fixed $F$ defined from $\Gamma$ is available before (H-c). Its radical contains that of $B$. The six restricted tests require at least five effective coordinates by the increasing-degree estimate, hence the two radical lines agree. Solving for the radical of $F$ over $K$ gives $a\in\mathbb P^1(K)$ independent of $t$, including the possible point at infinity. No descent to $\Q$ is used here.
+
+If $a$ is unmarked, each mark $i$ belongs to a nonzero triple class by purity. Pair $P_{ii}$ under $A$ with this triple and every column through order two. All evaluations vanish by five unused roots, since the chosen triple contains $i$. This triple completes $J_2$, so injectivity gives $B(u_i,u_i)=0$. All seven tests descend to $U/\langle v(a)\rangle$. Projection from $v(a)$ gives the normal quartic after removal of the factor vanishing at $a$ by binary polynomial division. The eight marks and $t$ are distinct from $a$. Thus the seven diagonals have nine zeros at degree eight, including the vertical square at $t$, so vanish identically. The space of quadrics vanishing on a normal quartic has dimension $15-9=6$ by multiplication of quartics, a contradiction.
+
+If $a=z_i$, only the six tests from $F$ are known to vanish on the whole projected quartic. They already fill its quadratic ideal in degree two. Use $h=1$ and normalize a nonzero coordinate of $b$ to one. This removes the auxiliary scale and rescales the graded products as allowed by the product rule. Since $B(u_i,-)=0$, every $P_{ij}$ belongs to $J_1$. Write $l_j$ for its class modulo $P,P_i$ in $U_0=U/\langle u_i\rangle$. Differentiate the first-jet expansion of $P_{ij}$ and commute $j,k$ modulo $J_1$ to get
+\[
+                B(l_j,\bar u_k)=B(l_k,\bar u_j).
+\]
+Zero radical on $U_0$ carries all relations among the $\bar u_j$ to the $l_j$, hence $\bar u_j\mapsto l_j$ is self-adjoint for every quadric of the quartic. It preserves every such radical. For each quartic point, the subspace of quadrics killing that point in one slot descends to all three quadrics vanishing on the normal cubic by projection. The increasing-degree bound requires at least four effective coordinates for three tests. Their common radical is therefore zero on the four-dimensional quotient and exactly the point line before projection. Every quartic point line is invariant. Any five form a basis and a sixth has every coordinate nonzero, so the map is scalar $\mu I$.
+
+Set $X=P_i-\mu P$. Then $\partial_j X=\alpha_jP+\beta_jX$. Commuting once more modulo $P,X$ gives $\alpha_j\bar u_k=\alpha_k\bar u_j$, so all $\alpha_j=0$. Projective coordinate ratios of $X$ lie in $\Q(t)$ by differentiation. Uniqueness of the normalized pencil gives $P(z+s\mathbf1,t+s)=P(z,t)$ since its second coefficient is unchanged by translation of the argument. Differentiating at fixed $s$ preserves $P_j,P_{ij}$, hence the unique scalar $\mu$ as well. The projective ratios are translation invariant in $t$, so are in $\Q$. Choose a constant rational representative $Y$.
+
+Specialize the polynomial wedge $Y\wedge P\wedge P_i=0$ at $t=z_i$, even at a pole of $\mu$. The last two vectors stay independent since $P(z_i)\ne0$ kills $A_i$ and $P_i(z_i)|_{A_i}=-b|_{A_i}\ne0$. If $Y|_{A_i}\ne0$, it is proportional to $b|_{A_i}$, impossible by rational injectivity and $r_i\ge2$. Otherwise $Y$ is proportional to $P(z_i)$, impossible by its exact rational kernel and $R-r_i\ge2$. These two dimension bounds follow at fifteen from the individual bound and pair disjointness. This excludes unequal ranks directly at the marked node.
+
+\head{J3 and J4. Propagation on one parameter chart}
+We have proved $A(E,E)=0$ as a rational identity. We return to the range $q\le1$ of J2. In particular, $q=0$ obtained at thirteen under the contrary assumption $k>0$ is unavailable here. Along a slope increment $\epsilon c$ at fixed auxiliary coefficients and argument $t$ let $Q=P(z+\epsilon c,\lambda,t)$ and $u=\sum c_i u_i$. In a splitting modulo $J_1$ write
+\[
+ Q=\epsilon^2 B_u/2+\epsilon^3(E_3+F_u)/6+\epsilon^4H_4/24+O(\epsilon^5),
+ \qquad B_u=B(u,u),\quad F_u=u^3\in G,
+\]
+where $E_3\in E$ and $H_4$ may involve both pieces. The scalar $f(z,\epsilon)=T(P,P,Q,Q)$ vanishes through order four identically in the base. Since $f(z,\epsilon)=f(z+\epsilon c,-\epsilon)$ by symmetry at the same rational sites, the fifth coefficient is its own negative. This gives $A(B_u,F_u)/6=0$. If $q=1$ cancel the nonzero scalar cubic in the polynomial ring in $c$ and polarize to kill $A(E,G)$. A raw triple representing the third line pairs with itself to zero by five unused roots. Thus $A=0$ also on the last line.
+
+Put $S_x=B(v(x),v(x))$ and let $L$ be their span. For $q=0$ vary all second products, counting $D_i^2$ on a square. Their normalized determinant degree is at most $2-2h-\sigma\le2$. Hence at least $e-2$ tests are fixed. For $q=1,b_3=0$ the bound on $W$ gives the same since $l+\delta=2$. For $q=b_3=1,\sigma=-2$ we have $e\le6$ and at least five independent contractions of the double cubic kill the entire diagonal. Otherwise $q=b_3=1$ gives degree at most $3-2h-\sigma-l\le2-l$ on $W$ with one triple fixed, also when $h=2,l=0$. Thus $\dim L\le2$.
+
+Differentiate $A=0$ to see that $C=T(P,-,-,-)$ descends modulo $J_1$. The identity with a fresh solution $Q$ in the first two slots gives $C(Q,Q,w)=0$ for every $w$. The coefficient of degree four gives $C(B_u,B_u,w)=0$. Perturbing $v(x)$ toward $v(y)$ yields $C(S_x,B(v(x),v(y)),w)=0$. Interchange $x,y$. Generically $S_x,S_y$ span $L$, hence $C(L,E,w)=0$. The quadratic perturbation followed by polarization now kills two members of any one curve star against any last slot. Evaluate $C$ on three curve pairs and divide out all three squared differences modulo $L$. With five parameters fixed and generically distinct, the sixth has degree at most three and vanishes at each of the four parameters of the other two pairs by the star identity. Thus $C(E,E,E)=0$.
+
+In the same expansion, the fifth and sixth coefficients of $C(Q,Q,w)$ are
+\[
+ \frac{C(B_u,E_3+F_u,w)}6,\qquad
+ \frac{C(B_u,H_4,w)}{24}+
+ \frac{C(E_3+F_u,E_3+F_u,w)}{36}.
+\]
+For $w\in E$ the coefficient of degree five kills $C(E,G,E)$ by the same cancellation as above. At degree six both $B_u H_4$ and the terms involving $E_3$ now vanish, leaving $C(G,G,E)=0$. With arbitrary $w$ the same coefficient kills $C(G,G,G)$. Consequently $C=0$, and fresh spanning gives $T_4=0$ without a fifth moment assumption.
+
+\head{The strict bound and the four rank-fourteen equalities}
+Use the fiber inequality (F) at order four on the two smallest ranks. Outside the separate thirteen-dimensional equality, the right hand side $3(R+1-r_1)-r_2$ exceeds $n$ except at mass 29 with strings
+\[
+ 44444444,\qquad44444445,\qquad44444446,\qquad44444455 .
+\]
+At each such equality the projection along the first kernel has homogeneous rank eleven. Every occupied higher layer costs strictly more than three times its rank increment. At order two the isotropic bound costs at least four per increment. At order three the nonzero relation modulo earlier sites costs at least one extra site. Higher orders cost at least four, including positive cost for zero increments. Equality thus requires only order-one fibers. If $H$ is the sum of the homogeneous ranks of the nonsplitting cubic evaluation components and $b$ their number, (F) gives $29\ge3H-b\ge29+2(H-11)$. Hence $H=11,b=4$, all fibers are simple, and each component of homogeneous rank $a$ has exactly $3a-1$ sites with a unique scalar relation up to scale by the cubic column rank estimate. Its signed first-moment vectors are multiples of a single direction.
+
+The four resulting vectors span the first kernel. Otherwise replace that kernel by the smaller span of the actual matching differences in (F), preserving balance in its cosets and increasing the right hand side. Thus the four are independent. The vector sums in every further projected kernel coset must cancel component by component. Since $11<4\cdot3$, some component has rank two. Its sites lie on an affine line, whose direction by these cancellations lies in each of the seven projected kernels. Its five-dimensional inverse image has load at least $4+7=11$, above the five-space capacity ten. This five-space contradiction uses only fourth vanishing and the ranks. It also applies to the uniform projected fourteen if needed. This finishes the high planar argument apart from the separately treated rank-thirteen fiber equality.
+

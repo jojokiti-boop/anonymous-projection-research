@@ -1,0 +1,47 @@
+node,premises,paper_section,evidence,meaning,premises_given_screen,used_to_establish_screen
+Array,,1,ordinary,"Cancel and choose one least failure, use true rational kernels",,1
+Pencil,Array,1,ordinary,Full independent solution parameters and fresh span,Array,1
+Cap,Pencil,1,ordinary,"All rational subspaces, arbitrary bases and greedy lower ideals",Pencil,1
+Gram,Cap,1,ordinary,"T2, whitening and centered inequalities, use actual n or upper N",Cap,1
+Layers,Cap Gram,2,mixed,Auxiliary small-list problems have their own minima,Cap Gram,1
+No4,Layers Pencil,2,mixed,"Inside four or five, identity and sign tests, upper mass 29",Layers Pencil,1
+Lift,No4,2,ordinary,"d=2 or 3, no four and at least one triple for d=3",No4,1
+Cubic,Gram Pencil,3,mixed,"Earliest derivative, all supports and three exceptional circuits",Gram Pencil,1
+FourthSlot,Cubic Cap,4,ordinary,"Individual rank, R at most 20, T4(P^3,-)",Cubic Cap,1
+TwoFactor,,4,ordinary,"Connected tensor column rank and its power version, no matching hypotheses",,1
+Odd,FourthSlot TwoFactor,4,ordinary,"Even and odd matched blocks, R at most 18",FourthSlot TwoFactor,1
+Binary,Pencil,5,mixed,Double cubic contractions and pencil bound,Pencil,1
+View,Lift Pencil Binary,11.1-11.3,ordinary,"Projected center, fixed tests and cubic spanning before budgets",Lift Pencil Binary,1
+Budget,Gram Cap Odd Binary View,5,mixed,"Numerical ranges and coverage at each cap, with the individual and saturation tests",Gram Cap Odd Binary View,1
+Saving,Binary Cap,6 and 10 J1,ordinary,"Fourth contraction rank at low q, before any budget sign is used",Binary Cap,0
+Positive,Budget Saving,6,ordinary,Planar positive excess including rank 18,Saving,0
+Fiber,Array TwoFactor,7,ordinary,Conditional moment-to-mass inequalities on ordered pairs,Array TwoFactor,0
+Proj,Gram,8,mixed,Conditional T4 test at actual mass 29,Gram,0
+Tiny,Fiber Layers Cap,9,ordinary,"Conditional tiny endpoint, two-kernel projections and arrays",Fiber Layers Cap,0
+J1,Saving FourthSlot Budget,10,ordinary,Greedy cost separate from low-priority completion,Saving FourthSlot,0
+J2,J1,10,ordinary,"Repeated cubics, active stars and determinant limits",J1,0
+FourthRank,J2,10,ordinary,"Two ranks k,k' and flattening",J2,0
+Equal,FourthRank,10,ordinary,"Wedge on E, zero star and derivative of beta",FourthRank,0
+Unequal,FourthRank,10,ordinary,"6/7, unmarked and marked projective descent at rank fifteen",FourthRank,0
+J3,Equal Unequal,10,ordinary,"Base exchange, E times G",Equal Unequal,0
+J4,J3,10,ordinary,Two star orders and Taylor coefficients on one array,J3,0
+Hmass,J4 Fiber,"7,10",ordinary,T4 vanishes and F4 holds. Strict exit above n. Pass equality to E13 or E14.,J4 Fiber,0
+EqualLoad,Fiber Cap,10,ordinary,"Conditional on T4 at fourteen, no lift restriction",Fiber Cap,0
+E14,Hmass EqualLoad,10,ordinary,Five-space load if F4 is sharp at fourteen,Hmass EqualLoad,0
+E13,Hmass,12,ordinary,Single fixed component split when F4 is sharp at thirteen,Hmass,0
+D4,View FourthSlot Budget,11.4-11.5,ordinary,Projected budgets and fourth vanishing,View FourthSlot,0
+D5,D4 Tiny,11.6-11.7,ordinary,Uniform eleven and projected fifth alternatives,D4 Tiny,0
+L4,Binary FourthSlot Budget,12,ordinary,"Low planar grades, fourth vanishing by two fresh parameters",Binary FourthSlot,0
+Density,L4,13,ordinary,"Curve squares, incidence, density and fifth propagation when M vanishes",L4,0
+PlanarTiny,Density Tiny,"9,13",ordinary,"Planar small endpoint after propagation, including the fixed rank nine case",Density Tiny,0
+T,Density Fiber,14.1,ordinary,"Fifth flattening for nonzero M, with derivative conclusions only in equality",Density Fiber,0
+Split,T,14.2,ordinary,Degree two plus one and five plus three memberships,T,0
+Graph,Split,14.3,ordinary,Projective descent on a generic graph,Split,0
+Nonbinary,T,15.1,ordinary,Ternary and quaternary ranks and larger ranks,T,0
+Normal,Nonbinary,15.2,ordinary,Full normal degree at ten or triangle,Nonbinary,0
+Nine,PlanarTiny Split Gram Layers,16,ordinary,Rank nine and all three actual masses,PlanarTiny Split Gram Layers,0
+Assembly,Budget Positive Hmass E14 E13 D4 D5 L4 PlanarTiny Proj Graph Normal Nine,17,mixed,Conditional branches for all sizes through 29 over the entire numerical census,Budget Positive Hmass E14 E13 D4 D5 L4 PlanarTiny Proj Graph Normal Nine,0
+Integer,Assembly,18,mixed,Open set and simultaneous integer choice,Assembly,0
+Seed,,19,mixed,"Seven prescribed rows, independent F8 input",,0
+Thirty,Seed,19,ordinary,"Eight arbitrary rows, ordinary sets",Seed,0
+Boundary,Integer Thirty,19,mixed,Exact threshold conditional on all antecedents,Integer Thirty,0

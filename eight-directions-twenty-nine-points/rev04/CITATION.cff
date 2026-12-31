@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: >-
+  Please cite the unrefereed preprint below for the mathematics.
+  Cite this verification package, Revision 04, for its software and data.
+type: software
+title: "Eight fixed planar projections separate real multisets through twenty-nine points — verification package"
+version: "Rev04"
+authors:
+  - family-names: "Tanzawa"
+    given-names: "Kotaro"
+    affiliation: "Independent Researcher, Japan"
+abstract: >-
+  Verification software for an ordinary proof with finite checks. The longer
+  integer schedule in Lean retains an unproved geometric premise. The Lean
+  obstruction at thirty is independent of that premise. The MIT license
+  covers the author's software. Text and data are under CC BY 4.0 to the
+  extent licensed by the author. Third-party components retain their terms.
+preferred-citation:
+  type: unpublished
+  title: "Eight fixed planar projections separate real multisets through twenty-nine points"
+  authors:
+    - family-names: "Tanzawa"
+      given-names: "Kotaro"
+      affiliation: "Independent Researcher, Japan"
+  year: 2027
+  version: "Rev04"
+  notes: "Unrefereed preprint dated 1 January 2027. See CONTRIBUTIONS.md for AI assistance and author responsibility."

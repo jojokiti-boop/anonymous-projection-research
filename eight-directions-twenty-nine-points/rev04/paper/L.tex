@@ -1,0 +1,609 @@
+\section{Planar low ranks and fourth vanishing}
+The first-jet dimension excludes $R=6$ at $d=2$. Here $d=2$, $7\le R\le12$, $-2\le\sigma\le0$, with at most two ranks at least four when $\sigma=-2$. We work over the slope and solution field $K$ with a free argument $t$. Use the common graded pieces $U=J_1/J_0,E=J_2/J_1,G=J_3/J_2$ and dimensions $e=\dim E$, $q=\dim G$. In this section $B$ denotes the product into $E$. Modulo auxiliary classes $u_i=[P_i]$ corresponds to $v(z_i)/D_i$, where $v(x)=(1,x,\ldots,x^5)$ and $D_i=(z_i-t)p'(z_i)$ for $p(x)=\prod_i(x-z_i)$. The square at $v(t)$ vanishes whenever $B$ factors through these coordinates. The same applies to a cubic which annihilates auxiliary slots when two arguments equal $v(t)$.
+
+
+For a monomial in the graded pieces let its support be the distinct slope labels it uses. A greedy derivative basis ordered by degree and a monomial order is closed under division, since any rejected relation differentiates to an earlier relation for each successor. Give auxiliaries priority within degree one. Such a basis has $h+6$ entries through degree one. A degree at least four term involving three slopes requires at least twelve divisors, already counting the constant and three singletons in the cheapest case $x^2yz$, and at least three more singleton entries. Four distinct slopes alone require sixteen entries. Thus all greedy terms from degree four up have support at most two.
+
+\subsection{A cubic rank observation}
+
+Every scalar cubic on $G$ killing products supported on at most two labels kills any auxiliary slot. It therefore pulls back to the six slope coordinates. It vanishes with two equal arguments $v(z_i)$ and also with two arguments $v(t)$, by the square identity and the auxiliary vanishing. We record why such a nonzero cubic has contraction rank at least five.
+
+Write $F$ for the symmetric form. The polynomial $F(v(x),v(x),v(x))$ of degree at most fifteen has nine double roots and is zero. In the coordinate basis $e_j$, $0\le j\le5$, write
+\[
+ F(v(x),v(x),e_j)=p(x)(x-t)(a_j+xb_j).
+\]
+The diagonal identity and its derivative imply $\sum_j x^j(a_j+xb_j)=\sum_j jx^{j-1}(a_j+xb_j)=0$. Differentiating the first and subtracting the second kills all $b_j$, then all $a_j$. Thus
+\[
+ F(v(x),v(y),v(z))=(x-y)^2(x-z)^2(y-z)^2 H(x,y,z)
+\]
+with $H$ symmetric of degree at most one separately. Its diagonal is nonzero by polarization of the associated binary trilinear form. Translate the common variable to make its constant term nonzero. The lowest total-degree part is then a nonzero multiple of the squared Vandermonde. Its coefficients of $x^0,\ldots,x^4$ are nonzero homogeneous forms in $y,z$ of distinct degrees, by expansion of $(x-y)^2(x-z)^2$. The full five coefficients are independent by their distinct lowest degrees. This proves the rank claim. The same lower bound holds for a form already known to vanish with any two coincident curve arguments.
+
+Such a cubic would require $e\ge5$ since its contractions factor through $E$, and $q\ge1$, giving $R\ge13$. Consequently the products in degree three of support at most two span $G$.
+
+\subsection{Restricting the higher pieces}
+
+In any simultaneous choice of monomial bases start with $P$, $h-1$ auxiliary and six slope derivatives. If $e_i$ counts selected columns using $i$ and $\nu$ is a column's support size, the determinant has degree at most $R$ and is divisible by $\prod_i(t-z_i)^{(r_i-e_i)_+}$. For each $i$, all columns avoiding it annihilate $A_i$ there. This gives
+\[
+ \sum_{\deg\ge2}(2-\nu)+\sum_i(e_i-r_i)_+\le 2-2h-\sigma .
+\]
+Let $\ell$ be the dimension of the second products of support at most one. Include their basis, use support at most two in degree three, and take greedy bases in higher pieces. Then $\ell\le2-2h-\sigma$. Thus $h\le2$. If $h=2$, necessarily $\sigma=-2$, $\ell=0$, and all auxiliary products and label squares vanish. Then $G=0$ by the support bound and all higher pieces vanish by generation.
+
+Suppose $q>0$. Now $h=1$ and $1\le\ell\le2$. A nonzero pure label cube costs an extra unit if included in a basis. Whenever the budget is exhausted, the scalar tests on $E$ killing the square span are fixed in $t$ in the normalized coordinates. Here is the detailed argument. Fix six first labels, a square basis and the chosen higher bases. Complete the square basis in all possible ways by mixed pairs. Multiply each derivative column by the product of $D_i$ over its distinct labels. All normalized columns annihilate $A_i$ at $z_i$, so divide the determinant by $\prod_i(t-z_i)^{r_i}$. The residual degree bound $R+\sum\nu-S$ is zero. These constants, as the mixed pairs vary, give the maximal minors of the normalized pair array modulo squares up to a common nonzero multiplier by triangularity. Reducing any nonzero pivot minor to the identity shows that its row space is defined over $K$. These rows determine the scalar tests on the six-space, because the diagonal entries at all labels are zero and the labels span. Every fixed test vanishes at $v(t)^2$, hence identically on $v(x)^2$. All linear combinations over $K(t)$ share that identity.
+
+For a nonzero scalar cubic $F$ on $G$, the map from the square span to $U^*$ sending $s$ to $F(s,-)$ is nonzero by the support bound. If it has one-dimensional image $\langle L\rangle$ and the budget is exhausted, contractions by any member of $\ker L$ kill the whole curve diagonal by the preceding paragraph. Thus
+\[
+ F(v(x),v(x),-)=a(x)L,\qquad f(x)=L(v(x)),\qquad (af)'=3af'.
+\]
+Here the prime differentiates $x$. The nonzero rational function $a/f^2$ is constant in $x$. Subtracting the corresponding multiple of $L^3$ leaves a cubic with zero double diagonal. Its contraction rank is at most $e\le4$ since $L$ belongs to the first contraction span in the sense that it annihilates the radical of $F$, so the difference descends to the same quotient. The rank observation forces the difference to vanish.
+
+If a pure label cube is nonzero, necessarily $\ell=1$ with exhausted budget. Thus every nonzero cubic is a pure cube up to scale and $q=1$, as the sum of two independent cubes has contraction rank two. If all label cubes vanish and $\ell=2$, every nonzero $F$ acts injectively on the square span by the preceding paragraph. For $\ell=1$ injectivity is automatic. When $\sigma\ge-1$ a nonzero third piece would require $\ell=1$ with budget exhausted and all label cubes zero, contradicting the pure cube conclusion. This proves $q=0$ in that range.
+
+It remains to check $q\ge2$ when $\sigma=-2$ with all pure label cubes zero. Call $i$ active if $s_i=u_i^2\ne0$. Multiplication $s_iU$ spans $G$ at each active label by injectivity for every scalar cubic. Include $q$ independent products $u_i^2u_j$, the first derivative at $i$, and its square. For $\ell=2$ complete the square basis and use the exhausted budget. This gives $r_i\ge q+2$. For $\ell=1$ take an additional independent mixed pair through $i$. Indeed $F(u_i,-,-)$ has rank at least two because $u_i$ is isotropic but is not in its radical. Thus the star has dimension at least two. The one remaining unit of overflow again gives $r_i\ge q+2$. There are at most two active labels by hypothesis. The inactive labels span $U$.
+
+For any nonzero scalar cubic $F$, the dimension $k$ after quotienting by its radical is at most $e\le R-7-q\le3$. Take a basis of this quotient among inactive labels. All monomials with a repeated index vanish on this basis. Therefore $k=3$ and $F$ is a nonzero multiple of $xyz$ in the three coordinate forms. Its contractions span all of $E^*$ pulled back by $B$, namely $\langle xy,xz,yz\rangle$. Any other scalar cubic has contractions in the same space, hence kills the common radical of these three quadrics, and in the quotient its only possible monomial is $xyz$. This contradicts $q\ge2$.
+
+There is no fourth piece when $q=1$. A nonzero scalar fourth-degree test would have all first contractions proportional to the unique cubic, so it would be a pure fourth power up to scale by symmetry. A label where the underlying linear form is nonzero then contributes its square, pure cube and fourth power, costing three units. This exceeds the budget. All later pieces therefore vanish too.
+
+\subsection{Allowing a nonzero third piece in the fourth moment argument}
+
+Use $T$ for the signed fourth tensor, viewing it as a symmetric form on the dual. If derivatives in four slots use at most three slope labels in total, their evaluation under $T$ vanishes. It is a polynomial of degree at most four in $t$ with at least five untouched nodes as roots, by balance on each coset. The argument applies to actual derivative representatives before any rational normalization.
+
+Our bases have support at most two per column. Thus $T(P,P,P,-)=0$ and $A=T(P,P,-,-)$ descends to $N=V^*_{K(t)}/J_1$ by differentiating with a constant free slot. We have $E\subseteq N$ of codimension zero or one. Also $e\le5$. In case $h=2$ all auxiliary products vanish, so $B$ is defined on the six slope coordinates, with zero square at $v(t)$ as above.
+
+First $A|_{E^2}=0$. To see this, pair $B(v(x),v(x))$ against the class of any pair $P_{jk}$ by $A$. For $j=k$ the entire pairing with $E$ is zero by the support count. For $j\ne k$ the polynomial in $x$ has degree at most ten, zeros at all eight labels and at $t$, and double zeros at $z_j,z_k$. For the latter use that the entire stars at $j,k$ pair to zero against $P_{jk}$ by the support count. Hence it vanishes. After quotienting $E$ by the radical of this restricted pairing we obtain
+\[
+ \overline B(v(x),v(y))=(x-y)^2 D(x,y)
+\]
+with separate degrees at most three. The pairing of $D(x,y)$ with $D(x,z)$ has degree at most six in $x$ and vanishes at every marked $x$ by the same support test and spanning in the other slots. Thus every star $\overline B(v(x),U)$ is totally isotropic in the nondegenerate quotient.
+
+
+Any nonzero such star has dimension at least three. Otherwise its values at generic $z,w$ span it, and both are orthogonal to the pair product at $z,w$ by isotropy there. This makes the fixed star orthogonal to a spanning family, impossible. A nonzero quotient would therefore have dimension at least six, exceeding $e$.
+
+
+Now suppose $q=1$ and choose $g\in N$ lifting a nonzero cubic class by an actual repeated product $P_{iij}$. If any nonzero pure label cube exists, take it instead. Then $A(g,E)=0$ by the support test, since a pure cube uses just one label. Otherwise let
+\[
+ Q(x,y)=A(g,B(v(x),v(y))).
+\]
+Pairing against $g$ is independent, up to a nonzero scalar, of the particular nonzero repeated cubic chosen, since $A(E,E)=0$ and $N/E$ has dimension one. In particular $Q$ has zero star at each label appearing in \emph{any} nonzero repeated cubic. There are at least four such labels. For a nonzero repeated $u_i^2u_j$ take the functional $F(u_i,u_i,-)$ for a nonzero scalar cubic. It is nonzero on at least three labels since any six span, and it vanishes on $i$ by the absence of pure cubes. All three labels and $i$ occur. Moreover $Q(x,x)$ vanishes at the eight marked values by the support count and at $t$ by the ninth square. Two of the marked roots are double by the zero stars, so the diagonal is identically zero. Thus $Q(x,y)/(x-y)^2$ has degree at most three in $x$ and at least four distinct roots there, hence is zero. This proves $A(g,E)=0$ once more. Also $A(g,g)=0$ by the support test on the chosen representative. We conclude $A=0$ in all cases.
+
+
+\subsection{Propagation with the same sites}
+
+Every identity holds for each common rational translate. Keep the signed tensors, kernels and matchings fixed during parameter changes. Use fresh solutions in the original rational chart with independent parameter tuples evaluated at the same $t$. Each fresh solution satisfies the same identities in the fixed space. The fresh family spans since all parameter derivatives at the old point span. The following argument also allows $q=2$ when the hypotheses hold.
+
+
+\begin{lemma}[Two independent scales]
+Fix the translation $w$. Assume $J_3=V^*$ after scalar extension, $q\le2$, and that $B(u,u)+B(v,v)$ is polynomially dense in $E$. If $A=T_4(w)(P,P,-,-)$ vanishes identically in the parameters then $T_4(w)=0$.
+\end{lemma}
+\begin{proof}
+Suppress $w$. Differentiate $A=0$ on constant free slots. By symmetry $C=T_4(P,-,-,-)$ descends to $N=V^*/J_1$. Every fresh $Q$ satisfies $C(Q,Q,-)=0$ by using the identity $A(Q)=0$ with $P$ in a free slot. The diagonal of $C$ therefore vanishes on every sum of two scaled fresh values, by expansion of the cube.
+
+Split $N=E\oplus G$ once over the old field. Choose two straight lines in the free parameter chart based at the old point, with first classes $u,v$, and steps $\alpha\epsilon,\beta\epsilon$ respectively. All first classes occur. Multiply each fresh value by twice the inverse square of its step. The sum in $N$ has components
+\[
+ B(u,u)+B(v,v)+O(\epsilon),\qquad
+ \epsilon(\alpha u^3+\beta v^3)/3+O(\epsilon^2).
+\]
+The cubes here are graded products. Second and lower jets contribute nothing to $G$. Terms of order three in the first component do not affect the first nonzero test below. The substitution is into rational identities before multiplying by Laurent scalars.
+
+If the diagonal of $C$ is nonzero, let $H$ be its component of least degree $j$ in $G$. The coefficient at $\epsilon^j$ is $H$ on the two displayed leading terms with $\epsilon$ removed. By polarization the cubes span $G$, so two generic cubes span it for $q\le2$, including $q=0$. For each such pair the nonzero independent scalars vary the second argument densely. Each coefficient in the $G$ variables therefore vanishes on the first argument for these pairs. Their nonempty open set is dense and the first map is polynomial and dominant. Hence $H=0$, a contradiction. Polarize and use the fresh span in the first slot to conclude.
+\end{proof}
+
+For $e>0$ let $m$ be the generic dimension of $B(u,U)$. Two generic spaces contain their common nonzero pair product. If $m=1$, the spaces coincide generically and span $E$. If two distinct generic spaces fail to span, their intersection has dimension at least $\max(1,2m-e+1)$. When this is at least $m-1$, the intersection is a hyperplane in each. A third generic space lies in the sum or contains the common hyperplane, by intersecting both. One of these closed conditions holds generically by irreducibility on the constant-rank locus. The former contradicts spanning, and the latter gives generic rank at most one after quotient by that hyperplane, also impossible. If two generic spaces span, the sum map has a surjective differential and is dominant.
+
+Here $e\le5$, so $\max(1,2m-e+1)\ge m-1$ for all relevant $m$. The zero target is immediate. This proves the required two-sum density and hence $T_4=0$. Expanding every translate on a fixed covector yields vanishing through four.
+
+
+\head{The isolated component at thirteen}
+For this paragraph we leave the preceding range $R\le12$. The planar profile $34444444$ has $R=13$, $S=31$ and $\sigma=0$. With the common identities through Section 4 it is in the extended nonpositive window of Section 10. The zero-star contradiction under $k>0$, followed by J3 and J4, gives $T_4=0$ for this very array. Neither a separate tangent calculation nor the independence of component weights at fourteen is used. Let $i$ be the three. For each other label the estimate is $n\ge3\cdot11-4=29$, so equality is forced.
+
+At $t=4$ the second layer thus costs at least $4h_2$. A generic
+cubic has nonzero fiber sums at every third-layer site. Pairing
+with all affine forms killing the earlier homogeneous span gives
+a relation on the projected vectors modulo that span. If $h_3>0$
+there are at least $h_3+1$ such sites. If $h_3=0$ a nonempty layer
+still costs positive mass. All higher orders also give strict excess
+if nonempty. Equality forces only first-order fibers, and the bound
+for their mass has slack at least $2(H-h_1)$. Hence $H=h_1=11$
+and $b=4$.
+
+Fix once the component split for this first projection, before
+choosing the second kernel. For each other label $j$ let $K_j$ denote
+the kernel of summation followed by the further projection on the abstract direct sum $\bigoplus_a U_a$ of Section 7. We have $b\le\dim K_j\le H-h_1+r_j=4=b$. Call a summand internal when $K_j\cap U_a\ne0$. If $K_j\cap U_a=0$, each site in that component
+has a partner in its projected coset since the vector weight is
+nonzero and these weights sum to zero. The partner lies outside
+the component by injectivity on $U_a$. Start with one internal
+kernel vector in each internal summand and extend by independent
+equal-image differences until all such differences are spanned.
+The added vectors project onto spanning sets in each noninternal
+summand. Each uses at most two summands. If $s_j$ counts internal summands and $m_j$ counts the added independent differences, then
+\[
+  2(b-s_j)\le\sum_{a\ {\rm noninternal}} h_a
+   \le 2m_j\le 2(\dim K_j-s_j)=2(b-s_j).
+\]
+Thus all the bounds are equalities. Every noninternal summand has
+dimension two, every added vector links two noninternal summands,
+and the chosen vectors span the whole kernel. Its projection onto
+an internal summand therefore has homogeneous first coordinate zero,
+impossible for a difference linking that summand to another.
+The fixed split has rank eleven on four summands, so some summand
+of rank at least three is internal for \emph{every} $j$. All its
+occurrences are closed under the original matchings. It is proper
+because the other three summands are occupied. This contradicts
+connectivity, without choosing a common kernel basis or presupposing
+simple fibers.
+
+
+\section{Single diagonal density and fifth vanishing}
+Let $7\le R\le12$, $-1\le\sigma\le0$ and $d=2$. We have $h=1$, $q=0$, $e=R-7$ and $B_2=B$. At least $e-1$ independent tests vanish identically on the quintic diagonal, all $e$ when $\sigma=0$. Indeed normalize the first derivatives by $D_i$, and every second derivative by both factors, twice on a square. Divide by $\prod_i(t-z_i)^{r_i}$. The determinant array is polynomial of degree at most $R+6+2e-S=-\sigma$. It gives the maximal minors of the scalar pair tests up to a common factor. The normalized labels span and have constant coordinates. A projective line of decomposable $e$-vectors parameterizes spaces sharing an $(e-1)$-space. On reducing a pivot to the identity the remaining entries and their minors are affine in a single ratio, so the varying block has rank at most one by the quadratic coefficients of two-by-two minors. The constant tests vanish on $v(t)^2$ and hence along the full curve. Thus the \emph{curve squares} $B_2(v(x),v(x))$ span a space of dimension at most one. As $u$ ranges over all of $U$, polarization and surjectivity give $\operatorname{span}\{B_2(u,u)\}=E$. The distinction is essential. The quadrics $X_0X_2-X_1^2$ and $X_0X_3-X_1X_2$ vanish on the quintic, yet their paired values at $e_0+e_2$ and $e_0+e_3$ are the two coordinate vectors.
+
+Fix an algebraically closed coefficient field containing $K(t)$ and the coefficients of the chosen tests. Fix the space of tests over it before adjoining six independent coordinates of $u$. The possible annihilating quadric may depend on $u$.
+
+\begin{lemma}[Incidence of singular quadrics]
+Let $\mathcal W$ be a five-dimensional space of quadratic forms on $U$ vanishing on $v$. At generic $u\in U$, the linear map $\mathcal W\to U^*$ given by $Q\mapsto Q(u,-)$ is injective.
+\end{lemma}
+\begin{proof}
+Otherwise a point $u$ of transcendence degree six is killed by some nonzero projective $Q\in\mathbb P\mathcal W$ of rank $s$. We have $s\ge3$ since the curve is irreducible and spans. If $s$ is maximal on $\mathcal W$, freeze $Q$ over an extension of the field containing $u$ and take $\tau$ independent over it. The rank bound is a polynomial identity on the fixed space, hence holds on $Q+\tau Q'$ for every fixed $Q'\in\mathcal W$. With a nonsingular leading $s$-block of $Q$ followed by its kernel, the linear coefficient of each bordered minor of size $s+1$ equals the leading determinant times the corresponding kernel entry of $Q'$. Thus $Q'|_{\ker Q\times\ker Q}=0$ for all $Q'\in\mathcal W$. Thus $u$ lies on every fixed quadric, impossible. Otherwise $Q$ is on a proper closed locus of projective dimension at most three. Since the kernel has dimension $6-s$, the transcendence degree of $[Q]$ is at least $s$. Necessarily $s=3$, and a three-dimensional family of rank-three quadrics must lie in $\mathbb P\mathcal W$.
+
+Write a rank-three quadric as $AC-B^2$, with three independent linear forms. On the quintic their binary quintics satisfy $AC=B^2$, hence are $g a^2,g ab,g b^2$ after absorbing units, with $a,b$ coprime binary forms of degree $j=1$ or $2$, $\deg g=5-2j$. The polar on two curve arguments is proportional to
+\[
+          g(x)g(y)\big(a(x)b(y)-a(y)b(x)\big)^2 .
+\]
+Thus each family is a projective image parametrized by $[g]$ and a two-plane of degree-$j$ forms. It is irreducible of dimension at most $(5-2j)+2(j-1)=3$, allowing closure. Neither whole family fits in $\mathbb P\mathcal W$. For $j=1$ the squares of cubics after division by $(x-y)^2$ span dimension ten by polarization. For $j=2$, fixing $g$, the determinant divided by $x-y$ ranges over the linear combinations of $1,x+y,xy$ since every two-vector in dimension three is decomposable. Their squares span six dimensions, by algebraic independence of $x+y,xy$. Passing to the coprime open set preserves the span. Evaluation on pairs of curve points detects every polar by spanning. Both intersections therefore have dimension at most two, a contradiction.
+\end{proof}
+
+\begin{lemma}
+Let $B_2:\operatorname{Sym}^2U\to E$ be onto, $2\le e\le5$, with the curve squares spanning at most one line in $E$. Then $u\mapsto B_2(u,u)$ has Zariski dense image.
+\end{lemma}
+\begin{proof}
+For zero diagonal extend the tests to five independent quadrics vanishing on the curve. The ideal in degree two has dimension $21-11=10$ by binary multiplication. Apply the lemma and project. Otherwise quotient by the diagonal line. The quotient dimension is at most four. Its generic stars, the images of $B_2(v(x),-)$ in the quotient, have dense union. In dimension one this follows by spanning. In higher dimensions distinct generic stars meet in a nonzero pair value. Generic lines would coincide and contradict spanning. In dimension four, generic planes of vector dimension two would be contained in a fixed three-space or pass through a fixed line. Indeed take two generic different planes, and any third meeting both. It contains their intersection or is contained in their sum. Irreducibility forces a common alternative. In the second case they cannot span, in the first all generic pair products lie on one line. Thus either a star fills the space or there are infinitely many different hyperplanes, proving density.
+
+A polynomial relation may be taken homogeneous by scaling. Expand it by lowest degree in coordinates transverse to the diagonal line, then substitute $u=v(x)+s w$. The leading coefficient is the lowest transverse term evaluated on twice the projected star times a power of the nonzero diagonal coordinate. This contradicts the dense union.
+\end{proof}
+
+Let $M=T_5(P^3,-,-)$. Six untouched roots at degree five show $T_5(P^4,-)=0$ and differentiation gives a form $M$ on $E$. Suppose $M=0$ as an identity in the parameters. Differentiate it to obtain $C=T_5(P^2,-,-,-)$ on $E$. Take $Q$ in independent fresh parameters at the same argument before making any Taylor substitution. Then $C(Q,Q,Q)=T_5(Q^3,P,P)=0$ by the identity at $Q$. Along a straight increment with first class $u$ the projection of $Q$ to $E$ starts with $\epsilon^2B_2(u,u)/2$. Its sixth coefficient in the identity tests $C$ on three copies of this \emph{one} square. Density and polarization imply $C=0$ identically. Differentiating this identity makes $T_5(P,-,-,-,-)$ descend to $E$. It kills four copies of $Q$ by $T_5(Q^4,-)=0$. The eighth coefficient and the same density kill that fourth form. Fresh spanning then gives $T_5=0$. These are Taylor coefficients of identities known on a family, with no interpolation of a sextic from six zeros.
+
+
+When $e\le1$ single diagonal density follows directly from surjectivity and polarization, and $M=0$ by isotropic spanning, including the zero target. At $R=9$ the target has dimension two.
+
+At $R=9,\sigma=0$ all tests have zero diagonal. Write $B_2(v(x),v(y))=(x-y)^2D(x,y)$, with separate degrees of $D$ at most three. By the six-root calculation at order five,
+$M(D(x,y),D(x,y))$ vanishes at every pair of distinct marks. First seven roots at each marked $x$, then eight in $x$, prove the identity of separate degrees at most six. If $M\ne0$ its binary quadratic factors over the algebraic closure. One factor must kill the entire polynomial family, contrary to spanning. Thus $T_5=0$.
+
+
+The propagation argument (\texttt{Density}) ends at fifth vanishing when $M=0$. In the small cases through rank nine the contradiction (\texttt{PlanarTiny}) also uses the separate simultaneous-vanishing mass obstruction of Section 9. The moving rank-nine case with $M\ne0$ is treated below. At ranks ten through twelve, (F) and density force $M\ne0$.
+
+
+\section{The fifth flattening and split obstruction}
+We continue in the planar case with vanishing through degree four, $h=1$, $J_2=V^*_{K(t)}$, $q=0$, $e=R-7$ and $\sigma\in\{-1,0\}$. The split argument of Section 14.2 applies also at rank nine when $M\ne0$. The derivative conclusions used for descent in Section 14.3 require equality in (T), established in the rank-ten binary case.
+
+In this section $T=T_5$ and $S$ in a matrix argument denotes a four-index array, distinct from the sum of ranks. Set $P_i=\partial_{z_i}P$ and $P_{ij}=\partial_{z_i}\partial_{z_j}P$ with $t$ held fixed. Choose a generically nonzero coefficient of $a,b$ and fix it to one.
+
+\subsection{A triangular estimate and what equality means}
+Write $C=T(P^2,-,-,-)$ and $M=T(P^3,-,-)$. For any jet through
+order two, all but at most two nodes give zeros when it is paired
+with four copies of $P$, since derivatives at an untouched node
+annihilate the corresponding kernel. The polynomial has degree at most
+five. Thus $T(P^4,-)=0$, and differentiation shows $M$ descends to $E$.
+Write $k=\operatorname{rank}M$, write $b_{ij}$ for $B(u_i,u_j)$
+modulo its radical and $\langle\ ,\ \rangle$ for the induced
+nondegenerate pairing there. The same six roots give
+\[
+ \langle b_{ij},b_{ij}\rangle=\langle b_{ii},b_{ij}\rangle
+ =\langle b_{ii},b_{jj}\rangle=0.
+\]
+Put $A_{ij,kl}=\langle b_{ij},b_{kl}\rangle$, and define
+\[
+ S_{ij,kl}=A_{ij,kl}+3A_{ik,jl}+3A_{il,jk},\qquad s=\operatorname{rank}S.
+\]
+Use $r$ for the codimension in $U$ of the common radical of the scalar
+coordinates of the product $b_{ij}$. If $M\ne0$, then
+\begin{equation*}\tag{T}
+ n-R-1\ \ge\ \operatorname{rank} T_{2,3}\ \ge\ 2+2r+k+s,
+\end{equation*}
+where $T_{2,3}$ is the flattening pairing quadratics with cubics.
+Indeed polynomial evaluations through degree two are totally isotropic
+for the occurrence sign pairing of signature $(n,n)$, so span at
+most $n$ dimensions. The affine-linear evaluations have dimension
+$R+1$ and pair to zero against all cubics. This gives the upper bound,
+unchanged by scalar extension.
+
+Assign weights $0,1,2$ to representatives of $P,U,E$ respectively. The derivative of
+$M(P_i,-)=0$ gives
+\[
+ T(P^2,P_i,P_j,w)=-M(B(u_i,u_j),w)/3.
+\]
+In particular $T(P^2,P_i,P_j,P_l)=0$. Differentiating this last
+identity including its jet arguments gives
+\[
+ T(P,P_i,P_j,P_k,P_l)=(A_{ij,kl}+A_{ik,jl}+A_{il,jk})/6.
+\]
+All entries of weight below four are zero. For quadratic rows of weights
+zero through four the blocks at complementary cubic weight have ranks
+$1,r,k+s,r,1$ respectively. The two ranks $r$ follow by the first
+identity, spanning by the products, and the common radical in the second
+identity. In the middle block use $PE,U^2$ against $P^2E,PU^2$.
+Removing the radical and eliminating $M$ leaves the Schur complement
+$S/18$. This proves the lower bound by triangularity.
+
+In particular, if equality holds throughout (T) and
+$P_\nu=\sum\nu_iP_i$ has class in the common radical, then
+\begin{equation*}\tag{D}
+ T(P,P_\nu,-,-,-)\in\langle C\rangle,
+ \qquad \partial_\nu C\in\langle C\rangle,
+ \qquad \partial_\nu M\in\langle M\rangle .
+\end{equation*}
+In fact the row $P P_\nu$ vanishes through column weight three.
+Choose independent rows in each complementary block. Together they
+are a basis by equality. A combination using positive row weights has
+a nonzero entry at the column weight complementary to the highest
+weight used. Only the $P^2$ row is left. The derivatives follow by
+symmetry, contracting the proportionality with $P$ for the last one.
+
+\subsection{A split contraction}
+Suppose $k=2$. There is a nonzero isotropic product, so the binary
+pairing splits over the function field. Write
+$M=c(t)x(t)\odot y(t)$, using the symmetric product, primitive
+homogeneous vector polynomials and a scalar polynomial. Primitivity
+of the product follows by reduction modulo each irreducible, since a
+product of nonzero linear forms over a field is nonzero. Write $b_x,b_y$
+for the degrees. Thus $\deg c+b_x+b_y=3$. Each factor is normal, that
+is, it annihilates $J_1$.
+
+At a node with $c(z_i)\ne0$ one factor belongs to $A_i$, by restriction
+of $M(z_i)$ to the annihilator of $A_i$. For the membership counts
+$p_x,p_y$ we have $p_x+p_y\ge5+b_x+b_y$, while $p_x\le b_x+3$
+and likewise for $y$. Indeed some $P_{jk}(t)x(t)$ is nonzero by
+spanning and has every membership outside $j,k$ as a root. A constant
+primitive factor has at most one membership. A linear primitive factor
+has at most three. To see this last assertion, four memberships give a
+plane spanned by the values at the first two nodes, since the two
+coefficient vectors are independent. In the rational direct sum of
+the first two kernels, the intersections with the third and fourth
+are graphs of rational injective partial maps from the first kernel
+to the second. On the intersection of their domains they send the
+first value to multiples of the second whose ratio is a cross-ratio
+of the four nodes. A rational left inverse of one map makes the ratio
+or its reciprocal an eigenvalue of a rational matrix, an impossibility
+for independent nodes. This argument also works over any extension.
+
+The bounds force degrees $2,1$ and disjoint membership sets $I,J$ of
+sizes five and three, respectively. In particular $M$ is primitive.
+The scalar second product $X$ obtained using $x$ has zero rows at $J$
+and zero diagonal on the marks, since in these cases at least four
+memberships are untouched. In the coordinates $v(z_i)$ all entries
+are constant multiples over the slope field of $\prod_{i\in I}(t-z_i)$
+by multiplying by both first denominators and counting degrees. The
+class of $b$ is proportional to $v(t)$ by interpolation, since
+$\sum_i P_i+b\in\langle P\rangle$ by uniqueness of the solution.
+Its square in the second quotient is zero, since simultaneous translation
+of the slopes changes the argument by the opposite translation up to
+scale. Hence the fixed form after removing the common factor vanishes
+on the whole curve diagonal. By symmetry and the three zero rows it is
+proportional to
+\[
+ (u-v)^2 f(u)f(v),\qquad f(u)=\prod_{j\in J}(u-z_j)
+\]
+in the two curve parameters. It has rank three with radical the span of
+the three $J$ labels. Its restriction to $H=\langle v(z_i):i\in I\rangle$
+still has rank three by interpolation. The other scalar form $Y$ vanishes
+on $H^2$ since $P_{ij}y$ has degree at most two and three roots for
+$i,j\in I$. It is the product of the linear equation $h_H$ of $H$ with
+a linear form independent of $h_H$, because $Y(v(t),v(t))=0$ and
+$h_H(v(t))\ne0$. Therefore $\operatorname{rad}Y\subset H$, and $r\ge4$.
+
+For $w\notin H$ set $l=Y(-,w)|_H\ne0$. Up to a nonzero scalar the
+block of $S$ on $H^2$ against $Hw$ sends $u\in H$ to
+\[
+ l(u)X+3X(u,-)\otimes l+3l\otimes X(u,-) \quad\text{on }H.
+\]
+Its kernel lies in the radical of $X|_H$ by rank three, first forcing
+$l(u)=0$. Its rank is at least three. The $H^2$ diagonal block is zero,
+so $s\ge6$. Thus (T) requires $28-R\ge18$.
+At $R=10$ this forces $n=29$, equality and $r=4$. The common radical is then precisely
+$H\cap\langle v(z_j):j\in J\rangle$.
+
+
+In particular a split is impossible for $\sigma=0$, since $Y$ factors and cannot vanish identically on a spanning irreducible curve. At rank ten the following obstruction works without that extra vanishing.
+
+\subsection{The descent lemma at rank ten}
+Suppose $I,J$ partition the nodes into five and three. Assume $M$ splits
+as a constant in the argument times $x\odot y$, with independent
+primitive homogeneous vector factors of degrees two and one having
+memberships in the rational kernels $A_i$ at $I,J$, respectively.
+Assume also that
+\[
+ T(P,P_\nu,-,-,-)\in\langle C\rangle
+ \quad\hbox{if}\quad
+ \sum_i\nu_i u_i\in
+ H\cap\langle v(z_j):j\in J\rangle,\qquad
+ H=\langle v(z_i):i\in I\rangle .
+\]
+These assumptions are incompatible.
+
+For the link to flattening equality, the indicated intersection has
+dimension two by Vandermonde independence. The common radical is
+contained in it by the two scalar factors, so codimension four gives
+equality. The row $PP_\nu$ vanishes through cubic column weight three. At weight three its entries use either the product of $\nu$ with
+one first class or a sum of three pairings each containing such
+a product. Lower weights vanish by the differentiated identities.
+In the equality case the independent rows selected at complementary
+weights exhaust the flattening rank. In any linear combination
+involving a positive weight, the highest such weight produces a
+nonzero entry in its complementary block, untouched by lower weights.
+This gives precisely the required proportionality, including when
+$P_\nu$ itself has a component along $P$.
+
+Set $F=\mathbb Q(z_i:i\in I)$ and take a generic matrix $g$ with
+four independent entries over $F$. Write the other three nodes as
+$g^{-1}$ applied to three fixed distinct rational points. The ordered
+triple determines the projective matrix uniquely and rationally by
+the cross-ratio coordinate. Thus its entries as points are generic
+over $F$ and scalar rescaling of $g$ does not change $P$. Keep all four entries of $g$. Only the triple of slopes is read projectively here. Since $h=1$, the fixed normalization of the pencil puts $P$ over the field of the eight slopes. The same $P$ gives both $C$ and $M$.
+At fixed homogeneous argument $t$, write $\lambda=[gt]$.
+An infinitesimal motion fixing $\lambda$ acts on the three original
+nodes by the vector field of $-g^{-1}\delta g$, a quadratic polynomial
+in affine coordinates vanishing at $t$. Its velocities are
+$\nu_j=(z_j-t)(a_0+a_1z_j)$. Evaluating the equation
+$\prod_{i\in I}(X-z_i)$ of $H$ on $\sum_j\nu_j u_j$ gives zero by
+interpolation of a linear polynomial on three nodes. Hence the
+derivatives of $C$ and $M$ are proportional to themselves, by
+differentiation and contraction with $P$. The two factors also have
+zero projective derivatives. To see this, differentiate the product of their
+linear forms, then reduce modulo one of the two relatively prime
+linear forms and repeat for the other. This division is in the
+generic function field. Coincident factors at special arguments
+do not enter.
+
+On an affine chart, fixing $t,\lambda$ imposes one nonzero linear
+equation $\det(gt,\lambda)=0$ on the entries of $g$. The function
+field is purely transcendental in three further entries over
+$F(t,\lambda)$. Every coordinate ratio of the four projective
+maps is killed by each of the three relative partial derivatives,
+so lies in $F(t,\lambda)$. This rules out a residual algebraic
+choice of branch. Represent the maps by coprime bihomogeneous
+tuples over $F$. Their base loci are finite over an algebraic
+closure since a curve of common zeros would give a common factor in an
+affine chart or a common boundary factor. A geometric common factor
+would yield one over $F$ by taking its distinct conjugates.
+For every such point, including either coordinate at infinity, the
+graph condition is a proper linear equation on $g$. The generic
+graph avoids all of them. Thus substitution $\lambda=gt$ as vectors
+produces primitive binary tuples whose degrees are the sums of the
+two bidegree entries. An affine leading coefficient may vanish in
+one component, but a simultaneous drop would be a base point at
+the argument infinity. This reasoning makes no assertion about
+an exceptional graph meeting the base locus.
+
+The degrees of $C,M,x,y$ on this graph are $2,3,2,1$.
+Indeed the product is primitive by reduction modulo any irreducible
+and $M=C(P,-,-)$ rules out a common factor in $C$.
+Two primitive tuples giving the same projective map differ by a
+nonzero field scalar, by unique factorization.
+For each $i\in I$, fixing the first argument at $z_i$ and varying
+$g$ gives $x(z_i,\lambda)\in A_i$ for generic $\lambda$.
+If the first degree were at most one, this would give a binary tuple
+of degree at most one with five memberships. A constant can have at
+most one, even after discarding a possible common root of a linear
+tuple. For independent linear coefficients, use the first two values
+as a basis of their plane. Intersections of the other two kernels
+with the direct sum of the first two kernels are graphs of rational
+injective partial maps. On the intersection of their domains, the
+first value is taken to multiples of the second with ratio the
+cross-ratio of the four nodes. Composing one map with a rational
+left inverse of the other makes this transcendental ratio an
+eigenvalue of a rational matrix, impossible even over an extension.
+Thus $x$ has bidegree $(2,0)$. A $y$ of bidegree $(1,0)$ would
+take its values in each $A_j$ identically as $z_j$ varies freely,
+so $y$ has bidegree $(0,1)$. Primitivity gives bidegree $(2,1)$
+for $M$.
+
+Let $\beta$ be the second degree of the representative $C_0$ and
+write $C=c(g)C_0(t,gt)$, $M=m(g)M_0(t,gt)$, with $c,m\in F(g)^*$.
+Now fix $gt$ as a vector. Preserving its projective class alone could still change the homogeneous representatives. For $\delta g\,t=0$ the representatives are unchanged.
+The identity $(\delta C)(P,-,-)=2\,\delta M/3$ yields
+$\delta(m^2/c^3)=0$. Take $t=(1,T_0)^{\mathsf T}$ and vary a single
+row by $(-T_0,1)$. The ratio is independent of $T_0$, so comparing
+the two coefficients forces both partial derivatives in that row
+to vanish. Repeating in the other row gives $m^2/c^3\in F^*$.
+But $g\mapsto ug$ multiplies $m$ by $u^{-1}$ and $c$ by $u^{-\beta}$, hence the ratio by $u^{3\beta-2}$. The possible exponents for $\beta=0,1,2$ are $-2,1,4$.
+No integer $\beta$ works. A change of normalization of $P$ would
+multiply $m,c$ by the third and second powers of the same scalar,
+leaving this argument unchanged.
+
+
+
+\section{Nonbinary ranks of the fifth contraction}
+
+\subsection{The rank-three equality and the rank-four bound}
+
+We prove $s\ge5$ when $k=3$, and $s\ge4$ when $k=4$.
+In both cases $r\ge4$. In fact at least $k-1$ scalar coordinates of the
+projected product vanish on the whole diagonal by the hypothesis on
+$E$. Modulo the common radical the curve gives $r$ independent
+polynomials whose products span at least $2r-1$ dimensions. Take a
+basis of increasing degrees and multiply first by the lowest and then
+by the highest. Thus $k-1\le (r-1)(r-2)/2$. In particular $r\ge5$
+for $k\ge5$ as well. Also $s>0$ whenever $k>0$, since the transformation
+from $A$ to $S$ on the three pairings of four arguments has eigenvalues
+$7,-2,-2$.
+
+Work over the algebraic closure. Realize $S$ on the quotient by its
+radical, with spanning vectors $c_{ij}$ and nondegenerate pairing
+$(\, ,\,)$ of dimension $s$. Every $c_{ij}$ is isotropic and
+$c_{ii}\perp c_{ij}$ by the six-root identities. Define
+\[
+ D_i(j,l)=\langle b_{ii},b_{jl}\rangle,\qquad
+ H_i(j,l)=\langle b_{ij},b_{il}\rangle.
+\]
+Then
+\[
+ (c_{ii},c_{jl})=D_i(j,l)+6H_i(j,l),\qquad
+ (c_{ij},c_{il})=3D_i(j,l)+4H_i(j,l).
+\]
+A star at $i$ means the span over the second index with $i$ fixed.
+
+Assume $s\le4$ for $k=3$ or $s\le3$ for $k=4$. If $b_{ii}\ne0$, the
+matrix $D_i$ is nonzero by spanning and vanishes on the full curve
+diagonal. Indeed all diagonal products are in a line by the fixed
+coordinates, and the nonzero $b_{ii}$ spans that isotropic line. So
+$D_i$ has rank at least three, since a rank at most two quadratic
+factors and the curve spans. For $k=3$, all $b_{ij}$ are isotropic in
+$b_{ii}^\perp$ and hence proportional to $b_{ii}$. Thus $H_i=0$ and
+$c_{ii}\ne0$. But the second displayed Gram matrix has rank at most
+$s-2\le2$ since its vectors lie in $c_{ii}^\perp$, a contradiction.
+For $k=4$, $\operatorname{rank}H_i\le k-2=2$. Neither displayed
+matrix can vanish. If $c_{ii}=0$ the first vanishes, and otherwise
+every isotropic $c_{ij}\in c_{ii}^\perp$ is proportional to $c_{ii}$
+since $s\le3$, making the second vanish. This also contradicts the
+two ranks. We conclude that $b_{ii}=0$ for all marks.
+
+Here is a useful elementary observation about any bilinear symmetric
+array of vector products on these labels, with zero diagonal. If every
+star has dimension at most one, the values span at most a line.
+Join indices where the entry is nonzero. Each nontrivial component
+uses one line and has at least four vertices, as a nonzero row on $U$
+cannot vanish on six labels. Two such components would have size four
+each. Retaining one diagonal block and applying a scalar functional
+detecting it still defines a bilinear form, since in each slot all
+relations hold row by row after keeping or deleting entire rows.
+It descends to a nonzero binary quadratic on quotienting by the four
+other labels. The four remaining labels give distinct projective
+points by independence of every six. Vanishing on those four is
+impossible.
+
+For $k=4$, $D_i=0$ and either $c_{ii}=0$ or the $c$-star is totally
+isotropic. The two displayed formulas force $H_i=0$ and $c_{ii}=0$
+in either case. All $c$-stars are now totally isotropic, hence have
+dimension at most one. By the observation their span has dimension at
+most one, impossible since $s>0$ and a nondegenerate line admits no
+nonzero isotropic vector.
+
+For $k=3$, every $b$-star has dimension at most two. Otherwise
+$\operatorname{rank}H_i=3$, forcing $c_{ii}\ne0$ and hence
+$\operatorname{rank}(4H_i)\le s-2\le2$. At least one star has
+dimension two by the observation. Each two-dimensional $b$-star is
+spanned by two distinct isotropic lines and therefore nondegenerate. Indeed rank zero would give a totally isotropic plane in three dimensions and rank one only a single isotropic line.
+Its nonzero entries split into two classes by these lines. Each class
+has at least three members, since a functional detecting one line
+and killing the other gives a nonzero row, with at most five zeros.
+
+All $c_{ii}$ are mutually orthogonal since $D_i=0$ and every
+$b_{ij}$ is isotropic. If two indices $i,j$ with two-dimensional
+$b$-stars satisfy $b_{ij}\ne0$, then $c_{ii},c_{jj}$ are independent.
+Indeed $H_i(j,-)\ne0$ by nondegeneracy, whereas $H_j(j,-)=0$, and $c_{jj}\ne0$ since $H_j\ne0$.
+Thus they span a totally isotropic plane, necessarily the full span
+of all the $c_{ll}$ since $s\le4$. This plane equals its own orthogonal
+complement, so $c_{ij}$ belongs to it. Fix $i$ with a two-dimensional
+$b$-star. Its two classes cannot both contain a neighbor with
+two-dimensional $b$-star. Otherwise the corresponding $c_{ij},c_{il}$
+belong to that same plane, yet $(c_{ij},c_{il})=4H_i(j,l)\ne0$.
+
+An entire class of at least three neighbors therefore has
+one-dimensional $b$-stars, all equal to the same line $L$. Reducing
+the product modulo $L$ gives two independent scalar quadrics on $U$
+modulo three such neighbors. That quotient has dimension three, and
+the other five labels give five projective points with no three
+collinear. Both quadrics vanish there, which is impossible. Indeed the
+five evaluations on ternary quadrics are independent. For each point
+take the product of the two lines on two disjoint pairs of the other
+four points. This proves the asserted bounds. In particular any
+$k\ge3$ costs at least $18$ in (T), excluding all such
+cases for $R\ge11$. Rank one is impossible by isotropic spanning.
+
+
+
+\subsection{The full normal space in rank ten}
+The binary case at rank ten was handled in Section 14.3. We address the remaining nonbinary case. Indeed $k\ge5$ would cost at least $2+10+5+1=18$ and here $k\le e=R-7$, so only $R\ge12$ could require it. At $R=10$, $k\le3$. The only remaining case in these ranks is $R=10,n=29,k=e=3$. For $\sigma=-1$ consider the curve $N(t)=J_1(t)^\perp$ of normal three-planes. Its primitive Pl\"ucker tuple is dual to that of the first seven-dimensional space. Wedge $P$ with six first derivatives, multiply by the six corresponding $D_i$ and divide by $\prod_i(t-z_i)$. At an omitted node divisibility follows by changing the six labels to include the node. Such a change costs a nonzero constant by the normalized label coordinates modulo $P$. This gives a homogeneous degree-five tuple.
+
+At a nonnode, a dependence of $P$ and six chosen first jets
+specializing there lifts to a linear polynomial equal to
+$(T-t)c$. At infinity it lifts to a constant $c$ instead.
+In both cases $c\in\mathcal D$ vanishes on the two omitted kernels,
+so $c=0$ by $d=2$, and generic column independence kills the
+relation. At a node choose the six to include its index $i$.
+Each null combination omits $P_i$ by restriction to $A_i$.
+After division by $T-z_i$, the resulting $c$'s have independent
+restrictions modulo $b$ there by the same omitted-kernel argument.
+Define $w_i$ as the raw nullity for a frame containing $i$. A constant column change makes precisely $w_i$ columns disappear. Since their divided limits are independent modulo the others, the raw wedge has order exactly $w_i$ in this frame. Write $W_B$ for the raw wedge for a six-set $B$. All normalized wedges agree up to nonzero constants and the normalizing factor is $\prod_{j\in B}D_j/p(t)$. Consequently
+\[
+  \operatorname{ord}_{z_i}W_B=w_i+\mathbf1_{\{i\notin B\}} .
+\]
+The extra order for an omitted mark is a statement about the raw wedge. It is not another unit of normalized nullity. The nonnode calculation includes infinity, giving primitive degree $5-\sum_i w_i$ for the normal plane.
+
+More explicitly the divided columns at $z_i$ span the limiting space together with the independent specialized columns. Indeed, a linear combination of the $c$'s restricting to a multiple of $b$ on $A_i$ belongs to $\mathcal D$ by the restrictions elsewhere. Its vanishing on the two omitted kernels forces it to be zero. So these restrictions supplement the single restriction of $P_i$ and $\dim(N(z_i)\cap A_i)=r_i-1-w_i$. The identities $M(t)(J_1(t),-)=0$ hold on the divided columns before specialization, so $M(z_i)$ kills the entire limiting first space. The annihilator of the image of $\operatorname{Ann}(A_i)$ in $N(z_i)^*$ is $N(z_i)\cap A_i$. Since $M(z_i)$ is zero on two arguments in $\operatorname{Ann}(A_i)$, the corresponding subspace in $N(z_i)^*$ has codimension $r_i-1-w_i$. Hence $\rk M(z_i)\le2(r_i-1-w_i)$. The third exterior power, of degree nine, is a nonzero scalar polynomial times the primitive outer square of these normal coordinates, by symmetry, generic rank three and unique factorization. Its order at each node is at least the rank loss. Thus
+\[
+ \sum_i(5-2r_i+2w_i)_+\le9-2\deg N=-1+2\sum_i w_i .
+\]
+The untruncated sum is $-2+2\sum_i w_i$. The eight odd summands must be positive except possibly a single $-1$, so $\sum w_i\ge4$ and the degree is at most one.
+
+A constant or linear primitive Pl\"ucker tuple gives a constant
+plane or, on a pivot chart, a plane with graph matrix $A+\phi(t)D$.
+Every minor of this matrix is a ratio of Pl\"ucker coordinates
+and thus affine in the same nonconstant $\phi$. The coefficients
+of $\phi^2$ show all two-rowed minors of $D$ vanish.
+Consequently the derivative modulo the plane has rank at most one. The dual first space has the same rank bound, since the derivative of the annihilator graph is the negative transpose.
+
+
+But differentiating $b\in J_1$ in the slope variables gives the classes of $\partial_tP_i$ modulo $J_1$ as $B(u_i,[b])$, since the coefficients in a first-frame expression for $b$ differentiate into $J_1$. Also $\partial_tP=b$ is in $J_1$. Two fixed independent scalar tests exist since $e=3$. Their rows at $v(t)$ have the form $Q_j(v(t),v(y))$ as $y$ varies. Their ratio, if defined over $K(t)$ alone, belongs also to $K(y)$ by symmetry and thus to $K$, contradicting independence. The derivative of the first space has rank at least two, a contradiction.
+
+At $\sigma=0$ we have $S=22$. The degree inequality alone allows degree two, as witnessed by ranks $(2,2,3,3,3,3,3,3)$ and $w=(0,0,1,1,1,0,0,0)$ with both sides equal to five. This is a test of the inequality only. We use the following alternative.
+
+\begin{lemma}[Triangle obstruction]
+Suppose a spanning polynomial curve in a four-space has four marked values forming a basis. Let $b$ be a symmetric product onto a three-space with a nondegenerate quadratic form. If the product of the curve with itself vanishes identically, the six products at distinct pairs of these four marks cannot all be isotropic.
+\end{lemma}
+\begin{proof}
+Use the marked basis $e_i$ and write the curve as $\sum f_i(x)e_i$. The four $f_i$ are independent and all $b(e_i,e_i)$ vanish. The three scalar coordinates are independent relations among the six products $f_if_j$, $i<j$. No relation supported on one star is possible, by cancelling $f_i$. Projection of the relation space spanned by these three rows to every opposite triangle is therefore an isomorphism. In particular every two incident edges have nonproportional nonzero values since they lie on a triangle.
+
+At a selected mark choose the first Taylor coefficient transverse to its marked line. It exists by spanning. In the diagonal identity all earlier terms have both arguments on the marked line. The transverse vector is therefore in the star kernel along with the mark. The star image has dimension at most two but contains three distinct isotropic lines. This would give a totally isotropic plane in a nondegenerate ternary space, a contradiction.
+\end{proof}
+
+At $\sigma=0,k=3$ the equality case in (T) forces $r=4$. Pass to $U/\operatorname{rad} b$ for the common radical of the scalar product coordinates. This effective space has dimension four and the product still spans the ternary target. All scalar tests vanish on the entire diagonal. The projected marks span, so choose four independent ones. The lemma contradicts the six-root identities. This finishes the fifth-order alternatives.
+
+
+\section{The moving rank-nine split and physical layers}
+At $R=9,S=18,d=2$, we have $e=2$. The Gram inequality excludes $n\le26$. Indeed $\sum b_i=36$ requires at least $36^2/8+36^2/18=234$ at $n=26$, and equality would force all ranks equal. For $M\ne0$ the two-dimensional split proved above applies. At a membership the primitive factor is nonzero, lies in $A_i$ and is annihilated by $P_i(z_i)$ by polynomial normality. Hence $b$ kills it there. This is impossible in a rational line by rational injectivity. All ranks are at least two, so the only possibilities are $22222233,22222224$.
+
+
+\head{The dual polynomial on five kernels}
+For each $i\in I$ let $C_i\subset A_i$ be the smallest rational subspace containing $x(z_i)$ after extension, of dimension $k_i$. Put $W=\sum C_i$, $w=\dim W$ and $s=\sum k_i$. Differentiating the original constraints or normality gives
+\[
+             b\, x(z_i)=-P_i(z_i)x(z_i)=0.
+\]
+Thus $k_i\ge2$ by rational injectivity on $A_i$ and primitive nonvanishing. We have $10\le s\le12$.
+
+Consider the system for a vector polynomial $X$ in $W$ of degree at most two with $X(z_i)\in C_i$ for the five labels. Over the slope field its solution space has dimension one. In fact interpolation identifies these polynomials with dependencies on the five row groups $C_i\otimes(1,z_i)$, by taking $v_i=X(z_i)/\prod_{j\in I\setminus\{i\}}(z_i-z_j)$. The equations $\sum v_i=\sum z_i v_i=0$ remove exactly the top two coefficients of the degree-four interpolant. These dependencies embed in those for all eight $A_i$ row groups. There the dimension is $S-(2R-h)=1$. Thus we can use a rational representative $x$ depending only on the five nodes, obtained by solving this system. Also $2w\ge s$, since the dual linear-polynomial constraint matrix has rank $s-1$ and a nonzero kernel containing the restricted $P$.
+
+The derivatives of this $x(t)$ span $W$ after extension. To see this, solve in translated variables using node differences and $t-z_{i_0}$ for one fixed label $i_0\in I$. Rescaling by a rational function of the nodes preserves all jet spaces. The values at the nodes have full rational span in the sense of the defining $C_i$. A putative rational-function relation over $\Q(t)$ on the coordinates becomes, after translation of all nodes by $-t$ and clearing denominators, a nonzero constant rational relation, by comparing powers of $t$. This is impossible. The differentiated span is therefore full. Indeed its reduced pivot basis is killed by all five parameter derivatives by stability, so any proper span would yield a nonzero annihilator over $\Q(t)$.
+
+Its first quotient has dimension exactly three. It is at least three since
+\[
+                 P_j\,\partial_k x=-P_{jk}x
+\]
+by differentiation of normality, with $P_jx=0$, and the right side has rank at least three. For the upper bound change the argument of a quadratic by a fractional linear map, clearing the denominator squared, and move the nodes by the inverse map. The solution is still the same family up to scale by uniqueness. Infinitesimal changes fixing $t$ thus give the two relations with coefficients $(z_i-t)$ and $z_i(z_i-t)$ modulo $x$. Explicitly the changes can use $T\mapsto T+\epsilon(T-t)$ and $T\mapsto T/(1-\epsilon(T-t))$. This proves the bound. In particular any three labels are independent in this quotient and suitable rescalings identify them with $(1,z_i,z_i^2)$ by the same interpolation formula on five nodes.
+
+Now apply the greedy determinant argument to $x$ with kernels $\operatorname{Ann}_W(C_i)$ in $W^*$, of dimensions $w-k_i$. The column degree is two, so
+\[
+                         3w-s\le\sum e_i\le F(w).
+\]
+In this formula $\operatorname{Ann}_W(C_i)$ means the annihilator inside $W^*$. No auxiliary variables are needed. Since $w\le9$ this leaves only
+\[
+                 (w,s)=(5,10),\ (6,11),\ (6,12),\ (7,12),\ (8,12).
+\]
+At $(6,11),(7,12),(8,12)$ equality is necessary. The first three singletons contribute three. For $w=6,7$ a triple of distinct labels would need eight terms, so each remaining term must contribute two. For $w=8$ reaching twelve requires a triple, whose entire box exhausts the ideal. In particular no pure square can occur for any priority. Put each label first in turn. Its square is then first within its degree and must vanish in the second quotient. Thus all scalar quadratic tests vanish on the five conic labels and therefore on the whole conic by degree four. Only one independent such test exists, since restriction of the six basic quadratic monomials spans the five polynomials of degrees zero through four. A greedy basis with at most one pair cannot have a squarefree triple. In the sizes under discussion equality requires at least two independent mixed pairs (at size seven a nonsquarefree higher term would require a pure square divisor). This excludes those three cases.
+
+
+
+\head{The physical quotient}
+Use the lower masses $3,5,6,10$ for three, four, five and six of the independent directions within a nonempty balanced layer. These count occurrences per sign. Every quotient here is rational, and in each balanced layer the original physical coordinates give disjoint signed lists. When a matching preserves the layer, its direction contributes to this lower mass.
+
+We use a stronger form of the matching rule. If a kernel is injective in a quotient and exactly two occupied quotient sites lie in one of its projected cosets, their entire signed layers are negatives of translates of one another. Indeed the displacement between the sites has a unique lift in that kernel, and all occurrences must move to the other site. A pair cannot occur for two such kernels, since the two displacements would differ, giving a period of a nonempty finite support. The graph formed by such pairs has no odd cycle. An odd cycle gives a signed layer equal to the negative of its translate, which is impossible by finiteness and nonvanishing.
+
+If the full five inside kernels span a six-space with all three outside ranks two, the quotient has exactly four affinely independent sites, each costing at least six by five-row balance. There are at least four sites by spanning and at most four by cost. At least two outside planes project injectively by capacity $6+F(6)=13$ against inside load twelve. Each gives two pairs. The two different pairings connect all four sites, forcing equal mass. At 27 and 29 this is impossible and at 28 each costs seven. A third injective plane would give an odd cycle. A noninjective one projects to at most a line, leaving an isolated site by affine independence. Its layer balances on six rows, requiring ten. This covers $(6,12)$.
+
+For $(5,10)$ the five inside planes $C_i$ already saturate the five-space $W$, of capacity $5+F(5)=10$. All three outside kernels project injectively, at least one being a plane. There are at least six quotient sites since the projection beyond that plane has affine dimension two and no class is a singleton. Four full inside planes would cost at least five per site. Thus both threes are inside and the three outside planes all have rank two. The two larger inside kernels project to lines. Coincident lines give the six-space case. Otherwise group sites by the planes parallel to the span of these two lines. There are at least three groups. Each costs at least six and each site at least three. A site alone on either axis-parallel costs at least five. For sizes $1,2,3,4,5,\ge6$ the group costs are therefore at least $6,10,13,12,17,3s'$ respectively, with $s'$ the group size. At size three at least two sites are isolated on some axis-parallel, and at five at least one is, since otherwise at most two rows and two columns are occupied.
+
+The pair rule for each outside plane requires at least three classes on these sites since their further quotient has affine dimension two. Six sites would give three disjoint perfect matchings in a bipartite graph on six vertices, forcing connectivity and equal masses, impossible at 27, 28 or 29. At seven or more sites and mass at most 29, sorting group sizes leaves only $(1,2,4)$ and $(1,1,5)$, both at seven sites. The possible sorted masses are
+\[
+ (3,3,3,3,5,5,6),\ (3,3,3,3,5,5,7),\
+ (3,3,3,3,5,6,6),\ (3,3,3,4,5,5,6).
+\]
+Each outside plane gives classes of sizes $2,2,3$ by spanning and absence of singletons. Thus there are six distinct pair edges. Edges join equal masses and form a bipartite graph. On a class of size $s'$ there are at most $\lfloor(s')^2/4\rfloor$ such edges, giving at most five in total in every displayed case. This proves the exclusion. 

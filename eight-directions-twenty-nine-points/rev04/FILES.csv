@@ -1,0 +1,124 @@
+path,role,terms,notice
+ATTRIBUTION.md,Documentation,CC BY 4.0 for author contributions,LICENSE-PAPER.txt
+CC-BY-4.0.txt,License text or original notice,Retained upstream terms,CC-BY-4.0.txt
+CITATION.cff,"Inventory, metadata or checksum list",CC BY 4.0 for author contributions,LICENSE-DATA.txt
+CONTRIBUTIONS.md,Documentation,CC BY 4.0 for author contributions,LICENSE-PAPER.txt
+FILES.csv,"Inventory, metadata or checksum list",CC BY 4.0 for author contributions,LICENSE-DATA.txt
+LICENSE-CODE.txt,License or scope statement,See specific grant and exceptions,LICENSE-CODE.txt
+LICENSE-DATA.txt,License or scope statement,See specific grant and exceptions,LICENSE-DATA.txt
+LICENSE-PAPER.txt,License or scope statement,See specific grant and exceptions,LICENSE-PAPER.txt
+LICENSE.md,License or scope statement,See specific grant and exceptions,LICENSE.md
+README.md,Documentation,CC BY 4.0 for author contributions,LICENSE-PAPER.txt
+REPRODUCE.md,Documentation,CC BY 4.0 for author contributions,LICENSE-PAPER.txt
+SHA256SUMS,"Inventory, metadata or checksum list",CC BY 4.0 for author contributions,LICENSE-DATA.txt
+THIRD-PARTY/GUST-FONT-LICENSE.txt,License text or original notice,Retained upstream terms,THIRD-PARTY/GUST-FONT-LICENSE.txt
+THIRD-PARTY/MSBM10-OFL.txt,License text or original notice,Retained upstream terms,THIRD-PARTY/MSBM10-OFL.txt
+THIRD-PARTY/Mathlib-LICENSE.txt,License text or original notice,Retained upstream terms,THIRD-PARTY/Mathlib-LICENSE.txt
+THIRD-PARTY/NOTICES.md,Font and Mathlib credit,Third-party terms as identified,THIRD-PARTY/NOTICES.md
+certificate/SHA256SUMS,"Inventory, metadata or checksum list",CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/code/adjacent.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+certificate/code/controls.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+certificate/code/counts.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+certificate/code/cubic.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+certificate/code/four.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+certificate/code/fourplus.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+certificate/code/integer.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+certificate/code/models.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+certificate/code/projectors.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+certificate/code/review8.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+certificate/code/routes.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+certificate/code/seed.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+certificate/code/seven.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+certificate/code/special.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+certificate/code/verify.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+certificate/data/H175.csv,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/L38.csv,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/added.csv,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/bridge.csv,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/coordinates.csv,R29 Rev01 table,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/dependencies.csv,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/focus29.csv,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/impact.csv,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/jets.csv,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/matches.csv,R29 Rev01 table,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/minors.csv,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/negative.csv,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/pair_orders.csv,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/proof213.csv,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/rank1.csv,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/ranks.csv,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/residual.csv,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/seed.csv,R29 Rev01 table,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/series.csv,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/data/weights.json,Verification data,CC BY 4.0 for author contributions,LICENSE-DATA.txt
+certificate/logs/adjacent.log,Expected output,CC BY 4.0 for author contributions only,LICENSE-DATA.txt
+certificate/logs/controls.log,Expected output,CC BY 4.0 for author contributions only,LICENSE-DATA.txt
+certificate/logs/counts.log,Expected output,CC BY 4.0 for author contributions only,LICENSE-DATA.txt
+certificate/logs/cubic.log,Expected output,CC BY 4.0 for author contributions only,LICENSE-DATA.txt
+certificate/logs/four.log,Expected output,CC BY 4.0 for author contributions only,LICENSE-DATA.txt
+certificate/logs/fourplus.log,Expected output,CC BY 4.0 for author contributions only,LICENSE-DATA.txt
+certificate/logs/integer.log,Expected output,CC BY 4.0 for author contributions only,LICENSE-DATA.txt
+certificate/logs/models.log,Expected output,CC BY 4.0 for author contributions only,LICENSE-DATA.txt
+certificate/logs/projectors.log,Expected output,CC BY 4.0 for author contributions only,LICENSE-DATA.txt
+certificate/logs/review8.log,Expected output,CC BY 4.0 for author contributions only,LICENSE-DATA.txt
+certificate/logs/routes.log,Expected output,CC BY 4.0 for author contributions only,LICENSE-DATA.txt
+certificate/logs/seed.log,Expected output,CC BY 4.0 for author contributions only,LICENSE-DATA.txt
+certificate/logs/seven.log,Expected output,CC BY 4.0 for author contributions only,LICENSE-DATA.txt
+certificate/logs/special.log,Expected output,CC BY 4.0 for author contributions only,LICENSE-DATA.txt
+formal/lean/BadPrefix.lean,Lean rejection test,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/BadRadix.lean,Lean rejection test,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/BadThirty.lean,Lean rejection test,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/BadUnconditional.lean,Lean rejection test,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/Gate29.lean,Proof module,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/Positive.lean,Lean positive test,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/Radix29.lean,Proof module,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/Review28.lean,Project bridge or application,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/Review29.lean,Project bridge or application,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/SHA256SUMS,"Inventory, metadata or checksum list",CC BY 4.0 for author contributions,LICENSE-DATA.txt
+formal/lean/build-deps.sh,Verification code,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/check.sh,Verification code,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/env/F8-LICENSE-CODE.txt,License text or original notice,Retained upstream terms,formal/lean/env/F8-LICENSE-CODE.txt
+formal/lean/env/REV07_LICENSE-CODE.txt,License text or original notice,Retained upstream terms,formal/lean/env/REV07_LICENSE-CODE.txt
+formal/lean/env/isolated_pins.csv,"Inventory, metadata or checksum list",CC BY 4.0 for author contributions,LICENSE-DATA.txt
+formal/lean/env/mathlib-lake-manifest.json,Mathlib configuration,Apache-2.0,THIRD-PARTY/NOTICES.md
+formal/lean/env/preflight.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/env/strict_sources.py,Verification code,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/expected.log,Expected output,CC BY 4.0 for author contributions only,LICENSE-DATA.txt
+formal/lean/input-sources.sha256,"Inventory, metadata or checksum list",CC BY 4.0 for author contributions,LICENSE-DATA.txt
+formal/lean/replay.sh,Verification code,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/sources/Arbitrary.lean,F8 Rev12 source,MIT (existing notices),formal/lean/env/F8-LICENSE-CODE.txt
+formal/lean/sources/Cancel.lean,Proof module,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/sources/Doubling.lean,Proof module,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/sources/Fano.lean,F8 Rev12 source,MIT (existing notices),formal/lean/env/F8-LICENSE-CODE.txt
+formal/lean/sources/FanoNodup.lean,F8 Rev12 source,MIT (existing notices),formal/lean/env/F8-LICENSE-CODE.txt
+formal/lean/sources/FanoOrder.lean,F8 Rev12 source,MIT (existing notices),formal/lean/env/F8-LICENSE-CODE.txt
+formal/lean/sources/FanoOrdinaryPadding.lean,F8 Rev12 source,MIT (existing notices),formal/lean/env/F8-LICENSE-CODE.txt
+formal/lean/sources/FanoPoints.lean,F8 Rev12 source,MIT (existing notices),formal/lean/env/F8-LICENSE-CODE.txt
+formal/lean/sources/FanoRow0.lean,F8 Rev12 source,MIT (existing notices),formal/lean/env/F8-LICENSE-CODE.txt
+formal/lean/sources/FanoRow1.lean,F8 Rev12 source,MIT (existing notices),formal/lean/env/F8-LICENSE-CODE.txt
+formal/lean/sources/FanoRow2.lean,F8 Rev12 source,MIT (existing notices),formal/lean/env/F8-LICENSE-CODE.txt
+formal/lean/sources/FanoRow3.lean,F8 Rev12 source,MIT (existing notices),formal/lean/env/F8-LICENSE-CODE.txt
+formal/lean/sources/FanoRow4.lean,F8 Rev12 source,MIT (existing notices),formal/lean/env/F8-LICENSE-CODE.txt
+formal/lean/sources/FanoRow5.lean,F8 Rev12 source,MIT (existing notices),formal/lean/env/F8-LICENSE-CODE.txt
+formal/lean/sources/FanoRow6.lean,F8 Rev12 source,MIT (existing notices),formal/lean/env/F8-LICENSE-CODE.txt
+formal/lean/sources/Final.lean,Proof module,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/sources/Fixed26.lean,Proof module,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/sources/Graded.lean,Proof module,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/sources/Jets.lean,Proof module,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/sources/Link.lean,Proof module,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/sources/Transfer.lean,Proof module,MIT for author contributions,LICENSE-CODE.txt
+formal/lean/sources/Triangle.lean,Proof module,MIT for author contributions,LICENSE-CODE.txt
+paper/8D29R4.tex,Manuscript source,CC BY 4.0 for author contributions,LICENSE-PAPER.txt
+paper/8D29_Rev04_EN.pdf,Unrefereed preprint,CC BY 4.0 for original text. Font exceptions apply.,LICENSE.md
+paper/D.tex,Manuscript source,CC BY 4.0 for author contributions,LICENSE-PAPER.txt
+paper/H.tex,Manuscript source,CC BY 4.0 for author contributions,LICENSE-PAPER.txt
+paper/L.tex,Manuscript source,CC BY 4.0 for author contributions,LICENSE-PAPER.txt
+paper/arrays.tex,Manuscript source,CC BY 4.0 for author contributions,LICENSE-PAPER.txt
+paper/blocks.tex,Manuscript source,CC BY 4.0 for author contributions,LICENSE-PAPER.txt
+paper/core.tex,Manuscript source,CC BY 4.0 for author contributions,LICENSE-PAPER.txt
+paper/cost.tex,Manuscript source,CC BY 4.0 for author contributions,LICENSE-PAPER.txt
+paper/cubic.tex,Manuscript source,CC BY 4.0 for author contributions,LICENSE-PAPER.txt
+paper/end.tex,Manuscript source,CC BY 4.0 for author contributions,LICENSE-PAPER.txt
+paper/fiber.tex,Manuscript source,CC BY 4.0 for author contributions,LICENSE-PAPER.txt
+paper/layers.tex,Manuscript source,CC BY 4.0 for author contributions,LICENSE-PAPER.txt
+verify_package.py,Verification code,MIT for author contributions,LICENSE-CODE.txt

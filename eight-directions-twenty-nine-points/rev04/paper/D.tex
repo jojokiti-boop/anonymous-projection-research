@@ -1,0 +1,746 @@
+\section{The projected lift, including the double deficit}
+\begingroup
+\newcommand{\vdD}{\mathcal D}
+\newcommand{\vsS}{\mathcal S}
+\newcommand{\vcC}{\mathcal C}
+\head{Scope}
+Here $d=3$. We assume the common rational model, the jet and determinant rules, a collinear triple
+of marks, no four collinear, $T_j=0$ for $j\le3$ and
+$T_4(P^3,-)=0$. At $\sigma\ge-1$ we will contradict the separate exclusion
+of simultaneous vanishing through five or obtain a direct contradiction.
+At $\sigma=-2$ we prove $T_4=0$, to be combined with the fourth-power
+matching inequality.
+
+Sections 11.1--11.3 supply the input \texttt{View} to Section 5 independently of its numerical screening. Only from Section 11.4 on do we use the following numerical consequences of the screened profiles, listing
+them explicitly so the transfer to the larger masses can be checked.
+The rank $R\le18$, and $R=18$ in this branch has all ranks six,
+$\sigma=2$. Write $r_{(7)}$ for the second largest rank.
+At $\sigma\ge-1$ and $R\ge14$, $r_{(7)}<8+\sigma$.
+At $\sigma=-1$, bounds for $r_{(7)}$ through $R=11,14,17$
+are respectively $4,5,6$. The negative extreme $\sigma=-2$ uses just
+\[
+\begin{array}{c|l@{\quad}c|l}
+ R & \text{sorted ranks} & R & \text{sorted ranks}\\ \hline
+8&11222222&9&12222233,\ 22222223\\
+10&22223333&11&22333334,\ 23333333\\
+12&33333344&13&33344444\\
+14&34444445,\ 44444444&&
+\end{array}
+\]
+A bound on the second largest entry will be used only after forcing two
+different labels to reach a threshold.
+
+\subsection{The center and the two quotient planes}
+Write $K$ for the slope and solution coefficient field, $P(T)=a+Tb$,
+$\vdD=\langle a,b,c\rangle$ for the lift and $p_i=(-z_i,1,c_i)$
+for its restriction functionals relative to $b|_{A_i}$.
+The projection center is $\pi=[0:0:1]$. We can test projectively invariant
+incidences of the marks and center at a general center relative to the marks.
+Indeed apply an invertible matrix of independent variables to the frame
+$(a,b,c)$, and set $z'_i=-a'_i/b'_i$ using restriction coefficients.
+The nonzero restriction denominators and a pivot for solving the linear
+system survive by specialization to the identity. The transformed slopes
+and the free coefficients recovered for $(a',b')$ are jointly independent,
+since any polynomial identity would specialize to one at the original
+generic solution. The lift as a subspace is unchanged. Recomputing its
+third vector can add multiples of $a',b'$ and change scale, which fixes the
+center. Thus an incidence forced at the generic solution would hold for
+the independent frame change, whose center in the original picture
+is general. We have varied neither the kernels nor the site labels.
+
+Any five marks impose independent conditions on conics. To separate
+one mark, pair the other four so neither line passes through it.
+The forbidden pairs are disjoint. Thus no conic through five contains
+$\pi$. No seven marks lie on a cubic singular at $\pi$. If the seven
+lie on a conic, it is smooth, and restriction to the conic forces it to
+divide any such cubic. A residual line cannot make a singularity off
+the conic. Otherwise at most one of their six-subsets is on a conic by
+uniqueness on five. For a chosen mark, a conic through five others
+avoiding it times a line through the remaining one separates the mark.
+Taking lines also through the chosen mark gives two independent linear
+parts there, since at least five choices for the remaining mark work.
+The space of cubics through the seven has dimension three. In local
+coordinates a basis starts with $x,y,H_m$, $H_m$ homogeneous of degree
+$m\ge2$. The determinant of values and two partials starts with
+$(1-m)H_m$ by Euler's identity. Hence there is no singular member at a
+general point.
+
+Use $U=J_1/J_0$, $E=J_2/J_1$, $G=J_3/J_2$, with $\dim E=e,\dim G=q$.
+Denote the second product by $B$, slope classes by $u_i$ and their
+images modulo auxiliary classes by $\bar u_i$ in the five-space $\bar U$.
+Set
+\[
+ p(x)=\prod_i(x-z_i),\quad D_i=(z_i-t)p'(z_i),\quad
+ v(x)=(1,x,\ldots,x^5),\quad
+ \Gamma=\sum_i c_i v(z_i)/p'(z_i).
+\]
+The three relation rows $(z-t)(1,z,c)$ give $D_i\bar u_i=v(z_i)$
+modulo $\Gamma$ by interpolation. Complementary columns of the
+relations give independence on any four labels and spanning on any
+six. We do not require independence on every five. The exact paths
+$P(T)+s d'$ at $z_i-s p_i(d')$, $d'\in\vdD$, are represented in the
+free chart by the pivot argument. They give a subspace
+$Z'=\vdD/\langle P(t)\rangle\subset U$ with $B(Z',Z')=0$ by two
+derivatives and polarization. Its image is
+\[
+ Z=\left\langle v(t),-\sum_i c_i v(z_i)/D_i\right\rangle
+ \subset\bar U
+\]
+by interpolation. For $M=\bar U/Z$ the label images $X_i$ have relation
+rows $1,z,z^2,c,zc$, obtained by adjoining $1,c$ to the three original
+rows. These evaluate conics through $\pi$, so every five columns are
+independent. Thus $\dim Z=2$, $\dim M=3$, and any three $X_i$ are independent.
+
+They lie on no conic, even over an algebraic closure. A conic would be
+smooth, so write $X_i=\alpha_i(1,s_i,s_i^2)$ with distinct finite
+parameters. Interpolation gives the five relation rows
+$s_i^j/(\alpha_i\prod_{k\ne i}(s_i-s_k))$, $0\le j\le4$.
+Thus the columns $(1,z_i,z_i^2,c_i,z_i c_i)$ are projectively given
+by five independent binary quartics $A,B',C',D',E'$ evaluated at $s_i$.
+The minors of
+$\left(\begin{smallmatrix}A&B'&D'\\B'&C'&E'\end{smallmatrix}\right)$
+are octics with eight common roots, hence proportional. The cofactor
+identity and independence of $A,B',D'$ force them all to vanish.
+Factorization gives
+\[
+ (ga_0^2,ga_0 b_0,gb_0^2,H a_0,H b_0),\qquad
+ \gcd(a_0,b_0)=1,\quad \deg a_0=\deg b_0=1\text{ or }2 .
+\]
+In degree two the marks $[-gb_0:ga_0:H]$ lie on a line or a smooth
+conic, contrary to spanning or the triple. In degree one they satisfy
+$c\,g(1,z)=H(1,z)$, a cubic singular at the center. Both are impossible.
+
+A scalar quadratic on $\bar U$ coming from $B$ kills $Z\times Z$.
+If it kills all label squares and has $Z$ in the radical, it vanishes
+by the no-conic result. A nonzero one killing all squares has rank
+at least three. Otherwise it factors, with one factor killing $Z$ and
+covering at most two marks, the other at most five.
+
+\subsection{Fixed quadratic tests}
+Write $\Gamma_j$ for the length-four window of $\Gamma$ beginning at
+index $j=0,1,2$, viewed as a functional on cubics. They are independent.
+A relation would give $0\ne g$ of degree at most two with
+$\sum_i c_i g(z_i)z_i^k/p'(z_i)=0$ for $0\le k\le3$.
+Interpolation gives $c_i g(z_i)=H(z_i)$ for $\deg H\le3$, a forbidden
+singular cubic. Their common annihilator is a binary cubic $f$ up to
+scale. If $f(z_k)=0$, remove the marked factor and apply the same
+interpolation with the three equations on the remaining seven nodes
+to reach the same contradiction.
+
+For a quadratic test on $\bar U$ fixed in $t$ in the displayed
+coordinates, vanishing at $v(t)^2$ forces vanishing on the full
+diagonal. Its values on $v(x),v(y)$ are $(x-y)^2 D(x,y)$, with
+$D$ symmetric of separate degrees at most three. Pairing the two
+generators of $Z$ cancels one difference and gives
+$D\Gamma_1=yD\Gamma_0$. The radical condition on $\Gamma$ gives
+\[
+ D\Gamma_j=y^j L(y),\quad 0\le j\le2,\qquad \deg L\le1 .
+\]
+The kernel at $L=0$ is contained in the line $f(x)f(y)$, so at most
+three tests are fixed. For $a_*=1,2,3$ independent fixed tests let
+$d_i^0$ be their row rank at $v(z_i)$, equivalently the rank of
+$D(z_i,y)$. We have
+\[
+ \sum_i d_i^0\ge 7,\ 14,\ 16\quad\text{respectively}.
+\]
+One test loses a row only at a root of nonzero $L$, and three give
+at least two everywhere by $ff^{\mathsf T}$ and a nonzero $L(z_i)$.
+Two with dependent $L$'s give at least one everywhere and two except
+possibly once. Otherwise normalize to $1,x$. Then
+$D_1(x,y)-xD_0(x,y)=A(x)f(y)$ by the three windows in $y$.
+This is nonzero by symmetry, of degree at most four in $x$.
+Contraction in $x$ gives
+$\sum_i c_i z_i^j A(z_i)/p'(z_i)=0$ for $j=0,1$.
+Removing three marked factors would leave a nonzero linear or constant
+multiplier on five nodes giving a conic through those five and $\pi$
+by interpolation. Thus at most two marked roots occur. Rank loss
+requires such a root by the first window, and the first row survives.
+
+We need a refinement for an original fixed quadratic of rank three.
+In its nonsingular ternary image, the quintic coordinates are
+$g(a_0^2,a_0 b_0,b_0^2)$ by factorization on the smooth conic, with
+coprime $a_0,b_0$ of degree one or two. In degree two total isotropy
+makes the images of the two generators of $Z$ proportional.
+The successive minors give, for $u=a_0,b_0$,
+\[
+ \sum_i\frac{c_i g(z_i)u(z_i)}{p'(z_i)}
+ \frac{a_0(z_i)b_0(t)-b_0(z_i)a_0(t)}{z_i-t}=0.
+\]
+The divided difference is a nonsingular binary bilinear form, since
+a singular one would give a common projective root. Thus $\Gamma$
+kills $g$ times $a_0,xa_0,b_0,xb_0$, which before multiplication
+span all cubics by coprimality. This contradicts window independence
+as $g$ has degree one. In degree one for $a_0,b_0$, the common
+factor $g$ is a cubic killed by all windows and proportional to $f$.
+Consequently all eight labels yield nonzero, distinct conic points.
+
+\subsection{Products on at most two slope labels}
+Every cubic product is in the span of such products. An annihilating
+scalar cubic kills auxiliary slots. Its pullback $F$ on the six-space
+annihilates $v(x)^2$ against all last arguments at the eight marks
+and $t$, the latter by $Z$. Its diagonal has nine double roots in
+degree fifteen. Write
+$F(v(x),v(x),e_j)=p(x)(x-t)(a_j+xb_j)$ for coordinate vectors
+$e_j$. The diagonal and its derivative give
+\[
+ \sum_{j=0}^5x^j(a_j+xb_j)=\sum_{j=0}^5 j x^{j-1}(a_j+xb_j)=0 .
+\]
+Differentiate the first and subtract the second. All $b_j$, then all
+$a_j$, vanish. Symmetry gives
+$F(v(x),v(y),v(z))=(x-y)^2(y-z)^2(z-x)^2 H(x,y,z)$ with $H$
+symmetric and separately linear. Up to projective change, the three
+nonzero types of its binary cubic diagonal give
+$H=1,x+y+z,xyz-1$. The six coefficients in $z$ of
+$(x-z)^2(y-z)^2 H$ have ranks $5,6,6$. For the first two use the
+distinct total degrees of the nonzero coefficients. For the last,
+degrees six and five eliminate columns one and two (numbered from
+zero), then degrees one and zero eliminate columns three and four.
+Columns zero and five are independent. In rank five the radical is
+the curve point at infinity in these coordinates. No curve point
+can be $\Gamma$ by window independence. This proves spanning.
+
+For a scalar cubic $F\ne0$ killing auxiliaries and all label cubes,
+its contraction rank is at least three. In a binary quotient the
+diagonal splits over the algebraic closure. If $Z$ maps to zero,
+three factors cover at most six labels. If $Z$ maps to a line,
+that line is a repeated root by $F(Z,Z,-)=0$, so the two distinct
+factors cover at most $2+5$. If $Z$ surjects the form is zero.
+Rank one also fails by spanning.
+
+Moreover the repeated contractions $F(u_i,u_i,-)$ have span of
+dimension at least two. If all vanish use cubic spanning above.
+Suppose they span $\langle L\rangle$. Contraction at any member of
+$\ker L$ kills label squares. If $L$ kills $Z$, contraction at $Z$
+therefore vanishes by the no-conic result and $F(Z,Z,-)=0$.
+Next every contraction at $\ker L$ vanishes by the same result,
+forcing a pure cube. Otherwise $Z\cap\ker L$ is radical by the first
+step, and in coordinates $X\in M,\lambda=L$ the cubic diagonal is
+$G_0(X)+\lambda K_0(X)$. Contraction at $(w,0)$ with $w$ radical
+for $K_0$ is zero by the no-conic result. Thus $G_0$ factors through
+the same quotient, and $K_0$ has rank at least two by cubic rank.
+Off $K_0=0$ the repeated contraction is nonzero and the cube identity
+forces $\lambda_i=0$, so $\nabla G_0(X_i)=0$. At all other labels
+$\nabla G_0(X_i)=-\lambda_i\nabla K_0(X_i)$. Four off-conic marks
+force $G_0=0$ by the six joining lines. Otherwise five or more are on
+the conic, which must be smooth and on which the restriction of $G_0$
+has at least five double zeros in degree six. Write $G_0=K_0 L'$.
+At least one label is off the conic, and vanishing of the value and
+gradient there forces $L'=0$. In either case $\lambda_i=0$ except
+possibly at one projective radical point, impossible since any six span.
+
+\subsection{The budget and the surviving graded pieces}
+We now use the Section 5 screening (\texttt{Budget}) with the projected profile bounds listed at the start of this section. In particular the fourth-order argument \texttt{D4} includes these bounds among its hypotheses.
+Let $g_j$ be the codimension in grade $j$ of the span using at most
+two slope labels. We proved $g_3=0$. Use a monomial basis in the
+graded algebra closed under divisors, obtained by greedy choice in
+a multiplicative graded order with the auxiliary singletons first.
+An omitted monomial is dependent on earlier ones, so all its multiples
+are omitted. There are five slope and $h-1$ auxiliary singletons.
+The number of selected monomials on three or more slopes in each
+degree bounds $g_j$ from above. A degree-four box with three slopes
+needs at least the twelve divisors of $x^2yz$ and the two missing
+singletons. A four-slope box already costs seventeen places. Two
+distinct $x^2yz$ boxes intersect in at most eight divisors, and reaching
+eight requires identical supports. With the missing singletons this
+costs eighteen places, with no room for another such term. For
+different supports the intersection has at most six terms, and a
+singleton or an additional lost intersection term forces more than
+eighteen. A box involving a fourth distinct generator has at most
+eight divisors in common with another degree-four box, and cannot
+coexist with it at these sizes. At degree five a term on at least
+three slopes requires exactly $(3,1,1)$ at $R=18,h=1$, including the
+missing singletons. There is then just one degree-four saving at most.
+Larger degrees cannot save. Also all fourth products are spanned on
+at most three slopes by reducing cubic factors.
+
+Put $\delta=3-2h-\sigma$. Write $\vsS\subset E$ for the span of
+squares and auxiliary products, $\ell=\dim\vsS$, and let $a_j$ count
+the dimension of the pure label powers in degree $j\ge3$.
+In each grade include the low-support columns before completing a
+basis, separately from the monomial count. For $m_i$ the number of
+selected columns using $i$, the determinant inequality gives
+\[
+ \ell+\sum_{j\ge3}a_j+\sum_i(m_i-r_i)_+
+ \le \delta+g_4+g_5 .
+\]
+The facts through cubic spanning in this section used no budget. Now the numerical restrictions are in force. At eighteen $\delta\le-1$, so the square and cube from $(3,1,1)$
+are too expensive. Thus $g_5=0$.
+
+Suppose $g_4>0$ and choose a nonzero scalar quartic $Q$ killing
+products on at most two labels. Its auxiliary contractions vanish
+by cubic spanning. The images of $Q(u_i,u_i,-,-)$ span the first
+dual modulo the radical of $Q$, since all cubic products are spanned
+by repeated ones. At least two matrices are independent. Otherwise
+a single nonzero one is nonsingular on this quotient but kills its
+own nonzero label there by $Q(u_i^3,-)=0$. Thus $\ell\ge2$, excluding
+$g_4=2$ at eighteen. For each active $x=u_i$ with nonzero matrix,
+$Q(x,x,-,-)$ has rank at least three. In the middle pairing modulo
+its radical, $xU$ has dimension at least four. Indeed the restriction
+has this rank at least three and still has $x^2$ as a nonzero radical
+vector, since $x^2$ pairs nontrivially with some other product.
+In particular the first contraction rank is at least four, since
+a first radical vector gives zero on multiplication by $x$ in the
+middle quotient. At $\sigma=-2$ a saving requires $R=14,h=1$ and
+the minimal box with $q=3$, contradicting the bound $q$ on that
+first contraction rank. Otherwise $\ell\ge2$ forces $h=1$.
+At each active label choose the first column, its square and at
+least $4-\ell$ additional second columns modulo $\vsS$, three
+independent columns $x^2u_j$ detected by the matrix, and a fourth
+product through the label detected by $Q$. The latter uses exactly
+three labels. These columns complete in their own grades, and the
+bound, even charging just $\ell$, yields
+$r_i\ge10-\ell-(\delta+1-\ell)=8+\sigma$. Two such ranks are impossible.
+This proves $g_j=0$ for all $j\ge3$.
+
+\head{One array of minors}
+Now $h\le2$. Put $b_*=\delta-\ell-\sum_{j\ge3}a_j\ge0$.
+There are at least $e-\ell-b_*$ fixed tests killing $\vsS$.
+Indeed fix low-support bases as above except for the mixed pair
+completions modulo $\vsS$. Multiply each column by $D_i$ once for
+each distinct label in it and divide the determinant by
+$\prod_i(t-z_i)^{r_i}$. These are polynomials since every normalized
+column annihilates $A_i$ at $z_i$. Their degree is bounded by
+$R+5+2(R-h-5)-S-\ell-\sum_{j\ge3}a_j=b_*$.
+By triangularity this array is proportional to the maximal minors
+of the pair columns modulo $\vsS$ in the $v(z_i)$ coordinates.
+The rows determine tests on $\bar U$ since the labels span and
+the omitted diagonal entries are zero.
+
+For clarity take a polynomial row basis over $K(t)$ minimizing
+its degree sum. Its leading vectors are independent by reduction
+of a highest-degree row in a dependence. Its wedge is primitive.
+Otherwise modulo an irreducible common factor, lift a dependence
+with coefficient one on a participating row of largest degree and
+other coefficients of degree below the divisor degree. Replacing
+that row by the combination divided by the factor lowers the sum.
+Thus the degree sum is at most $b_*$ and at most $b_*$ rows move.
+In particular $e\le3+\delta-\sum_{j\ge3}a_j$. A row rank $d_i^0$
+of fixed tests gives that many independent pair columns through $i$
+modulo $\vsS$. With $b_*=0$ each individual frequency bound is exact
+in the sense $m_i\le r_i$. We may choose different bases to derive
+separate lower bounds on the individual $r_i$.
+
+\head{Auxiliary classes}
+If $h=2$, then $\delta\le1$. At $q>0$ cubic spanning forces
+$\ell=1,\sigma=-2$ and all cubes zero. Write $s$ for the low
+generator, $u$ for the auxiliary, $B(u,x)=c'(x)s$. For a nonzero
+scalar cubic $F$, $L=F(s,-)\ne0$ by spanning. If $c'\ne0$, symmetry
+gives $c'$ proportional to $L$ and $L(u)=0$ by $u^2=0$.
+Then $c'(u_i)L(u_i)=F(u,u_i,u_i)=0$ since $u_i^2$ is in the low
+line. This is impossible. If $c'=0$, the repeated span bound
+contradicts $\ell=1$. So $q=0$ and $e=R-7\le4$.
+For $\sigma\ge-1$ necessarily $\sigma=-1$, $\ell=0$, $e\le3$
+and all tests are fixed. At $e=2,3$ their row sums $14,16$ exceed
+$S-8=10,13$ respectively. It remains to treat $e\le1$ there.
+
+\head{Positive cubic grade with $h=1$}
+Suppose $q>0$, so $1\le\ell\le\delta\le3$.
+A surviving fourth grade for $q=1$ would give a quartic with
+one-dimensional contraction space, hence the fourth power of a
+linear form by symmetry. At a live label it charges a square, cube
+and fourth power. This requires $\delta=3,\ell=1$, no fifth grade
+(any fifth form would likewise be a pure power), and $e\le4$.
+The linear factor kills $Z$ and is live on at least six labels,
+which would need rank at least four at $R=8+e\le12$, impossible.
+
+If $\ell=1$, the label cubes span $G$. Otherwise a nonzero scalar
+cubic killing them has repeated rank at most one. For $\sigma\ge-1$
+we thus have $q=1,\delta=2$. At $\sigma=-2$ and $q\ge2$ we have
+$q=2,\delta=3$. In both cases the budget is exhausted. Each nonzero
+scalar cubic has repeated image $\langle L\rangle$. Contractions
+at $\ker L$ kill the squares and thus the whole curve diagonal
+by fixedness of the tests modulo squares. Write
+$F(v(x),v(x),-)=a(x)L$ and $f_1(x)=L(v(x))$. Then
+$(a f_1)'=3a f_1'$, giving $a$ proportional to $f_1^2$. Subtract
+that multiple of $L^3$ and use the double-diagonal calculation above.
+A space of pure cubes has dimension at most one, since two independent
+ones have a sum of contraction rank two. At $q=1,\sigma=-1$ at least
+six labels are live as the factor kills $Z$. Taking the first,
+square, cube and mixed columns gives
+$S-8\ge12+\sum d_i^0$ with $e-1=R-8$ fixed tests. For $R=8,9,10,11$
+this requires respectively $12,19,26,28$ against $7,10,13,16$.
+Only $\sigma=-2,q=1$ can remain at $\ell=1$.
+
+Let $\ell=2$ and first suppose the label cubes vanish. Every nonzero
+scalar cubic induces an injection $\vsS\to U^*$ by repeated rank.
+Thus every nonzero square generates $G$ upon multiplication by $U$.
+All scalar cubics have rank at least three. When $e=3$, contracting
+one at the annihilator of its repeated image gives some nonzero
+quadratic killing squares, since its rank exceeds two. That quadratic
+has rank three and the same radical as the cubic. Thus its row at
+every nonzero square label is nonzero. This gives an additional
+mixed pair there even without fixedness. A fourth grade requires
+$q\ge3$, since its first contraction rank is at most $q$ and every
+nonzero cubic contraction has rank at least three. Any nonzero scalar
+quartic then gives a nonzero pairing on $\vsS$ by two-label spanning
+and zero cubes. It is nonsingular since two independent isotropic
+squares span this plane. Thus one fourth column can be added at each
+nonzero square label.
+
+At $\sigma=-1$, $a_*=e-2$ tests are fixed, $1\le a_*\le3$, and
+$d_i^0\ge1$ at every nonzero square by the preceding $e=3$ argument
+or the fixed-test bounds. A fourth grade would require two ranks
+at least $3+q+d_i^0\ge7$. Without it, $R=8+a_*+q$ and the active
+ranks are at least $2+q+d_i^0$. The second largest rank excludes
+$q\ge4$, then $q=3$ at $R\le14$, then $(q,a_*)=(2,1)$ at $R=11$.
+The annihilator of the repeated image of one cubic has dimension
+three, so contains at most three labels. At least five labels admit
+a nonzero repeated product containing that label. On at least two
+of these we count a square and $q$ cubic columns in place of one
+product, giving
+\[
+ S-8\ge \sum_i d_i^0+5+2q .
+\]
+For $q=1$, $a_*=1,2,3$ this costs $14,21,23$ against $13,16,19$.
+For $q=2$, $a_*=2,3$ it costs $23,25$ against $19,22$.
+
+At $\sigma=-2$ in the same zero-cube case, at most one overflow
+unit is available. Two ranks are at least $1+q$, giving $q\le3$.
+A fourth grade would require two fives by adding the fourth column
+at $q=3$. Without that grade, $q=3$ gives $R=9+e$.
+At $e=3$ both active labels gain a mixed pair as above, at $e=4$
+one fixed test gains it at least once among the two, and at $e=5$
+two tests give it at both. The required fives do not fit at the
+respective ranks $12,13,14$.
+
+For $\ell=2,q\ge2$ with a nonzero label cube, necessarily $\sigma=-2$
+and the cubes span a line at sharp budget. Any nonzero functional
+killing this line induces an injection on the square span by repeated
+rank. At a nonzero cube label the square thus generates all of $G$,
+since a functional annihilating that image would kill the cube line.
+The same rank-three argument at $e=3$ gives a mixed pair at the
+label, as do the $e-2$ fixed tests at $e=4,5$. Thus $r_i\ge3+q$,
+so $q=2$. A quartic of rank one would add a pure charge and one of
+rank two would have a nonzero cubic contraction killing the cube
+line with rank at most two. Hence $R=8+e\le13$, where no five occurs.
+
+Finally let $\ell=3,q\ge2$. Here $\sigma=-2$, all cubes vanish,
+and $e-3$ tests are fixed. Put $f_i=\dim u_i^2U$. Even omitting any
+one label the remaining square images span $G$, by repeated rank.
+Hence $\sum f_i\ge q+1$. At $f_i>0$ we have $r_i\ge2+f_i+d_i^0$.
+At $e=6$ at most one unit remains. At $e=5$ at most two remain at
+$R=13$ and three at $R=14$, where $q\ge3$ since $q=2$ cannot have
+a fourth grade. At $e=3,4$ if every nonzero scalar cubic has repeated
+rank three, every nonzero square generates $G$. Three ranks must
+reach $2+q$, impossible also for $q=2$ since then $R=8+e\le12$.
+Otherwise some cubic has repeated rank two. Its contraction rank
+is between three and $2+(e-3)$ by contracting at the annihilator
+of the repeated image. This forces $e=4$ and a nonzero contraction
+killing squares, fixed up to scale, of rank three with the same
+radical as the cubic. The eight ternary points are distinct on a
+smooth conic by the fixed rank-three result. The cubic is the conic
+times a linear form by restriction to the conic. At least six
+gradients are nonzero multiples of conic gradients, any three
+independent, contradicting repeated rank two.
+
+We have $J_3=V^*$, $e\le6$ and $q\le2$. If $q=2$ then $h=1$
+and two different squares each generate $G$. For $q=1$ either
+a pure cube spans, or at least two different squares generate by
+repeated rank. At $\sigma\ge-1$ we have $q=0$.
+
+\subsection{Fourth vanishing with two independent copies}
+Keep the same sites and matchings, and any one rational translation
+fixed. Let $A=T_4(P,P,-,-)$ on $N=V^*/J_1$ over the argument field,
+well defined by differentiating $T_4(P^3,-)=0$ on a constant last
+slot. Its restriction to $E$ kills $\vsS$ by the three-label test.
+In the quotient of $E$ by the radical of this restriction the product
+factors through $\bar U$. Pair $B(v(x),v(x))$ there against a product
+on distinct labels $j,k$. There are eight marked roots and the extra
+root $t$, double at $z_j,z_k$ by differentiating and using overlapping
+labels. This exceeds degree ten. Thus the product on $v(x),v(y)$
+is divisible by $(x-y)^2$. Pair the divided products on $(x,y)$
+and $(x,z)$. The result has degree at most six in $x$ and eight
+marked roots, since the other slots expand in label vectors.
+Each star, meaning the image with one fixed curve argument, is
+therefore totally isotropic. A nonzero star has dimension at least
+three. Otherwise its values at generic $z,w$ span it and both are
+orthogonal to the product at $z,w$ by isotropy there. That makes the
+whole fixed star orthogonal to a spanning family. A nonzero quotient
+would consequently have dimension at least six.
+
+In fact the quotient has dimension at most four. Let $W=\ker\Gamma$
+in the space $\mathcal P_5$ of binary quintics. Products of $W$ span
+$\mathcal P_{10}$. Otherwise a nonzero functional $D$ killing these
+products has middle pairing of rank at most two since $W$ is an
+isotropic hyperplane. Its image contains $\Gamma$, since the image
+of $W$ lies on this line, and if zero the whole image lies there.
+Define $I_j=\{g:D(g\mathcal P_{10-j})=0\}$ in $\mathcal P_j$.
+We have $\dim I_5\ge4$ and $\dim I_8\ge7$, multiplying three times
+by both coordinates, with growth by at least one each time by leading
+degrees. Transposition gives $\operatorname{codim} I_2\le2$.
+A nonzero quadratic in $I_2$ has all cubic multiples in $I_5$ and
+hence killed by $\Gamma$, against window independence. Thus only
+$15-11=4$ independent quadrics vanish on the projected curve.
+This proves $A(E,E)=0$.
+
+If a pure cube spans $G$, pairing its representative against $E$ and
+itself uses at most three labels. Otherwise two different squares
+each generate $G$ when $q>0$. The induced $E\times G$ pairing is
+independent of the representatives. Indeed, for each of the two generating labels $i$ one can lift the same vector of $G$ by a linear combination of $P_{iij}$. The difference of the two lifts lies in $E$ modulo $J_1$ and $A(E,E)=0$ has already been proved. A pairing with a square, an auxiliary second product, or $P_{ik}$ then uses at most three labels. For fixed last argument in $G$ its pullback by $B$ kills squares and has both generating labels in
+the radical by using the respective repeated products. A nonzero such
+test on $\bar U$ would have rank at least three, hence precisely these
+two independent labels spanning its radical. Their images modulo $Z$
+are independent, so $Z$ would survive as a totally isotropic plane
+in a nonsingular three-space, impossible. Only now is the pairing on $G\times G$ independent of both lifts. Finally use representatives
+through one common generating label on both sides to kill the last
+pairing. This gives $A=0$.
+
+We verify the density hypothesis of the two independent scales lemma
+for $B(u,u)+B(v,v)$. If $m$ is the generic dimension of $B(u,U)$,
+two generic such spaces meet in their nonzero common product.
+When distinct and failing to span $E$, they intersect in dimension
+at least $\max(1,2m-e+1)$. If this is at least $m-1$, a third generic
+space must contain their common hyperplane or lie in their sum by
+intersecting both. Irreducibility forces a common alternative.
+The latter contradicts spanning and the former gives generic rank
+at most one after quotient by the hyperplane. In rank one generic
+stars coincide by their common product, forcing target dimension one.
+The case of coinciding generic spaces is immediate by spanning.
+Thus the differential of the sum map surjects, except possibly when
+$e=6,m=3$.
+
+In that exception $h=1$. Restrict to a three-space through a generic
+$u$ retaining rank three of the differential, possible since
+$B(u,u)\ne0$. Its image closure equals the full closure, both
+irreducible of dimension three by the characteristic-zero rank
+criterion. The six coordinate quadratics restrict independently by
+spanning. Identify them with the six entries of a symmetric three
+by three matrix of rank one. Its two-rowed minors vanish on the full
+image by density. The original polynomial matrix is thus $aLL^{\mathsf T}$
+for a primitive homogeneous column vector $L$ extracted from one column.
+A denominator prime in $a$ would divide every entry of $L$ by the
+diagonal, impossible. Degree two and spanning force $a$ constant and
+the three entries independent linear forms. These kill $Z$ and identify
+$M$ with the three-space of coordinates. The marked squares would span
+six dimensions by absence of a conic, against $\ell\le3$.
+
+For explicitness, the two-scale argument now differentiates $A=0$,
+giving $C=T_4(P,-,-,-)$ on $N$. Each fresh solution $Q_*$ satisfies
+$C(Q_*,Q_*,-)=0$ by the same identity at the fresh parameters.
+Thus the diagonal vanishes on any sum of two scaled fresh solutions.
+In a splitting $N=E\oplus G$ use straight increments with first
+classes $u,v$, steps $\alpha\epsilon,\beta\epsilon$, multiplying
+each value by twice the inverse square of its step. The sum is
+\[
+ \left(B(u,u)+B(v,v)+O(\epsilon),\
+ \epsilon(\alpha u^3+\beta v^3)/3+O(\epsilon^2)\right).
+\]
+If the diagonal has a nonzero part of least degree $j$ in $G$,
+the coefficient of $\epsilon^j$ tests exactly that part on the
+leading pair. Two generic cubes span $G$ by polarization and $q\le2$.
+Thus varying the independent scales kills each coefficient in the
+$G$ variables on a dense family of first components. This contradicts
+the chosen part. Polarization and fresh spanning give $T_4=0$.
+In particular the ten double deficits are ready for the independent
+matching inequality, without invoking fifth vanishing there.
+
+\subsection{Ordinary deficits and the uniform eleven}
+Assume now $\sigma\ge-1$, so $q=0$. At $h=1$ we have $e=R-6$.
+Normalize all second minors with both factors $D_iD_j$, twice on
+a square, without first quotienting out the squares. The polynomial
+array after division now has degree at most $\delta=1-\sigma\le2$.
+Let $a_*$ be the full number of independent fixed tests, $b_0$
+the minimum polynomial basis degree sum. Then
+$e-b_0\le a_*\le3$, $b_0\le\delta$, and the common factor has
+degree at most $\delta-b_0$. At a node choose a first basis containing
+that label. The normalized first bases differ by constant factors
+in the wedge by the specified coordinates. A primitive row basis
+retains full rank there. Extend independent star columns at the limit
+to a nonzero limiting minor. If there are $d_i$ such columns through
+$i$, the common factor must vanish to order at least $(1+d_i-r_i)_+$.
+Indeed the first column and each of the chosen second columns bring
+a factor there, and all other columns annihilate $A_i$ at the node.
+This holds even when the raw first jet loses rank. In particular
+\[
+ \sum_i d_i^0\le S-8+\delta-(e-a_*).
+\]
+Hence $R\le11$. At eleven only $\delta=2,a_*=3$ is possible.
+The common allowance is zero, so all $r_i\ge3$, and $S=24$ makes
+them all three. At ten, $a_*=2,3$ give respective allowances at most
+$13,14$ against $14,16$. At nine with $S\ge19$ at least two fixed
+tests would have allowance at most twelve. At eight with $S=17$ two
+tests have allowance nine. Apart from $e\le1$, already the only
+possibility for $h=2$, this leaves
+$(R,S)=(8,15),(8,16),(9,18)$ and the uniform eleven.
+
+\head{The uniform case}
+Here there are three fixed rows and two linear pencils. For each
+moving quadratic $L(t)$,
+$L(t)(v(x),v(x))=(t-x)H(x)$ since the value at $x=t$ is zero.
+At $t=z_i$ the limiting star has rank two by the preceding frequency
+argument and is spanned by fixed rows. Thus
+$L(z_i)(v(z_i),v(x))$ vanishes to second order at $x=z_i$.
+Differentiating the diagonal identity gives $H(z_i)=0$.
+All label squares therefore vanish in $E$.
+
+Differentiate the lift plane by
+\[
+ \Psi:M\otimes\vdD\longrightarrow V^*/\vdD,\qquad
+ X_j\otimes d'\longmapsto[\partial_j d'] .
+\]
+Here and below spaces are extended to $K(t)$. Derivatives of
+coefficients disappear modulo $\vdD$. The five relations on $X_j$
+are generated by frame changes of $a,b$ in $\vdD$, with slope
+velocities $-\dot a_i-z_i\dot b_i$ in restriction coordinates.
+These preserve the lift as a subspace, and the sole free scale does
+not affect it. This proves well-definedness. Taking $d'=P(t)$
+gives $J_1/\vdD$ in the image. Modulo $J_1$ the image is $B(Z,U)$
+by differentiating first-jet expressions. This equals $E$ by the
+no-conic result since all squares vanish. Thus $\Psi$ surjects,
+with a kernel line represented by $W:\vdD^*\to M$, since the two
+dimensions are nine and eight.
+
+Restriction modulo $b|_{A_i}$ gives
+\[
+ \Psi(X,d')|_{A_i}\bmod b=p_i(d')L_i(X),\qquad
+ L_i(X_j)=(\partial_j b)|_{A_i}\bmod b
+\]
+by differentiating the restriction equation. Each $L_i$ has rank
+two by surjectivity. Write $\vdD_{-i}$ for the space imposing
+proportionality only at the other seven labels. If
+$\vdD_{-i}=\vdD$, the first span retains dimension six at $z_i$.
+Indeed any relation there among $P,P_j$ lifts to a polynomial
+$(T-z_i)d'$. The coefficient of $P_i$ vanishes by restriction
+to $A_i$, and $d'\in\vdD_{-i}$ by restrictions at all other nodes.
+This bounds relation dimension by three since a polynomial identity
+among $P,P_j$ has all coefficients zero by their own restrictions.
+Thus $P_{ii}\in J_1$ specializes at these nodes, and restriction
+gives $-2(\partial_i b)|_{A_i}$ proportional to $b|_{A_i}$.
+Therefore $\ker L_i=\langle X_i\rangle$ at each nonexceptional label.
+
+We have $L_i(Wp_i)=0$ everywhere. For an exceptional label lift
+a member of $\vdD_{-i}\setminus\vdD$ modulo $\vdD$ to a tensor
+$W'$ independent of $W$. Then $L_j(W'p_j)=0$ for $j\ne i$ but
+$L_i(W'p_i)\ne0$. The quadratic minors $Wp\wedge W'p$ vanish on the
+other seven marks. For $\rk W\ge2$ they cannot vanish identically,
+since two independent image vectors and their sum force the same
+proportionality, and adding arbitrary vectors to these gives
+$W'\propto W$. Hence the other seven lie on a conic. There is at most
+one exception by uniqueness through five and impossibility of a
+conic through eight. Rank two would send at least six marks to
+nonzero multiples of the corresponding $X_i$ in one two-space.
+At rank three, seven marks contain a projective frame since a
+triangle can accommodate at most three further marks on its sides.
+Any exception would make $W^{-1}W'$ preserve the four frame lines
+and hence be scalar. Thus there is no exception, and an invertible
+$W$ sends the triple to three independent points, impossible.
+At rank one at least five marks survive with the same image line.
+None can be exceptional, since $W'$ would map four other surviving
+marks into this line and those four span the plane. Then
+$L_i(W'p_i)=0$ too. Five $X_i$ on the same line in vector space
+are impossible. This excludes the uniform case.
+
+\subsection{The small fifth-order endpoints}
+Since $J_2=V^*$, six untouched roots give $T_5(P^4,-)=0$.
+Thus $M_5=T_5(P^3,-,-)$ descends to $E$ by differentiation.
+Every individual second monomial is isotropic by the same count.
+They span, excluding rank one, and leaving only rank two and
+at $(9,18)$ possibly rank three. Here $h=1$ whenever $e\ge2$.
+
+\head{No rank two}
+Modulo the radical a nonzero isotropic vector splits the binary
+quadratic over $K(t)$. Thus the diagonal is
+$c(t)x(t)y(t)$ with primitive polynomial vector factors in $V$
+and $c$ polynomial by primitivity. Write $b_x,b_y$ for their
+degrees, with $\deg c+b_x+b_y\le3$. At nodes outside the zeros
+of $c$ one factor belongs to $A_i$, since the product vanishes
+on the full annihilator by coset balance. Counting all memberships
+gives $p_x+p_y\ge5+b_x+b_y$. Also $p_x\le b_x+3$ by pairing against
+a second derivative with nonzero evaluation polynomial of degree
+at most $b_x+1$. Each membership outside the two labels gives
+a root. A constant factor has at most one membership. A primitive
+linear factor has at most three. Indeed its values at two nodes
+form a basis of its plane by primitivity. For two more memberships
+the intersections of their kernels with the rational direct sum
+of the first two kernels are graphs of injective partial rational
+maps from the first to the second. On the intersection of their
+domains the maps send the first basis value to nonzero multiples
+of the second with ratio a cross ratio of the four nodes by linear
+interpolation. Composing with a rational left inverse to one map
+would make this ratio an eigenvalue over the algebraic numbers,
+contrary to independent slopes. The same bounds hold for $y$.
+
+Consequently the only possible degrees are two and one, with
+membership sizes five and three partitioning the labels. For the
+quadratic factor $x$, let $I$ be its five labels. Each normalized
+entry $D_jD_k P_{jk}(t)x(t)$ has degree at most five and vanishes
+at $I$, and is zero identically if $j=k$ or either label lies
+outside $I$ by at least four roots before normalization. Since $x$
+annihilates $J_1$, division by $\prod_{i\in I}(t-z_i)$ gives a
+nonzero fixed quadratic test on $\bar U$ supported on at most five
+rows. This contradicts the fixed-test lower bound seven.
+
+\head{No full rank at nine}
+Use the annihilator $N_1(t)$ of $J_1(t)$ with primitive homogeneous
+exterior coordinates, and $w_i=\dim\vdD_{-i}-3$. Then
+\[
+ \deg N_1=3-\sum_iw_i,\qquad
+ \dim(N_1(z_i)\cap A_i)=r_i-1-w_i .
+\]
+Indeed wedge $P$ with five first derivatives completing the first
+basis and multiply by the corresponding five $D_j$. This has
+homogeneous degree eleven. The choice of basis costs only a constant
+by the normalized coordinates. Away from the nodes a relation on
+all $P,P_j$ gives a polynomial $(T-t)d'$ with $d'\in\vdD$ by
+restriction, or a constant $d'\in\vdD$ at infinity. The omitted
+three marks form a basis of $\vdD^*$, so the chosen wedge cannot
+vanish there.
+
+At $z_i$ choose the basis containing $i$. The $i$th derivative
+restricts to $-b$, all other columns before normalization kill
+$A_i$. Dependencies among the latter columns correspond exactly
+to $(T-z_i)d'$ with $d'\in\vdD_{-i}$ and all omitted restrictions
+zero. For the converse, match the restrictions at the included
+nodes other than $i$ by the corresponding derivatives. The remainder
+is a polynomial solution, hence a multiple of $P$. This space has
+dimension $w_i$ by independence of the three omitted restrictions
+on $\vdD$. Its members restrict independently to $A_i$ modulo $b$,
+since otherwise a combination would belong to $\vdD$ and vanish on
+the omitted basis. Divide these disappearing combinations by $T-z_i$
+once each. The resulting columns together with the retained ones
+are independent at the node and have restriction rank $1+w_i$.
+Thus the normalized wedge loses exactly $1+w_i$ factors there,
+including the first normalization factor. This proves both formulas,
+without assuming the raw first space has constant dimension.
+
+If $M_5$ has rank three, its third exterior power is a nonzero scalar
+polynomial times the outer square of the primitive normal tuple
+by symmetry and primitivity. At $z_i$, balance gives zero on two
+arguments annihilating $A_i$. Their restrictions to $N_1(z_i)$ have
+codimension $r_i-1-w_i$, so the matrix rank there is at most twice
+that number. The scalar polynomial therefore has degree at least
+the sum of the corresponding rank drops by multilinearity. Hence
+\[
+ 4+2\sum_iw_i=\sum_i(5-2r_i+2w_i)
+ \le\sum_i(5-2r_i+2w_i)_+
+ \le 9-2\deg N_1=3+2\sum_iw_i ,
+\]
+impossible.
+
+\head{Propagation at fifth order}
+Now $M_5=0$. The map $u\mapsto B(u,u)$ is dense in $E$ for $e\le2$
+by spanning and homogeneity over an algebraic closure. For $e=3$
+failure would give an irreducible projective curve. A line joining
+inputs with different nonzero projective outputs parametrizes that
+same curve by quadratics. The coordinates are independent since
+the image spans, hence the curve is a smooth conic. Factorization
+on the original input space then gives $L^2,LL',L'^2$ for two
+independent linear forms, after coordinate change. They kill $Z$
+by isotropy. Since the squares span at most $\ell\le2$, a nonzero
+binary quadratic in $L,L'$ vanishes on all eight labels. Each linear
+factor covers at most two by independence of triples in $M$.
+This proves the required density.
+
+Differentiate the zero three-copy contraction on constant free
+arguments. The next cubic $T_5(P^2,-,-,-)$ descends to $E$ and
+vanishes on three copies of a fresh solution by symmetry. In this
+identity vary the fresh parameters at fixed $t$ along a line of
+arbitrary first class $u$. In $E$ the leading possible term is
+$\epsilon^2 B(u,u)/2$. The sixth Taylor coefficient and density
+kill the cubic. Repeat with four fresh copies and the eighth
+coefficient for $T_5(P,-,-,-,-)$. Fresh spanning gives $T_5=0$.
+This proves simultaneous vanishing through five at every surviving
+ordinary endpoint, the required contradiction. The Taylor
+coefficients here are extracted from rational identities, with no
+interpolation of a sextic from six roots.
+\endgroup

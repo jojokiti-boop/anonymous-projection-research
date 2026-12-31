@@ -1,0 +1,5 @@
+PASS six-site patterns 6552. Dimensions at most 0,1,2,3 in counts 3132,3160,252,8.
+PASS every case with bound three is a dipole over a three-match hexagon.
+PASS 48 ordered signed choices, eight length templates, Laurent monomials at 13 samples.
+PASS odd parts nonzero, no two are positive dilates.
+PASS eight positive triangle additions. Only original two templates in the indicated affine span.

@@ -1,0 +1,16 @@
+Eight fixed planar projections separate real multisets through twenty-nine points
+Kotaro Tanzawa · Independent Researcher, Japan · Rev04 · 1 January 2027
+
+Copyright © 2027 Kotaro Tanzawa. Earlier notices remain applicable.
+
+Kotaro Tanzawa licenses the original manuscript, its TeX source and original
+explanations in the accompanying documentation under the Creative Commons
+Attribution 4.0 International license (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+The legal code is supplied in CC-BY-4.0.txt.
+
+Credit the author and work, retain applicable notices, provide the license
+link and indicate changes. See ATTRIBUTION.md for earlier versions and
+adaptations. The grant extends only to rights the author can license.
+Font software, third-party works, license texts and separately licensed code
+are outside this grant. See THIRD-PARTY/NOTICES.md and LICENSE.md.

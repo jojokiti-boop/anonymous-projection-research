@@ -1,0 +1,109 @@
+\section{Assembly on the original labels}
+For the projected lift the ordinary branch ended either directly or by simultaneous vanishing at the small endpoint. Its ten double deficits contradict the projector estimate. In the planar lift positive excess is excluded by product costs. At nonpositive excess and ranks at least thirteen the high planar proof gives fourth vanishing and (F) or its equality cases, including the separate rank-thirteen argument. The three double deficits there have the additional projector exit. In ranks at most twelve the low planar argument gives fourth vanishing. The seven double deficits use the projector estimate and the others use the fifth argument or the small simultaneous endpoint. Thus the putative least failure at any $n\le29$ is impossible.
+
+Only the $\sigma=-2$ and exact mass-29 branches need the special estimates at 29. Restricting to $n\le28$ drops them by Gram or by a strict lower mass contradiction, including every equality at right hand side 29. At no point has an ambiguity been padded to change its parity. The 213 selected keys index these implications. For coverage we use the full screen of Section 5.
+
+\head{Which dependencies are required}
+The module graph in \texttt{dependencies.csv} includes the prerequisites of admission. In particular \texttt{Odd} uses the two-factor bound and feeds \texttt{Budget}. The reverse dependence is absent. \texttt{Fiber} uses the same bound independently of \texttt{Odd}. In \texttt{proof213.csv} a local route assumes its numerical screen. The columns marked \texttt{with\_screen} restore the prerequisites of that screen. The \texttt{Unequal} argument is needed only in its numerical range. The two scopes in \texttt{impact.csv} distinguish loss of all listed local exits from failure to justify admission as well. The five sharp fourth-order bounds pass to a separate equality argument at rank thirteen or fourteen.
+\start{One open set and two explicit integer schedules}
+For the permutation test with a coordinate block see Balan, Haghani and Singh [BHS, preprint Proposition~3.8(1), journal numbering recorded as Proposition~3.9]. We use the arbitrary-list kernel criterion of Lester and S{\o}rensen [LS, Lemma~2.7]. Their Theorem~1.4 concerns genericity in the full space of lists. Here we check the passage from the slope chart.
+
+Fix a mass $m\le29$ and one tuple of eight permutations $\rho_i$ of occurrences. The linear equations are $u_i(x_j-y_{\rho_i(j)})=0$. At the independent slopes their kernel is covered by the finitely many linear subspaces $x_j=y_{\pi(j)}$ for all $j$. Over the reals a vector space cannot be covered by finitely many proper subspaces, so a single $\pi$ works on this entire kernel. This choice may depend on both the mass and the matching tuple. Stacking that permutation's equations adds no rank. Both ranks there are generic since all minors have rational coefficients. Nonzero row scalings take the slope chart to an open set of full row lists. Retain a nonzero maximal original minor per tuple, intersecting over all tuples and masses. The augmented rank cannot increase. This gives one nonempty Zariski open set, uniformly over real inputs including all ties. Mass zero is automatic.
+
+Normalize the first three rows by a common invertible change of coordinates and row scalings to the coordinate axes and $(1,1)$. Give the last six rows slopes $u_3,\ldots,u_8$, temporarily leaving $u_3$ variable as well. The normalized generic point has $u_3=1$. Eliminate all $x_j$ by the axes, writing $y_j=(a_j,b_j)$. Each remaining equation is
+\[
+  a_{\rho_1(j)}-a_{\rho_i(j)}+u_i(b_{\rho_2(j)}-b_{\rho_i(j)})=0 .
+\]
+The stacked equality equations in the remaining variables are independent of these six slopes. Rank additions under the elimination are constant. The normalized list already attains the generic ranks, since the coordinate changes preserve ranks and the specialized family cannot exceed the unrestricted maximum.
+
+Delete one equation per direction by summation. A nonzero minor has at most $56$ rows by translation and uses $m_i\le28$ rows in group $i$. If $j$ columns are $b$ columns, each determinant term uses exponents $\alpha_i\le m_i$ with $\sum\alpha_i=j$. In the Laplace expansion along those columns, after factoring slopes the two incidence determinants are zero or units. Expand along a row with at most one nonzero entry, or use the constant kernel when every row has both signs. Thus with $d_c=\binom{c}{\lfloor c/2\rfloor}$ the absolute coefficient bound is
+\[
+     \prod_i d_{m_i}\le d_{28}^2=1\,609\,341\,595\,560\,000<2^{51}=B_0.
+\]
+Here $d_c^{28}\le d_{28}^c$ is checked for $0\le c\le28$. Specializing $u_3=1$ merges no monomials by homogeneity. Hence the usual exponents $(0,1,29,29^2,29^3,29^4)$ on $B_0$ preserve every nonzero minor. Divide out the least occurring power and reduce modulo $B_0$.
+
+\begin{lemma}[Bounded sums for homogeneous determinants]
+For a matrix with groups of rows as above, assume $\sum m_i\le2b$ in every nonzero minor. If every unordered sum of $b$ weights with repetitions determines its multiplicities, replacing the slopes by the corresponding powers of an integer larger than the coefficient bound preserves nonzero minors.
+\end{lemma}
+\begin{proof}
+For two exponent vectors from the same minor, $\sum(\alpha_i-\beta_i)=0$ and $\sum|\alpha_i-\beta_i|\le\sum m_i\le2b$. The positive and negative parts thus have the same mass at most $b$. Equal weighted sums would remain equal on padding both parts by the same copies of one weight, so the vectors are identical. Apply least-power reduction. A common shift of the weights is immaterial by homogeneity.
+\end{proof}
+With $b=28$ the six weights of Theorem~\ref{thm:main} have $\binom{33}{5}=237336$ different sums. The exact check in \texttt{integer.py} also searches directly for signed relations with positive and negative mass bounded by 28. Shift by $-89066$ and clear denominators row by row. This changes the largest exponent of two from $36\,071\,331$ to $4\,542\,417$. The axes are unaffected up to scaling. Generic maximal ranks are retained on the same list at every mass, completing Theorem~\ref{thm:main}. No optimality of these heights is claimed.
+
+\start{The opposite quantifier and verification status}
+\head{A separate lower-bound input}
+We use K.~Tanzawa, F8 Rev12, Theorem 0.1. Here is a check of the part needed, following the Fano-plane proof. Complete a list of at most seven distinct projective rows to seven, discarding zero rows and retaining only one of proportional rows. Make the slopes finite by changing coordinates. On seven labels take the relabelled Fano planes of triples of distinct nonzero binary three-vectors with zero sum. Relabelling parity gives fifteen planes per sign. For slopes $s_j$ the site of a plane $\mathcal F$ is
+\[
+ \left(\sum_{L\in\mathcal F}\prod_{j\notin L}s_j,\quad
+       \sum_{L\in\mathcal F}\prod_{j\in L}s_j\right).
+\]
+At each label retain the triples through it and complement the others in the remaining six labels. This reverses sign and preserves the observation. The finite check \texttt{seed.py} verifies parity on all relabellings, the 210 switches and the coefficient $-105$ of exponent pattern $(0,1,\ldots,6)$ in the signed sum of seventh powers of the second coordinate. That polynomial is alternating of degree 21, so is a nonzero multiple of the Vandermonde. Thus the lists differ.
+
+Two different same-sign planes share exactly one triple. With slopes $a,b,c$ there and $d,e,f,g$ elsewhere the three pair sums $de+fg,df+eg,dg+ef$ are distinct. Each plane assigns these sums to $a,b,c$ in some order. Site equality would put the vector of assignment differences in the kernel of the three rows $(1,1,1),(a,b,c),(bc,ac,ab)$ by expansion. This matrix is invertible by Vandermonde, forcing identical assignments and planes. Hence each side is an ordinary set. Undoing the coordinate changes and restoring discarded rows preserves the ambiguity. Common fresh points extend it to any larger size.
+
+\head{Thirty points for every list}
+This duplication uses the product construction of Matou\v{s}ek, P\v{r}\'{\i}v\v{e}tiv\'y and \v{S}kovro\v{n} [MPS, Lemma~4.1], in the signed formulation of [LS, Lemmas~2.2--2.4]. The input for the first seven rows is [F8, Theorem~0.1]. The maximum guaranteed size and the first unavoidable collision size differ by one.
+
+For an arbitrary eight-row list let $A,B$ be the two sets for the first seven. In the last kernel choose $v$ outside the finite difference set of $A\cup B$. Then $A\cup(B+v)$ and $B\cup(A+v)$ have thirty distinct sites each, differ on the original copy, and agree in all eight observations. This works also for zero and repeated rows. Thus every list fails at thirty independently of the upper proof. Together with the upper bound, the seven-row obstruction also gives the claimed minimum of eight throughout the stated interval.
+
+\head{Controls at twenty-nine for selected lists}
+ On a regular 58-gon take the two parity classes of vertices. The eight reflections $j\mapsto k-j$ modulo 58 for $k=1,3,\ldots,15$ exchange the signs and preserve the projection onto their respective axes. For the polygon construction see [BL, Fig.~1], [MPS, Section~1], [AL, Section~1] and [LS, Remark~A.3]. Here we select eight of the 29 axes exchanging the two classes. The selection is essential. This imposes no obstruction to the list in Theorem~\ref{thm:main}.
+
+
+As a separate negative control the integer example in the certificate at slopes $0,1,\ldots,6,-2$ has 58 distinct sites with 232 matching equations. After deleting translations the 114-column system has a nonzero solution. A minor of size 113 survives modulo 1013. Replacing one column in a size-114 minor by the derivative of the matrix applied to the solution gives a determinant nonzero modulo 1013, as checked in \texttt{special.py}. Indeed choose a missing pivot column on which the solution is a unit and first add the corresponding linear combination of the other columns to clear it at the base point. Differentiating the determinant then leaves just the changed column divided by that unit. Thus a full minor is a nonzero polynomial. Even this exact disjoint matched example cannot persist with the same tuple at independent slopes.
+
+\head{Ordinary proof and formal verification}
+The upper proof uses the geometric arguments in Sections 1--17 together with the finite checks. The integer specialization in Section 18 then applies to this upper bound. The short weights use a separate bounded-sum argument and are outside the formalization. The finite programs check counts, identities and algebraic certificates under the indicated hypotheses. They do not prove the passage from an arbitrary ambiguity to the geometric exclusions.
+
+The Lean theorem \texttt{Eight29.thirty} proves failure at thirty using the seven-row result, independently of the geometric upper bound. For the long radix-29 list, \texttt{Eight29.upperIf} requires the premise \texttt{Eight25.ReducedTest Eight29.fixed 29}. The premise remains unproved in Lean. It requires a common equal pair on the whole kernel for each reduced matching tuple at each relevant size. The ordinary upper proof has no such assumption. See the reproduction guide for the precise scope of the executable checks.
+
+\head{Relation to earlier work}
+A sorted list and a multiset with multiplicities give the same observation. An X-ray along a line uses a row normal to that line. The least size of a collision when the directions may be selected [AL] differs from the least size at which \emph{every} list fails. The recorded lattice comparison [G] concerns selected directions. The lattice-set result in [S, Theorem~1] also restricts the sites. Koide [K, Theorem~1.1] treats positive measures counted by support sites. The comparison with [K, Lemma~2.1] in Section~2 concerns an earlier support bound. Here size counts all occurrences, including repeated ones.
+
+For comparison, [LS, Theorem~1.3] gives an upper bound of 36 on the first collision size for every eight-row list. Their Remark~3.4 reports generic separation through eleven points with six rows and fourteen with seven. The proof here supplies its own smaller-direction estimates. The obstruction at thirty uses [F8] separately.
+
+In the chart $(1,t)$ the data are unlabeled affine trajectories $x+ty$. Our use of rational constraints, derivative bases, coset grouping, tensors and independent solution parameters builds on Zhao [Z]. The recorded pointers are main Lemmas~3.1--3.3, (19), Sections~8.3--8.5, Supplement~S2 (6), S3 Lemma~3.1, S4 Lemma~3.2 and pp.~65--66. Compare also [Z, Sections~5.2--5.3] on power encoding and the removal of redundant equations. Specialization to integer rows already occurs in [T19]--[T22]. Here homogeneity and the bound for incidence minors allow the shorter bounded-sum schedule in Section~18.
+
+The earlier eight-row papers [T18]--[T22] already address uniform separation at algebraically independent slopes and on a common open set. The argument here gives the exclusions through mass 29 in one proof. In particular, Sections~10--16 use a common derivative space and the same matchings across the moment tests. No earlier eight-row upper bound is assumed. This comparison makes no claim of priority.
+
+\head{References and versions}
+\begingroup\small
+\setlength{\parskip}{4pt}
+The comparison uses the versions listed below. The journal numbering in [BHS] and the detailed pointers in [Z], [K] and [G] are retained from earlier bibliographic records without fresh verification against those texts. The links to [T18]--[T22] identify the source revisions. The separation statement in each of them is Theorem~1.
+
+\textbf{[AL]} A.~Alpers and D.~G.~Larman, \emph{The smallest sets of points not determined by their X-rays}, Bull.\ London Math.\ Soc.\ 47 (2015), 171--176. \href{https://doi.org/10.1112/blms/bdu111}{DOI 10.1112/blms/bdu111}. Section numbering follows \href{https://arxiv.org/abs/1406.0781v3}{arXiv:1406.0781v3}.
+
+\textbf{[BHS]} R.~Balan, N.~Haghani and M.~Singh, \emph{Permutation-invariant representations with applications to graph deep learning}, \href{https://arxiv.org/abs/2203.07546v1}{arXiv:2203.07546v1}. Appl.\ Comput.\ Harmon.\ Anal.\ 79 (2025), 101798. \href{https://doi.org/10.1016/j.acha.2025.101798}{DOI 10.1016/j.acha.2025.101798}.
+
+\textbf{[BL]} G.~Bianchi and M.~Longinetti, \emph{Reconstructing plane sets from projections}, Discrete Comput.\ Geom.\ 5 (1990), 223--242, Fig.~1 on p.~225. \href{https://doi.org/10.1007/BF02187787}{DOI 10.1007/BF02187787}.
+
+\textbf{[F8]} K.~Tanzawa, \emph{Seven prescribed directions fail on ordinary sets of fifteen points}, \href{https://github.com/jojokiti-boop/anonymous-projection-research/blob/4466135e40bd8bad51854b8a779ea7c01754f90a/seven-directions-fifteen-points/rev12/Sets.tex}{Rev12 source} (2026), Theorem~0.1. \url{https://doi.org/10.5281/zenodo.25822571}.
+
+\textbf{[G]} V.~Ghiglione, \emph{Switching Components in Discrete Tomography: Characterization, Constructions, and Number-Theoretical Aspects}, \href{https://d-nb.info/118325928X/34}{Technische Universit\"at M\"unchen dissertation} (2019), Table~3.1, p.~55.
+
+\textbf{[K]} A.~Koide, \emph{The Sharp Eleven-Atom Threshold for Six Generic Projections of Positive Planar Measures}, Figshare v1 (2026), Theorem~1.1 and Lemma~2.1. \href{https://doi.org/10.6084/m9.figshare.35149954.v1}{DOI 10.6084/m9.figshare.35149954.v1}.
+
+\textbf{[KN]} D.~Kalmanovich and G.~Nivasch, \emph{All-even sets in $\mathbb R^2$ and $\mathbb R^3$}, \href{https://arxiv.org/abs/2610.38864v1}{arXiv:2610.38864v1} (2026), Sections~3--4, Lemma~3.2 and Proposition~4.1.
+
+\textbf{[LP]} B.~Lovitz and F.~Petrov, \emph{A generalization of Kruskal's theorem on tensor decomposition}, Forum Math.\ Sigma 11 (2023), e27, Definition~3 and Theorems~4 and~6. \href{https://doi.org/10.1017/fms.2023.20}{DOI 10.1017/fms.2023.20}.
+
+\textbf{[LS]} C.~G.~Lester and R.~H.~S{\o}rensen, \emph{How many sorted projections determine any $n$ points in $k$ dimensions?} \href{https://arxiv.org/abs/2611.06470v4}{arXiv:2611.06470v4} (2026).
+
+\textbf{[MPS]} J.~Matou\v{s}ek, A.~P\v{r}\'{\i}v\v{e}tiv\'y and P.~\v{S}kovro\v{n}, \emph{How many points can be reconstructed from $k$ projections?} SIAM J.\ Discrete Math.\ 22 (2008), 1605--1623. \href{https://doi.org/10.1137/080715706}{DOI 10.1137/080715706}. We cite \href{https://kam.mff.cuni.cz/kamserie/clanky/2008/s855.pdf}{KAM 855} (2008), Section~1 and Section~4, Lemma~4.1.
+
+\textbf{[MZ]} D.~Mirandola and G.~Z\'emor, \emph{Critical pairs for the Product Singleton Bound}, \href{https://arxiv.org/abs/1501.06419v2}{arXiv:1501.06419v2} (2015).
+
+\textbf{[S]} D.~Sato, \emph{The smallest switching components for seven lattice directions}, \href{https://arxiv.org/abs/2612.31774v1}{arXiv:2612.31774v1} (2026).
+
+\textbf{[T18]} K.~Tanzawa, \emph{Eight Fixed Planar Projections Separate Real Multisets of at Most Eighteen Points}, \href{https://github.com/jojokiti-boop/anonymous-projection-research/blob/42c440f263f37525bf1b4ba7defd2dd6b8e3359b/eight-directions-eighteen-points/rev02/EightDirections18.tex}{Rev02} (2026), with the \href{https://github.com/jojokiti-boop/anonymous-projection-research/blob/42c440f263f37525bf1b4ba7defd2dd6b8e3359b/eight-directions-eighteen-points/rev02/ERRATUM.md}{erratum on attribution and verification}.
+
+\textbf{[T19]} K.~Tanzawa, \emph{Eight fixed planar projections through nineteen}, \href{https://github.com/jojokiti-boop/anonymous-projection-research/blob/f1b453c7f27da77fadd3d422bdd8a3b5690a39aa/eight-directions-nineteen-points/rev02/paper/8D19.tex}{Rev02} (2026), Sections~6--8 on joint trace estimates.
+
+\textbf{[T20]} K.~Tanzawa, \emph{Eight fixed planar projections through twenty}, \href{https://github.com/jojokiti-boop/anonymous-projection-research/blob/eb9071b82b2518dc6f4f64fa154de293a7b076d0/eight-directions-twenty-points/rev02/paper/8D20.tex}{Rev02} (2026), Sections~6--12 on loss, cycles and binary bounds.
+
+\textbf{[T21]} K.~Tanzawa, \emph{Eight fixed planar projections through twenty-one}, \href{https://github.com/jojokiti-boop/anonymous-projection-research/blob/f1b453c7f27da77fadd3d422bdd8a3b5690a39aa/eight-directions-twenty-one-points/rev01/paper/8D21.tex}{Rev01} (2026), Sections~7--10 on the three-dimensional lift.
+
+\textbf{[T22]} K.~Tanzawa, \emph{Eight fixed planar projections through twenty-two}, \href{https://github.com/jojokiti-boop/anonymous-projection-research/blob/2a6511236acc30c21f275dcfeaf90375cb0fca80/eight-directions-twenty-two-points/rev01/paper/8D22.tex}{Rev01} (2026), on incidence relations and coefficient bounds.
+
+\textbf{[Z]} Q.~Zhao, \emph{Fixed Sampling of Unlabeled Polynomial Trajectories}, v1 (2026), main paper and supplements. \href{https://doi.org/10.5281/zenodo.25794612}{DOI 10.5281/zenodo.25794612}.
+\par\endgroup

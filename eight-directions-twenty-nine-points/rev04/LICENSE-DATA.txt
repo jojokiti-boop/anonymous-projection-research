@@ -1,0 +1,21 @@
+Verification data accompanying
+Eight fixed planar projections separate real multisets through twenty-nine points
+Kotaro Tanzawa · Independent Researcher, Japan · Rev04 · 1 January 2027
+
+Copyright © 2027 Kotaro Tanzawa, to the extent protected. Earlier notices remain applicable.
+
+Kotaro Tanzawa licenses his rights in the tables, original annotations,
+selection and arrangement of the data, and project verification records
+under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+The legal code is supplied in CC-BY-4.0.txt.
+
+This covers the author's licensable contributions to certificate/data,
+certificate/logs, expected test output, source pins and inventories, including
+the three R29 tables carried forward unchanged. See ATTRIBUTION.md for
+origins. Credit the author, identify the material, provide the license link,
+retain applicable notices and indicate changes.
+
+No exclusive right is asserted over mathematical facts or raw measurements.
+The grant excludes third-party expression in tool output, software and
+license texts, the copied Mathlib manifest, and external dependencies.

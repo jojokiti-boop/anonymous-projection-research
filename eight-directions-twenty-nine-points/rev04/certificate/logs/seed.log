@@ -1,0 +1,4 @@
+PASS parity, class intersections and 210 symbolic histogram identities
+PASS alternating degree-21 coefficient of s0^0 ... s6^6 -105
+PASS 6 actual 30-site pairs including repeated observation, integer arithmetic
+REJECT using seven identical parameters directly without projective completion

@@ -1,0 +1,459 @@
+\section{Direction counts and layers}
+To realize the lift, extend $a,b$ to a basis of the covectors $c$ above. Their evaluations give $d$ coordinates on sites. Each $A_i$ maps to a line with mark $(-z_i,1,c_i,\ldots)$. Work at independent real values including auxiliary parameters. The first two coordinates are injective on rational sites, and the marks span by connectivity. An occupied layer parallel to a plane of marks is balanced for those marks, and its horizontal image is a disjoint-sign ambiguity for their slopes.
+
+We exclude four collinear projective marks only for eight directions in lift dimension at least three. In dimension at least three, a projection to
+three coordinates keeping the first two can preserve every independent
+triple. In fact any two projected marks are independent already, and
+a third independent mark imposes just one proper linear exclusion on
+the last coordinate. This entails only finite avoidance. A dependent
+triple stays dependent. Thus a line of four survives, with the
+configuration still spanning dimension three. When $d\ge4$, one can
+also keep a four-element basis after projection to four coordinates
+and preserve all triples. Once the three-dimensional exclusion holds,
+the incidence bound below leaves at most five triples. In four
+dimensions start with four independent central hyperplanes. On adding
+each further hyperplane, let $s_j$ be the number of distinct restricted
+planes. Coincidences consume triples at their last label, so
+$\sum_{j=5}^8s_j\ge4+5+6+7-5=17$. Each restriction is essential,
+and after three independent planes each new plane contributes at least
+four regions since it contains at least two distinct intersection
+lines. This gives at least $16+\sum_j(4s_j-4)\ge68$ chambers. Each
+open chamber needs a separate maximizing support site. A common
+strict maximizer in two chambers would remain strict on the joining
+segment, contrary to its partner on a crossed wall. This excludes
+$d\ge4$ since $2n\le58$.
+
+\paragraph{Incidence and the general layer count.}
+For $p$ independent abscissae and noncollinear real marks in the
+affine chart $(z_i,c_i)$, the bound
+$\sum_D(m_D-2)\le p-3$ follows.
+Use two anchors on each spanned line and one affine relation per
+additional mark. The matrix $L$ kills $1,z,c$. If $B$ is diagonal
+with the line slopes, then $BL$ has its columns in the column
+space of $L$. Indeed differentiate a rational kernel basis of $L$
+and combine the resulting columns using the same real coefficients
+as in the expansion of $c$. There is no differentiability assumption
+on real heights. A minimal row dependence must then be an eigenvector
+of $B$ and hence supported on parallel lines. Such lines have disjoint
+marked sets, and each individual group of rows is independent.
+Thus the stated upper bound applies also to lines of four or more.
+
+Take a plane with a maximal number $j$ of the eight marks, where
+$4\le j\le7$. Use physical horizontal coordinates and a height zero
+on that plane. These coordinates are invertible because two inside
+directions already project independently. Normalize the outside
+directions to $(w_i,1)$ with distinct $w_i$. For a generic horizontal
+functional $\xi$ separating the outside points and the distinct sites
+of each height layer, the exponential equations are
+\[
+ \sum_l e^{-t h_l\xi(w_i)} f_l(t)=0,
+ \qquad f_l(t)=\sum_x\nu_l(x)e^{t\xi(x)} .
+\]
+Every occupied layer gives a nonzero leading coefficient even with
+multiplicity. A square submatrix formed with all layers and equally
+many outside directions would have a unique largest determinant
+exponential by strict rearrangement. Hence there must be at least
+$9-j$ layers. At equality, dividing consecutive signed cofactors
+in the one-dimensional kernel gives
+\[
+ H_{P_{l+1}}-H_{P_l}=(h_{l+1}-h_l)U_l,
+\]
+where $P_l$ is the horizontal hull and $U_l$ is the $l$th largest
+of the outside values. This follows from the two maximizing
+permutations with the respective omitted heights. The result extends
+by continuity to all rays, including multiple ties. It does not
+assume a generic order on those rays. The same argument gives
+$p-j+1$ layers when there are $p$ rows.
+
+
+Here $H_P$ is the support function $\max_{x\in P}\xi(x)$, with layers ordered by increasing height, and $\nu_l$ is the signed measure on the horizontal positions. In the incidence proof, normalizing a row of $L$ as an affine interpolation error gives $(\partial_i L)c=-BL e_i$ by that same interpolation. Thus differentiating a kernel basis gives the column inclusion stated above. In dimension three the chamber number equals $2+p(p-1)-2\sum_D\binom{m_D-1}2$ by adding planes and counting distinct lines on each. The chamber bound uses generic functionals in the open chambers, avoiding all other ties.
+
+For a related projection argument see Kalmanovich and Nivasch [KN, Lemma~3.2]. Their projection creates no new parallelisms among secants. Their height-rigidity problem involves all secants. For a secant direction occupying $c$ parallel lines on $m$ sites the height block has rank $m-c-1$ [KN, Proposition~4.1]. Here the projection keeps the first two coordinates and preserves independence of marked triples. Signed balance is imposed only in the prescribed directions.
+
+\head{Lower masses without a prior separation theorem}
+Three slopes require three by distinct partners. For the smaller problems use their own least failures. \head{The size-$p$ case at four and five}
+If $n=p$, the support is not collinear since it has nonzero differences in different directions. For each row, both supporting lines perpendicular to that row carry opposite signs. Thus at least $2p$ different edges occur. With at most $2p$ sites the support is exactly the vertices of a convex $2p$-gon with signs alternating around its boundary.
+
+Index the vertices cyclically modulo $2p$. The row constant on edge $(j,j+1)$ matches by the index reflection $h\mapsto 2j+1-h$. Indeed, the two boundary chains between extreme edges are strictly monotone except on the extreme edges themselves. Each intermediate vertex level has one vertex on each chain, since it has a partner and a line cannot contain three vertices. Each chain therefore has $p-2$ intermediate vertices, matched in order, and the extreme edges are $p$ steps apart. Four consecutive edges give four distinct rows. The union of any two consecutive matchings is connected, as the product of their reflections is translation by two.
+
+Fix these labelled matching equations. Specialize the first pair of consecutive rows to slope zero and the second pair to slope one. Connectivity forces all first coordinates equal and all coordinate sums equal. Only the two-dimensional translation space remains. A minor giving this rank stays nonzero at algebraically independent slopes, contradicting the existence of distinct sites.
+
+Consequently the minima at four and five are at least five and six. For six slopes mass at most seven is impossible: $2F(v)<4v$ through $v=12$ gives $T_2=0$, then $(4R-2F(R))^2>6R$ for $4\le R\le6$ contradicts the scalar bound.
+
+Compare Koide [K, Lemma~2.1] for convex-hull involutions and the rank obstruction. Under the genericity hypotheses there, a nonempty support without singleton fibres has at least twelve sites for five directions and sixteen for six. After cancellation each occupied fibre meets both signs and there are at most $2n$ sites. Thus the initial bounds $n\ge6,8$ agree where both sets of hypotheses apply. We derived them directly at algebraically independent slopes.
+
+\head{When the second moment bound becomes an equality}
+Take $p=5,n=6$. If the signed rational second moment is nonzero its image $U$ has dimension $1\le u\le10$. The isotropic and projected support bounds give
+\[
+   5\lceil u/2\rceil\le \sum a_i\le u+F(u),\qquad a_i=\dim(U\cap A_i).
+\]
+The digit sums leave only $u=8,10$, both at equality, with all $a_i=u/2$.
+
+We spell out an omission argument to avoid a dependence on any later geometric lemma. In our notation, write $P(T)=a+Tb$ for the full solution family of the restricted problem on $U$. For $q=a$ or $b$ define $\gamma_i$ by
+\[
+ (z_i-t)q|_{U\cap A_i}=-\gamma_i b|_{U\cap A_i}.
+\]
+Its rational injectivity follows from the presence of the original restricted solution. Here $b|_{U\cap A_i}\ne0$ by rational injectivity and $a$ restricts to $-z_i b$. Holding the argument $T$ fixed in the derivatives, the polynomial
+\[
+             \sum_i\gamma_i P_i'(T)-(T-t)q
+\]
+satisfies all the homogeneous constraints at $T=z_i$. It belongs to the span of the auxiliary derivatives over $K(t)$, as they are a basis of the solution family before evaluation. Evaluating at $T=t$ gives two relations modulo the auxiliary span. Their determinant on any two slope columns $i,j$ is $\pm(z_i-t)(z_j-t)(z_i-z_j)\ne0$. Put any three slopes first, then all auxiliaries and the remaining two slopes. Those last two are rejected.
+
+Equality in \eqref{cap} forces no auxiliary variable active and capped support $3u/2$, hence all three prescribed slopes active, each with frequency $u/2$. For each, the positive slices have total size $u/2$, the size of the zero slice. If more than one were nonempty then strict superadditivity of $F$ on positive arguments would give
+$B(I)<2F(u/2)+u/2=F(u)$.
+Thus each coordinate has only one positive slice, identical to the zero slice by nesting. This forces a full three-dimensional binary cube and $u=8$.
+
+In the quotient by the line through $P(t)$, any three of the five first slope derivatives are independent and span the first derivative space, since the preceding argument holds for every choice of three. In the quotient by derivatives of orders zero and one, every pure square $H_{ii}=[\partial_i^2P]$ vanishes, by placing $i$ first at degree two. For slopes $1,2,3$ the three mixed pairs are independent there by the cube. Write
+\[
+ P'_4=\sum_{i=1}^3 c_i P'_i+fP.
+\]
+All $c_i$ are nonzero. Differentiating at fixed $t$ kills all terms from the coefficients modulo order one. Symmetry thus gives
+$0=H_{44}=2\sum_{1\le i<j\le3}c_ic_jH_{ij}$, a contradiction. The signed second moment therefore vanishes.
+
+\head{Recovering the matchings from equality in the trace}
+Now $3\le R\le5$. The three scalar excesses $(3R-2F(R))^2-5R$ for $N=6,p=5$ are $10,-4,0$. Again each surviving rank requires $S=R+F(R)$. At $R=4$ this means $S=8$, so one rank is one. Putting it first forces frequency one since its derivative is nonproportional to $P$ by restriction at its node and its frequency is capped at one at equality. Slicing off its sole occurrence gives at most $1+F(3)=3<F(4)$. Thus $R=5,S=10$.
+
+The five disjoint matchings leave one further permutation matrix $P_0$ with $\sum_iP_i=J_6-P_0$. The trace bound gives
+\[
+ 5\le -\langle L,P_0H\rangle\le5,
+\]
+using centering and the squared Frobenius norms of $L,H$. Hence $L=-P_0 H$. Relabel so that $P_0$ is the identity. The two centered lists are then $x_j$ and $-x_j$. The map $(I+P_i)L$ has rank at most $r_i$. Each even permutation cycle contributes one dimension to the $-1$ eigenspace and each odd cycle contributes none, by alternation. Since $L$ spans the orthogonal complement of constants, $r_i\ge5-3=2$. Their sum is ten, so each equals two and every $P_i$ has three two-cycles.
+
+These five involutions partition the edges of $K_6$ into perfect matchings. The first two alternate around one six-cycle, since any component is even of length at least four. Label it $0,\ldots,5$. The rest consists of the triangles on the even and odd labels together with the three diameters. Each remaining matching must use at least one diameter, so uses exactly one and is determined by it. Rotation by two and reflection in the perpendicular bisector of edge $01$ preserve the first two colors individually and act on the diameters as a three-cycle and a transposition. Thus for a fixed order of the slopes all patterns agree up to labels.
+
+Finally consider the homogeneous linear equations $(1,z_i)(x_j+x_k)=0$ on those edges. Specialize the first two slopes to zero and the other three to one. The first coordinates alternate around the six-cycle. The coordinate sums alternate on a connected graph with an odd cycle and are therefore zero. This leaves just one free scalar. At independent slopes the dimension is at most one by a minor. Any nonzero solutions are proportional, proving the assertion about supports.
+
+At a single slope, proportionality of $P_i(t)$ to $P(t)$ is impossible since the pencil $P$ has no zero and the derivative at its own node restricts to $-b$. In particular this designation works without assuming lift dimension two. The centered rank five also means the only rational relation among the six sites of one sign is their sum.
+
+\head{Two stronger layer bounds without an imported search}
+We establish lower bounds of ten and fifteen occurrences per sign at six and seven algebraically independent slopes, respectively. They are enough for the eight-row application. The seven-row conclusion agrees with the computation reported in [LS, Remark 3.4], whose six-row bound is stronger than ours.
+
+Work with a minimal collision for $(p,N)=(6,9)$ or $(7,14)$, $n\le N$. Use the rational span, determinant bound and trace argument with $p$ directions. The vanishing of the second moment at seven follows since $2F(u)<5u$ through $u=26$ by strictness for the highest of five bits. For six, $2F(u)<4u$ up to $15$ with equality at $16$. In the exceptional image dimension $u=16$ the six intersections all have dimension eight, with equality in the determinant budget. Apply the two omitted labels argument on this image, with any four slope variables first and all auxiliaries next. Each of the four has frequency eight, and there is no auxiliary frequency. Every positive slice is a single slice identical to the zero slice, by strict superadditivity as in the five-row proof. We obtain a full binary four-cube for each choice of four. Consequently every four first derivatives form a basis modulo order zero and their six mixed pairs are independent modulo orders zero and one. Each slope square vanishes modulo these orders by putting that label first. Expressing the fifth first derivative in the four, with all coefficients nonzero, and differentiating shows that its square has a nonzero mixed term, a contradiction as at five rows.
+
+For these smaller problems a nonplanar lift is impossible. With $j\ge4$ directions in a plane, the layer count gives at least $p-j+1$ layers. For six the resulting minima are $15,12$ at $j=4,5$. For seven the minima are at least $20,18,16$ at $j=4,5,6$, even using the six-row bound of eight already proved. Otherwise the differential incidence argument, with $p$ labels, bounds the number of triples by $p-3$. The arrangement then has at least $2+p(p-1)-2(p-3)$ chambers, namely $26$ or $36$, more than $2N$. These arguments depend only on the general layer count and incidence lemma, before any eight-row endpoint exclusions. By the argument for the first derivative basis, any $p-2$ chosen first derivatives occur simultaneously, with the last two labels omitted.
+
+We have $p-1\le R\le N-1$. Write $u=S-R$. For each $S$ the minimum of $\sum_i (R-2r_i)_+^2$ is at ranks differing by at most one. Using that minimum $M(S)$, put
+\[
+ E(S)=(N-p)(NR-M(S))-(pR-2S)^2.
+\]
+The Gram inequality requires $E(S)\ge0$ while $2S\le pR$. The latter bound follows from adding all pair upper bounds. The table gives the first allowed $u$ together with $E(R+u-1)$. Smaller sums fail by monotonicity.
+\[
+\begin{array}{c|rrrrrrrr}
+p=6,\ R&5&6&7&8\\
+u_{\min}&6&7&9&10\\
+E_{\rm prev}&-31&-54&-45&-88\\ \hline
+p=7,\ R&6&7&8&9&10&11&12&13\\
+u_{\min}&7&9&11&12&15&17&19&21\\
+E_{\rm prev}&-100&-60&-64&-200&-36&-4&-16&-16
+\end{array}
+\]
+Choose the smallest $p-2$ ranks first. Encode powers by binary bits, as above. With $m\ge p-2$ singleton bits, $e$ edges and $q$ triples, we have $m+e+q=R-1$ and $u\le 2(R-1)-m+q$, since $R<16$. Each triple requires a triangle. For $0$ through $7$ edges the maximum numbers of triangles are $0,0,0,1,1,2,4,4$, by deleting a minimum positive degree vertex. Thus the maxima for $u$ in the two rows are respectively
+\[
+                  (4,6,8,10),\qquad (5,7,9,11,14,16,18,21).
+\]
+At seven only $(R,S)=(13,34)$ remains. Here $m=5,e=5,q=2$ are forced. The shared edge of the triangles has both endpoints of frequency six, so two of the five smallest ranks are at least six by zero slack. The two omitted ranks are also at least six. At sum $34$ the convex minimum subject to this restriction is attained at $(3,3,4,6,6,6,6)$, giving $7(14\cdot13-127)-23^2=-144<0$.
+
+At six only $(R,S)=(8,18)$ remains, with $E=0$ and hence all ranks three by strict convexity at this average. Since $n\ge R+1$, we have $n=9$. The centered sum of the six permutation matrices is $Y=\sum_iP_i-2J_9/3$ with squared norm $18$. Hence $12\le\langle X,Y\rangle\le\sqrt{8\cdot18}=12$, so $X=2Y/3$. Both whitened lists are orthonormal bases of $\one^\perp$, giving $XX^{\mathsf T}=I-J_9/9$. But an off-diagonal entry is $4(h-4)/9$ for an integer $h$, the overlap of the two six-element row supports of $\sum P_i$. This cannot be $-1/9$, proving the bounds.
+
+
+\head{Excluding seven in a five-row layer}
+Here is a separate finite test for use in the larger-size arguments. At five algebraically independent slopes no disjoint-sign collision of exactly seven occurrences per side is possible, even with repetitions on a side. This assertion would be false if padding by common points were allowed.
+
+After matching, the five permutations are edge-disjoint in the complete bipartite graph on seven labels per side. The unused edges form a simple two-regular bipartite graph. Alternating around each cycle decomposes these edges into two permutations. By independent relabelling of the two sides we may set the unused permutations equal to the identity and a product of successive cyclic shifts on blocks with lengths
+\[
+ (7),\quad(5,2),\quad(4,3),\quad(3,2,2).
+\]
+After reordering the five rows, label zero has partners $2,3,4,5,6$ in that order, using labels zero to six. Reordering preserves independence of the slopes.
+
+For each type form the list of all permutations avoiding the unused edges. Starting with the empty tuple, append each possibility having the next required partner at zero and avoiding the permutations already chosen. This covers all possibilities without any assumption about repeated coordinates. In the four cases the initial counts are $579,580,578,580$ and the numbers of five-tuples are $54720,55040,54528,55296$.
+
+Specialize the five observation rows to $(1,0),(0,1),(1,1),(1,7),(1,29)$. Use the first two to write the positive coordinates as $(x_{\rho_1(j)},y_{\rho_2(j)})$, with $(x_j,y_j)$ the negative coordinates. Translate to $x_0=y_0=0$. Form the $21$ equations on the remaining twelve coordinates,
+\[
+ x_{\rho_1(j)}-x_{\rho_i(j)}+t_i(y_{\rho_2(j)}-y_{\rho_i(j)})=0
+ \qquad (i=3,4,5).
+\]
+Eliminating in increasing column order modulo the prime $1009$ gives rank twelve in all $219584$ cases, as checked by \texttt{seven.py}. The first nonzero pivot in a new column is inverted, each occupied pivot is subtracted with its current coefficient, and reaching twelve pivots suffices. Thus the unrestricted system including the first two matches has maximal rank modulo translations at this specialization. Its minors are multihomogeneous in the row entries, so a nonzero one remains a nonzero polynomial after dehomogenizing on finite slopes. This excludes a collision at independent slopes. The code also checks a rank-losing mutation.
+
+
+\head{Consequences at eight directions}
+For $d\ge3$ project to three dimensions as above and let $j$ be the maximal number of marks in a plane. Six and seven inside require at least thirty per sign. At five and four the number of layers must be exactly four and five, since one more costs at least thirty. Put $W=\operatorname{conv}\{w_i\}$ on the outside labels, $d_l=h_{l+1}-h_l$, and write a minus superscript on a hull for reflection through zero.
+\paragraph{Five inside marks.}
+The disjoint-sign mass-seven exclusion is the finite input
+\texttt{seven.py}. The unused two-regular bipartite graph decomposes
+into two permutations, whose relative derangement has exactly the
+four listed cycle types. Relabelling and permutation of independent
+slope variables preserve the rank argument. In particular even though
+one axis is at infinity, the full matching system has row-multihomogeneous
+minors before eliminating coordinates. One successful specialization
+gives a nonzero polynomial on the finite chart. The additional six-site
+specialization in that file requires both the ordered shape classification
+and the nonzero rank-eleven minor. A cofactor vector then transfers
+nonparallelism to generic slopes, so an unprescribed direction has at
+most two unordered pairs among the twelve sites. A prescribed direction
+has exactly six occupied parallels.
+
+Here the rank-eleven cofactor gives a fixed special realization up to scale, with distinct prescribed levels. For every three unordered pairs to be parallel outside the prescribed pairs all their parallelism minors would have to vanish identically on the chart. The specialization blocks this. A pair prescribed at the test instance is already among the matched pairs, by distinct levels. Thus the conclusion also transfers in the presence of a projective change of chart.
+ 
+There are at least two mass-six layers, since one six and three layers
+of mass at least eight already cost thirty. If the three outside points
+are collinear, the second plane through their marks meets the first
+in a direction $u$. The twelve sites in a minimal layer occupy either
+six parallel classes for prescribed $u$ or at least ten for
+unprescribed $u$. These correspond to distinct layers for the second
+plane, of cost at least five or three respectively, in both cases
+at least thirty in total.
+
+For a triangle of outside points the three increments of width have
+multipliers $d_1,0,-d_3$ on $H_{W-W}$, with $d_l=h_{l+1}-h_l$.
+Between two mass-six layers the total multiplier must vanish. Otherwise
+the common difference-body shape would have at most six edges and
+at least ten prescribed edges. Equal widths give translates by central
+symmetry. The median of three noncollinear linear functions cannot
+be linear, since all three are median on nonempty open sets. Thus the
+two minimal layers are the endpoints, and $d_1=d_3$. Summing the
+support identities then gives $d_2=d_1$ by that same median argument.
+With equal spacing the polynomial of layer sums has the three distinct
+exponential roots for generic $\xi$ and positive $t$. Thus layer two is
+the negative sum of three translates of layer one. A functional can be
+chosen to separate the union of the translated sites as well. Each
+pair of translates cancels at most two units, since the only rational
+relation among the centered six sites of one sign is their sum.
+Indeed an opposite-sign coincidence recovers the unordered pair
+from the sum, and the negative of that sum cannot be another such
+sum. Charging cancellations to pairs of translates leaves at least
+$18-6=12$ positive units, which suffice together with three sixes.
+
+
+\head{The four-row templates}
+A minimal five-per-sign configuration for four algebraically independent planar slopes has exactly eight convex hull edges, two in each marked direction. Here are the details of the small shape classification. Label the missing matching between the two sides by the identity. Sort the four remaining permutations by their value at zero, using labels $0,\ldots,4$. Listing permutations avoiding the identity and all earlier edges gives 56 possibilities. Exactly 40 are conjugate up to row order to
+\[
+ (10342,\ 23401,\ 34120,\ 42013),
+\]
+where each word lists partners in order. Each of the remaining 16 has only translations at the special rows $(1,0),(0,1),(1,1),(1,7)$ by the same twelve-column calculation as in the five-row check, now with eight columns. Thus those 16 cannot occur. The representative has rank seven after translations at that specialization. The counts and ranks can be checked by \texttt{four.py}.
+
+Respecting this representative's order, change coordinates and rescale observations to the same first three rows and $(1,t)$ for the fourth. Here $t$ is a transcendental cross ratio. Up to translation and nonzero scale the negative coordinates are
+\[
+ (0,0),\quad (-t^2+t-1,t),\quad(-t,2t-1),\quad
+ (-t(t-1),2(t-1)),\quad(t-1,t-1).
+\]
+The positive coordinates use the first two permutations on the negative abscissae and ordinates respectively, as is checked by substitution. Number these ten sites with positives first from zero to four and negatives from five to nine. The eight supporting lines at the four rows each contain exactly two sites. Their combined index set omits exactly $\{2,9\},\{3,7\},\{4,8\}$ for $t<0$, $0<t<1$, $1<t$ respectively. This follows by comparing the five projected values, whose order can change only at $-1,0,1/2,1,2$. Thus the eight forced edges on eight vertices already form the full boundary, proving the assertion.
+We include the details and the finite checks in \texttt{fourplus.py}. Again exactly five layers occur. Let $K_0$ be the real algebraic closure in $\R$ of the field generated by the four inside slopes. Use the projection onto physical coordinates as horizontal coordinate and choose height vanishing on the marked plane. Thus the four outside points $w_j$ project along the four prescribed outside directions from the origin in these coordinates. Their configuration modulo translation and positive homothety needs at least two algebraically independent parameters over $K_0$. Indeed, normalize a nonzero difference coordinate to modulus one after translating one site to zero. Knowing these normalized coordinates and two further scalars for the viewpoint recovers the four outside slopes, algebraically independent over $K_0$. The argument is unchanged by an invertible horizontal map defined over $K_0$.
+
+We use two small shape facts in addition to the preceding octagon description.
+
+\begin{enumerate}
+\item A layer of mass six with any unprescribed hull edge needs at most one parameter over $K_0$, up to translation and positive homothety. Normalize the first matching to the identity and sort the other three by their value at zero, after relabelling so that these are $1,2,3$. Among the $6552$ patterns, nullity modulo translations at the test rows of the octagon argument, reduced modulo $1009$, is $0,1,2,3$ with multiplicities $3132,3160,252,8$. These are upper bounds at independent slopes. A space of dimension at most two gives the claim by choosing coordinates in a basis and dividing by one nonzero coefficient in absolute value. In each of the eight other patterns the program finds a row which can be normalized to the identity so that the other three are involutions interchanging the sides of one three-three partition. For such a paired transposition $i,j$, adding its two displacement vectors shows $(X_i-Y_i)+(X_j-Y_j)=0$, since the sum is along both this row's kernel and the identity row's kernel. The transpositions form the complete bipartite graph across the partition. Thus the displacements of the identity row are a common nonzero vector on one side and its negative on the other. The sites are two translates of a three-row, three-per-sign collision. Its hull is a hexagon using those three directions, so adding a segment in the remaining direction gives no unprescribed edge.
+
+\item Index the eight prescribed outward normals in opposite pairs. For a minimal octagon let $A$ denote its eight parallel edge lengths, measured in fixed units separately for each pair. Put $A^-$ for the vector interchanging opposite slots. First, $A-A^-$ is nonzero and determines $A$ among all minimal octagons. Second, suppose $A,B$ are such vectors with $D=B-A$ consisting of three positive entries in three different pairs and zero elsewhere. Then the only minimal vectors in $B+\operatorname{span}(D,D^-)$ are $A,B$.
+\end{enumerate}
+
+Here are reproducible details for the second fact. Reorder and normalize the rows so that the finite cross ratio $t$ in the previous chart is greater than two. The six cross-ratio transforms give this choice for any transcendental argument. For each of the $24$ orders of the representative's four matchings and both possible overall signs, measure each edge by the absolute difference of ordinates, using abscissae for the vertical observation. Divide by the first length. The extremal pairs and their order along each edge can be kept fixed on $t>2$ up to overall sign. Indeed the explicit template in its own order has no changes of projected order except at $-1,0,1/2,1,2,\infty$, and this set is preserved by cross-ratio transforms. Supporting pairs are always distinct. Projective changes of the four rows here are induced by invertible linear coordinate maps, continuous on that interval.
+
+All normalized entries are Laurent monomials $t^a(t-1)^b$ with $|a|,|b|\le3$. To verify this, the program reads the exponents at $t=7$ and checks the same monomials and ordered edge pairs at all integers $7$ through $19$. A seven-row cofactor null vector after removing translations has degree at most five, since only the last five equations contain $t$. Use a cofactor vector nonzero at $7$. At any test integer it is zero or a multiple of the computed solution. Clearing the candidate monomial denominator in a ratio thus gives a polynomial of degree at most eleven with thirteen roots. This proves the identities. At $7$, the distinct prime factors of $7$ and $6$ distinguish all exponent pairs, even in quotients. We use numerical comparison only for identities preserved by this test, as specified next.
+
+More explicitly the normalized list has eight vectors. For each, exactly one pair of opposite lengths is equal, and for each possible equal pair the two vectors are opposites of one another after normalization. These equalities are checked at $7$ and hence are identities by the monomial test. This proves the first assertion about odd parts. For the second, take ordered normalized vectors $A',B'$ and rescale $A'$ by each quotient of corresponding slots so that a slot agrees. In testing that precisely three slots differ, the set of agreements is preserved by the monomial test. To avoid relying on the order of unequal monomials, include both orders of each pair where necessary. If all differences have one sign at $7$, use the positive order there. The affine plane under test is unchanged by swapping the endpoints and applying a common rescaling. The numerical checks are described just below.
+
+At $7$, for the pairs with three unequal slots on distinct axes, the nonzero differences have one sign and there are eight positive additions. For each tested addition $A\to B$, match the scale of a possible third template using the untouched opposite pair. Both entries of this pair must agree. For membership in the affine plane, the three ratios of differences from $B$ to corresponding slots of $D$, and separately the three ratios to corresponding slots of $D^-$, must each be constant. The test finds no third template. A membership at a transcendental $t$ would persist at $7$ by rational identities, with no denominator zero since the agreement set is preserved. This proves the second assertion.
+\head{An additional triangle check}
+One further obstruction is useful. If $P_1$ is minimal, $P_2$ has mass six and $W$ is a triangle with an unprescribed side, then the shape of $W$ is algebraic over $K_0$.
+
+Indeed, if it were not, the second layer would have a two-dimensional solution space modulo translation, and would use two scalar coefficients independent over $K_0$. The first shape fact excludes larger dimension in the presence of an extra edge. The scale of $P_1$ is a linear functional of the same coefficients since some prescribed oriented edge is unchanged. Thus each unchanged oriented edge of $P_2$ has, identically on the two-dimensional space, the displacement specified by the corresponding edge of $P_1$ times the same linear functional. This includes coincidences of consecutive endpoints.
+
+To check this necessary linear condition, specialize to $t=7$ modulo $1009$. The two-dimensional kernel has the same dimension there, so that normalized solutions can be computed over the rational function field using a pivot minor nonzero after specialization. In the test, all twelve coordinate pairs, viewed as pairs of linear forms on this kernel, are distinct. Since an unchanged edge expresses the common scale by division by a nonzero element of the length table, the linear identities must persist and the specialized scale functional cannot vanish.
+
+For each of the $252$ such kernels and each of the eight templates, the program \texttt{adjacent.py} uses the following finite check. Take observations in order $(1,0),(0,1),(1,1),(1,7)$, with each followed by its negative, numbering from zero. The cyclic list of normals is $0,4,6,2,1,5,7,3$. On a circle with sixteen positions put these at the even positions, reserving the odd positions for intervening directions. Insert the three side normals of the triangle in all cyclic orders relative to these eight fixed normals. Equivalently take a size-three multiset of positions, with marked positions unrepeated, at least one new position, and no two opposite marked positions. Multiple normals in a single gap are allowed. A cyclic gap exceeding eight position steps would exceed a half circle, impossible for a triangle. In the resulting cyclic list declare the three triangle positions free, retaining multiplicities at new positions. The other six or more edges are unchanged. For each prescribed unchanged edge, try all directed pairs of the twelve labels with displacement equal to the prescribed directed tangent times its prescribed length and an unknown common scale functional. Enumerate the scale candidates from the first unchanged edge and keep exactly those admitting labels at all constrained vertices, identifying consecutive endpoints and requiring distinct labels at distinct vertices. There are no successes. This check does not test convexity of the assigned labels. It tests identities forced by the unchanged edges, which are necessary before specialization.
+\paragraph{Four inside marks and transfer of the finite inputs.}
+Every layer has at least five occurrences per side. A mass-five layer
+has the octagon described by \texttt{four.py} and the explicit
+one-parameter template above. Take $K_0$ to be the relative real
+algebraic closure of the inside slope field. Translating the four
+outside points and normalizing a nonzero difference coordinate
+to absolute value one leaves at least two algebraically independent
+parameters over $K_0$. Otherwise the normalized coordinates and the
+two coordinates of the original viewpoint in that normalization
+would recover four independent outside slopes with transcendence
+degree less than four. This argument uses a common horizontal frame.
+No independent normalization of the four outside marks is permitted.
+
+To avoid ambiguity about normalization we detail the transfers in these checks.
+\begin{enumerate}
+\item For mass six on four inside rows, one can make the first
+matching the identity and send the three other partners of zero to
+$1,2,3$ by simultaneous conjugation without changing row order.
+The specialized nullities of \texttt{fourplus.py} are upper bounds
+on generic nullities modulo translations. In each exceptional
+nullity-three pattern, the three fixed-point-free involutions form
+the edges of a complete bipartite graph across a $3+3$ cut.
+For an edge $ij$ the sum of its two displacements also equals the
+sum of the identity displacements at $i,j$. The two directions
+are distinct, so the sum is zero. Identity displacements are thus
+constant on one side of the cut with their negatives on the other.
+The three positive sites on one side and the three negative sites
+on the other give a three-row hexagon, and the remaining sites
+are a translated copy with reversed signs. Its segment addition
+has no extra edge direction. Thus a mass-six layer with an extra edge
+has at most two linear coefficients, hence at most one parameter
+up to homothety.
+\item The octagon length ratios use common units within opposite
+pairs. After putting the cross ratio $t$ in $(2,\infty)$, the
+exceptional order-change set of the explicit template is invariant
+under the six cross-ratio transformations. Under a continuous
+invertible change of chart no extremal pair changes on this interval.
+The two signs allow reversal of the entire configuration with a common sign. Directed pairs fix the signs of
+the length ratios. A cofactor uses at most five rows involving $t$,
+hence has degree at most five. Clearing the denominator of the proposed
+Laurent monomial adds at most six. Thirteen identities at regular
+samples suffice for degree at most eleven, including samples at which
+the chosen cofactor vanishes and the cleared identity is automatic.
+At $7$, equality of such monomials and their quotients transfers by
+the distinct prime factors of $7$ and $6$.
+\item For the odd part $A-A^-$ of a length list, the needed statement
+is injectivity with actual positive scale retained. Each template has
+one equal opposite pair. A proportionality of two odd parts at a
+transcendental argument gives vanishing rational cross products,
+hence specializes at $7$. In \texttt{fourplus.py} the possible
+distinct proportional templates are checked to be opposite lists
+after positive scaling. These proportionalities of individual
+lengths transfer by the monomial rule, so the odd parts remain
+opposite up to positive scale. This bypasses any inference about
+the sign of a general rational function at another real argument.
+The triangle-membership check fixes scale by an untouched pair.
+The nonzero slots of the difference are fixed by the monomial rule.
+Swapping endpoints and a common scaling do not change membership
+in the affine plane in the appropriately scaled coordinates.
+\item In the adjacent-triangle check, the two coefficients of a
+mass-six layer need only be \emph{linearly} independent over $K_0$
+when the normalized triangle shape is transcendental. If their ratio
+were in $K_0$, an unchanged prescribed edge would fix relative scale
+to the minimal first layer and give the triangle over $K_0$ by the
+support-function difference. With independent coefficients the
+unchanged-edge identities are linear identities on the whole
+two-dimensional kernel. Choose a pivot minor nonzero at $7$ modulo
+$1009$, possible since generic nullity two and the specialized bound
+agree. The specialized basis spans the kernel, regardless of basis
+choice. Distinctness of the twelve coordinate pairs as linear forms,
+tested in \texttt{adjacent.py}, guarantees the scale from one
+unchanged edge does not reduce to zero. There are at least six
+unchanged edges, since at least one of the three triangle normals
+is new. In the cyclic placement test a gap of more than eight
+positions is strictly more than a semicircle, since antipodal
+rays occupy slots eight apart, also for open gaps. Multiple new
+normals in one gap remain allowed. Directed displacements are tested
+in common tangent units and both orders of labels are available.
+Omitting convexity after specialization enlarges the candidate set.
+The count of zero successful placements for the stated 252 kernels
+is still checked by the supplied program.
+\end{enumerate}
+
+\paragraph{Four inside marks, geometric exhaustion.}
+A jump refers to the right derivative minus the left derivative along
+a transverse line of functionals. For a hull support function this is
+nonnegative and it is positive precisely at an exposed edge ray.
+A two-way tie for the top gives opposite jumps in $U_1,U_2$.
+At a top three-way tie the middle of the three derivatives is the
+same on both sides, so $U_2$ has zero jump, whereas $U_1$ has a
+positive jump. At a four-way tie even $U_2$ has positive jump,
+since the four transverse coordinates are distinct. A tie strictly
+between first and fourth gives opposite jumps in $U_2,U_3$,
+positive in $U_2$. These signs determine the following alternatives.
+
+Through the end of the minimal-endpoint argument assume that $W$ has an unprescribed side. We treat the case in which every side is prescribed separately. In the unprescribed case $P_2$ and $P_4$ both have extra
+edges, using the support equations at the two ends. Hence neither
+has mass five. At least one layer has mass five since $5\cdot6>29$.
+
+\emph{Collinear outside points.}
+Use the unique equal opposite pair in each template. If all
+four outside points are collinear along an unprescribed direction $u$,
+their second plane has four marks. A minimal layer for the first plane
+projects modulo $u$ to at most five levels since every second-plane
+layer costs at least five. Its octagon has no edge along $u$.
+Thus the two strictly monotone chains from the minimum vertex to the
+maximum vertex have at most four edges each, hence exactly four.
+Both visit precisely the same five levels. Number the edges cyclically
+$0,\ldots,7$ starting at the minimum vertex and write $a_i$ for
+their lengths in the pairwise units. Parallel edges are four indices
+apart by the cyclic order of the prescribed normals. The equal
+projection steps on the two chains give
+\[
+ \frac{a_i}{a_{i+4}}=\frac{a_{7-i}}{a_{3-i}}\qquad (0\le i\le3),
+\]
+by dividing the equalities for opposite parallel steps. Thus the set
+of axes with equal opposite lengths is invariant under $i\mapsto3-i$,
+which has no fixed axis. This contradicts exactly one equal pair.
+A prescribed common direction would already give a plane of five.
+
+\emph{Minimal middle layer.}
+For noncollinear outside points, every point occurs uniquely second on
+an open cone. A corner can move from first to second across a side
+without a third point. At least one incident side has this property.
+An interior point can be second by reversing a generic test if needed,
+and the middle point of a side is second after tilting a test exposing
+that side with the remaining point strictly last. Thus the linear pieces
+of $U_2$ recover all four points. The incidence budget leaves only
+three units after the first plane of four. Each prescribed direction
+realized by outside differences consumes at least one, so a prescribed
+normal with no jump of $U_2$ exists. This fixes the relative scale of
+$P_2,P_3$ if $P_3$ is minimal. A mass-six $P_2$ would recover a shape
+of transcendence degree at most one. Thus both neighboring masses are
+at least seven, by reversal. The budget forces minimal endpoints.
+At an unprescribed side of $W$, a top triple tie would leave a positive
+jump on $P_3$, impossible. A two-way tie forces $d_1=d_2$. Then
+$P_3$ adds to $P_1$ the scaled hull of pair sums of the four outside
+points. Complementary pairs make this hull centrally symmetric.
+The two minimal lists have the same odd part and hence coincide,
+incompatible with the positive width of a nontrivial addition in
+some direction.
+
+\emph{Minimal endpoint without a minimal middle layer.}
+For $P_1$ minimal, one unchanged prescribed normal fixes scale against
+$P_2$. The difference of support functions then recovers $W$ up to
+translation and scale. If the outside hull is a quadrilateral,
+mass six for $P_2$ would violate the two-parameter requirement.
+For a triangle, the adjacent-triangle check forces the shape over
+$K_0$ if $P_2$ has mass six. The fourth point then has two independent
+coordinates in that normalization and must be strictly interior.
+Each of its joins to a corner is unprescribed and produces two middle
+tie rays. They are six distinct rays, with a positive jump of $U_2$.
+Thus $P_3$ has at least fourteen edges. At mass seven, every occurrence
+would be a separate vertex. In each prescribed projection the two
+strictly monotone chains between extreme edges give an index reflection
+modulo fourteen, and its extreme edges are seven apart. Distinct rows
+have distinct reflection indices modulo seven. Since seven is prime,
+any two connect the whole graph, contradicting the two-pair
+specialization used in the size-$p$ argument. Hence $P_3$ costs at
+least eight, and $5+6+8+6+5=30$. The same analysis applies at the
+other endpoint. In all surviving possibilities each endpoint and
+its neighbor cost at least twelve together and the middle costs at
+least six.
+
+\emph{Every side prescribed.}
+The original four consume two of five incidence units, and a side
+with $k$ outside points consumes $k-1$. Only a triangle with the fourth
+point strictly inside remains. Its three joins to corners are
+unprescribed since the incidence budget is exhausted. The previous
+six extra rays force middle mass at least eight. There is at most one
+surplus unit on the four other layers. Reverse heights to make the
+first two minimal. At an interior join, the jump on $P_4$ is a positive
+factor times $d_2-d_3$. It must vanish since positivity would force
+six extra edges there. Write $a=d_1$, $d=d_2=d_3$, $c=d_4$.
+If $A,B$ are the first two lists and $D=B-A$, the next two lists
+after the middle are
+\[
+ B-(d/a)D+(d/a)D^-,\qquad B-(d/a)D+((d-c)/a)D^- .
+\]
+By the triangle-membership check the fourth cannot be minimal,
+so the fifth must be. Its list must equal $A$ because the $D$
+coefficient is nonzero and the two supports are disjoint. Thus
+$a=d=c$. The equally spaced exponential-root identity now gives layer
+two as the negative sum of four translates of layer one. After a common
+normalization the triangle and the first configuration, up to their
+respective translations, are defined over $K_0$ with relative scale
+from $D$. The interior translate is disjoint from the other three
+by independence of its two coordinates. It contributes five positive
+units by itself. The three others have nonzero sum as signed measures
+by a unique leading exponential in a generic direction, and signed
+mass zero, so cost at least one further unit. This contradicts
+minimality of layer two.
+
+
+Thus no plane contains four marks when $d\ge3$. We have $d\le3$ by the chamber argument. At $d=3$ there must be a collinear triple. Otherwise there are 58 chambers, forcing $n=29$ and one distinct exposed vertex for each occurrence. At a generic common wall only its two chamber vertices maximize: other vertices would require additional adjacent open normal cones. They are balanced partners and have opposite signs. A generic half-circle crosses eight walls, so antipodal chamber pairs have the same sign, contradicting odd mass. Finally any seven rational kernels span $V$ since two occupied cosets would cost thirty. Any six span codimension at most one since each occupied coset costs ten. These conclusions use only the smaller row counts. At eight, $R\ge h+8-d\ge6$.

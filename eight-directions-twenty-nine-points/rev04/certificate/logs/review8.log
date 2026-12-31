@@ -1,0 +1,11 @@
+High planar applications N=27,28,29: 27,86,185. Domain sizes 10 12
+H1 (336, 51, 38) [('P', 51), ('aux-tail', 6), ('fourth0', 30), ('fourth1', 2), ('q>=2', 165), ('single-line', 4), ('tail', 78)]
+common (356, 56, 42) [('P', 56), ('aux-tail', 6), ('fourth0', 30), ('fourth1', 2), ('q>=2', 175), ('single-line', 5), ('tail', 82)]
+P delta 5. Projected delta 4. Unequal projected tuples 2.
+Added applications per cap: 11,27,49. Only focus record 37. Relaxed 12445555 lacks a rank-three mark.
+Separate count: 42 R=15 rows, IDs 92..133. Conditional S floors 32 and 36 exceed 30 and 31.
+R 10 words 39 min(max) by sigma -1,0 [32, 32] wrong min(min) 12
+R 11 words 45 min(max) by sigma -1,0 [30, 30] wrong min(min) 14
+R 12 words 46 min(max) by sigma -1,0 [34, 34] wrong min(min) 16
+Controls: ranks two may occur 5,6,7 times. Degree two allowed at sigma=0 by wedge inequality. Scale exponents -2,1,4. R18 S48 separated.
+PASS. Conditional integer windows only. No realization or vanishing of tensors inferred.

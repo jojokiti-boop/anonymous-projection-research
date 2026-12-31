@@ -1,0 +1,247 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+PASS project input checksums and dependency manifest
+checking FanoPoints
+checking FanoRow0
+checking FanoRow1
+checking FanoRow2
+checking FanoRow3
+checking FanoRow4
+checking FanoRow5
+checking FanoRow6
+checking FanoOrder
+checking Fano
+Fano.fifteen : ∀ (s : Fin 7 → ℝ),
+  StrictMono s →
+    ∃ U V,
+      U.card = 15 ∧
+        V.card = 15 ∧
+          U ≠ V ∧ ∀ (i : Fin 7), Multiset.map (fun p => p.1 + s i * p.2) U = Multiset.map (fun p => p.1 + s i * p.2) V
+'Fano.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Arbitrary
+Fano.all_rows : ∀ (a b : Fin 7 → ℝ),
+  ∃ U V,
+    U.card = 15 ∧
+      V.card = 15 ∧
+        U ≠ V ∧
+          ∀ (i : Fin 7),
+            Multiset.map (fun p => a i * p.1 + b i * p.2) U = Multiset.map (fun p => a i * p.1 + b i * p.2) V
+'Fano.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fano.padded : ∀ (a b : Fin 7 → ℝ) (r : ℕ),
+  ∃ U V,
+    U.card = 15 + r ∧
+      V.card = 15 + r ∧
+        U ≠ V ∧
+          ∀ (i : Fin 7),
+            Multiset.map (fun p => a i * p.1 + b i * p.2) U = Multiset.map (fun p => a i * p.1 + b i * p.2) V
+'Fano.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking FanoNodup
+'Fano.all_rows_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking FanoOrdinaryPadding
+'Fano.padded_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fano.padded_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Triangle
+'Eight24.six_span_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.three_disjoint_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.pair_spans_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.triangle_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.triangle_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.triangle_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.triangle_vector_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.triangle_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.triangle_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.triangle_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Transfer
+'Eight24.through24_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.rank_of_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.rank_iff_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.rank24_iff_through24' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Doubling
+'EightD24.double_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightD24.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightD24.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightD24.fewer_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightD24.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightD24.seven_or_fewer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightD24.eight_or_fewer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightD24.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightD24.exact_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Link
+'Eight24.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.sufficient_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.interval_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Cancel
+'Eight24.cancel_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.through_iff_no_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.rank_iff_no_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.fixed_iff_no_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.rank_at_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.lift_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.exact_size_iff_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.rank_at_iff_rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.fixed_at_iff_no_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.rank_iff_forced_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight24.cancelled_mass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Graded
+'Eight25.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.build_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.table_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Jets
+'Eight25.System.push' depends on axioms: [propext, Quot.sound]
+'Eight25.System.rel₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.System.rel₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.System.derivative_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Final
+'Eight25.System.repeat_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.System.translation_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.System.translation_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.Controls.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.Controls.pref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.Controls.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.Controls.no_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.rows_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.fixed_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.new_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.old_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight25.new_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Fixed26
+'Eight26.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight26.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight26.rank_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight26.core_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight26.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight26.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight26.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight26.names' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Review28
+def Eight25.ReducedTest : Eight24.Forms → ℕ → Prop :=
+fun D N =>
+  ∀ (n : ℕ),
+    8 ≤ n → n ≤ N → ∀ (ρ : Eight24.Match n), Core ρ → ∃ j k, ∀ p ∈ LinearMap.ker (Eight24.obs D ρ), p.1 j = p.2 k
+def Eight24.SeparatesThrough : Eight24.Forms → ℕ → Prop :=
+fun D N =>
+  ∀ (A B : Multiset Eight24.Plane),
+    A.card ≤ N → B.card ≤ N → (∀ (i : Fin 8), Multiset.map (⇑(D i)) A = Multiset.map (⇑(D i)) B) → A = B
+Fano.all_rows_finset (a b : Fin 7 → ℝ) :
+  ∃ U V,
+    U.card = 15 ∧
+      V.card = 15 ∧
+        U ≠ V ∧
+          ∀ (i : Fin 7),
+            Multiset.map (fun p => a i * p.1 + b i * p.2) U.val = Multiset.map (fun p => a i * p.1 + b i * p.2) V.val
+Eight26.core_iff (N : ℕ) (lo : 26 ≤ N) : ReducedTest (proposed N) N ↔ Eight24.SeparatesThrough (proposed N) N
+Review28.fromPublic : F8
+Review28.gated (h : ReducedTest (proposed 28) 28) : Eight24.SeparatesThrough (proposed 28) 28
+Review28.intervalIf (h : ReducedTest (proposed 28) 28) (n : ℕ) (lo : 15 ≤ n) (hi : n ≤ 28) : LeastRows 8 n
+'Review28.coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review28.fromPublic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review28.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review28.gated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review28.intervalIf' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Radix29
+'Eight29.Radix.hull' does not depend on any axioms
+'Eight29.Radix.product' depends on axioms: [propext, Quot.sound]
+'Eight29.Radix.coefficient' depends on axioms: [propext, Quot.sound]
+'Eight29.Radix.sharp' does not depend on any axioms
+'Eight29.Radix.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.Radix.no_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.Radix.base_is_power' does not depend on any axioms
+'Eight29.Radix.positive' does not depend on any axioms
+'Eight29.Radix.negative' does not depend on any axioms
+checking Gate29
+def Eight25.Core : {n : ℕ} → Match n → Prop :=
+fun {n} ρ =>
+  (∀ (j : Fin n), (ρ 0) j = j) ∧
+    (∀ (j : Fin n), Function.Injective fun i => (ρ i) j) ∧
+      ∀ (s : Finset (Fin n)), s.Nonempty → (∀ (i : Fin 8), Finset.map (Equiv.toEmbedding (ρ i)) s = s) → s = Finset.univ
+def Eight25.ReducedTest : Forms → ℕ → Prop :=
+fun D N => ∀ (n : ℕ), 8 ≤ n → n ≤ N → ∀ (ρ : Match n), Core ρ → ∃ j k, ∀ p ∈ LinearMap.ker (obs D ρ), p.1 j = p.2 k
+def Eight24.SeparatesThrough : Forms → ℕ → Prop :=
+fun D N =>
+  ∀ (A B : Multiset Plane),
+    A.card ≤ N → B.card ≤ N → (∀ (i : Fin 8), Multiset.map (⇑(D i)) A = Multiset.map (⇑(D i)) B) → A = B
+def Eight29.fixed : Forms :=
+proposed 29
+def Eight29.Layer : Prop :=
+∀ (ρ : Match 29), Core ρ → ∃ j k, ∀ p ∈ LinearMap.ker (obs fixed ρ), p.1 j = p.2 k
+Eight29.integerSchedule : fixed = rows 51 29
+Eight29.remainingFive (j : Fin 5) : fixed ⟨↑j + 3, ⋯⟩ = evalRow 1 ((2 ^ 51) ^ 29 ^ ↑j)
+Eight29.throughEquivalent : ReducedTest fixed 29 ↔ Eight24.SeparatesThrough fixed 29
+Eight29.sameListSplit : Eight24.SeparatesThrough fixed 29 ↔ Eight24.SeparatesThrough fixed 28 ∧ Layer
+Eight29.upperIf (h : ReducedTest fixed 29) : Eight24.SeparatesThrough fixed 29
+'Eight29.integerSchedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.firstThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.remainingFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.splitTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.rankEquivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.throughEquivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.upperIf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.exactSizeIf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.sameListSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Review29
+def EightD24.F8 : Prop :=
+AllFail 7 15
+def EightD24.AllFail : ℕ → ℕ → Prop :=
+fun m n => ∀ (D : Fin m → Row), ∃ A B, A.card = n ∧ B.card = n ∧ A ≠ B ∧ ∀ (i : Fin m), hist (D i) A = hist (D i) B
+def EightD24.Sufficient : ℕ → ℕ → Prop :=
+fun m n =>
+  ∃ D,
+    ∀ (A B : Multiset Point),
+      A.card = n → B.card = n → (∀ (i : Fin m), Multiset.map (⇑(D i)) A = Multiset.map (⇑(D i)) B) → A = B
+def EightD24.LeastRows : ℕ → ℕ → Prop :=
+fun m n => Sufficient m n ∧ ∀ k < m, ¬Sufficient k n
+Review28.fromPublic : F8
+Eight29.thirty : AllFail 8 30
+Eight29.notThrough30 (D : Eight24.Forms) : ¬Eight24.SeparatesThrough D 30
+Eight29.rejected30 : ¬Eight25.ReducedTest fixed 30
+Eight29.intervalIf (h : Eight25.ReducedTest fixed 29) (n : ℕ) (lo : 15 ≤ n) (hi : n ≤ 29) : LeastRows 8 n
+Eight29.sufficientIff (h : Eight25.ReducedTest fixed 29) (n : ℕ) : Sufficient 8 n ↔ n ≤ 29
+Eight29.allFailIff (h : Eight25.ReducedTest fixed 29) (n : ℕ) : AllFail 8 n ↔ 30 ≤ n
+Eight29.fixedIff (h : Eight25.ReducedTest fixed 29) (n : ℕ) : Eight24.SeparatesThrough fixed n ↔ n ≤ 29
+'Review28.fromPublic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.sevenFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.notSufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.notThrough30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.rejected30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.intervalIf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.sufficientIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.allFailIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight29.fixedIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Positive
+rejection expected for BadUnconditional
+BadUnconditional.lean:2:55: error: Type mismatch
+  Eight29.upperIf
+has type
+  Eight25.ReducedTest Eight29.fixed 29 → Eight24.SeparatesThrough Eight29.fixed 29
+but is expected to have type
+  Eight24.SeparatesThrough Eight29.fixed 29
+rejection expected for BadPrefix
+BadPrefix.lean:3:65: error: Application type mismatch: The argument
+  h
+has type
+  Eight25.ReducedTest Eight29.fixed 28
+but is expected to have type
+  Eight25.ReducedTest Eight29.fixed 29
+in the application
+  Eight29.upperIf h
+rejection expected for BadThirty
+BadThirty.lean:2:35: error: Type mismatch
+  Eight29.thirty
+has type
+  EightD24.AllFail 8 30
+but is expected to have type
+  EightD24.AllFail 8 29
+rejection expected for BadRadix
+BadRadix.lean:3:2: error: Type mismatch
+  Eight29.Radix.sharp.right.right
+has type
+  1609341595560000 < 2 ^ 51
+but is expected to have type
+  Eight29.Radix.cost [(28, 14), (28, 14)] < 2 ^ 50
+PASS with explicit ReducedTest premise and all four intentional rejections
