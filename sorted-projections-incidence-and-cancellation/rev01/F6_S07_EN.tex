@@ -1,0 +1,512 @@
+% XeLaTeX, two passes or until references settle. No external files required.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=24mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=0.93]{Latin Modern Mono}
+\definecolor{ink}{HTML}{153546}
+\definecolor{accent}{HTML}{006763}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={Sorted projections in every dimension | An incidence bound and cancellation},pdfauthor={Kotaro Tanzawa},
+ pdfsubject={Unrefereed preprint}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 0.5pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.075}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}K. Tanzawa\qquad Sorted projections}
+\fancyhead[R]{\footnotesize\sffamily\color{accent}UNREFEREED PREPRINT\quad 1 JANUARY 2027}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Unrefereed preprint}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\newcommand{\nextsec}[1]{\clearpage\section{#1}}
+\newcommand{\lead}[1]{\par\medskip{\bfseries\color{ink}#1.}\enspace\ignorespaces}
+\newcommand{\R}{\mathbb{R}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\mass}{\mathcal{K}}\newcommand{\B}{\mathcal{B}}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\arx}[1]{\mbox{arXiv:#1}}
+\newcommand{\zen}[1]{\href{https://doi.org/10.5281/zenodo.#1}{doi:10.5281/zenodo.#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+
+\pdfbookmark[1]{Title and abstract}{title}
+\begin{center}
+{\LARGE\bfseries\color{ink}Sorted projections in every dimension\\[3pt] An incidence bound and cancellation\par}
+\medskip
+{\large Kotaro Tanzawa}\par
+{\small Independent Researcher, Japan}
+\end{center}
+\begin{abstract}
+For each point $v$ in a finite set of at least two distinct points in $\R^k$, let $D_v$ count the projections in which it shares its value with another point. We strengthen the strict lower bound of one for $\sum_v 2^{-D_v/k}$ by an explicit integral and characterize equality. On the symbolic moment curve the largest weight determines the cutoff for the selected branch. First differences transfer the bound to unrestricted matrices. Two arguments using earlier estimates recover the same three example counts. A commutative monoid is cancellative exactly when there exists a list of nine planar rows that separates all pairs of inputs with at most ten support points each. This also characterizes the logarithmic guarantee in all dimensions.
+
+\end{abstract}
+\section{A uniform bound on incidences}\label{mainsec}
+Let $k\ge2$, $d=k-1$, $m\ge1$ and $p=m/k$. A list $A$ of $m$ real linear functionals on $\R^k$ reports the values of each functional separately. For multisets we keep multiplicities. Rows are indexed, with no pairing of observations across rows. We study the space of all $m\times k$ matrices and the separate space of $m$ nodes defining the moment rows $\nu(s_i)=(1,s_i,\ldots,s_i^d)$. In either space \emph{generic} means throughout a nonempty Zariski open set.
+
+For a set $X$ of $N\ge2$ distinct points, let $D_v$ count the rows on which $v\in X$ has at least one other point of $X$ with the same value. Each row counts at most once per point. Set
+\begin{equation}\label{mass}
+ \mass_A(X)=\sum_{v\in X}2^{-D_v/k},\qquad
+ I_{k,m}=\int_0^1 \frac{d\,x^{d-1}(1-x)}{(1+x^k)^{1+p}}\,dx .
+\end{equation}
+\begin{theorem}\label{main}
+In each of the two parameter spaces there is a nonempty Zariski open set of lists on which every finite set $X$ of $N\ge2$ distinct points satisfies
+\[
+                     \mass_A(X)\ \ge\ 1+I_{k,m}.
+\]
+Equality holds exactly when $m=d$, $N=2$ and the points agree in every view.
+\end{theorem}
+A singleton is a value attained just once in a set. Without one, $\mass_A(X)=N2^{-p}$. Hence every nonempty set of size $N<2^p(1+I_{k,m})$ has a singleton in some row. A set of size one needs no estimate. For $R=2n$ this yields separation of all multisets of size at most $n$ when $R<2^p(1+I_{k,m})$. Section~\ref{monoid} treats coefficients and proves the converse concerning cancellation.
+
+The earlier strict inequality $\mass_A(X)>1$ already gives the ceiling $\lceil k\log_2(2n)\rceil$ \cite{V,Z}. Our comparison concerns the additional term, including on sets with unequal incidence counts. It does not determine the minimum number of rows.
+
+\nextsec{From incidences to a polynomial module}\label{sec:basis}
+For an indexed set write $V_i$ for the labels with partners in row $i$, so $D_v=\#\{i:v\in V_i\}$. Write $\mass$ for the sum in \eqref{mass}. We start over a characteristic-zero field $K$ containing $m$ algebraically independent parameters $s_i$ over $\Q$. Identify the distinct vectors with distinct polynomials $f_v(Z)$ of degree at most $d$. Their coefficients may depend on every node. The same analysis will apply to coefficient vectors obtained at a split in Section~\ref{tree}.
+
+We use the deletion method of \cite{V,C2,Z} with a score order as in \cite{C3}. We keep the equalities of this configuration fixed throughout the selection of polynomials.
+
+\lead{Row equations}
+Let $\Pi_i$ partition the labels by equality of $f_v(s_i)$. In each block choose a representative. Define the $K$-linear map
+\[
+ C:K[Z]^N\longrightarrow\bigoplus_{i=1}^m K^{N-|\Pi_i|}
+\]
+by evaluating at $s_i$ and subtracting the representative's value from the other values in each block. The domain contains tuples of \emph{all} degrees. Multiplying a tuple by $Z$ scales the $i$th output by $s_i$, so $M=\ker C$ is a $K[Z]$-module. Let $M^{+i}$ omit the equations at row $i$.
+
+\begin{lemma}[Deletion]\label{lem:delete}
+For each $i$ there is a tuple $q_i\in M^{+i}$ of degree at most $d$ whose entries at $s_i$ are pairwise distinct within each nonsingleton block of $\Pi_i$.
+\end{lemma}
+\begin{proof}
+The deleted system in degrees at most $d$ has a basis over $\Q(s_j:j\ne i)$ that remains a basis after scalar extension. For any pair in a block, some basis tuple distinguishes their two polynomials, since the original tuple does. Its nonzero difference polynomial cannot vanish at the transcendental $s_i$. Each forbidden equality therefore cuts out a proper subspace. Finitely many such subspaces cannot cover a vector space over an infinite field, as a product of nonzero linear forms is a nonzero polynomial.
+\end{proof}
+
+\lead{A single scan}
+Fix $0<x<1$, $u=x^k$ and $y_v=(1+u)^{-D_v/k}$. Order the monomials $Z^je_v$ by decreasing score $x^jy_v$, using a fixed label order at ties. Keep $C(Z^je_v)$ precisely when it increases rank. Every monomial has finitely many predecessors. Multiplication by $Z$ preserves the order and sends relations to relations. Hence a skipped column forces all higher powers at its label to be skipped. Since $\prod_{i:v\in V_i}(Z-s_i)e_v\in M$, the kept powers are $0,\ldots,b_v-1$ with $0\le b_v\le D_v$.
+
+Thus $b_v=0$ means that the constant was skipped. Its image may be zero, as for an isolated point, or nonzero and dependent. An accepted constant gives $b_v\ge1$.
+
+The first skip gives a relation $R_v\in M$ with last term $Z^{b_v}e_v$ of coefficient one. Write $w_v=x^{b_v}y_v$. For $z>0$ let $S_z\subset M$ use only terms of score at least $z$. The tuples $Z^jR_v$ with $x^jw_v\ge z$ form a basis. Their last terms are distinct, and the last term of any relation must be a skip. Repeated elimination in this finite prefix proves spanning.
+
+\nextsec{An inequality at two adjacent cutoffs}\label{sec:cut}
+Let $I_z=\{v:w_v\ge z\}$. The basis above gives
+\[
+ h_z:=\dim S_z-\dim S_{z/x}=|I_z|.
+\]
+Indeed multiplication by $Z$ identifies the basis of $S_{z/x}$ with exactly the positive translates in the displayed basis of $S_z$. The count left over is one per $v\in I_z$. Let $E_i$ be evaluation at $s_i$ and $c_{iz}=\rk(E_i|_{S_z})$. The image is spanned by $R_v(s_i)$ for $v\in I_z$, since further powers merely rescale them. In the truncated deleted space $S_z^{+i}$ use the \emph{same} scores as before deletion.
+
+\begin{lemma}[Two cutoffs]\label{lem:cut}
+For the basis selected in Section~\ref{sec:basis}, every $z>0$ satisfies
+\begin{equation}\label{cut}
+ \sum_{uw_v\ge z}D_v
+ \le \sum_{w_v\ge z} b_v+\sum_{uw_v\ge z}b_v .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First, $\ker(E_i|_{S_z})=(Z-s_i)S_{z/x}^{+i}$. Divisibility holds in each coordinate. Division lowers the degree of each nonzero entry by one and rescales all entries at any other node by the same nonzero factor. Rank--nullity gives
+\begin{equation}\label{quotient}
+ h_z-c_{iz}=\dim(S_{z/x}^{+i}/S_{z/x}).
+\end{equation}
+Next set $z'=z/u$ and multiply componentwise by the tuple from Lemma~\ref{lem:delete}. We obtain a linear map
+\[
+ S_{z'}\longrightarrow S_{z/x}^{+i}/S_{z/x},\quad g\longmapsto[q_i g].
+\]
+The other row equations persist and $x^dz'=z/x$. On each nonsingleton block the entries of $g(s_i)$ are equal. The products are equal exactly when that common entry is zero. Thus the kernel coincides with the kernel of $\pi_{V_i}E_i|_{S_{z'}}$, where $\pi_J$ keeps the output coordinates in $J$. Their common rank is bounded by the dimension in \eqref{quotient}.
+
+For any label set $J$ let $R_J$ be the square matrix of columns $R_v$, $v\in J$, restricted to coordinates $J$. Denote the nullity of $R_J(s_i)$ by $\alpha_i(J)$. We claim
+\begin{equation}\label{budget}
+ \sum_i\alpha_i(J)\le \sum_{v\in J}b_v.
+\end{equation}
+Evaluation maps $K[Z]^J$ onto $\bigoplus_i K^J/\im R_J(s_i)$ by interpolation at the distinct nodes. Each polynomial multiple of a restricted column maps to zero. Its last term survives restriction. Reduce the latest reducible term repeatedly until only $Z^je_v$ with $j<b_v$ remain. This terminates because each term has finitely many predecessors. These monomials span the image. Since the matrices are square, their cokernel dimensions equal their nullities. For $J=\varnothing$ both sides vanish.
+
+Restricting the image at $z$ to $I_z$ can only lower rank. In $R_{I_{z'}}(s_i)$ keep every column and delete only the rows outside $V_i$. This loses at most $|I_{z'}\setminus V_i|$ in rank. Hence
+\[
+ \alpha_i(I_z)\ge h_z-c_{iz}\ge
+ \rk(\pi_{V_i}E_i|_{S_{z'}})\ge |I_{z'}\cap V_i|-\alpha_i(I_{z'}).
+\]
+Sum over $i$ and apply \eqref{budget} to $I_z$ and $I_{z'}$. Since $I_{z'}=\{v:uw_v\ge z\}$, this gives \eqref{cut}.
+\end{proof}
+
+
+\nextsec{One choice of columns and a moving endpoint}\label{branch}
+The scan depends on $x$. We need a derivative comparison valid even at a tie. The following argument uses the finite minimum of \cite{C3}.
+
+Let $\B$ consist of the integer vectors $b$, $0\le b_v\le D_v$, for which the columns with $0\le j<b_v$ form a basis of $\im C$. This finite family is nonempty and independent of $x$. Set
+\[
+ F_b(x)=\sum_v x^{b_v}(1+x^k)^{-D_v/k},\qquad
+ H(x)=\min_{b\in\B}F_b(x).
+\]
+Use $0^0=1$ by continuity. Every basis misses a constant column since their sum vanishes. Thus $H(0)\ge1$ and $H(1)=\mass$.
+
+\lead{Why the same scan minimizes}
+At any score threshold the scan has kept a basis of the prefix. Among the finite candidates $j<D_v$ it therefore maximizes the number retained at or above each threshold. All later columns would be skipped. Integrate the counts over thresholds from zero to one. The maximum retained score is attained by the scan, and for every candidate basis the total score is
+\[
+ \sum_v y_v\sum_{0\le j<b_v}x^j=\frac{\sum_v y_v-F_b(x)}{1-x}.
+\]
+Thus the scanned $b$ minimizes $F_b(x)$, even at ties. The fixed-cutoff inequality need only hold for this choice.
+
+\lead{The largest weight}
+Freeze $x$, its scan and $W=\max_v w_v$. Integrate \eqref{cut} in $z$ over $0<z\le uW$. Every term with height $uw_v$ is counted in full, while a term at height $w_v$ contributes only $\min(w_v,uW)$. With $a_+=\max(a,0)$ this gives
+\begin{align}
+ (1+u)xF_b'(x)
+   &=(1+u)\sum_v b_v w_v-u\sum_v D_vw_v \notag\\
+   &\ge \sum_v b_v(w_v-uW)_+ .\label{clip}
+\end{align}
+Only $F_b$ has been differentiated, with $b$ fixed. The endpoint $uW$ is the smallest threshold that covers every $uw_v$. A smaller cutoff could lose part of the incidence sum. In particular, if some maximizer has $D_v>0$, any smaller cutoff loses a positive amount. Integrating up to $u$ is valid, but can lose the useful excess. For instance with two labels paired at one node, $k=2$ and $x=9/10$, we have $b=(0,1)$ up to order and $W=(1+x^2)^{-1/2}<x$. Then $xW<u$ while $xW>uW$.
+
+\lead{Passing through ties}
+If at every interior $x$ the selected branch satisfies $F_b'(x)\ge G'(x)$, with $G$ differentiable there and continuous up to the ends, then $H-G$ is nondecreasing. Indeed minimize $H-G+\delta x$ on a closed interior interval, $\delta>0$. At any minimizing point other than the left endpoint the chosen $F_b-G+\delta x$ would also have a minimum there despite its positive derivative, a contradiction by moving left. Let $\delta$ decrease to zero and use continuity. In particular $H$ is nondecreasing. This proof does not require individual labels to keep their exponents through a switch.
+
+\nextsec{Finding the term that supplies the gain}\label{seed}
+We continue with the actual configuration of distinct messages and the same scan. Write $J=\{v:w_v=W\}$ and $Y=(1+u)^{-p}$. Since some $b_v=0$ and $y_v\ge Y$, we have $W\ge Y$. We claim, when every point has a partner in at least one row, that
+\begin{equation}\label{seedineq}
+              \sum_j b_j(w_j-uW)_+\ \ge\ d x^d(1-x)W .
+\end{equation}
+
+\lead{A positive exponent at the maximum}
+If any $j\in J$ has $b_j>0$, its contribution is at least $(1-x^k)W$. The geometric sum $1+x+\cdots+x^d$ is at least $d x^d$, as required.
+
+\lead{Only zero exponents at the maximum}
+Now $y_v=W$ for every $v\in J$. Take the earliest such $v$ in the fixed tie order and put $g=R_v$. Its last monomial is $e_v$. In a coordinate of $J$ only a constant can have score at least $W$, and no other label in $J$ precedes $v$ at that score. Consequently $g|_J=e_v$. Also $g_j=0$ whenever $y_j<W$. We need no vanishing assertion about $y_j=W$ outside $J$.
+
+With coordinatewise multiplication form
+\[
+                   q=g\odot(f-f_v\mathbf1).
+\]
+Each factor respects the block equations, so $q\in M$. It vanishes on $J$. Pick a row $i$ with a genuine partner $t$ of $v$. At that node $g_t(s_i)=g_v(s_i)=1$. Since the polynomials $f_t$ and $f_v$ are distinct, the polynomial $q_t$ is nonzero, although $q_t(s_i)=0$. This is where a geometric witness enters the argument.
+
+Every term of $q$ has score at least $x^dW$. Let $Z^\ell e_j$ be the last. Then $j\notin J$, $y_j\ge W$ and $b_j\le\ell$, since the last term of a relation is skipped. We obtain
+\[
+            W>w_j\ge x^\ell y_j\ge x^dW,\qquad w_j=x^{b_j}y_j\ge x^{b_j}W.
+\]
+In particular $b_j>0$. For $b_j\ge d$ the first bound alone gives \eqref{seedineq}. For $1\le b=b_j<d$ use
+\[
+ b(x^b-x^k)=b(1-x)\sum_{a=b}^{k-1}x^a
+ \ \ge\ b(k-b)x^d(1-x)\ \ge\ d x^d(1-x).
+\]
+
+\lead{Integration}
+Combining \eqref{clip} and \eqref{seedineq} gives $F_b'\ge d x^{d-1}(1-x)W/(1+u)$. Substitute $W\ge Y$ and use Section~\ref{branch} with $G$ the integral in \eqref{mass} up to $x$. This gives the symbolic curve estimate if every label has a partner somewhere. Otherwise an isolated label has a constant column of zero image, and the remaining constant columns still sum to zero. Thus $H(0)\ge2$ and $H(1)\ge2>1+I_{k,m}$ since $0<I_{k,m}\le1/k$. No positive derivative estimate for an all-isolated system is needed.
+
+\nextsec{Equality and two tests of the hypotheses}\label{strict}
+\lead{A missing incidence forces strictness}
+Assume there is no isolated point. If $D_v<m$ for even one $v$, then independently of the selected branch
+\[
+ W\ \ge\ x^{D_v}(1+x^k)^{-D_v/k}\ >\ (1+x^k)^{-p}=Y
+\]
+throughout a left neighbourhood of one. The first inequality uses $b_v\le D_v$. The second holds at one by strict comparison and hence nearby. On any closed subinterval of this neighbourhood inside $(0,1)$ we may replace $Y$ in the derivative bound by the displayed continuous lower bound. Section~\ref{branch} then gives a strictly positive increment over the claimed gain.
+
+\lead{Full incidence}
+Suppose $D_v=m$ for all labels. The scan now orders by ordinary degree, so $B(x)=\sum_v x^{b_v}$ is a polynomial with nonnegative integer coefficients, independent of the parameter used for the scan. We have $H(x)=YB(x)$. If equality holds, $H(0)=1$ and $H-G$ is constant by monotonicity, where $G$ is the partial integral of Section~\ref{seed}. Differentiation yields
+\begin{equation}\label{eqcase}
+ (1+x^k)B'(x)-m x^{k-1}B(x)=d x^{d-1}(1-x).
+\end{equation}
+Writing $B=\sum c_j x^j$ gives $c_0=1$, $c_1=\cdots=c_{d-1}=0$ when $d>1$, $c_d=1$ and $k c_k=m-d$. For $j>k$,
+\[
+                   j c_j=(m-j+k)c_{j-k}.
+\]
+Thus $m<d$ is impossible. For $m>d$ there are positive coefficients in both residue classes $d$ and $0$ modulo $k$ at positive indices. In either class take the last such index $i$ and apply the recurrence at $j=i+k$. It forces $i=m$ in both classes, which is impossible. When $m=d$, the degree bound $b_v\le m$ gives $B=1+x^d$, so $N=2$.
+
+Conversely, for $m=d$ the function $(1+x^d)(1+x^k)^{-d/k}$ starts at one and has precisely the derivative in \eqref{mass}. Hence $1+I_{k,d}=2^{1/k}$. Every $d$-row matrix has a nonzero kernel vector, and that vector together with zero attains equality. In particular the size condition for a singleton cannot be weakened to $N\le2^p(1+I_{k,m})$ in general.
+
+\lead{Why the degree constraint matters}
+Prescribe one pair at all $m=k$ distinct nodes. After deleting a node, the product of the remaining factors separates the pair there in degree $d$. With all constraints the first skips are $0,k$ and $H(x)=(1+x^k)/(1+x^k)=1$. This system admits no distinct degree-$d$ messages, by the root bound. Deletion alone cannot supply the nonzero product used in Section~\ref{seed}. The example refutes the proposed weakening while leaving the incidence theorem intact.
+
+\nextsec{First differences and one open set}\label{tree}
+\lead{Unrestricted symbolic rows}
+Take a matrix $A$ of indeterminates. Suppose distinct vectors over an extension of $\Q(A)$ realize a list of required row equalities. We can realize these equalities by distinct vectors over $\Q(A)$ itself. The linear kernel has a basis over this field, and the given realization shows that each pair diagonal cuts out a proper subspace. Use finite avoidance as in Lemma~\ref{lem:delete}. Additional equalities can only reduce the incidence sum. Substitute
+\[
+                A_i=\nu(s_i)+\epsilon Z_i
+\]
+with independent $s_i,\epsilon,Z_{ij}$. This substitution is invertible over $\Q(s,\epsilon)$. Clear a common denominator to get distinct vector polynomials $v(\epsilon)$.
+
+Group equal coefficient prefixes into a finite tree, suppressing nodes with only one child. At a split at order $h$ the children are represented by distinct coefficient vectors. For each incident pair $v,w$ in row $i$ use the split where it first differs. With order $-1$ interpreted as zero, comparison gives
+\[
+  \nu(s_i)(v_h-w_h)+Z_i(v_{h-1}-w_{h-1})=0.
+\]
+The second difference vanishes. Hence the child of $v$ has a partner in this moment row. This argument permits the representatives to depend on all parameters.
+
+For a child $j$ let $e_j$ count its incident moment rows among its siblings. Assign the edge to $j$ the weight $2^{-e_j/k}$. Every one of the original $D_v$ rows is counted at least once along the path to $v$. Repetitions only reduce the product. Consequently
+\[
+ \mass\ \ge\ \sum_{\text{leaves }v}\ \prod_{j\ \text{on path to }v} 2^{-e_j/k}.
+\]
+At every split the outgoing sum is at least $1+I_{k,m}>1$ by Sections~\ref{seed}--\ref{strict}. Sum upwards, using the gain once at the first split and a factor of at least one below it. Any further split makes the bound strict. In equality the first split therefore consists of single leaves and the curve equality case applies. Equality for the initial set also requires that no incidence was added in descent.
+
+\lead{Real specialization}
+A violation of the inequality or its equality classification requires $N\le2^p(1+I_{k,m})$ by the termwise bound. For each such $N\ge2$ consider all lists of row partitions. Each prescribes only equalities, encoded by a polynomial matrix $L$ on the coordinates of the labels. Work separately over the rational function field for each model. If no distinct symbolic realization exists, finite avoidance forces the entire kernel into one pair diagonal. Adjoining the equations of that diagonal leaves the symbolic rank $r$ unchanged. All augmented minors of order $r+1$ vanish identically. Keeping one nonzero original $r$-minor nonvanishing preserves the implication, with minor $1$ for $r=0$.
+
+Multiply these finitely many minors and factors ensuring nonzero rows or distinct nodes. Where the product is nonzero, the required equalities of every realized pattern with $2\le N\le 2^p(1+I_{k,m})$ hold on some distinct symbolic points. Additional matches can only raise the $D_v$ and lower the sum. Equality therefore preserves every count. Above this range, $\mass\ge N2^{-p}>1+I_{k,m}$ directly. This proves Theorem~\ref{main}. The open set meets every product of infinite real coordinate sets by induction on the variables.
+
+Sections~\ref{retain} and \ref{oldsplit} use $2\le N\le R$ separately. Within either model one may take the finite intersection. Section~\ref{prior} explains the finite restriction.
+
+\nextsec{Cancellation and one planar test}\label{monoid}
+Let $(A,+,0)$ now be a commutative monoid. An input is a finitely supported function $P:\R^k\to A$. We add contributions at the same location. The support comprises just the locations with coefficient different from the identity $0$. A row $u$ reports the function $z\mapsto\sum_{u(x)=z}P(x)$, summing over the support. Empty sums are zero. Even a nonempty bin may have sum zero in this model.
+
+\begin{theorem}\label{iff}
+For a fixed commutative monoid $A$ the following are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item For all $a,b,c\in A$, the equality $a+c=b+c$ implies $a=b$.
+\item For every $k\ge2$ and $n\ge1$ there exists a list of $\lceil k\log_2(2n)\rceil$ real rows separating all pairs of $A$-valued inputs with at most $n$ support points apiece.
+\item The lists in (2) can be chosen on the moment curve at distinct positive integer nodes.
+\item There exists one list of nine real planar rows separating all pairs of $A$-valued inputs with at most ten support points apiece.
+\end{enumerate}
+For each $k,n$ a common list can serve all cancellative monoids. Both parameter spaces admit generic lists with this property.
+\end{theorem}
+
+\begin{proof}
+Assume (1). The disagreement set $S=\{x:P(x)\ne Q(x)\}$ has size at most $2n$. At the ceiling, the earlier strict incidence sum \cite{V,Z} already isolates some $x$ in any nonempty $S$ in one row. Every other contribution to its bin is common. Equality of reports would give $P(x)+t=Q(x)+t$, a contradiction even if the bin sum is zero. This argument works whenever the list isolates a point in every such $S$, in particular under the size bound of Section~\ref{mainsec}. Section~\ref{tree} gives positive integer nodes. Thus (1) implies (3), which implies (2). As $2^8<20^2\le2^9$, (2) implies (4).
+
+If (1) fails, fix $a\ne b$ with $a+c=b+c$. For \emph{any} nine planar rows $u_j$, choose $0\ne y_j\in\ker u_j$, possible also for a zero row. Writing $c\delta_y$ for one contribution at $y$, put
+\[
+ H=\sum_{j=1}^9 c\delta_{y_j},\qquad P=a\delta_0+H,\qquad Q=b\delta_0+H .
+\]
+The inputs differ at zero and each has at most ten support points. In row $j$, group the $j$th summand of $H$ with the central coefficient in the zero bin. The two partial sums agree by assumption and all remaining summands are common. This grouping by row index works with repetitions of rows and of kernel points, without cancellation.
+
+In this witness every sum containing the masking coefficient $c$ is nonzero. Indeed $c+t=0$ would give $a=b$ on adding $t$ to the witness equation. Either central coefficient may be zero, in which case that input omits the centre from its support. The two support sizes are exactly $|\{y_j\}|+[a\ne0]$ and $|\{y_j\}|+[b\ne0]$, with brackets denoting indicators. Thus (4) fails.
+\end{proof}
+
+For $n=1$ a coordinate basis works for every monoid. For cancellative coefficients and a prescribed longer length, intersect the open conditions for all subsets of the ceiling size. The resulting generic lists tolerate erasures down to that size. The necessity does not extend to each size separately. We make no minimality claim for the nine-row test.
+
+\nextsec{What the earlier polynomial test supplies}\label{old}
+Write $P_{k,m}=P$ at fixed $k,m$. We derive the estimate of \cite{C3} without Section~\ref{seed}. Put
+\begin{equation}\label{pc}
+ P(t)=t^d-\frac d k t^k-\frac{d(1+p)}{d+k}t^{d+k}.
+\end{equation}
+For $0<t<1$ and $P(t)\ge0$ the earlier argument gives $\mass\ge1+P(t)$ in both models, even when $2n$ exceeds the size certified by this test. We will need this distinction in Section~\ref{oldsplit}.
+
+\lead{Clipping at a fixed height}
+On the curve, use \eqref{clip} with $u$ in place of $uW$ on the right. This follows directly by integrating \eqref{cut} to $u$. If every basis has at least two zero exponents, $H(0)\ge2$ suffices. Otherwise the rank of the constant columns is exactly $N-1$. At a parameter $x$ with $Y=(1+x^k)^{-p}>x$, every constant precedes every positive power. The selected basis then has exactly one zero exponent at a label $v$. The tuple $f-f_v\mathbf1$ is nonzero and supported off $v$. Its last label therefore has exponent $1\le j\le d$. With $y$ its constant score,
+\[
+ j(x^j y-x^{d+1})\ge d x^d(y-x).
+\]
+Indeed $jy(x^j-x^d)\ge(d-j)x^d(y-x)$ by a geometric sum and $y(1-x)\ge y-x$. Thus $xF_b'\ge d x^d(Y-x)/(1+u)$. Use $Y\ge1-pu$ and
+\[
+ 1-pu-x-(1+u)(1-x-(1+p)u)=xu+(1+p)u^2\ge0.
+\]
+This gives $F_b'\ge P'(x)$. If $Y\le x$, then $1-x-(1+p)u\le-u$, so monotonicity suffices. Apply the minimum argument to $H-P$ up to $t$, then to $H$ up to one. The tree of Section~\ref{tree} uses $1+P(t)$ at its first split and at least one below it. This derivation uses neither the full integral nor its equality analysis.
+
+\lead{Sign and strictness}
+The published sufficient test is
+\[
+      0<t<1,\quad P(t)\ge0,\quad (2n)^k<2^m(1+P(t))^k .
+\]
+The stated sign condition ensures a positive base. Dropping it without a replacement can invalidate the power test. With $(k,n,m)=(8,128,56)$ and $t=99/100$, substitution gives $1+P(t)<-2$, so the even power passes. Yet every list fails. Partition the rows into eight groups of seven and choose a nonzero common null vector $v_j$ in each group. Scale to $z^j v_j$ so all subset sums are distinct, possible since each forbidden equality is a nonzero polynomial condition in $z$. Toggling index $j$ pairs even and odd sums in every row of that group. There are 128 per side \cite{D,LS}. This example concerns the test with a hypothesis removed.
+
+\nextsec{Two rational certificates}\label{tests}
+\lead{Keeping the mixed term}
+For $0<T<1$, convexity gives $(1+x^k)^{-1-p}\ge1-(1+p)x^k$. Multiply by $d x^{d-1}(1-x)$ on $[0,T]$ and leave out the strictly positive tail. Then
+\begin{equation}\label{q}
+ I_{k,m}>Q(T):=P(T)+\frac{d(1+p)}{d+k+1}T^{d+k+1}.
+\end{equation}
+Here $Q$ denotes the integrated polynomial, distinct from the derivative factor used in \cite{C3}. The improvement over $P(T)$ is strictly positive. A sufficient condition for a singleton on every nonempty set of size at most $R$ is
+\begin{equation}\label{qtest}
+              Q(T)\ge0,\qquad R^k\le2^m(1+Q(T))^k .
+\end{equation}
+The weak comparison is justified by the discarded tail. By contrast the strict size comparison with $1+I_{k,m}$ cannot be relaxed uniformly, as Section~\ref{strict} shows.
+
+\lead{A second computation}
+Write $1+x^k=2(1-(1-x^k)/2)$. For $c_0=1/2$ and $c_{j+1}=c_j(1+p+j)/(2(j+1))$, the binomial series with positive terms gives
+\begin{align}
+ 2^p I_{k,m}&> S_J=\sum_{j=0}^J c_j M_j ,\notag\\
+ M_j&=\int_0^1 d x^{d-1}(1-x)(1-x^k)^j\,dx
+ =\sum_{i=0}^j\frac{(-1)^i\binom ji d}{(d+ki)(d+ki+1)} .\label{series}
+\end{align}
+Each $M_j$ is positive. A finite Taylor expansion with positive remainder on the interior suffices. Test $R\le S_J$ first, then $(R-S_J)^k\le 2^m$ only if $R>S_J$.
+
+\begin{proposition}\label{cases}
+In each of the following cases a generic list in either model gives a singleton in some view for every nonempty set of at most $R=2n$ points. In particular it separates all inputs of Theorem~\ref{iff} with cancellative coefficients at size $n$.
+\end{proposition}
+\begin{center}\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rrrrlrl@{}}\toprule
+$k$&$n$&$m$&$T$&$Q(T)$&$J$&$S_J$\\\midrule
+3&18&15&5/9&$67025/531441$&7&$4687547/1101056$\\
+4&17&20&1/2&$479/7168$&5&$50389947/21535360$\\
+8&15&39&5/7&$54239997578125/1823063619818112$&4&$995476317581/1166310113280$\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+For each row set $Q=a/b$ as displayed. Direct integer comparison gives $(2nb)^k<2^m(a+b)^k$. Independently, $0<2n-S_J$ and $(2n-S_J)^k<2^m$. For example the first row needs a gain of $1/8$ and exceeds it by $4759/4251528$ in \eqref{q}. These are rational calculations, with no numerical quadrature.
+\end{proof}
+
+\nextsec{Which formulas distinguish the examples?}\label{compare}
+\lead{The common ceiling and complete cancellation}
+V5.2, Theorem 1.1 \cite{V}, and Zhao, Theorem 2.1 and Corollary 2.2 \cite{Z}, give $\lceil k\log_2(2n)\rceil$ in both models. Zhao's Corollary C.2, for multisets and for real signed inputs with support size at most $n$ per side, gives $\max\{k,\lceil k\log_2(2n)-1/d\rceil\}$. At the three displayed row counts,
+\[
+       2^{md+1}<R^{kd}\le2^{(m+1)d}.
+\]
+Thus both displayed formulas prescribe $m+1$. The shortened corollary exploits zero sums on entire blocks. On the curve, the all-active bound in that proof gives a strict threshold $2^{(m-1)/k+1/d}$ for $m\ge2$. The transfer to unrestricted rows uses zero block sums. It makes no singleton assertion at the shortened count in that space.
+
+\lead{Excluding every parameter of the old test}
+In the variable $t^d$ the derivative of $P$ is $s(t)=1-t-(1+p)t^k$, which decreases. The tangent at $z$ therefore gives
+\[
+ P(t)\le U(z)=P(z)-s(z)z^d+\max(0,s(z)).
+\]
+The maximum here uses the left endpoint if the slope is negative. The last column below is for the all-active curve recurrence derived in Section~\ref{retain}.
+\begin{center}\small
+\begin{tabular}{@{}rrrrlrr@{}}\toprule
+$(k,n,m)$&Ceiling&C.2&$z$&$U(z)$&$R$&$h_m$ lower bound\\\midrule
+$(3,18,15)$&16&16&4/9&$3953/32805$&36&43\\
+$(4,17,20)$&21&21&8/15&$24841216/398671875$&34&40\\
+$(8,15,39)$&40&40&7/10&$331225409717321/15000000000000000$&30&32\\\bottomrule
+\end{tabular}
+\end{center}
+In each row $2^m(1+U(z))^k<R^k$, excluding every admissible $t$. The failure concerns only this sufficient test.
+
+\lead{Pointwise versus block information}
+Put $p_j(x)=x^j/(1+x^j)$. In Zhao's Proposition C.1 the additive integral runs up to the root $a_m$ of $a_m^k(1+a_m^k)^m=1$. Its integrand with respect to $dx$ is
+\[
+ \frac{(1-p_k)(p_d-p_k)}{x(1+x^k)^p}
+ =\frac{d x^{d-1}(1-x)}{(1+x^k)^{1+p}}\,
+    \frac{1}{d(1+x^d)(1+x^k)}.
+\]
+Thus $I_{k,m}$ strictly exceeds that integral. The latter is also less than $\int_0^1(p_d-p_k)\,dx/x=(\ln 2)/(dk)<2^{1/(dk)}-1$.
+
+There is no uniform improvement over C.2. At $k=2,n=2^{34},m=69$, C.2 succeeds. But $I_{2,69}\le 1/4+(9/32)(16/17)^{35}<2/5<\sqrt2-1$ by splitting at $1/4$. Even the full integral comparison then falls short.
+
+\begingroup\fontsize{10.35pt}{12.4pt}\selectfont\setlength{\parskip}{3pt}
+\nextsec{An alternative transfer with zero block sums}\label{retain}
+The next two sections recover the same counts using earlier estimates alone.
+
+\lead{The unshifted recurrence}
+Repeat Sections~\ref{sec:basis}--\ref{sec:cut} for $t$ curve rows with all constant scores equal to one. Set
+\[
+ h_a=\#\{v:b_v\le a\},\quad U_a=\sum_{b_v\le a}b_v,\quad F_a=\sum_{i=0}^{a-1}h_i
+\]
+with negative indices zero. We have $U_a=ah_a-F_a$, $h_0\ge1$, $h_d\ge2$. The last fact follows from the two independent columns $\mathbf1,f$ over $K(Z)$ in the span of the basis of degree at most $d$. At $z=x^a$ with $j=a-k$, \eqref{cut} gives
+\[
+ U_a+U_j\ge\sum_{b_v\le j} D_v.
+\]
+For a set with a partner at every row for each point, $D_v=t$. Starting with $l_0=1$, use $f_a^*=\sum_{0\le i<a}l_i$, $l_i=0$ for $i<0$. For $1\le a\le t$ take
+\begin{equation}\label{rec}
+ l_a=\max\{l_{a-1},\,1+[a\ge d],\,
+            \lceil(f_a^*+(t-j)l_j+f_j^*)/a\rceil\}.
+\end{equation}
+Here brackets denote indicators. All coefficients are nonnegative, so $N=h_t\ge l_t$. This is the all-active recurrence obtained from \cite[\S5]{V}, \cite[\S6]{C2} and the supplement to \cite{Z}. The terminal bounds in Section~\ref{compare} already give existence.
+
+\lead{Every retained count matters}
+For $0\le t\le m$ set $B_t=\max(2,l_t,4[t\ge k])$. Indeed on two or three points no singleton forces a single block in each row. Any $k$ distinct moment rows have rank $k$. For the three cases the minima of $B_t^k/2^t$ over all retained counts are
+\[
+ \begin{array}{c|ccc}
+ k&3&4&8\\ \hline
+ (t,B_t)&(14,31)&(19,31)&(22,7)\\
+ \min B_t^k/2^t&29791/16384&923521/524288&5764801/4194304
+ \end{array}
+\]
+Each exceeds $R^k/2^m$. Without the elementary four-point term the comparison fails at $t=6$ for $k=4$ and at $t=13,14$ for $k=8$.
+
+\lead{Keeping the nonzero support}
+Subtract the two real inputs, add coefficients at coincident points and discard all zeros. A nonempty remainder with zero block sums has at least two labels, since $m\ge1$. Keep every remaining leaf weight fixed and nonzero. We may lift the required equalities for $2\le N\le R$ by Section~\ref{tree}, since merging zero-sum blocks preserves their sums. The real weights stay attached to labels independently of the field of coordinates.
+
+Set $\alpha=\min_{0\le t\le m} B_t2^{-t/k}$. At a node $S$ with $|S|\ge2$, let $I$ be any subset of the original rows on which every block restricted to $S$ has sum zero. With $t=|I|$, we prove $|S|\ge\alpha 2^{t/k}$ by induction on $|S|$, following \cite[Appendix C]{Z}. For $t=0$ use $\alpha\le2$. Otherwise each bin of child representatives in a retained row is a union of blocks within $S$, by first differences. If any child total is nonzero, keep just the representatives with nonzero totals. At least two remain, each with a partner in every retained row. This gives $|S|\ge B_t$.
+
+If all child totals vanish, each child contains at least two leaves. For child $j$ keep only those $t_j$ rows of $I$ where its representative is a singleton among its siblings. Each block of the parent's restricted partition meeting this child then lies inside it. Apply induction to the smaller children and the earlier strict sum \cite{V,Z} to their representatives on the same $t$ rows. We obtain
+\[
+ |S|\ge\alpha 2^{t/k}\sum_j2^{-(t-t_j)/k}>\alpha 2^{t/k}.
+\]
+Unused parameters may remain in the coefficient field. At the root $t=m$ gives $N>R$.
+
+\fontsize{10.25pt}{12.05pt}\selectfont\setlength{\parskip}{2.5pt}\nextsec{A singleton proof without weights}\label{oldsplit}
+Suppose $2\le N\le R$ distinct symbolic points have no singleton in any unrestricted row. In the first split of Section~\ref{tree} let $s_j$ be the size of child $j$. Write $I_j$ for the rows where its representative is a singleton among siblings and $t_j=|I_j|$. In each such row, every original point of the child has an internal partner by first differences. Thus $s_j=1$ implies $t_j=0$.
+
+\lead{Necessary conditions from the costs}
+Fix $m,z$ as in Section~\ref{compare} and write $P=P(z)$. Apply Section~\ref{old} to the curve representatives and to each nonsingleton child in the original full matrix. The former have counts $m-t_j$, the latter at least $t_j$. Hence
+\[
+ \sum_j2^{t_j/k}\ge A:=2^p(1+P),\qquad s_j\ge(1+P)2^{t_j/k}\quad(s_j>1).
+\]
+The costs $s_j-2^{t_j/k}$ are nonnegative and sum to at most $R-A<g$. These are necessary conditions only. Realizability is not asserted.
+\begin{center}\small
+\begin{tabular}{@{}rllcl@{}}\toprule
+$k$ & $P(z)$ & $g$ & Cost if $s_j>1$ & Surviving $(t_j,s_j)$ if $s_j>1$\\\midrule
+3 & $9584/98415$ & $9/10$ & $>2/5$ & $(1,2),(2,2),(4,3),(5,4),(8,7)$\\
+4 & $7901696/132890625$ & $3/20$ & $>3/20$ & none\\
+8 & $2267527213228753/120000000000000000$ & $3/20$ & $>3/20$ & none\\\bottomrule
+\end{tabular}
+\end{center}
+Check $R-g<A<R$ by $k$th powers. For each $0\le t\le m$ take the least integer $L\ge2$ with $L^k\ge2^t(1+P)^k$. Only $L$ can fit since $g<1$. For $c<L$, $L-2^{t/k}>c$ iff $(L-c)^k>2^t$. This checks the table in $16+21+40$ cases.
+
+\lead{The bound with eight missing incidences}
+If all children have size one, \eqref{rec} gives at least $43,40,32$ children respectively, exceeding $R$. Otherwise $k=3$ and at most two children have size $>1$. Each costs more than $2/5$, rising above $1/2$ for $t=5,8$. With two, both have $t\le4$. Thus $\sum_j t_j\le8$. As $N\ge A>35$ and two listed sizes total at most 14, some child has size one.
+
+Fix the same tie order at every degree of the unshifted scan, ending with one such child. Its constant is skipped by the all-ones relation and its count is 15. Other zero exponents may miss rows. At $a=3$, $U_0=0$ and $3h_3\ge F_3+\sum_{b_v=0}D_v\ge4+15$, so $h_3\ge7$. For $a>3$ put $i=a-3$. Since $\sum_{b_v\le i}D_v\ge15h_i-B$ for $B\ge\sum_jt_j$, subtract $B$ in the numerator of \eqref{rec} only after the first update. This gives
+\[
+\begin{array}{c|rrrrrrrrrrrrrrrr}
+ a&0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\\hline
+ B=8&1&1&2&7&7&8&18&18&19&29&29&30&35&35&35&36\\
+ B=4&1&1&2&7&7&9&19&19&22&32&32&34&39&39&39&40
+\end{array}
+\]
+Already $B=8$ forces at least 36 children, exceeding $N-1\le35$ in the mixed case. Section~\ref{tree} transfers the conclusion for $2\le N\le R$, since merging preserves absence of singletons.
+
+\lead{Independent refinement}
+Return to the cost table. In each child use its original distinct points and exactly $I_j$ in the same matrix. Every three rows are independent.
+
+\emph{$(4,3)$.} All three points must agree in each row, impossible already on three rows.
+
+\emph{$(5,4)$.} Each pair can agree at most twice. A four-point block would give at least $6+4\cdot2>12$ pair incidences. The three perfect matchings thus occur $2,2,1$ times. Name the repeated matchings $12|34,13|24$. Translate the points to $0,u,v,w$. Each repeated matching puts its two edges along one kernel line. The two lines are distinct, so $w\in(v+\langle u\rangle)\cap(u+\langle v\rangle)$ gives $w=u+v$. The last row kills $u+v$ and $u-v$. Thus three rows kill $u\ne0$.
+
+\emph{$(8,7)$.} Use Section~\ref{old} on these eight rows alone, keeping unused entries in the extension field. All seven counts are eight. With $P_8=P_{3,8}(4/9)=100592/885735$, this requires $7^3\ge2^8(1+P_8)^3$, whereas direct multiplication gives the strict reverse.
+
+Only $(1,2),(2,2)$ remain. At most two children contribute, so $B=4$ gives 40 without using the earlier contradiction.
+
+\par\endgroup
+\begingroup\fontsize{10.5pt}{12.5pt}\selectfont\setlength{\parskip}{3pt}\nextsec{Limits of transfer and earlier results}\label{prior}
+\lead{Why finite size matters}
+One cannot lift all patterns at once. Normalize four pairwise nonproportional planar rows by a coordinate change and nonzero scalings to $x,y,x+y,x+\tau y$. For $\tau=a/b>0$, with $a,b$ positive integers and $a\ne b$, take the grid $0\le i\le a$, $0\le j\le b$ of integer points. A realization of its required equalities has form $(X_i,Y_j)$ by the first two rows. The third identifies $(i+1,j)$ with $(i,j+1)$ in projection, forcing all consecutive differences to have one value $\lambda\ne0$ by distinctness. The last row equates $(a,0)$ with $(0,b)$, so $(a-b\tau)\lambda=0$. This cannot hold for an indeterminate cross ratio, even allowing extra matches. Positive rational ratios are dense in the positive chart since the fourth direction varies freely. Every nonempty Zariski open set meets this family. The same argument applies to planar moment rows by choosing a chart with finite slopes.
+
+\lead{Why the support matters}
+For one symbolic row $(a,b)$ take $v=(-b,a)$ and points $0,(a-1)v,v$ of weights $1,-1,0$. The only bin has sum zero. Under $(a,b)=(1,s)+\epsilon(z_1,z_2)$ the first two points agree to order zero and the third is separate. Both child totals vanish, yet the third point is alone. Discarding it moves the first split to order one. This is exactly the inference for which Section~\ref{retain} needs nonzero leaves.
+
+\lead{Repeated incidence along a path}
+Use rows $(1+\epsilon,0),(1,1)$. For bits $b,c,r$, take
+\[
+ (r\epsilon^2,(1+\epsilon)(b+c\epsilon)-r\epsilon^2)
+ \quad\text{with weight }(-1)^{b+c+r}.
+\]
+The projections depend only on $r$ and on $(b,c)$ respectively, so both reports vanish. The first differences split on $b,c,r$ in order. The active moment rows along each path are $1,1,2$. Both original rows occur, but the first occurs twice. This example checks the direction of the product comparison in Section~\ref{tree}.
+
+\lead{The question and the quantifiers}
+Lester and S{\o}rensen \cite[\S1.1 and first question in \S7]{LS} ask whether a single list of $O(k\log n)$ rows suffices for all multisets of size $n$. Their Theorem 1.1 gives $O(k\log n\log\log n)$. Theorem 1.1 of \cite{V} and Corollary 2.2 of \cite{Z} each answer the first question affirmatively. Together with the grouped parity construction \cite[Theorem 5]{D} this gives
+\[
+ (k-1)\lfloor\log_2(2n)\rfloor+1
+ \le m_k(n)\le m_k^{\rm curve}(n)\le\lceil k\log_2(2n)\rceil .
+\]
+Here the minima are for arbitrary and moment lists respectively. Repeat Section~\ref{old} with $\lfloor\log_2(2n)\rfloor$ groups of $k-1$ rows and pad both multisets equally. For $n=1$ rank gives the minimum $k$. We do not settle the second question on coloured graphs or the fifth on exceptional separating lists.
+
+A curve list gives existence in the ambient space. For $k\ge3$ even rescaled curve rows satisfy $u_0u_2-u_1^2=0$. The zero--one law \cite[Theorem 1.4]{LS} alone cannot turn such a witness into a generic guarantee there. Sections~\ref{retain} and \ref{oldsplit} handle the coalescing children explicitly.
+
+\lead{Attribution}
+Both \cite[\S\S2--4]{V} and \cite[\S\S3--9]{Z} use deletion, rank losses, moving shifts, a strict pointwise sum and first differences. V5.2 also has a discrete integer-grid proof. Zhao moves a parameter while fixing its evaluation node, gives explicit algebraic and integer constructions, constructs a triangular minor, and identifies real signed recovery with finite ridge interpolation \cite[\S\S2,9,11]{Z}. Appendix C uses a common coefficient space for complete cancellation.
+
+Our contributions here are the maximum-weight cutoff, the resulting full-interval bound with its equality case, and the characterization in Theorem~\ref{iff}. The row counts $15,20,39$ also follow by combining earlier tools. We claim sufficiency only and make no claim to minimality or historical priority.
+
+\par\endgroup\nextsec{Proof status and contributions}\label{scope}
+\lead{Public Lean results}
+In \cite{V}, \texttt{Erasure.universal\_weighted\_erasure} fixes distinct positive integer moment nodes for $m,n,d$ before quantifying over the abelian group in a fixed universe, the threshold $D$ and the retained rows $T$. The assumptions include $D>0$, $(2n)^{d+1}\le2^D$, $|T|\ge D$ and at most $n$ support points on each side. The argument uses a finite grid, partial incidences and a translated product. In \cite{C3}, \texttt{F6.Geo.separate\_P} treats exactly $n$ points. For multisets of size at most $n$, unequal sizes give different report lengths. For equal sizes one pads both inputs identically and then cancels the padding. These last steps are ordinary arguments.
+
+\lead{Scope of verification}
+Separate, nonpublic Lean checks with cached dependencies cover the planar obstruction and the equivalence of (1) and (2) of Theorem~\ref{iff}, using the least natural $D$ with $(2n)^k\le2^D$. Additional review lemmas cover the nonvanishing of sums containing the mask and the equivalence of (1) and (4). We give the proofs in Section~\ref{monoid} so that readers need no access to those checks.
+
+The moving scores, the integral bound, the equality classification, the passage to unrestricted matrices and the two arguments in Sections~\ref{retain}--\ref{oldsplit} have ordinary mathematical proofs. The finite computations check numerical inequalities and examples. We do not claim a Lean verification of the paper as a whole.
+
+\lead{Contributions and responsibility}
+Kotaro Tanzawa directed the project and is responsible for the mathematics, attribution, corrections and any decision to release this manuscript. ChatGPT and Codex provided substantial assistance with mathematical reasoning, proof development, computation, verification and writing. AI-assisted review contributed the maximum-weight cutoff, the question of necessity for cancellation, the support correction and the three local exclusions. Review examples clarified the role of zero weights and the finite range of specialization.
+
+The author selected the questions and the scope of the revision. Personal verification of every proof and computation has not been documented. The AI systems are not authors. This manuscript is an unrefereed preprint. Upon public release, the author's original text is licensed under CC BY 4.0; third-party material retains its own terms.
+
+\begingroup
+\renewcommand{\refname}{References}
+\renewcommand{\section}[2]{\par\medskip{\large\bfseries\color{ink}References}\par\smallskip}
+\fontsize{10.2pt}{12.2pt}\selectfont\raggedright
+\begin{thebibliography}{C3}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem[D]{D} N. Dym, M. Wellershoff, E. Tsoukanis, D. Levy and R. Balan. Quantitative bounds for sorting-based permutation-invariant embeddings. \arx{2510.22186v3}.
+\bibitem[LS]{LS} C. G. Lester and R. H. S{\o}rensen. How many sorted projections determine any $n$ points in $k$ dimensions? \arx{2611.06470v4}.
+\bibitem[V]{V} K. Tanzawa. How many sorted projections suffice? An all-degree proof of the logarithmic bound. V5.2. \zen{25825208}.
+\bibitem[C2]{C2} K. Tanzawa. Strict incidence bounds for sorted projections. Rev01. \zen{25828335}.
+\bibitem[C3]{C3} K. Tanzawa. An uncapped polynomial sufficient test for sorted projections. Supplement Rev01. \zen{25829940}.
+\bibitem[Z]{Z} Q. Zhao. Logarithmically many sorted projections in every dimension. v1, 1 January 2027. With supplementary source and code. \zen{25811153}.
+\end{thebibliography}
+\endgroup
+\end{document}
