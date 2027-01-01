@@ -32,3 +32,13 @@ The frozen archive includes its contemporaneous pre-release notes. Those notes d
 Provisional title-first citation: *The exact number of sorted projections for three points: two proofs and a Lean formalization of the sharp threshold*, RC1, 27 December 2026, unrefereed AI-assisted research record. Cite the frozen archive's SHA-256 and the exact theorem, Triple.statement.
 
 No separate reuse license has been selected. No additional rights or permissions are represented by this statement. Third-party dependencies and cited works retain their own terms. No personal or workplace contact information is supplied.
+
+## Further published records
+
+The following unrefereed preprints and correction are available at their version-specific DOI links:
+
+- [Eight directions, 29 points (Rev04)](https://doi.org/10.5281/zenodo.25846211)
+- [Nine directions, 37 points (Rev01)](https://doi.org/10.5281/zenodo.25847622)
+- [Nine directions, 38 points (Rev01)](https://doi.org/10.5281/zenodo.25857031)
+- [Nine directions, 39 points (Rev01)](https://doi.org/10.5281/zenodo.25861472)
+- [Correction to the 37- and 38-point records](https://doi.org/10.5281/zenodo.25860138)
