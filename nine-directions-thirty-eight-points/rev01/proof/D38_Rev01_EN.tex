@@ -1,0 +1,2062 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,unicode-math}
+\defaultfontfeatures{Scale=MatchLowercase}
+\defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\usepackage{microtype,parskip,longtable,booktabs,array,calc}
+\usepackage{xcolor}
+\usepackage{bookmark}
+\usepackage{xurl}
+\urlstyle{same}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen}
+
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{183345}
+\definecolor{accent}{HTML}{006A66}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\sffamily\small\textcolor{ink}{NINE FIXED DIRECTIONS\quad /\quad 38 POINTS}}
+\rhead{\sffamily\small\textcolor{accent}{D38\quad Rev01}}
+\fancyfoot[L]{\sffamily\footnotesize Unrefereed manuscript\quad 1 January 2027}
+\fancyfoot[R]{\sffamily\footnotesize \thepage}
+\setlength{\headheight}{16pt}
+\titleformat{\section}{\sffamily\bfseries\raggedright\color{ink}\LARGE}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{accent}\large}{}{0pt}{}
+\setlength{\emergencystretch}{4em}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=ink,
+pdfauthor={Kotaro Tanzawa},pdftitle={Nine fixed directions separate planar multisets through 38 points},
+pdfsubject={D38 Rev01. Unrefereed manuscript.}}
+\begin{document}
+{\raggedright\fontsize{22}{26}\selectfont\sffamily\bfseries\color{ink}
+Nine fixed directions separate planar multisets through 38 points\par}
+\vspace{2pt}
+{\large\textbf{Kotaro Tanzawa}\quad\textcolor{accent}{\sffamily Independent Researcher, Japan}\par}
+
+\section{1. The statement and the change of
+endpoint}\label{the-statement-and-the-change-of-endpoint}
+
+\textbf{D38 Rev01 · 1 January 2027.} Unrefereed manuscript. The proof
+uses finite checks and the published D37 Rev01, reproduced unchanged in
+the accompanying archive.
+
+For a real two-column matrix \(D\), observe a finite unordered list
+\(X\) in the plane by recording for each row \(d_i\) the multiset of
+values \(d_ix\), \(x\in X\). Every repetition is counted. The
+measurement does not pair observations from different rows. Write
+\(m_2(n)\) for the minimum row count for which one fixed matrix
+distinguishes all inputs of size \(n\).
+
+\textbf{Theorem.} A nonempty Zariski open subset of the real nine-by-two
+matrices separates all real planar multisets of sizes one through 38
+simultaneously. The empty input is immediate. One explicit integer list
+that works simultaneously is \[
+ (1,0),\ (0,1),\ (1,1),\qquad
+ (1,2^{75\cdot38^j})\quad (0\le j\le 5).
+\] In particular \(m_2(38)=9\), and the known interval with minimum nine
+extends to \(30\le n\le38\).
+
+This statement has different quantifiers from the obstruction at 59. For
+\textbf{each} list of nine rows a different pair may be chosen at size
+59. With the result proved below the least size where every nine-row
+list fails lies in \([39,59]\). Nothing here determines the answer for
+39 through 58. No eight-row separation theorem at size 29 is used.
+
+\subsection{What first changes}\label{what-first-changes}
+
+Use the nine algebraically independent slopes of D37 throughout the
+generic proof. The previous separation through 37 is available at
+\textbf{these same slopes}. Indeed D37 proves this before
+specialization. Merely having a successful numerical list at the old
+size would not justify that substitution. Choose matchings on the
+residual supports after cancellation. Each nonempty component of a new
+counterexample must have exactly 38 occurrences per sign, so it is the
+only component and no occurrence was cancelled. The parity of 37 is
+lost. Pair partitions can now occur arithmetically, for example three
+pairs of masses \(6,6,7\) per pair representative. All arguments below
+start at mass 38.
+
+\begin{itemize}
+\tightlist
+\item
+  The physical-rank cutoffs remain strict. The first change in the raw
+  ranks ordered by coefficient dimension occurs already at
+  \((R,S)=(8,15)\). In the word 111111234 the positive-part square sum
+  is 236. The necessary centered Gram bound compares \(42^2=1764\) with
+  \(28(296-236)=1680\) at 37 and \(29(304-236)=1972\) at 38. Both
+  physical ranks gain this word. The first new pair of dimensions and
+  sum is \((10,20)\).
+\item
+  The fourth-moment scalar test of D37 §3 ceases to exclude \((11,24)\).
+  Using the notation there, \(U>0\) at both sizes, whereas \(U^2-nc^2E\)
+  changes from \(10203853/30052288\) to \(-73622560/79239861\). The same
+  discriminant was already negative at \((10,21)\). At \((12,27)\) it
+  remains positive. The two failures are handled geometrically, with the
+  rank-three part at \((11,24)\) excluded by stresses.
+\item
+  A five-direction pencil with six occupied layers can now have two
+  layers of seven. The previous field-intersection proof that recovered
+  a single missing displacement by balance no longer suffices as
+  written. L1 uses a three-position obstruction. At coefficient rank
+  nine the mass partitions 8,8,8,14 and 12,12,14 require new tensor
+  arguments. At ranks ten and eleven the isolated eight-copy layer can
+  even have zero fourth tensor and is treated separately.
+\item
+  In high ranks it is invalid to identify all bits with distinct
+  directions, to continue the 37-point table by index, or to discard
+  every branch involving an auxiliary derivative. The exceptional
+  auxiliary reading at index 1226 and the coupled rank test at 898 are
+  explicit examples.
+\end{itemize}
+
+\subsection{Reduction and the finite
+cover}\label{reduction-and-the-finite-cover}
+
+Take the field \(F\) of real algebraic numbers. Choose nine slopes
+algebraically independent over \(F\). In the one component choose a
+matching of occurrences in each report, including arbitrary bijections
+at ties. Use the physical lift of maximum dimension for this fixed
+matching pattern as in D37 §1. Translate a point to zero. The span over
+\(F\) of the lifted sites has dimension \(R\). In coefficient
+coordinates write \(V=F^R\), \(M\) for the map to the physical space of
+dimension \(r\), and \(A_i\) for the spans over \(F\) of the actual
+matched differences. These subspaces span \(V\) by connectivity and
+intersect pairwise in zero. Let \(a_i=\dim A_i\), sorted when recorded
+as a word, \(S=\sum a_i\). After scalar extension some vectors can lie
+in the kernel of \(M\). On algebraic vectors it is injective.
+
+Here and in the following sections a reference to D37 designates the
+supplied fixed Rev01, including its bound appendices. We use the
+following mass-independent inputs as previously proved lemmas. The
+numerical enumeration and all the new exclusions are given in this
+draft.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  D37 §2 and its appendix references give cost at least 45 in physical
+  rank at least four, and costs \(4\cdot10,3\cdot14,2\cdot21\) for six,
+  seven or eight directions in a physical pencil in rank three. They all
+  exceed 38. Thus \(r=2,3\) and at most five of the nine directions
+  belong to a pencil in rank three.
+\item
+  In a generic plane projection use \(P(t)=A+tB\) and nodes \(z_i\) with
+  \(P(z_i)|_{A_i}=0\), retaining independence over \(F\). Use the
+  derivative construction of D37 §3, with partials at fixed \(t\) and
+  other transcendence variables called auxiliary. For every algebraic
+  \(u\)-space with intersections \(b_i\), selected derivatives give a
+  lower ideal of size \(u\) and \[
+   \sum_i b_i-u\le\sum_i\min(b_i,e_i),
+  \] where \(e_i\) counts selected derivatives involving slope \(i\).
+  Binary encoding gives total incidence at most
+  \(F_0(u)=\sum_{j<u}\operatorname{popcount}(j)\). The load bound
+  \(u+F_0(u)\) extends to real subspaces by real closed field transfer.
+  In dimension four with at least five hits the sharper cap is seven by
+  D37 §7. For this sharper statement omit the two largest intersections
+  first. Weight four above dimension requires a full binary square and
+  two distinct nonomitted slopes each charging twice. Together with the
+  two omitted, four intersections would cost two each, leaving nothing
+  for the fifth.
+\item
+  On \(V\) the first slope classes modulo the initial and auxiliary
+  classes have dimension \(9-r\), with the relations of D37 §3. Any
+  physical basis may be omitted. Auxiliary first classes have priority.
+  A maximum-weight basis omits the two largest ranks and in rank three
+  another among the six largest. The binary caps below follow. The
+  signed first moment vanishes by disjoint blocks. The signed second
+  moment vanishes because its nonzero image of dimension \(u\le74\)
+  would require intersections of dimension at least \(u/2\) in all nine
+  blocks, contradicting \(2F_0(u)<7u\). Hence whitening gives \(R<38\)
+  and the two centered trace inequalities in the enumeration chapter.
+  The proof of these inequalities in D37 §3 applies at the actual mass.
+  The arithmetic check includes positivity of \(9R-2S\).
+\item
+  For the two smallest blocks, distinct occupied cosets of their sum
+  cost at least two occurrences per sign, giving \(a_1+a_2\ge R+1-19\).
+  The rank-one chamber, transverse-class and physical basis bounds of
+  D37 §3 use only this new mass and the published small-order inputs.
+  The enumeration chapter details an independent implementation. No
+  conclusion from the old list of surviving tags is needed. The load and
+  derivative estimates are used for one configuration throughout.
+\end{enumerate}
+
+A raw record consists of \((r,R,S,a)\), five binary face counts and the
+bit slack, and sorted frequencies or the specified five-face lower
+bounds. The original generator at 38, a separate Python search in
+descending degree order and a C++ graph search with the public
+arithmetic give identical ordered arrays. The 533 records at 37 are all
+present, with 908 additions. The 1,441 records give 840 distinct records
+after frequencies are forgotten and 596 tags after the binary profile is
+forgotten. Sixty entries use the relaxed five-face rule. Binary profiles
+need only be necessary, and no recorded tuple is presumed realizable.
+
+\subsection{Reading the proof and the
+ledger}\label{reading-the-proof-and-the-ledger}
+
+The final ledger partitions the 1,441 indices as follows. Counts are of
+indices, with the final test after referrals. For compactness, the
+letters N and F refer to the dimension-nine and fifth-moment chapters.
+The direct low-rank arguments cover all records of their indicated
+shape, independent of binary readings.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Final argument
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Indices
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Location
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+L3 lines and L4 pencil & 61 + 2 & Low ranks \\
+N19 contraction and N6 sixth moment & 13 + 28 & Dimension nine \\
+F10 and F11 fifth moment & 64 + 32 & Six layers \\
+Fourth moment and scalar signs & 79 + 74 & Codimension at most four or
+five \\
+Rank-three merging, stress, paired ranks & 127 + 681 + 1 & Stress
+loads \\
+Short cubic and one-partition test & 13 + 1 & Stress chapter, rank
+two \\
+C1 and C2 & 66 + 30 & One or two cubic increments \\
+High-order rank-two cases & 169 & Dense ranks \\
+\end{longtable}
+
+In the stress subledger 1,016 indices give 1,026 readings, including 56
+referrals at \((10,21)\). The dense subledger adds one double reading at
+292. The combined count is 1,452, treating a universal exit or a failed
+merger search as one reading. This counts distinct decision cases. It is
+not a count of named permutations or every possible bit assignment. A
+complete map from zero-based indices to final arguments is in the
+attached data. A label in a word may be permuted only along with its
+attached space and matching.
+
+Two checks isolate the endpoint issues. At \((R,S)=(11,24)\) the 109
+records give 110 readings. In physical rank two all 32 use F11. In rank
+three, seven fail the merger test and 70 give 71 stress readings, with
+index 644 split. We do not use the fifth-moment argument on those
+rank-three rows. The 74 records needing an upper bound of five on the
+first-order codimension split into 54 at \((r,R,S)=(3,12,27)\) and 20 at
+\((2,13,30)\). Their actual codimension may be smaller.
+
+The following chapters prove these exits. L1 is needed for N19. The
+stress computation itself uses a weaker skew bound to avoid depending on
+L1. The final chapter gives specialization, comparisons and the
+verification limits.
+
+\clearpage
+
+\section{2. Independent reconstruction of the mass-38 arithmetic
+rows}\label{independent-reconstruction-of-the-mass-38-arithmetic-rows}
+
+The independent.py program takes no input for generation. It imports
+only Python standard-library modules. An optional first argument is a
+JSON file for comparison, either the ordered rows or an object with a
+rows key. An optional --write followed by a new path emits compact JSON
+rows without a trailing newline. Every row encodes \(r,R,S,a\), a
+signature \((q,e,f,t,g,b)\) and the sorted bit frequencies. Here \(b\)
+in the signature means \textbf{bit slack}, not mass. This is a second
+implementation of the mathematical conditions of Rev01 §3. It does not
+use any tables from its generator. The choice of conditions, including
+the deliberately relaxed five-face representation, is shared.
+
+\subsection{Arithmetic}\label{arithmetic}
+
+For \(1\le u\le74\), compute \(F_0(u)\) from the lengths of runs of ones
+in each binary digit. The checked inequality \(2F_0(u)<7u\) covers the
+signed second moment. Use \(7\le R\le37,\ 9\le S\le R+F_0(R)\). This
+omits the preliminary sized optimization of Rev01. Check \(T=9R-2S>0\)
+throughout this larger range. With \(b_{\mathrm{mass}}=38\), require \[
+ T^2\le261R,\qquad \sum_i \max(R-2a_i,0)^2\le W
+ =\lfloor (29\cdot38R-T^2)/29\rfloor .
+\] The least possible square cost for any fixed number of positive parts
+and fixed sum is computed by splitting off one part and minimizing over
+all its values. For \(S<18\), small independently scans dimensions of
+the line span and candidate line counts, comparing the largest
+affordable number of layers to the spanning and transverse lower bounds
+using P11. The test with \(h\) dimensions, \(t\) lines, \(g\) further
+intersections allowed and at most \(Q\) layers is \[
+ (9-t-g)(R-h+1-\lfloor Q/2\rfloor)\le S-t-2g
+\] when a transverse space is forced. This is the transverse averaging
+test with integer floors cleared.
+
+For \(p=9-r,\ R>p\), impose \(S\le3R\) in rank three. For
+\(1\le j\le p\) the upper budget for the \(j\) largest active ranks is
+the largest integer \(h\) allowed by the two groups' minimum square
+costs and \[
+ j\lfloor (S-h-(7-j))/2\rfloor\ge h .
+\] Indeed the first two greedily omitted ranks dominate each active
+rank, and the other \(7-j\) entries are positive. Fewer than \(j\)
+contributing slopes may be covered by padding to \(j\) active ranks.
+
+Use forward dynamic programming, starting with the empty face on zero
+bits. A state stores bit count, size \(m\) and maximum relaxed credit.
+To obtain a state with \(k\) bits add a slice of \(i\) sets to a state
+of \(k-1\) bits. Require \(1\le i\le m,\ ki\le F_0(m+i)\) and
+\(m+i\le R\). Increase credit by at most \(i+F_0(i)\), then cap it by
+\(F_0(m+i)\) and the budget at \(\min(k,p)\). These transitions include
+every complex by removing a least frequent bit: the old slice retains
+every other singleton, and the link belongs to the old slice. Any subset
+of actually charged incidences in the old slice satisfies the same
+budget there because the original omitted directions remain fixed.
+Credit therefore bounds the assignable distinct slope incidences even if
+two bits belong to the same slope or some belong to auxiliaries. Require
+a state of size \(R\) with at least \(p\) bits and credit at least
+\(S-R\).
+
+Generate ranks from largest to smallest, checking the remaining square
+budget by the exact part minimum. Keep the omitted basis and
+two-smallest-rank inequalities of Rev01 §3. Summing the signature counts
+gives \(1+q+e+f+t+g=R\), so the bit slack is \(3R-2+f+2t+3g-q-S\).
+Enumerate signatures from largest faces down, with the edge count
+forced. The upper bounds between successive levels use iterative tables
+for the same minimum-degree link argument as Rev01. Two distinct
+five-faces would already require at least \(2\cdot32-16=48\) faces, and
+any one five-face needs at least five four-faces. This justifies the
+harmless initial ceiling on \(g\) in signatures. There is no six-face. A
+largest face of size \(h\) supplies \(h\) frequencies of at least
+\(2^{h-1}\). Check their excess over the \(h\) largest caps. When
+\(g=1\) retain the five forced frequencies sixteen and ones elsewhere as
+in Rev01. Such a row does not assert that all its frequencies are
+achievable.
+
+\subsection{Independent graph search}\label{independent-graph-search}
+
+For every required pair \(q,e\) with \(g=0\) the search starts with all
+descending degree lists summing to \(2e\). Let \(f_0,t_0\) be the
+separate minimum triangle and four-face counts requested at this pair. A
+degree list \(d\) must satisfy \[
+ \sum_i \binom{d_i}2\ge3 f_0,\qquad
+ \sum_i \binom{d_i}3\ge4 t_0.
+\] Moreover, the sum of the largest \(e\) values of \(\min(d_i,d_j)-1\)
+over possible edges must be at least \(3f_0\), by counting triangular
+incidences on the edges.
+
+Assign the upper triangle of the adjacency matrix row by row. Among
+successive unused vertices with the same initial degree and the same
+incidences on all processed vertices, choose an initial segment as
+neighbors. This loses no isomorphism class. For a fixed already assigned
+prefix one may permute these equivalent vertices to realize just such a
+choice. Later assignments are exhaustive subject to the same rule. This
+procedure can retain duplicates, so the recorded number of graphs is a
+search count. A residual degree list is tested by connecting a
+maximum-degree vertex to vertices of highest remaining degrees and
+recurring on the reduced list. For necessity, if a chosen neighbor has
+lower or equal degree than a missed desired vertex, the missed vertex
+has a neighbor distinct from these three that the chosen neighbor lacks.
+Swapping the two corresponding edges preserves degrees and makes the
+desired adjacency. Iteration proves the pruning rule.
+
+For each resulting graph enumerate all allowed subsets of its triangles,
+and then all allowed subsets of the four-cliques with every triangular
+face selected. Thus no triangle or pair of tetrahedra has to be fixed
+before graph generation. Record the sorted per-vertex incidences,
+counting the singleton itself once. For a frequency list \(x\) and a cap
+list \(c\) the acceptance criterion is \[
+ \sum_i \min(x_i,c_i)\ \ge\ S-R .
+\] Both lists are sorted. The order is optimal for this matching by the
+exchange inequality for two entries. The cap list consists of the first
+seven ranks in physical rank two, or ranks 1,2,3,5,6,7 in rank three by
+the five-pencil cap and greedy omission, padded by its largest value.
+The code packs each coordinate as a run of ones in a separate 64-bit
+block, so the population count of the bitwise intersection is exactly
+the sum of minima. No coordinate exceeds 37.
+
+\subsection{Scope}\label{scope}
+
+The scan produces 200 candidate triples \((r,R,S)\) before the word
+filter, 86,176 word occurrences before signature filtering, 317 distinct
+candidate signatures omitting slack, and 112,214 word/signature pairs
+before constructing the actual graphs or retaining the five-face bound.
+The final 1,441 rows give 840 distinct records after dropping
+frequencies, or 596 tags after also dropping the signature. These are
+necessary-condition records only. The graph calculation neither verifies
+the derivative arguments nor proves geometric exclusion.
+
+\subsection{Replay retaining the public
+arithmetic}\label{replay-retaining-the-public-arithmetic}
+
+The separate hybrid.py run invokes the fixed public tests/generate.py at
+38 twice in memory. A first pass intercepts requests to the faces
+function and supplies an empty set of ordinary frequencies solely to
+discover the queried signatures. Five-face placeholders bypass this
+function. The second pass supplies the fully enumerated responses from
+face\_cache.cpp. All other functions and file contents remain as
+published, and the pass-by-pass arithmetic stages are compared. The
+wrapper accepts the Rev01 directory as its first argument and optionally
+a row JSON for comparison as its second argument. An optional third
+argument specifies a new path for compact row JSON.
+
+The C++17 program fixes vertices 0,1,2,3 of one four-face if one exists,
+or 0,1,2 of one triangle if triangles occur without a four-face.
+Otherwise it fixes no face. A relabeling realizes this choice in every
+eligible complex. Insert all compulsory subfaces, then enumerate the
+full remaining edge sets. The wrapper checks their binomial counts. For
+each graph, a triangle whose maximum vertex lies outside the fixed face
+is available exactly when the two smaller neighbors of its maximum are
+linked. Enumerate arbitrary subsets of these triangles of the required
+size, retaining all compulsory triangles. Test the four subtriangles of
+each remaining four-set and choose all required subsets of passing
+four-sets. At each leaf, record the sorted vertex frequencies with
+singleton incidences. Unlike the public optimization which can fix two
+four-faces by overlap type, this replay never fixes a second face. The
+public and replacement frequency sets are also compared directly for
+every query with no more than 250 seeded graphs, at most seven vertices
+and at most ten edges.
+
+\clearpage
+
+\section{3. Two pencils and the low ranks at mass
+38}\label{two-pencils-and-the-low-ranks-at-mass-38}
+
+Use the fixed, connected, disjoint-support realization and notation of
+D37 Rev01 §§1,3,6. All nine slopes are algebraically independent over
+the real algebraic field \(F\). Physical rank is two or three, and a
+physical plane in rank three contains at most five directions. The
+following arguments assume exactly 38 occurrences per sign. No parity
+rejection from 37 is used.
+
+\subsection{L1. Two distinct five-direction pencils are
+impossible}\label{l1.-two-distinct-five-direction-pencils-are-impossible}
+
+This step is independent of the arithmetic ledger. In physical rank
+three the two pencils must share exactly one direction. Each family has
+five or six occupied parallel layers by P3 and the five-direction lower
+bound six. If one family has five, choose a layer of the other of mass
+at most seven. Projection along the common direction within this layer
+has at most five different values, contradicting E6 or N3. Thus both
+have six and each contains at least four layers of mass six. Each
+six-copy layer meets each opposite layer in one occurrence of each sign
+by the distinctness of all six observations in E6. We count distinct
+occupied cosets. The mass of a coset counts occurrences of one sign,
+including multiplicities. The within-coset matchings give the same count
+for the other sign. Projection from either physical pencil onto the
+generic observation plane is invertible.
+
+We sharpen the displacement check of D37 §6. On a mass-six layer, in any
+one of its five rows, \textbf{no three distinct matched displacements
+have all their ratios in \(F\)}. Displacement means the difference of
+second planar coordinates, positive minus negative. To verify this, use
+the six reduced patterns of E6, with the labels of the five slopes
+permuted as required. Pin the positive site of label zero at the origin.
+The 30 equations on 22 variables have rank 21 at each of the two
+rational lists \[
+ (0,1,4,9,16),\qquad (1,3,8,21,55).
+\] For each pattern and row compare the two six-vectors of displacements
+from the resulting kernels. Every entry is nonzero. Exactly three pairs
+give zero two-by-two minors, and they are disjoint. These are the
+rational row reductions in the accompanying check\_low.py. Thus any
+three positions contain a pair giving a nonzero minor.
+
+For a realized pattern the generic rank is at most 21 by nontriviality
+at independent slopes and at least 21 by specialization. On a pivot
+chart the pinned kernel therefore has a rational generator. If a ratio
+at independent slopes belonged to \(F\), its numerator and denominator
+would be in that constant ratio identically. The identity holds on every
+pivot chart, since rational generators are proportional over the
+function field. It would persist at both specialized rank-21 lists,
+contradicting the minor. This argument does not infer generic rank
+deficiency from specialization.
+
+Shear the observation plane by \(X'=X+z_0Y\), leaving \(Y\) fixed, where
+row zero is the common one. Write \(K_1,K_2\) for the fields over \(F\)
+generated by the respective four noncommon shifted slopes \(z_i-z_0\).
+Their intersection is \(F\) by algebraic independence. On a six-copy
+layer of family one every common-row displacement divided by the
+difference of two fixed distinct common observations belongs to \(K_1\),
+by the unique pinned solution. This denominator can be chosen
+identically across all such layers. In physical coordinates along the
+shared line and two complementary directions, the common observation has
+form \(cu+dv\) with \(cd\ne0\). First layers fix \(v\), second layers
+fix \(u\). Use any two fixed distinct second layers to take the
+difference.
+
+Now fix a mass-six layer of family two. At least four of its
+displacements come from mass-six layers of family one. All their ratios
+therefore belong to \(K_1\) and, by the fixed second layer's kernel, to
+\(K_2\). This contradicts the three-position property. The matching in a
+shared cell is unique by simplicity on the mass-six layer. This proves
+L1 even when two mass-seven layers occur in each family.
+
+\subsection{L2. Layer pairs and a counting
+lemma}\label{l2.-layer-pairs-and-a-counting-lemma}
+
+Let \(U\) be an \(F\)-subspace spanned by some matching spaces. Its
+occupied cosets are called layers. Write \(q\) for their number,
+\(d=R-\dim U\) for the dimension of their affine span in the quotient,
+and count each layer by its positive mass, equal to its negative mass.
+For \(A_i\cap U=0\) of rank \(a_i\), grouping the layers by their images
+modulo \(U+A_i\) gives at least \(d+1-a_i\) classes. None can be a
+singleton. Indeed the signed configuration vanishes modulo \(A_i\), and
+the quotient by \(A_i\) is injective on each layer. A class of two
+consists of negative translates, with the unique translation in \(A_i\)
+between the two supporting cosets. The masses are equal. Such pairs over
+all transverse rows form a simple bipartite graph. Two different edges
+on the same pair would give a translation period of a finite nonzero
+configuration, forcing identical translations in two disjoint spaces. An
+odd cycle would give a negative translate equal to the original,
+impossible by applying it twice.
+
+For the rows with exactly \(d+1-a_i\) classes, all class images are
+affinely independent. Choose a basis matrix for the affine relations of
+the \(q\) quotient points, with basis vectors as rows. Its rank is
+\(k=q-d-1\). The sum of its columns on each class is zero by affine
+independence after projection. Write \(z\) for the number of zero
+columns and group the remaining columns by equality up to sign, with
+sizes \(n_j\). At least \(k\) groups occur. All pair edges of these rows
+thus number at most \[
+ \lfloor z^2/4\rfloor+\sum_j\lfloor n_j^2/4\rfloor .
+\] This follows by bipartiteness within each group. The following small
+integer checks enumerate all partitions of \(q-z\) into at least \(k\)
+parts, including all \(z\). They are also immediate by moving spare
+elements to the largest group.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2143}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2857}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2857}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2143}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(q,d\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Maximum
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Required edges
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Only possible \((z\,;\, n_j)\) at or above requirement
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+9,5 & 12 & 12 & \(0\,;\,1,1,7\) \\
+11,6 & 16 & 24 & none \\
+12,6 & 16 & 15 & \(0\,;\,1,1,1,1,8\) \\
+\end{longtable}
+
+In the two displayed nonempty cases the nonzero groups have independent
+representatives because their number is \(k\). A singleton group's
+column cannot sum to zero with any collection of the other columns. Thus
+even one of the indicated rows is impossible when the edge requirement
+is met.
+
+\subsection{L3. Rank-one rows}\label{l3.-rank-one-rows}
+
+We exclude \(R\le8\) except for the stress cases in L4, and
+\(R=9,S\le18\) with at least three rank-one rows. We also include the
+words 111233334 and 111333333 at \(R=10\). Write \(p\) for the number of
+rank-one rows here. From the first-order dimension \(R\ge 10-r\ge7\). At
+\(R=7\) there are at least six singleton bits in a family of size seven
+including the empty set. Hence \(S\le13\). At \(R=8\) the same count
+leaves at most one extra face, necessarily of size at most two. Hence
+\(S\le16\), and \(S=16\) requires \(r=3\). Since \(p\ge18-S\), these
+bounds suffice for the following cases.
+
+Let \(U\) be the span of the \(p\) lines and \(s=\dim U\). In dimensions
+two and three the load bounds are three and five. Each of at least
+\(R-s+1\) layers costs at least \((p-s+2)2^{s-2}\) by chambers (P4), as
+each matching in a line moves every site to a different one in the
+layer. For \(p\ge5\), \(s\ge3\), and at \(s=3\) only \(p=5\) is
+possible. There the cost is at least nine by P11 applied to the
+three-dimensional line realization. More explicitly, take a connected
+component for those five matchings. Its differences span all five lines.
+A generic real projection of the coefficient space can be chosen to
+separate the finite sites and retain independent slopes, as the original
+planar image witnesses each required nonzero polynomial condition. This
+justifies the lifted bound. The total lower bound is at least 45 for
+\(R\ge7\), using the chamber bound also for all \(s\ge4\).
+
+For \(p=4\) we have \(R\ge8\). At \(s=4\) the cost is at least
+\(5\cdot8\). At \(s=3\) each layer costs at least six, so \(R=8\) and
+\(q=6\). Among the other five spaces at least three are planes since
+\(S\le16\). At most one outside space meets \(U\) by load five. A
+transverse plane requires at least four classes of two or more,
+impossible.
+
+For \(p=3\) consider \(R=8,S\le15\) or \(R=9,S\le18\). There are
+respectively six or at least three outside planes. If \(s=3\), each
+layer costs at least four, hence \(q\le9\). At most two outside spaces
+meet \(U\). A transverse plane for \(R=9\) requires five classes,
+impossible. At \(R=8\) at least four transverse planes each require four
+classes. With eight layers each gives a perfect matching. A simple
+bipartite graph on eight vertices of minimum degree four is connected.
+All masses would be equal, whereas eight does not divide 38. With nine
+layers each such plane gives three pairs and one triple. L2 rules out
+twelve edges at \((q,d)=(9,5)\).
+
+If \(s=2\), all outside spaces are transverse by load three. Each layer
+costs at least three, so \(q\le12\). At \(R=9\), the planes require six
+classes each, forcing twelve layers and perfect matchings. Their masses
+must be ten threes and two fours, since excess two cannot go to a single
+layer under a perfect pairing. The two fours would be paired by multiple
+planes, violating simplicity.
+
+At \(R=8\), all six planes require at least five classes. With ten
+layers a simple bipartite graph would have minimum degree six,
+impossible. With eleven layers the six planes each give four pairs and
+one triple. L2 excludes 24 edges at \((11,6)\). With twelve layers, at
+most one plane can give a perfect pairing by the same mass-four
+argument. Thus at least five planes have exactly five classes. Each
+yields at least three pairs, because only two units remain beyond twice
+the class count. L2 excludes 15 edges at \((12,6)\). This argument needs
+no assumption on cancellation of three layers with unequal masses.
+
+More generally, three lines at \(R\ge9\) are impossible when at least
+three outside spaces have rank \(\le R-7\). At \(s=3\) one such space is
+transverse and needs at least \((R-3)+1-(R-7)=5\) classes. At \(s=2\)
+all such spaces are transverse and need at least \((R-2)+1-(R-7)=6\)
+classes. These are exactly the two contradictions at \(R=9\) above. In
+particular this covers 111233334 and 111333333 at \(R=10\).
+
+\subsection{\texorpdfstring{L4. The two remaining stress cases at
+\(R=8\)}{L4. The two remaining stress cases at R=8}}\label{l4.-the-two-remaining-stress-cases-at-r8}
+
+At \(R=8,S=16,p\le3\) the only words are 112222222 and 111222223. Here
+\(r=3\). Use D37 §6, ``Stresses and the exceptional mass'', through its
+bound \(u\le a-5\) (also E3). For clarity, the dual degree-one system
+gives a nonzero stress. The relation space on \(W_i\) has dimension
+\(16-9-8+3=2\) by maximality. The stress and its slope multiple exhaust
+these relations. The five-row support lemma therefore applies: its
+indices form a physical pencil \(J\), no matching lines belong to it,
+and \(U=\sum_{i\in J}A_i\) has dimension \(u\le\sum_{i\in J}a_i-5\le6\).
+The four outside spaces are transverse, and each layer costs at least
+six. These inputs require no 37-specific parity or layer conclusion.
+
+If \(u\le5\), each of at least two outside lines requires at least
+\(8-u\ge3\) classes. Thus there are six layers and both lines induce
+perfect matchings. By simplicity their union is a six-cycle. Its sites
+lie in an affine plane, contradicting \(d\ge3\).
+
+If \(u=6\), the inside ranks sum to eleven and three outside lines
+occur. If their quotient lines are distinct, the chamber count makes the
+at most six quotient sites all vertices of a hexagon. Each site has a
+partner along each line. No three vertices are collinear, so three
+perfect matchings result. The graph is connected by bipartiteness and
+degree three. Six equal integer masses cannot total 38.
+
+If two images coincide, each occupied fibre parallel to their common
+line contains at least three layers, by the exponential argument of P3
+inside its preimage, with \(U\) the hyperplane and the two distinct
+lines upstairs as outsiders. At least two fibres occur by affine
+spanning. Three coinciding images would instead require four layers per
+fibre. Hence two fibres of three occur and the third line projects
+transversely to them. Matching by this third line translates the first
+whole fibre to the negative of the second by one vector \(w\), since the
+offset of the fibres fixes its scalar. Write the signed array as
+\(\mu-\mathrm{trans}_w\mu\) with \(\mu\) the first fibre of mass 19. It
+retains the seven inside and parallel matchings. Modulo the fourth
+outside space the image of \(\mu\) is invariant under translation by the
+image of \(w\), which is nonzero by pairwise disjointness. Finite
+support forces this image of \(\mu\) to vanish. Thus \(\mu\) collides in
+eight directions, impossible at 19 by P11 (bound 21). This proves the
+low-rank exclusions.
+
+\subsection{Verification scope}\label{verification-scope}
+
+The exact rational check uses the six arrays of the fixed public
+certificates/E6.json. The exhaustiveness of that list and N3 are
+inherited from Rev01. The new run checks rank, residuals and
+displacement minors for each of the twelve rational systems, tests
+repeated-list and coincident-node controls, enumerates the small integer
+partitions in L2 and checks the numerical chamber minimum in L3. These
+computations do not certify the geometric arguments or amount to formal
+verification.
+
+\section{4. Dimension nine at mass 38}\label{dimension-nine-at-mass-38}
+
+This note uses sections 3, 6, 7 and 8 of Tanzawa, \emph{Nine fixed
+directions for planar multisets}, D37 Rev01 (10.5281/zenodo.25847622).
+All references below refer to the proofs of lemmas there, with the
+mass-specific uses explicitly replaced. All matchings, spaces and layers
+refer to one maximal lift of the same uncancelled connected pattern with
+disjoint opposite supports. Letters have the meanings of that paper.
+
+\textbf{Proposition.} At nine independent slopes and actual mass 38 this
+pattern cannot have coefficient dimension R = 9, assuming the exclusion
+of two physical five-direction pencils at mass 38. For the case S at
+most 18 with at least three matching lines use the separate line
+argument. The proof below covers all other cases, including the new rank
+word 112222223.
+
+\subsection{1. No endpoint enumeration is needed
+here}\label{no-endpoint-enumeration-is-needed-here}
+
+The determinant gives a binary lower ideal with nine faces including the
+empty face, at least 9−r singleton bits, and weight at least S−9. There
+are at most two further faces, hence no triangle. The weight is at most
+10. The centered trace bound gives (81−2S)² ≤ 9·29·9, so 17 ≤ S ≤ 19.
+Only r = 3, six singletons, two edges, zero slack are possible at 19.
+These counts hold for every omitted direction basis, since only the nine
+faces and the first-order lower bound have been used. All six bits then
+belong to different actual slopes. Every square vanishes in the
+second-order quotient by prioritizing its index. No auxiliary derivative
+survives.
+
+\textbf{Sum 19.} The proof in §6 under ``Two pencils at mass 37 and the
+case (9,19)'' uses no parity here. For clarity, the skew image is
+injective on stresses as follows. Omit a maximum-weight basis for the
+weights ρ of §3. The determinant gives at least four units of ρ on the
+six retained slopes, since both second products have to be fully
+charged. Each prefix of the ordered directions has rank at least a third
+of its cardinality, so the omitted basis has at least one third of total
+weight. Hence the total is at least six. At most 19−9−6 = 4 kernel
+dimensions are available across all components, less than the minimum
+support five. The stress space has dimension at least two. Two matching
+lines would force its skew image into the exterior square of a
+two-space, impossible by the independent coordinate pairs of §3.
+
+With at most one line the only words are 122222224, 122222233 and
+222222223. The following is the contraction argument of §6 and Appendix
+E4. The zero-diagonal symmetric second products span a two-space, and
+each row at a plane spans at most a line by priority. A matching line
+gives a zero row. Group nonzero plane rows by their image line. Distinct
+groups have zero mutual entries. The one or two higher indices cannot
+support a scalar matrix alone, since each nonzero row needs at least
+three neighbours by the first-derivative direction relations. There must
+be at least two groups. With one high index, each group needs at least
+three members, so there are two. With two high indices, each group needs
+at least two members and there are at most six plane indices. Three
+groups would have two each, and in each such pair the other member and
+both high indices must be dependent by the direction relations. Already
+two pairs put six directions into a pencil. Thus there are two groups.
+Kill one group at a time by a scalar functional. E4 gives support at
+least five, with equality forcing a physical pencil. Two high indices
+require at least three lows per group, so equality in both would put
+both high indices into both pencils, violating the pencil cap. One high
+index requires four lows per group, so the only possibility is two
+pencils sharing that high direction. This uses the \textbf{mass-38}
+two-pencil exclusion.
+
+\subsection{2. Restoring the sixth moment at sums 17 and
+18}\label{restoring-the-sixth-moment-at-sums-17-and-18}
+
+Assume at most two lines. The words at 17 are 122222222 and 112222223.
+At 18 they are 222222222, 122222223, 112222224 and 112222233. These
+follow from the sum alone. Every stress support contains a plane since a
+line cannot contribute, at most two indices exceed rank two, and support
+is at least five. The nonzero skew matrix argument of §6 therefore gives
+disjoint stress and slope-multiplied stress spaces, both in Λ of
+dimension S−18+r. Thus the stress dimension is at most one, and at 18 is
+exactly one.
+
+We use the following replacement for the odd-mass step. Suppose r = 3, a
+stress has exactly two independent relations among the \(W_i\) on its
+support J, and either S = 17 or S = 18 with at most one line. By the
+pencil lemma in §6, J consists of five directions in a physical pencil.
+Put a = sum of the five ranks, U = sum of the five spaces, u = dim U.
+All outside spaces are transverse to U, and u ≤ a−5. There are at most
+six occupied cosets of U, since each costs at least six. A transverse
+space of dimension c gives at least 10−u−c classes of cosets, by affine
+spanning after quotient. Each class contains at least two cosets and a
+pair has equal masses, since projection is injective on each coset. A
+given pair cannot be used by two different transverse spaces. Indeed the
+paired signed arrays must be negative translates by a unique
+displacement in the transverse space, and two different spaces have zero
+intersection.
+
+The four outside ranks total at least seven at S = 18 and at least six
+at S = 17. Thus 10 ≤ a ≤ 11.
+
+\begin{itemize}
+\tightlist
+\item
+  If a = 10, then u ≤ 5. An outside line would force at least eight
+  cosets. Without such a line the outside spaces are all planes and S =
+  18. Each plane forces six cosets in three pairs. The six masses are at
+  least six, sum to 38 and occur in equal pairs. They must be
+  6,6,6,6,7,7. Two planes would both pair the two sevens, impossible.
+\item
+  If a = 11 there is an outside line, hence u = 6 and there are six
+  layers in three pairs, again of masses 6,6,6,6,7,7. The inside ranks
+  are 22223. In the notation of the §6 pencil lemma, G has dimension u−3
+  = 3, projects onto each block of dimension \(a_i\)−1, and dim(G ∩ zG)
+  = 2u−a+1 = 2. Thus dim(G+zG) = 4. For the rank-three index i the space
+  (z−\(z_i\))G misses its two-dimensional block, so has dimension at
+  most two. Hence a nonzero vector of G is supported on that block
+  alone. By the definition of G this gives a covector of U vanishing on
+  all four other matching spaces but not on \(A_i\). Yet after deleting
+  matching i, each of the six layers stays connected by the
+  four-direction cost five per nonempty component. Two components would
+  cost ten. All differences in \(A_i\) are generated by paths on the
+  four other matchings, a contradiction.
+\end{itemize}
+
+At S = 17 a nonzero stress would force r = 3 and exhaust the two
+relations, which was just excluded. This accounts in particular for
+112222223.
+
+For detail on how the replacement enters the degree argument, use the
+polynomial covector spaces \(M_j\) of §8, of degree at most j and
+satisfying the node tests. Then dim \(M_1\) = 18−S + dim(stresses) = 1,
+and dim \(M_2\) = 27−S by disjointness of stresses and their slope
+multiples. Evaluation at an indeterminate t has kernel (T−t)\(M_1\) in
+polynomial argument T, so the evaluated span has dimension 26−S. For the
+signed sixth tensor write \(T_j\) for contraction with j copies of P(t).
+Interpolation gives \(T_5\) = 0, since any nonzero polynomial vector of
+degree at most five visiting \(A_i\) at all nodes gives a stress and its
+multiple by the reciprocal node derivatives. Also \(T_4\) vanishes on
+the evaluated span by the degree-eight test against two members of
+\(M_2\). This finishes \(T_4\) for S = 17.
+
+At 18 let v generate the stresses and s be its support size. The
+primitive normal λ(t) of §8, obtained by summing \(v_i\) times the node
+products on the support omitting i, has degree s−3. Its leading
+coefficient after the first two cancellations is nonzero by stress
+disjointness. Any common root away from the support nodes would give a
+second stress by dividing the components by the root minus their slopes.
+The quadratic \(T_4\) thus has the form \(\lambda(t)f(t)\) in the
+symmetric algebra, with deg f ≤ 7−s. Both factors of a nonzero product
+lie in the first-derivative normal N(t) by differentiating \(T_5\) = 0,
+hence in W. At an outside node λ cannot belong to \(A_i\). If all
+relations are supported on J this follows by independence from \(W_i\),
+and otherwise there are just two relations on J and the §6 pencil lemma
+gives transversality. Thus f visits the outside \(W_i\). A nonzero f
+gives an outside relation by interpolation on 9−s nodes, since deg f ≤
+(9−s)−2. This forces r = 3, just two relations on J and s = 5 by the
+pencil lemma. Two outside lines would leave at most two nonzero \(W_i\),
+impossible by disjointness. With at most one line apply the preceding
+mass-38 replacement. This proves \(T_4\) = 0.
+
+The descent in §8 now applies unchanged. Its only dimension hypotheses
+are dim N ≤ 2, dim Λ ≤ 3, and, in the equality case for Λ, the existence
+of a stress. In brief, differentiating \(T_{j+1}\) = 0 puts \(T_j\) in
+the symmetric power of N of order 6−j, at degree at most j. A constant
+and another basis vector of degree at most one have coefficient span of
+dimension at most three, meeting at most five blocks, forcing four
+zeros. With a single constant and all other degrees at least two, a
+constant factor to power 5−j leaves a vector of degree at most three
+serving at least eight nodes, excluded by §7. Without constants the only
+possibility is a cubic in linear basis vectors with constant
+coefficients at j = 3. Its three factors over the algebraic closure
+partition the nine nodes into groups of size at most four by stress
+disjointness. Each group of size m contributes at least max(0,m−2)
+relations by the linear coefficient span. Their direct sum exhausts Λ if
+feasible, so both a stress and its slope multiple restrict to relations
+on every group, impossible by minimum stress support. This proves
+sixth-order vanishing. The same proof on translated lists gives every
+lower order.
+
+\subsection{3. Four independent factors at the even
+boundary}\label{four-independent-factors-at-the-even-boundary}
+
+The dimension-only construction of four direct matching spaces in §8
+applies. With two lines there are at least five planes. Specifically, in
+the word 112222223 there are six. The two lines use two units of the
+load bound three in their two-dimensional sum, so at most one of those
+six planes loses dimension modulo that sum. In the other two-line words
+apply the five-or-more-plane argument of D37 Rev01 §8 directly. One line
+leaves seven or eight planes and no lines means all planes. Thus their
+sum B has dimension six, seven or eight, respectively. Identify it with
+the product of the four blocks. Use a fixed complement to index occupied
+layers by points of V/B and use the same block coordinates on each
+layer. Every layer is a nonzero signed integer array with zero sum on
+each fibre of each block. Denote its mass per sign by m. The layer
+points span the quotient affinely, and any selector of degree j in that
+quotient leaves vanishing through degree 6−j. A polynomial of degree at
+most q−1 can select any one of q layers by multiplying affine
+separators.
+
+We spell out the elementary slice costs. Zero-fibre-sum arrays on k
+blocks cost at least \(2^{k-1}\) by slicing. Two values throughout give
+a nonzero integer multiple of an alternating cube, with nonzero moment
+of order k. A three-block array below mass six is therefore the
+mass-four cube. It costs at least six to kill degree three and at least
+eight to kill through four. For the latter assertion below eight there
+are at most three values per block. Three values give quadratic
+selectors, so each of the three two-block slices kills through degree
+two and costs at least three by the scalar power sums on a generic
+projection. A four-block layer costs eight, is an alternating unit cube
+below twelve, and cannot cost thirteen since three slices would then
+have masses 4,4,5. Killing through degree four costs at least twelve,
+and killing through five costs at least sixteen. Indeed below sixteen a
+ternary block gives three slices killing through three and thus costs at
+least eighteen. In all these tests a binary cube has nonzero first
+possible moment.
+
+There are two, three or four layers. In any layer with collinear values
+in a block, the first nonzero moment polynomial is divisible by the
+linear form given by that line direction in the block. Translate the
+affine line through zero, allowed by lower vanishing, and apply the
+fibre sums when its direction is killed. Whenever a common nonzero
+homogeneous moment polynomial is shared up to scale by the layers, the
+distinct directions in each such block therefore contribute distinct
+linear factors. A block of rank two cannot have the same direction on
+every layer, because all its actual matching differences lie among those
+values. This argument uses ordinary real polynomial divisibility and
+equality of real and algebraic ranks for algebraic vectors.
+
+\textbf{Four layers.} The only mass partition is 8,8,8,14. Their quartic
+polynomials annihilate quadratic evaluations on the quotient. Apply a
+scalar functional nonzero on the three cube quartics. The resulting
+weights must all be nonzero, since any three distinct sites can be
+isolated by quadratics. If their points span affine dimension d,
+equality of the two positive weighted sums of outer products of
+augmented coordinates implies at least d+1 sites per sign. Thus d = 1
+and all blocks are planes. The univariate quadratic evaluation has rank
+three, so all quartics are proportional and nonzero. The first three
+cubes have the same line direction in each block. If any block in the
+last layer were collinear it would use that same direction by
+divisibility, contradicting its rank. Consequently all four blocks of
+the mass-fourteen layer have three noncollinear values, since four
+values already cost sixteen.
+
+Slice this layer on its first block. The slices have masses 4,4,6.
+Translate the third value to zero, and call the first two value vectors
+x and y. They are independent. In the quartic component of degree one in
+each block, the tensor is, up to a fixed nonzero factor, x \(\otimes\)
+\(C_1\) + y \(\otimes\) \(C_2\) with \(C_1\),\(C_2\) the mixed cubics of
+the two cubes. The common quartic is a pure product across blocks, hence
+\(C_1\),\(C_2\) are proportional. Since each cubic is the tensor product
+of its three edge directions, these directions agree in each of the
+three remaining blocks. In a noncollinear triple no two distinct pairs
+are parallel. Thus the two cubes use exactly the same pairs and agree up
+to sign as signed arrays. Their sum has mass zero or eight, whereas the
+third slice must be its negative and have mass six. This is impossible.
+
+\textbf{Three layers.} Quadratic selection gives vanishing through four
+and forces 12,12,14. All three fifth moments are nonzero by the cost
+sixteen test. They annihilate affine evaluations of the quotient, hence
+the three sites are collinear and the fifth moments proportional. All
+blocks are planes. Each layer has at most three values per block. Three
+noncollinear values would give affine selectors, forcing three slices
+through degree three at cost eighteen. Thus the values are collinear in
+each block. Distinct directions in every block across the layers would
+demand eight factors in degree five, impossible.
+
+\textbf{Two layers.} All blocks are planes and both layers kill through
+degree five. The smaller mass is at most nineteen and the larger at most
+twenty-two. The smaller cannot kill through six. Five values cost
+twenty, four would give cubic selectors costing 4·6, and three would
+give quadratic selectors costing 3·8. The all-binary case has nonzero
+fourth moment. Hence the two sixth tensors are nonzero and opposite.
+
+In either layer a block of three or four noncollinear values permits
+selectors of degree one or two respectively, costing at least 3·8 or
+4·6. For four values, among the three other sites a joining line avoids
+the target unless all four are collinear, and a second line can remove
+the remaining site. With five values the only possible slices are five
+fours or four fours and a six, since mass five is impossible. Evaluate
+the slice cubics by one common functional nonzero wherever the cubic is
+nonzero. The weights annihilate quadratics on the five values. At least
+four weights are nonzero, and the same outer product argument puts their
+support on a line. A fifth value off that line would have an affine
+selector, forcing its slice through degree four at cost eight,
+impossible. Thus all blocks are collinear in both layers. Two directions
+in every block would give eight linear factors in the common sixth
+polynomial, a contradiction.
+
+This excludes R = 9 without transferring any odd-mass parity exclusion
+to 38.
+
+\clearpage
+
+\section{5. The fifth moment and six
+layers}\label{the-fifth-moment-and-six-layers}
+
+\subsection{F1. Which words need this
+step}\label{f1.-which-words-need-this-step}
+
+Consider the outstanding pairs \((10,21)\) in either physical rank and
+\((11,24)\) in physical rank two. They have first-order codimension at
+most three. At dimension ten the two words with three lines, 111233334
+and 111333333, are covered by L3. The remaining words in dimension ten
+and all the relevant words in dimension eleven are \[
+\begin{array}{cl}
+10&112222344,\ 112223334,\ 112233333,\ 122222235,\ 122222244,\\
+ &122222334,\ 122223333,\ 222222225,\ 222222234,\ 222222333,\\
+11&113333334,\ 122233344,\ 122333334,\ 123333333,\ 222222444,\\
+ &222223335,\ 222223344,\ 222233334,\ 222333333 .
+\end{array}
+\] A rank word gives nine single digits here. No such convention is used
+to parse higher ranks in the ledger.
+
+Every word contains a plane or a line. The plane ratio argument used
+below is in D37 Rev01 §6. We invoke the normal-space descent of D37
+Rev01 §7 only through vanishing of the fifth moment, deriving the layer
+restrictions at the present mass separately. We give the hypothesis
+check because this is being used for new words. With \(T\) the fifth
+moment and \(T_j=T(P(t)^j,-,\ldots,-)\), a nonzero \(T_4\) could not
+have a zero node. If \(b\ge1\) nodes are zeros, \(9-b\) nonzero values
+hit the respective blocks in dimension at most \(5-b\), excluded by the
+strict four-space observation for \(b=1\), and by the ordinary load
+bound for \(2\le b\le4\). Without a zero, interpolation of the vector of
+degree four gives a stress with all components nonzero whose slope
+multiple is also a stress. A matching line forbids even the first stress
+because the component is killed by \(B\). With a plane the skew matrix
+is nonzero by the ratio argument in §6, and its row scaling by distinct
+slopes cannot still be skew. This proves \(T_4=0\).
+
+The remainder of that normal-space descent in D37 Rev01 §7 uses only the
+normal dimension at most three, the load bounds in dimensions up to
+seven, and the nine quotient conditions. In particular the rank-three
+matrix case of \(T_3\) needs \(9+2d\) intersections in dimension \(3+d\)
+for \(0\le d\le4\). The upper bounds are 5,8,10,13,16. The endpoint of
+the rank-two case factors into vector polynomials of complementary
+degrees adding to three, together serving at most eight nodes. The cubic
+and quartic steps of that descent likewise have the same hypotheses.
+Applying it after algebraic translation yields all moments through five.
+We do not assume that a scalar inequality for mass 37 holds at mass 38.
+
+\subsection{F2. Three independent
+factors}\label{f2.-three-independent-factors}
+
+For two matching lines select both and a further space of rank at most
+three missing their sum. A two-space has load at most three, and the
+words supply at least two candidates. For one line at dimension eleven
+add a plane and then a space of rank at most three missing their sum.
+The three-space can meet only two further blocks by load five. For one
+line at dimension ten there are at least four planes. Their images
+modulo the line cannot all intersect pairwise. A family of pairwise
+intersecting two-spaces either contains a common line or lies in a
+three-space, by fixing two different members and inspecting a member
+outside their sum. Identical images give the first alternative. Lifting
+back would require load at least five in dimension two or at least nine
+in dimension four. Thus choose the line and two such planes. In all
+these cases the sum has codimension at least five.
+
+Without lines fix two planes. Among at least six blocks of rank at most
+three (all at least two), another must miss their four-dimensional sum.
+Otherwise the load there is at least eight with at least six hits,
+excluded by the strict four-space observation of Rev01 §7. At dimension
+ten use only planes, of which there are at least six. At eleven choose
+any of the indicated transverse blocks. The sum \(U\) of the three
+independent factors has codimension \(d\ge4\). At equality the chosen
+block dimensions must be \(2,2,2\) in dimension ten or \(2,2,3\) in
+eleven.
+
+\subsection{F3. The even mass changes the possible
+layers}\label{f3.-the-even-mass-changes-the-possible-layers}
+
+Choose a complement to \(U\). The quotient sites of \(q\) occupied
+layers span dimension \(d\) affinely. Within each layer the three
+factors give an integer array, with no opposite cancellation at a site
+and zero sums on all coordinate fibres. The elementary bounds in Rev01
+§7 apply independently of mass. The layer costs at least four, six if it
+kills cubics, and eight if it kills through order four. Indeed slicing
+gives two-block arrays of mass at least two. Below six only binary
+factors can occur, giving the unit alternating cube. Below eight a
+ternary factor has quadratic selectors, so fourth-order vanishing would
+force three slices of mass at least three by the first two power sums.
+Likewise three noncollinear values have affine selectors and are
+impossible below eight under cubic vanishing. A layer isolated by an
+affine selector on the quotient kills through four, by the global fifth
+identity.
+
+Thus \(d+1\le q\le9\), and \(q=d+1\) would cost at least forty. If some
+cubics are nonzero, apply a scalar functional nonvanishing on all such
+tensors. The resulting \(p\) nonzero weights annihilate every quadratic
+evaluation on the quotient. If their affine span has dimension \(t\),
+equality of the positive and negative weighted sums of outer products of
+the augmented coordinates gives at least \(t+1\) weights of either sign.
+Thus \[
+ 1\le t,\quad 2t+2\le p,\quad d\le t+q-p,\quad
+ p\le 2(q-d-1),\quad 6q-2p\le38 .
+\] There are only four possibilities
+\((q,p,t)=(7,4,1),(8,5,1),(8,6,2),(9,8,3)\). In each \(d=4=t+q-p\).
+Every remaining point is needed for affine spanning and has an affine
+selector. The respective lower costs \(4p+8(q-p)\) are 40,44,40,40. This
+proves cubic vanishing on every layer.
+
+Consequently \(q=6,d=4\) and the masses are \[
+ (6,6,6,6,7,7)\quad\text{or}\quad(6,6,6,6,6,8).
+\] The layer quartics annihilate all affine evaluations, whose relation
+space has dimension one. Choose \(H\) to be the quartic of one fixed
+mass-six layer. This is nonzero by the cost-eight bound. Every nonzero
+layer quartic is proportional to \(H\). All layers below eight have
+nonzero quartic and collinear values in each block. Their directions in
+any given block \textbf{agree}. Indeed on such a layer, translate one
+value in each block to zero. The quartic depends only on three line
+coordinates in the dual and each of its terms uses every block by the
+zero fibre sums. Its component of some positive multidegree is nonzero.
+In each block that component is a pure power of the direction, up to the
+other factors. Proportionality determines the same three projective
+directions for every such layer. This already contradicts the prescribed
+ranks in the first partition.
+
+\subsection{F4. The mass-eight exception, including a zero fourth
+tensor}\label{f4.-the-mass-eight-exception-including-a-zero-fourth-tensor}
+
+Suppose first the eight-copy layer has noncollinear values in some block
+\(A\). Three noncollinear values would admit affine selectors and cost
+at least nine. There are therefore four values, each cutting out a
+rectangle of mass two on the other two factors \(B',C'\). Their nonzero
+mixed quadratic tensors annihilate all affine evaluations on the four
+values by cubic vanishing. These values span dimension at least two, so
+the affine relation space has dimension at most one. The rectangle
+tensors are therefore proportional. Every actual \(B'\)- or
+\(C'\)-matching in this layer stays in a slice and is along the
+corresponding fixed rectangle direction. Further, the quartic of this
+layer is nonzero. Quadratic evaluations on four noncollinear values
+admit selectors, by taking a joining line through two other points that
+misses the target and then an affine form for the remaining point. Hence
+the component of degrees \((2,1,1)\) is nonzero by the affine
+cancellation and the nonzero rectangle tensors. It coincides up to scale
+with the corresponding component of \(H\), so the two rectangle
+directions are exactly those on the small layers. Both ranks would be
+one, impossible.
+
+It remains that all values of the eight-copy layer are collinear in each
+block. A nonzero quartic would align them all by the preceding
+pure-power argument. Even if it vanishes, at most two directions occur
+in each block over all layers, impossible for \(2,2,3\). For \(2,2,2\)
+vary the outside matching plane \(X\), keeping \(U\), its three factors,
+the quotient layers and \(H\) fixed. The projective class of \(H\) is
+independent of this choice of \(X\), even when the mass-eight quartic is
+zero. There are at least three such planes. If \(X\) is transverse to
+\(U\), the six quotient sites give at least \(4+1-2=3\) classes modulo
+\(U+X\), with no singleton. All are paired with equal masses,
+contradicting the unique eight. Otherwise its image in the quotient has
+dimension at most one, so there are at least four classes on six sites.
+At least two are singletons and some singleton has mass six. The
+corresponding layer must vanish on quotient by \(X\), because
+cancellation modulo \(X\) cannot involve any other layer. Thus \(H\)
+dies in the symmetric algebra modulo \(X\cap U\). As seen on a small
+layer, \(H\) is the product of the three coordinate directions and one
+more linear factor. None of the coordinate directions can belong to
+\(X\) by disjointness. The quotient symmetric algebra is a domain. After
+the three common direction factors are divided out, the remaining factor
+is fixed up to scale even if the isolated mass-six layer varies with
+\(X\). Therefore the same fourth factor belongs to every such outside
+plane. Two outside planes already contradict disjointness. This finishes
+the mass-eight case and the proof of F1--F4.
+
+\section{6. A one-step extension of the fourth-moment pencil
+lemma}\label{a-one-step-extension-of-the-fourth-moment-pencil-lemma}
+
+Work in the nine-slope coefficient construction of D37 Rev01 §§1,3. In
+particular, the matching spaces are pairwise disjoint, have algebraic
+bases, and the standard determinant load bound applies to every real
+subspace of dimension \(u\): \[
+ \sum_i\dim(U\cap A_i)\le L(u)=u+\sum_{j=0}^{u-1}\operatorname{popcount}(j).
+\] We use also the strict four-space observation of D37 §7, which is
+independent of mass. For detail, a four-space hitting eight labels has
+eight unit intersections by the load bound. The four retained columns in
+the restricted determinant then need four bit incidences, forcing the
+binary square. It uses at most two slope variables and can charge at
+most one per slope by the unit intersections. This is impossible. The
+transfer of a putative real subspace to algebraic coordinates uses rank
+conditions as in D37 §4.
+
+\textbf{Lemma.} If the order-one filtration, including the initial
+covector, has codimension at most five, then all signed moments through
+order four vanish. This is a sufficient hypothesis, including in the
+case of equality.
+
+Follow D37 §4 through the calculation for the symmetric pencil
+\(H(t)=T(P(t)^2,-,-)\) of a fourth moment \(T\). Explicitly the vector
+\(T(P(t)^3,-)\) vanishes, since with \(j\) zero nodes the remaining
+\(9-j\) values would hit as many matching spaces in dimension at most
+\(4-j\), contrary to the load bound. Differentiation gives generic rank
+\(h\le5\) for \(H\). With degree sum \(d\le h\) of a reduced polynomial
+basis of its generic image, the coefficient span has dimension at most
+\(h+d\) and the total rank drop at the nine nodes is at most \(2h-2d\).
+These statements follow from primitive maximal minors as in D37 §4.
+Ranks through four were excluded there without using any lower
+codimension bound in that step. At rank five a full node costs at least
+three intersection dimensions. A rank drop of \(j\) can save at most
+\(j\) such dimensions by the two-block rank bound. Thus the required
+load is at least \(17+2d\), exceeding \(L(5+d)\) for every
+\(d=0,1,2,3,4,5\), whose values are respectively 10, 13, 16, 20, 22, 25.
+Therefore \(H=0\).
+
+If \(T\ne0\), the cubic pencil \(C(t)=T(P(t),-,-,-)\) has independent
+coefficients by D37 §4. Indeed a nonzero combination annihilating the
+algebraic support would project that support into a line, so that
+projection to at least one quotient by \(A_i\) is injective there. Its
+generic support dimension is at most five by differentiation of \(H=0\).
+Choose generic independent members away from the nodes and denote their
+supports by \(U_0,U_1\), the intersection by \(K\) of dimension \(k\),
+and their sum by \(U\). Set \(l=\dim U_j-k\). As in D37 §4,
+differentiate the expression in a local frame of the support at either
+member. This puts the opposite member in
+\(\operatorname{Sym}^2K\cdot U_j\), using \(U_j\) here for the support
+of that opposite member. Consequently, writing \(U_j=K\oplus E_j\), each
+mixed part in \(\operatorname{Sym}^2 K\otimes E_j\) has flattening rank
+\(l\), by minimality of the support. In particular \(l\le k(k+1)/2\).
+The cases with generic support dimension at most four were excluded in
+D37 §4. Suppose it is five.
+
+Call a node simple if \(A_i\cap U\) is a line. Every node costs at least
+one intersection dimension in \(U\). At a simple node the nonzero cubic
+is divisible by that line, in the symmetric algebra of \(U\). Different
+simple nodes have different lines.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(k=5\), then \(L(5)=10\) forces at least eight simple nodes. Their
+  lines span a five-space by the strict four-space observation. Choose
+  five of them as a basis. Every pair of basis elements generates an
+  ideal containing the two corresponding cubic members, hence containing
+  the whole pencil. A surviving monomial would have to involve at least
+  four basis variables, impossible in degree three.
+\item
+  If \(k=3,l=2\), the mixed part at every node has rank at least two. A
+  simple line must belong to \(K\), since otherwise quotienting embeds
+  \(K\) and loses at most one mixed dimension. At that node both
+  independent quadrics in the mixed part are divisible by the simple
+  line. Projection to \(E_0\) gives the same condition for the two fixed
+  independent quadrics of the first generic member, since its scalar
+  coefficient is nonzero. Independent quadrics cannot have two distinct
+  common linear factors. At most one node is simple, forcing load at
+  least 17 in dimension seven, greater than 16.
+\item
+  For \(k=4,l=1\), write \[
+   C(s,t)=s q_0 v_0+t q_1 v_1+c(s,t),\quad v_j\in E_j\setminus\{0\},\quad 0\ne q_j\in\operatorname{Sym}^2 K,\quad c(s,t)\in\operatorname{Sym}^3 K.
+  \] If \(q_0,q_1\) are independent, the mixed rank is two at every
+  node. Each simple line must be in \(K\) and must divide both quadrics
+  by projection to \(E_0,E_1\). At most one node is simple, impossible
+  in dimension six. If they are proportional, rescale the vectors to use
+  a common \(q\). At least two nodes have \(A_i\cap K=0\) by the strict
+  four-space observation. At each, the image of \(s v_0+t v_1\) in the
+  quotient lies in the image of \(K\), and \(c(s,t)\) belongs to \(qK\)
+  by injectivity on \(K\). Thus the entire pencil factors as \(qv(s,t)\)
+  with a linear vector pencil of span two. At most three nodes kill the
+  latter factor by \(L(2)=3\). The other six or more kill \(q\) modulo
+  \(A_i\cap K\), by the integral domain property. At most two of these
+  intersections can be lines, as distinct lines would give distinct
+  linear factors of \(q\). This requires load at least ten inside \(K\),
+  greater than eight.
+\end{itemize}
+
+No smaller \(k\) gives \(k+l=5\) and \(l\le k(k+1)/2\) except
+\(k=2,l=3\). In that case at least six nodes embed \(K\), each costing
+at least three dimensions because the mixed rank is at least three. This
+requires load at least 21 in dimension eight, greater than 20. The
+contradiction proves \(T=0\). Applying the proof also after common
+algebraic translations gives all lower identities by extracting
+coefficients.
+
+\clearpage
+
+\section{7. Stress loads, sorted capacities and the mass-38
+audit}\label{stress-loads-sorted-capacities-and-the-mass-38-audit}
+
+This note uses the algebraic coefficient spaces and the maximal lift for
+\textbf{one} connected matched configuration of mass 38. It invokes the
+mass-independent portions of D37 Rev01 §§1,3,4,6,7. No parity assertion
+at 37 enters. At rank three the six-, seven- and eight-pencil cutoffs
+are 40, 42 and 42. Thus each physical pencil uses at most five rows. The
+tests here do not require the separate exclusion of two five-row
+pencils.
+
+\subsection{Domain and fourth-moment
+exits}\label{domain-and-fourth-moment-exits}
+
+The script covers all \(r=3,R\ge10\) and \(r=2,R=12,13\) indices. The
+ordinary rank-two and rank-three first-order bound gives codimension at
+most \(R-1-(9-r)\). At bound at most four use D37 §4, and at bound five
+use the accompanying extension. This proves fourth and lower moment
+equality. With \(T=9R-2S,c=T/261,E=R-Tc\), D37 §3 then requires \[
+ U=(R-29c)(R+9c)/38-E\le c\sqrt{38E}.
+\] Both signs \(U>0, U^2-38Ec^2>0\) are checked exactly at
+\((10,20),(11,23),(12,27),(13,30)\) when the codimension bound permits
+this exit. For comparisons with 37, test the Gram condition \(E\ge0\)
+first. At \(n=37,\ (R,S)=(11,23)\) it already fails with \(E=-37/252\).
+No real square root or scalar exclusion is used there. At 38 every
+retained row has \(E\ge0\). The entries labelled \texttt{fifth} are
+referrals to the separate mass-38 geometric proof of \((10,21)\).
+
+The fourteen rank-two indices still requiring treatment here all have
+seven singleton bits, one triangle, zero bit slack and no higher faces.
+Thus seven distinct active slopes account for the singletons, the
+ordinary second and third products are square-free and the contraction
+equations of D37 §3 apply. A scalar cubic needs seven active labels by
+its six-label contraction calculation. A prioritized triangle through
+such a label costs four incidences there. Thirteen indices have fewer
+than seven ranks at least four. The last index has \(e>3\) and at most
+one rank greater than four, exactly the hypotheses of the rank-four
+bipartite argument of D37 §3. Its three parts give \(e\le3\), a
+contradiction. No assumption that the 37-point table exhausts these
+alternatives at mass 38 was used.
+
+\subsection{Rank-three stress test}\label{rank-three-stress-test}
+
+For a selected \(d=S-2R+1\) dimensional subspace of stresses, let \(L\)
+be its image under \[
+ F(v)_{ij}=(\partial_j B)(v_i),\qquad \ell=\dim L,\quad K=\ker F,\quad k=d-\ell.
+\] All calls have \(d>0\). Use D37 §3's skew map, including the
+generic-center conic computation. Thus \(L\subseteq\bigwedge^2 Z\), with
+\(\dim Z=4\). Use the following enlarged definition of the local ranks,
+allowing \textbf{all} parameter derivatives including auxiliary ones: \[
+ \rho_i=\operatorname{rank}\big[w\in W_i\longmapsto ((\partial B)(w))_{\partial}\big]\le a_i-1,\qquad W_i=\ker(B|_{A_i}).
+\] The coordinate contraction rank of \(L\) is bounded above by
+\(\rho_i\), since even its slope coordinates alone suffice for that
+contraction. Every auxiliary derivative annihilates every stress
+component in this pairing. Indeed differentiating the node identities
+twice, first by the auxiliary derivative then by slope \(i\), and
+summing over the components of a fixed stress, gives
+\((\partial_{\mathrm{aux}}B)(v_i)=0\). The other terms cancel by the two
+stress equations. Thus the component of \(K\) at \(i\) still has
+dimension at most \(\sigma_i=a_i-1-\rho_i\). No vanishing on all of
+\(W_i\) is presumed. If \(a_i\ge2\), then \(\rho_i\ge1\), since
+otherwise the ratio of the two nonzero values of \(B\) on two
+independent algebraic basis vectors would have all derivatives zero.
+This ratio would be algebraic and contradict injectivity. In particular
+a kernel stress vanishes at every block of rank one or two.
+
+The skew restrictions are D37 §3 with one relaxation. For \(\ell=4\),
+require only one coordinate of rank at least three. Indeed the
+two-dimensional annihilator pencil either has only decomposable members,
+with supports in a fixed three-space containing at most five
+coordinates, or contains at most two decomposable projective members,
+with support planes covering at most eight coordinates. Every coordinate
+of rank at most two must belong to those supports. This relaxation
+removes the need for any two-pencil exclusion. The stronger implications
+when a coordinate has rank one, and all other dimensions' constraints in
+\texttt{skew}, follow from the corresponding exterior algebra arguments
+there. We omit the separate \((10,21)\) pencil test entirely.
+
+\subsection{Restoring derivative orders and the auxiliary
+branch}\label{restoring-derivative-orders-and-the-auxiliary-branch}
+
+Use the sorted active slope caps \(a_1,a_2,a_3,a_5,a_6,a_7\) in the
+original greedy order from D37 §3. Remove every auxiliary bit at the
+cost of its frequency from the bit slack, since none of its occurrences
+can be charged. Merge every higher bit of an actual slope into its low
+bit by adding the frequencies. That low bit has at least as many
+occurrences initially, since replacement of the high bit by the low one
+is injective for faces lacking the low bit, while joint faces contribute
+equally to both counts. This remains valid if the low bit has already
+acquired other frequencies. A merger cannot reduce the upper bound
+needed on the actual distinct charges, since joint incidences are
+counted twice in the sum. The final positive excess of the six sorted
+frequencies over the six sorted caps must fit the remaining slack by the
+exchange argument. The recursion \texttt{merges} permits every such
+operation, including superfluous assignments which may not arise
+geometrically. It finds no valid history of length greater than one in
+the rows where it is invoked.
+
+Write \(e_0,f_0,t_0,b_0\) for the binary pair, triangle and four-face
+counts and slack. In a feasible length-one history there are only three
+options.
+
+\begin{itemize}
+\tightlist
+\item
+  A single auxiliary bit of frequency one costs the full slack one. Only
+  its singleton occurs. The ordinary counts remain
+  \(e=e_0,f=f_0,t=t_0\).
+\item
+  A single higher bit of frequency one gives a square. Thus
+  \(e=e_0+1,f=f_0,t=t_0\).
+\item
+  A single higher bit of frequency two occurs only at binary slack zero.
+  It cannot have a joint occurrence with its low bit. The extra
+  singleton is a square and its one incident edge is a repeated mixed
+  cubic, giving \(e=e_0,f=f_0+1,t=t_0\).
+\end{itemize}
+
+Higher exponents beyond the second bit would require further singleton
+bits. When no merger is needed all six bits are distinct slopes. All
+stress invocations have no five-face. The script computes \[
+ B_* = 6+2e+3f+4t-(S-R).
+\] This subtracts one from the binary slack for the lone auxiliary case.
+To see why, reorder derivatives with auxiliaries first and a
+maximum-weight physical basis omitted for weights \(\rho_i\), as in D37
+§3. Total ordinary degree increments are invariant. Even with an extra
+auxiliary first derivative, only six slope labels survive in order one
+modulo the auxiliary and original span. At omitted nodes all selected
+columns vanish upon restriction by downward closure. At any other node,
+differentiation of \(P(z_i)|_{A_i}=0\) makes the rank of the
+restrictions through order two at most \(1+\rho_i\), including mixed
+auxiliary-slope derivatives in the enlarged map above. Each higher
+column contributes at most its ordinary order in total over all nodes.
+The determinant thus requires \[
+  2e-B_*=S-R-6-3f-4t\le\sum_{\mathrm{active}}\rho_i
+   \le \rho_{(1)}+\rho_{(2)}+\rho_{(3)}+\rho_{(5)}+\rho_{(6)}+\rho_{(7)}.
+\] The same active sum is at most two thirds of the total by the prefix
+rank bound. Crucially, no auxiliary singleton supplies a seventh unit of
+order-one credit. Neither does the argument require it to remain
+isolated in every priority order.
+
+\subsection{Kernel load and restoration of the paired
+labels}\label{kernel-load-and-restoration-of-the-paired-labels}
+
+\textbf{Kernel load lemma.} For \(k>0\), let \(C_i\subseteq W_i\) be the
+component images of \(K\), and put
+\(c=\sum_i\dim C_i\le\sum_i\sigma_i\). Then \(u=c-k-1\) is positive,
+\(c\ge5\), and \[
+ c\le L(u),\qquad c\le 7\text{ if }u=4,
+ \qquad L(u)=u+\sum_{j=0}^{u-1}\operatorname{popcount}(j).
+\] Indeed, on \(\bigoplus_i C_i\) consider the unweighted sum map
+\(s((w_i)_i)=\sum_i w_i\), and write \(Z_0=\operatorname{diag}(z_i)\).
+For \(v\in K\) the two defining stress equations are \(s(v)=s(Z_0v)=0\).
+Both \(K\) and \(Z_0K\) therefore lie in the kernel of this one
+unweighted sum map. We do not require the elements of \(Z_0K\) to be
+stresses. The space \(Z_0K\) is not contained in \(K\), since otherwise
+interpolation in the diagonal map would give a nonzero stress on a
+single block. Their sum has dimension at least \(k+1\). Hence
+\(\dim\sum_i C_i\le u\). This span has load at least \(c\) and hits at
+least five matching spaces by stress support. The real-subspace load
+bound and the strict four-space observation apply. This proves the lemma
+even when the component images occupy only a proper subspace of the
+common derivative kernels. In particular
+\((k,\sum\sigma_i)=(2,5),(3,8),(4,9)\) are impossible.
+
+The independent coordinate-basis bound of D37 §3 is still \[
+ k\le \sigma_{(1)}+\sigma_{(2)}+\sigma_{(5)}+\sigma_{(6)}.
+\] First apply its suffix-cost relaxation
+\(\sum \sigma_i\ge\mathrm{cost}(k)\) and the kernel load lemma.
+Enumerate sorted \(\rho\), using only the necessary order-statistic
+bounds. Finally restore every possible pairing of this sorted list with
+the actual ranks, recompute \(\sigma_i\) and sort those values anew.
+This last test is needed on just one branch, index 898 numbered from
+zero. Its rank word is \(124444444\), \(k=4\), and the three relaxed
+\(\rho\) lists are \(011111222,011111223,011112222\). The line and the
+plane both have zero \(\sigma\). At least three of the other labels have
+\(\rho_i\ge2\), so \(\sigma_{(5)}\le1\) and \(\sigma_{(6)}\le2\). This
+gives \(k\le3\), excluding the branch.
+
+\subsection{A second enumeration keeping the label
+pairs}\label{a-second-enumeration-keeping-the-label-pairs}
+
+We verified the same 809 rank-three indices in a different order in
+\texttt{paired.py}. First partition the bits into six nonempty unlabeled
+slope groups and one possibly empty unused group. Sum the frequencies in
+each of the six groups, order them, cap them as before, and ask for
+total credit at least \(S-R\). The unused group gets no credit. This
+includes every possible assignment of auxiliaries and slope bits. There
+are 127 empty searches and 692 readings on the remaining 682 indices.
+Deduplicating only identical rank lists, coefficient dimensions and
+ordinary readings leaves 413 inputs.
+
+For each such input enumerate the actual pairs \((a_i,\rho_i)\), with
+\(\rho_i=0\) on a line and \(1\le\rho_i<a_i\) elsewhere. Use symmetry
+only between equal \(a_i\)'s. This gives 2,118,049 vectors over all
+inputs, with 455,576 passing the active-sum bound. For each allowed skew
+dimension apply the skew test, the kernel load lemma and, if \(k>0\),
+require five positive \(\sigma_i\)'s. Without using the suffix-cost
+recursion or a separate total-weight bound, this leaves 147 choices of
+vector and skew dimension, including three at index 898. Directly
+testing the four-coordinate bound rejects every one. Both computations
+use the same mathematical inequalities.
+
+\subsection{Replay}\label{replay}
+
+Run \texttt{python3\ -B\ check.py\ INPUT\ OUTPUT\_DIR} with the sorted
+1,441-row JSON array or a dictionary containing it under \texttt{rows}.
+The compact array digest is checked before use. The first CSV gives one
+rule per covered raw index. The second keeps the 1,026 branches of these
+1,016 raw indices, distinguishing each viable ordinary profile after the
+frequency tests. The integer in the last column counts sorted rank lists
+rejected at the label-restoration stage. The run includes deletion and
+same-length substitution controls, weakened versus full kernel and
+pairing checks, opposite scalar signs and the six rank-five
+inequalities. Fifty-six indices point to the separate fifth-moment
+analysis. These are arithmetic replay checks of the stated ordinary
+proof. They do not formalize the geometric implications.
+
+\clearpage
+
+\section{8. One or two cubic increments in physical rank
+two}\label{one-or-two-cubic-increments-in-physical-rank-two}
+
+Work in the associated graded derivative spaces of Rev01 §3. In this
+chapter the seven bits are exactly the seven unavoidable first slope
+labels. There are no fourth products. Write \(e,f\) for the next two
+increments, \(b_*\) for ordinary slack, and \(Q_{ij}, C_{ijk}\) for the
+second and third products. We use the two relations after diagonal
+reweighting, namely contraction by \(1,z\) in any slot. Appending a slot
+induces a linear map \[
+ \Phi: Q_{ij}\longmapsto (C_{ijk})_k
+\] by differentiation modulo lower order. Denote the dimensions of the
+row spans of \(Q,C\) by \(h_i,g_i\). Putting label \(i\) first gives
+\(1+h_i+g_i\le a_i+b_*\). For \(b_*\le1\) all cubic repetitions vanish,
+and for \(b_*=0\) quadratic repetitions vanish too (Rev01 §3, restoring
+ordinary orders). A scalar cubic needs seven labels by the six-label
+test. Any nonzero scalar slice, being symmetric with zero diagonal and
+the two relations, needs at least five labels in the slice. Indeed on
+four labels the two relations give a two-dimensional quotient and the
+four coordinate images have distinct directions by the two-deletion
+property. A binary quadratic vanishing at them is zero. Fewer labels
+follow by padding.
+
+\subsection{C1. A single cubic with zero
+slack}\label{c1.-a-single-cubic-with-zero-slack}
+
+Assume \(e\ge5\), and at most four ranks are above four. A label is
+active if \(C_i\ne0\). Every active label costs at least four. Call an
+active label of rank four low, and any rank above four high. At a low
+label the scalar slice has matrix rank two, as a nonzero off-diagonal
+pair already has rank two, and \(h_i\le2\). Thus \(\Phi\) is injective
+on its quadratic row. After isolated vertices are removed the nonzero
+graph of the slice is complete bipartite, with parts \(X,Y\) each of
+size at least three. Write the rank-two form in the basis of a nonzero
+off-diagonal pair. The isotropic vectors lie on the two coordinate axes,
+and each axis must occur at least three times by the two relations.
+Matrix rows within each part are proportional.
+
+Suppose a low \(i\) has lows \(x,y\) in opposite parts. In the slice at
+\(x\), all of \(Y\) are opposite \(i\), so \(C_{xyj}=0\) for \(j\in Y\).
+Interchange \(x,y\) for \(j\in X\). The vector \(C_{xy,-}\) needs three
+entries. Thus \(|X|=|Y|=3\) and the complementary triple \(Z\) consists
+of its three nonzero positions. In particular all nine labels are
+active. This applies to every low pair in opposite parts. At each low in
+\(X\) the two parts are exactly \(Y,Z\), since it sees the opposite low
+pair \(i,y\) and the size test applies. The same holds at low labels in
+\(Y\). Each low in \(Z\) therefore sees \(X,Y\) as its two parts, using
+the original low \(x,y\). In each low quadratic row, same-part entries
+vanish and entries to a fixed other part are proportional, by
+injectivity of \(\Phi\). Each of the three part pairs has low
+representatives on both sides. Symmetry bounds the span of all entries
+having a low endpoint by three. Delete two high labels if available,
+otherwise any two including the high label if present. The remaining
+seven first classes span. There are at most two high labels left,
+contributing at most one extra product since squares vanish. Thus
+\(e\le4\), impossible.
+
+Otherwise every low has a part consisting solely of highs. The only
+words with at least seven eligible labels and at least three high labels
+in the C1 rows are \[
+ 244444555,\qquad 334444555,\qquad 444445555.
+\] In the first two \(e=6\), in the last \(e=7\). In the first two the
+high-only part consists of the same three highs at every low. With only
+four active lows, the slice at any high vanishes on pairs involving
+another high and a low, and the high-only triple vanishes by the two
+relations applied to a high pair. Inactive labels contribute nothing.
+This leaves only four possible slice labels, impossible. Thus the second
+word is excluded and the first has five active lows.
+
+Join active lows when their common cubic vector is nonzero. In the first
+word each has at least three low neighbors. For the last word there are
+between three and five active lows, by the support bound. Each has at
+least two low neighbors since one part contains at least three of the
+four highs and the opposite part has size at least three. In both
+remaining words the graph of active lows is connected, since every
+component has size at least three and there are at most five active
+lows. For adjacent lows \(i,j\), the support of \(C_{ij,-}\) is exactly
+the high-only part at either endpoint. Thus this high set \(X\) is
+constant throughout. The products \(Q_{ij}\) on low edges span one line
+by row proportionality and connectivity, with nonedges giving zero.
+Entries from a low to a label outside \(X\) are zero or in the same
+line. All entries from lows into \(X\) belong to the single quadratic
+row at a fixed member of \(X\), up to scalar multiples. This member has
+rank five and is active, so its quadratic row has dimension at most
+three. The products involving an active low therefore span at most four
+dimensions.
+
+With five active lows, delete two of the remaining four labels. This
+leaves at most one further product, proving \(e\le5\), impossible. With
+fewer than five active lows in the last word, pairs within \(X\) have
+zero cubic vector, since its support avoids every low and both
+endpoints, leaving at most two highs. Thus a slice at \(x\in X\) can
+involve only active lows and at most one other high outside \(X\). The
+five-label test forces exactly four active lows and three members of
+\(X\). This slice has rank at least three, since a rank-two slice needs
+six labels by the bipartite argument. As \(h_x\le3\), the map \(\Phi\)
+is injective on this row. This holds for all \(x\in X\), so every
+quadratic product within \(X\) vanishes. Retain the four active lows and
+the three members of \(X\) as the seven spanning labels. This gives
+\(e\le4\), the last contradiction.
+
+\subsection{C2. Two cubic increments}\label{c2.-two-cubic-increments}
+
+Every line in the two-dimensional cubic target contains the nonzero
+cubic rows of at most two labels of row dimension one. Otherwise a
+functional killing the line would leave a nonzero scalar cubic on at
+most six labels. Call labels with \(g_i=2\) high. Their quadratic row
+dimension is at least three. Indeed the two independent incident
+triangles selected on prioritizing the index require three different
+neighboring edges by downward closure. Thus \(a_i+b_*\ge6\). For a row
+of dimension one, its scalar slice is supported on the high labels and
+at most one partner on the same line. By the five-label test it needs at
+least four high labels. At zero slack all C2 lists have at most three
+ranks at least six. There are at least seven active labels, giving a
+contradiction.
+
+At slack one the only word here is 444445555. The four fives must all be
+high. Every active four needs a partner and all four highs in its
+support. At least three of the five fours are active and they occur in
+pairs, hence exactly four are active in two pairs. Each slice on a row
+line has five supported labels. On five labels the associated symmetric
+zero-diagonal matrix has every off-diagonal entry nonzero. Indeed in the
+three-dimensional quotient by the two relations any three coordinate
+images are independent. A nonzero quadratic vanishing at all five cannot
+be the product of two linear forms even over the algebraic closure,
+since no three are collinear. An additional zero off-diagonal would put
+the whole joining line on that conic, forcing such a product. Fix any
+high and choose a scalar functional nonzero on both row lines. The
+submatrix of its slice on the four active lows is the direct sum of two
+nonsingular off-diagonal pairs. This gives \(h_i\ge4\), contrary to
+\(1+h_i+2\le5+1\). This finishes C2.
+
+\clearpage
+
+\section{9. Rank two with at least three cubic increments, and the
+high-order
+faces}\label{rank-two-with-at-least-three-cubic-increments-and-the-high-order-faces}
+
+\textbf{Proposition.} All 169 raw records with physical rank r = 2 and
+coefficient rank R ≥ 19 are impossible at mass 38. The finite input is
+the sorted row array generated by the reduction. The file dense.csv
+records each index once. The script dense.py checks the numerical
+hypotheses, including the cases of multiple bit readings, using only the
+standard Python library. The deductions below use the order filtration
+and the determinant bound of D37 Rev01 §3.
+
+\subsection{A. Passing from bits to ordinary
+products}\label{a.-passing-from-bits-to-ordinary-products}
+
+Write q,e\({}_0\),f\({}_0\),t\({}_0\),g\({}_0\),b for the binary profile
+and its slack. In the graded spaces by total derivative order, let Q, C
+and H denote respectively the symmetric second, third and fourth
+products of the first slope classes. Write e,f,t for the dimensions they
+span when no first auxiliary class is present. Differentiating a
+relation modulo lower orders gives the same relation after appending a
+slot, since differentiating the coefficients leaves terms in the lower
+filtration. Thus each scalar product tensor respects the two first-order
+direction relations in every slot. One may rescale indices by nonzero
+factors so these relations have rows 1 and z. Indeed the columns before
+rescaling are proportional to the directions in the plane, whose
+coordinates are projectively (1,\(z_i\)) up to a common invertible
+change. In particular any two columns are independent.
+
+The greedy direction deletion leaves seven slope classes with the seven
+smallest caps a\({}_1\),\ldots,a\({}_7\). In the determinant, each
+retained derivative can pay at most once for a given slope whose
+exponent is positive. An auxiliary bit never pays. A collection of bits
+belonging to one slope can pay at most its cap, and every joint
+appearance loses at least one unit. Hence the total losses from the
+binary count are at most b. When comparing lists of frequencies to caps,
+matching in increasing order minimizes total positive excess, by
+exchanging inversions.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{D-heavy (68).} For q ≥ 9 the five largest frequencies are at
+  least fifteen. This is a lower bound only in the five-face relaxation
+  and suffices here. Slack is at most one. None of those five bits can
+  be auxiliary and no two can belong to one slope since 30 exceeds the
+  largest active cap plus slack. Even these five frequencies against the
+  five largest active caps have total positive excess exceeding b, as
+  checked separately for every row.
+\item
+  \textbf{D-merge (34), D-triangle (1), D-square-quartic (2),
+  D-triangle+quartic (1).} When q = 8 the smallest frequency exceeds b.
+  All bits therefore belong to slopes. The extra bit must encode the
+  second binary digit of a single slope, since ordinary downward closure
+  requires its first bit as well and the seven distinct slopes are
+  compulsory. Combine the two frequencies by addition. Total excess over
+  the seven caps cannot exceed b. The checker tries every pair,
+  including equal frequencies at distinct positions. Thirty-four rows
+  have none. The only candidate pairs on the other rows are (1,4) and
+  (4,4). Both occur on raw index 292, and both are tested there.
+\item
+  For (4,4) the two possible arrays of frequencies are (1,4,4,4,8,8,8,8)
+  at (R,S) = (24,69) and (4,4,4,14,14,14,14,15) at (37,119). The single
+  four-face in the first case lies on the four large vertices, since
+  each incident bit has frequency at least eight. Its boundaries use six
+  edges and four triangles. In the second case the four distinct
+  four-faces lie on the five large vertices. They contain every triple
+  of the five, since each triple lies in two of the five possible
+  four-faces. Their boundaries use ten edges and ten triangles. In both
+  cases the unused edge and triangle counts are three and one. The three
+  bits of frequency four still require nine incidences beyond their
+  singletons. Those remaining faces have precisely nine incidences,
+  hence form the full triangle on the three bits. Any two of the three
+  appear together on their edge and on the triangle. Merging would lose
+  at least two units, impossible.
+\item
+  For (1,4) the second bit has frequency one. Replacing an exponent of
+  two by one, and comparing also the joint occurrences, shows that the
+  frequency of a higher bit cannot exceed that of its corresponding
+  first bit here. Equivalently, on each fibre of the other exponents the
+  available exponents form an initial segment of 0,1,2,3. Thus the extra
+  bit represents only the ordinary square. The ordinary dimensions are e
+  = 10, f = 5, t = 1, with slack 1. Section B rules this out.
+\item
+  For q = 7 no auxiliary or repeated bit occurs, and e,f,t equal the
+  binary counts. Every record has g\({}_0\) = 0 and slack zero or one.
+  Positive t gives \textbf{D-quartic (46)}. The remaining records have
+  slack zero and f = 3,4 or 5. Sections C and D treat them.
+\end{itemize}
+
+In all ordinary readings just used, the initial first-order basis
+consists of the seven slope classes and no auxiliary class. This is
+intrinsic, since the auxiliary derivatives were tried first and lie in
+order zero. Subsequent degree dimensions are invariant under changing
+the priority. The ordinary slack is 7 + 2e + 3f + 4t − (S−R). In any
+priority, each repetition in a retained monomial costs at least one
+incidence per occurrence beyond the first. At slack zero every square
+vanishes in the graded quotient by giving the corresponding label
+priority. At slack at most one every repeated cubic vanishes. Indeed,
+give the repeated label priority, then its partner. A retained cube
+already costs at least two units. A nonzero mixed repeated cubic would
+be selected immediately after the cube in the order on these labels,
+forcing both a repeated cubic and its square divisor. This also costs
+two units. The statement propagates to order four. These priority
+arguments can retain any specified pair of labels among the seven, with
+an omitted independent pair chosen from the others.
+
+\subsection{B. The nine-label quartic
+test}\label{b.-the-nine-label-quartic-test}
+
+For d = 3,4 and m labels, write one unknown \(c_I\) on each d-subset. A
+square-free scalar tensor obeying the two direction relations satisfies,
+for each (d−1)-subset J,
+
+\[\sum_{i\notin J}c_{J\cup\{i\}}=0,\qquad \sum_{i\notin J}z_i c_{J\cup\{i\}}=0.\]
+
+For (m,d) = (6,3), (8,4), (9,4) the ranks at z = 0,\ldots,m−1 modulo
+1009 are 20, 70, 125 respectively. The first two are full column ranks.
+For the last system on 126 columns the one-slot and two-slot flattenings
+of a kernel generator have ranks 7 and 15. The exact independent
+calculation in dense.py repeats all three checks on a second list and
+records the lower ranks on a coincident list as controls.
+
+Here is the transfer argument. A nonzero specialized minor over the
+prime field of order 1009 (primality checked by trial division)
+certifies a nonzero integer polynomial and persists at independent
+slopes. Thus every nonzero square-free scalar cubic needs at least seven
+labels. The quartic kernel has dimension at most one. If it exists,
+normalize the free coordinate using a specialized invertible 125-row
+pivot system. The rational kernel vector of that subsystem specializes
+to the calculated vector, and any actual nonzero solution is
+proportional to it. The specialized flattening minors therefore give
+lower bounds for the actual ranks. Repeated coordinates of these
+flattenings are zero and the other entries depend only on the union of
+the slot sets.
+
+A nonzero H would thus have t = 1, because its scalar coordinates are
+linearly independent in a basis of its value span. Its flattenings
+factor through the third and second product spaces respectively, by the
+slot-appending rule above. Hence f ≥ 7 and e ≥ 15. Each remaining
+quartic profile violates these bounds. In particular (33,103) has two
+quartic increments, whereas the square merger at (24,69) gives only five
+cubic increments.
+
+\subsection{C. The plane row constraint for f = 3 or
+4}\label{c.-the-plane-row-constraint-for-f-3-or-4}
+
+All these cases have zero slack. Write \(L_i\) for the span of
+\(C_{ijk}\) over j,k, and \(g_i\) for its dimension. Write \(h_i\) for
+the row dimension of Q at i. Then
+
+\[1+h_i+g_i\le a_i.\]
+
+To see this, choose i first in the priority. All products involving i in
+each degree are scanned before the others, and every selected incidence
+must be paid. Equivalently one can work on any seven basis labels
+containing i since the omitted first-order classes are combinations of
+those labels. For any seven such labels the selected triangles also give
+
+\[3f\le\sum_{i\in I}g_i,\qquad |I|=7.\]
+
+Each incident set of selected triangle products is independent in
+\(L_i\). By downward closure, \(g_i\) distinct selected triangles at a
+prioritized vertex require at least h incident edges where
+\(\binom{h}{2}\) ≥ \(g_i\).
+
+We need two general facts. First, no proper subspace of the
+f-dimensional cubic value space contains three row images \(L_i\). A
+scalar functional vanishing on that subspace would give a nonzero cubic
+on at most six labels, contrary to B. Second, if \(L_i\) has dimension
+two, \textbf{at least two other row images contain \(L_i\)}. For this
+assertion form the \(L_i\)-valued zero-diagonal symmetric matrix
+\(C_{i,j,k}\) on the other eight labels. It spans \(L_i\). Its row at j
+lies in \(L_i\) ∩ \(L_j\). Suppose at most one row spans all of \(L_i\).
+Call such a row exceptional. Group the remaining nonzero rows by their
+image lines. Entries between distinct groups vanish by symmetry. Each
+such row has at least three nonzero neighbours by the direction
+relations, so each group has size at least four without an exceptional
+row, or three with one. At most two groups fit in either case. At least
+two are needed, since the exceptional diagonal is zero and the entries
+span the plane. Project along either group's line. The surviving nonzero
+scalar symmetric matrix has at least five active labels by the
+elementary support argument below. It is confined to the other group
+together with the possible exceptional row. Without an exceptional row
+we need 5+5 labels, and with one we need 4+4+1. Both exceed eight.
+
+For the scalar assertion, restrict to the active labels and factor the
+symmetric matrix as Z B Z\({}^\top\) with columns of Z a basis of the
+kernel of the two direction relations. A left inverse gives this
+factorization. If there are at most four active labels, this kernel has
+dimension at most two. The rows of Z span and are isotropic for the same
+nonzero quadratic form by the zero diagonal. Over the algebraic closure
+only two distinct isotropic lines in dimension two could span. Linear
+forms vanishing on those lines give disjoint nonzero vectors in the
+direction kernel, each requiring three labels, impossible. This is the
+support argument of D37 Appendix E4.
+
+For the six f = 3 rows all caps are at most seven. For the three f = 4
+rows all but possibly one are at most seven and that one is at most
+eight. The bound in D below gives \(g_i\) ≤ 2 at caps at most seven, and
+\(g_i\) ≤ 3 at eight. At least one \(g_i\) is two since otherwise the
+seven-label total is at most seven for f = 3 and at most nine for f = 4.
+For its plane \(L_i\) take the two containing images given above. With
+no exception all three images equal that plane. With a single larger
+image the three lie in a space of dimension at most three, and then f =
+4. In either case three row images lie in a proper subspace, the
+required contradiction. This proves \textbf{D-plane (9)}.
+
+\subsection{D. The seven-label count for f =
+5}\label{d.-the-seven-label-count-for-f-5}
+
+The row bound and triangle boundaries give \(g_i\) ≤ 1 at \(a_i\) ≤ 5
+and \(g_i\) ≤ 3 at \(a_i\) = 8. At \(a_i\) ≤ 7 the only way to have
+\(g_i\) ≥ 3 would be \(h_i\) = \(g_i\) = 3. As in D37 §3, the map on the
+span of the \(Q_{ij}\) defined by (\(Q_{ij}\),\(Q_{ik}\)) \(\mapsto\)
+\(C_{ijk}\) is well defined and symmetric, since either relation can be
+differentiated and the slots interchanged. Choose three generating
+vectors as a basis. Their diagonal products vanish, so the three
+off-diagonal products must be independent. Every generator has zero
+square for this map, hence lies on a coordinate axis or is zero. Each
+axis needs at least three occurrences by projecting the two direction
+relations onto that axis. This is impossible among eight neighbours.
+Thus \(g_i\) ≤ 2 at cap seven or less.
+
+For all eight rows with f = 5, apply the count on the seven smallest
+caps. They are all at most eight. Bounding \(g_i\) by 1,2,3 on the three
+successive ranges just proved gives a total at most fourteen. The
+fifteen triangle incidences are impossible. This proves \textbf{D-axes
+(8)}.
+
+The eight ledger counts total 169. This proof concerns the graded
+derivative products of an actual realization. No incidence table is
+taken as evidence for the existence of a point configuration.
+
+\clearpage
+
+\section{10. Fixed directions, comparison and
+limits}\label{fixed-directions-comparison-and-limits}
+
+\subsection{One simultaneous open set}\label{one-simultaneous-open-set}
+
+We have excluded every possible nonempty component at the independent
+slopes. This proves separation through 38 there. To pass from this
+statement to fixed lists, take any size \(b\le38\) and any nine
+permutations of its labels. Write the equations \[
+ x_j^+-x^-_{\sigma_i(j)}+z_i(y_j^+-y^-_{\sigma_i(j)})=0.
+\] At independent slopes the real kernel lies in the union of the
+finitely many subspaces imposing one opposite coincidence. One of them
+contains the entire kernel because a finite union of proper linear
+subspaces cannot cover a real vector space. For this permutation tuple
+append the corresponding two coincidence equations. If the original rank
+is \(h\), the augmented minors of order \(h+1\) vanish identically by
+independence, while some original minor of order \(h\) is a nonzero
+polynomial. Preserving that minor preserves the coincidence. Multiply
+one such minor for each tuple and size. Every evaluation away from the
+zero set rules out a nonempty disjoint-support pair after cancellation.
+Substituting row ratios and clearing denominators, including the first
+entries of all rows as factors, gives the asserted nonempty open set in
+matrix space.
+
+\subsection{An explicit list}\label{an-explicit-list}
+
+The open set just constructed can exclude vertical rows by design. Use a
+separate argument on the chart normalizing the first three projective
+rows to \((1,0),(0,1),(1,1)\), by an invertible change of coordinates
+and row scales. The six other slopes are independent over the field of
+the first three original slopes, since the fractional-linear
+transformation is invertible there. Eliminate the negative coordinates
+using the first two matchings. The remaining matrix has \(2b\) columns
+with rows \[
+ \big(e_j-e_{\sigma_1^{-1}\sigma_i(j)},\
+ t_i(e_j-e_{\sigma_2^{-1}\sigma_i(j)})\big)
+\] for \(3\le i\le9\), where \(t_3=1\) and \(t_{4+j}=u_j\) for
+\(0\le j\le5\). The pair argument applies again with constant
+coincidence equations after elimination.
+
+Translations give two kernel dimensions. Each matching's rows sum to
+zero. Hence every nonzero original minor has order at most \(2b-2\le74\)
+and degree at most \(b-1\le37\) in each variable separately. On the
+complex unit torus each row has norm at most two, so each coefficient is
+bounded in absolute value by \(2^{74}\) by Hadamard's inequality and
+Fourier averaging. Distinct monomials have distinct exponents in base
+\(B=2^{75}\) upon setting \(u_j=B^{38^j}\), by uniqueness of base-38
+digits. Divide by the least occurring power of \(B\). Reduction modulo
+\(B\) leaves its lowest nonzero integer coefficient, whose magnitude is
+less than \(B\). Thus all needed minors survive simultaneously. This is
+the mass-38 version of D37 §9.3. No expansion of the powers, whose
+largest exponent of two is 5,942,637,600, is required. Keeping the
+previous base 37 would fail the digit-injectivity argument because
+\(u_0^{37}\) and \(u_1\) would evaluate identically. This observation
+alone says nothing about whether the old list works at 38.
+
+D37 Theorem 2 supplies, separately, the failure of every eight-row list
+at 30 and every nine-row list at 59. Common padding preserves failure
+and shorter lists can be extended. This proves the equality and interval
+in the opening statement. The proof uses real multisets with integral
+multiplicities. It does not give a signed-weight analogue for arbitrary
+real masses.
+
+\subsection{Comparison of results and
+hypotheses}\label{comparison-of-results-and-hypotheses}
+
+The reference edition is K. Tanzawa, \emph{Nine fixed directions for
+planar multisets}, Rev01,
+\href{https://doi.org/10.5281/zenodo.25847622}{DOI
+10.5281/zenodo.25847622}, Theorems 1--2 and §§1--10. That paper supplies
+separation through 37, the algebraic framework, the specialization
+method and both universal obstructions used here. The new step is the
+even mass 38. All citations to D37 refer to the unchanged copy in this
+package.
+
+\textbf{Real multisets.} C. G. Lester and R. H. Sørensen,
+\href{https://arxiv.org/abs/2611.06470v4}{arXiv:2611.06470v4}, Theorem
+1.3, combine collisions by products. In the plane, every list of eight
+directions fails by size \(6\cdot12/2=36\), and every list of nine by
+\(10\cdot12/2=60\). Their Remark 3.4 records computational separation of
+eleven points by six generic directions and fourteen by seven, using
+Latin rectangles and matching graphs. Both the five-direction grouping
+and the remark appear by v2. Theorem 1.4 gives a generic dichotomy at
+each fixed triple of dimension, row count and input size. It leaves the
+choice of side to be established. We exclude each possible nonempty
+component and preserve a kernel inclusion for each pattern.
+
+N. Dym, M. Wellershoff, E. Tsoukanis, D. Levy and R. Balan,
+\href{https://arxiv.org/abs/2510.22186v3}{arXiv:2510.22186v3}, Theorem
+4, give the full-spark sufficient count \(n(k-1)+1\), hence 39 at
+\(k=2,n=38\).
+
+\textbf{Weighted and lattice variants.} A. Koide,
+\href{https://doi.org/10.6084/m9.figshare.35149954.v1}{Figshare 35149954
+v1}, Theorem 1.1, proves that almost every six-direction list separates
+all positive planar measures on at most eleven sites, with arbitrary
+masses. Every six-direction list fails at twelve sites per side or
+fewer. The proof uses singleton fibres, extremal masses and exact
+incidence tests. In
+\href{https://doi.org/10.6084/m9.figshare.34767996.v2}{Figshare 34767996
+v2}, Theorems 2.1, 3.1 and 5.4 use permutation representations and
+matroid arguments for small supports. The equivalence of multiset and
+probability-measure injectivity there applies for support bounds two to
+four. Here the bound is on total integral multiplicity.
+
+D. Sato, \href{https://arxiv.org/abs/2612.31774v1}{arXiv:2612.31774v1},
+Theorem 1, gives uniqueness through nine for ordinary lattice sets for
+every seven pairwise nonparallel nonzero integer normals. A particular
+choice gives a switching pair at ten. The proof uses polynomial
+interpolation, curves and reduction modulo eleven. The minimum over
+direction lists in that question differs from failure for every list.
+Our sites can be arbitrary real points and can repeat.
+
+\textbf{Overlap at seven directions.} Q. Zhao, \emph{Seven Views and
+Fifteen Points}, \href{https://doi.org/10.5281/zenodo.25847671}{DOI
+10.5281/zenodo.25847671}, Theorem 1.1 and §§2--4, provides distinct
+ordinary sets of fifteen points for every list of seven nonzero planar
+rows. There is direct overlap with K. Tanzawa,
+\href{https://doi.org/10.5281/zenodo.25822571}{Rev12, Theorem 0.1}, and
+the seed in D37 §10. Both exploit the thirty labelled Fano planes,
+parity classes of size fifteen, complementary slope products, paired
+completions and a seventh power sum with Vandermonde coefficient of
+magnitude 105. For distinct directions Zhao also distinguishes the two
+sets by their maxima in every other direction while matching the first
+six power sums everywhere. This property concerns the constructed pair.
+No priority or new construction claim is made here for that overlap.
+
+\textbf{General sufficient counts.} Q. Zhao, \emph{Logarithmically Many
+Sorted Projections in Every Dimension},
+\href{https://doi.org/10.5281/zenodo.25811153}{DOI
+10.5281/zenodo.25811153}, Theorem 2.1 and Corollaries 2.2 and C.2,
+treats both unrestricted rows and the ordinary moment curve. The proof
+uses polynomial solution spaces, degree shifts, separation under
+perturbations and, in Appendix C, complete cancellation. At
+\(k=2,n=38,d=k-1=1\) the sufficient counts are \[
+ \lceil 2\log_2 76\rceil=13,\qquad
+ \max\{2,\lceil 2\log_2 76-1\rceil\}=12
+\] since \(2^{12}<76^2<2^{13}\). The second also works for signed
+measures with at most \(n\) support sites per side. These upper bounds
+are compatible with nine at this particular multiset size. For earlier
+derivative methods see also the source cited in D37, Zhao,
+\href{https://doi.org/10.5281/zenodo.25794612}{DOI
+10.5281/zenodo.25794612}.
+
+\clearpage
+
+\subsection{Version records}\label{version-records}
+
+Times are UTC. Zenodo creation times are truncated to seconds. D37 and
+both Zhao records declare 1 January 2027 as their publication date. The
+source tables preserve DOI registration times and version links. These
+events need not coincide with first public access.
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Work & Version or record & UTC & Event \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Lester--Sørensen & v2 & 2026-11-14 10:10:33 & submitted \\
+Lester--Sørensen & v4 & 2026-11-24 12:59:25 & submitted \\
+Koide, small supports & v2 & 2026-11-14 10:11:26 & published \\
+Koide, six projections & v1 & 2026-11-29 03:23:20 & published \\
+Sato & v1 & 2026-12-19 00:11:32 & submitted \\
+Tanzawa, seven rows & Rev12 & 2026-12-31 05:21:26 & created \\
+Tanzawa, nine rows & D37 Rev01 & 2026-12-31 20:35:37 & created \\
+Zhao, seven views & 25847671 & 2026-12-31 21:42:20 & created \\
+Zhao, logarithmic & 25811153 & 2026-12-31 21:43:08 & created \\
+\end{longtable}
+
+The comparison is limited to public statements inspected by 1 January
+2027. No equivalent separation theorem was found among those statements.
+This does not certify novelty or priority.
+
+\subsection{What was checked}\label{what-was-checked}
+
+The unchanged public generator, a separate Python implementation, and a
+hybrid replay sharing the public arithmetic agree on the ordered 1,441
+records. The rank-three stress tests also agree with the paired
+enumeration in Chapter 7. The E6 displacement computations use exact
+rationals. The contraction ranks are checked in the field of order 1009
+at two lists, and by separate sparse rational elimination at a third
+list. The agreement and deliberate failures on altered data check the
+finite tests. Necessity of the enumeration, the load and stress
+arguments, the moment descents and the passage to fixed directions are
+ordinary mathematics.
+
+Lean 4.24.0 accepted six arithmetic lemmas. The supplied source prints
+the axiom dependencies, and its test driver checks two deliberately
+false variants. The six lemmas cover the two discriminant checks,
+essential points under numerical inequalities, the six-layer count and
+mass partitions, and six comparisons against the stated load table. The
+table itself, the geometric hypotheses, the row generator, full case
+coverage, the main theorem and the two universal obstructions have no
+new end-to-end Lean verification here. The underlying D37 archive was
+checked for integrity and used as a published mathematical dependency.
+Its full finite replay passed. Its earlier ordinary proofs have not all
+been rechecked independently.
+
+\subsection{Authorship, verification and
+status}\label{authorship-verification-and-status}
+
+Kotaro Tanzawa specified the problem, directed the work and requested
+independent attempts at refutation. He specified the scope of these
+revisions. OpenAI ChatGPT/Codex contributed substantially to the
+mathematical arguments, case analysis, verification programs, testing,
+drafting, revision and typesetting. A separate AI-assisted adversarial
+review examined the arguments and recomputed the finite cases of the
+preceding draft. It found no fatal gap or counterexample. Human
+specialist review and an end-to-end formal verification remain
+outstanding.
+
+Kotaro Tanzawa takes responsibility for this work. This statement does
+not imply personal verification of every proof step or computation. He
+licenses the original text, exposition and data under CC BY 4.0 and the
+original code under MIT, only to the extent that he holds the rights to
+do so. These grants exclude third-party material and rights of uncertain
+ownership. The D37 archive and embedded fonts retain their individual
+terms and notices.
+
+\end{document}

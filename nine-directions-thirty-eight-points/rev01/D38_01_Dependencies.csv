@@ -1,0 +1,21 @@
+ID,Result,Uses in D37 Rev01,New dependencies,Finite evidence,Lean 4.24.0,Scope
+B0,Identity and endpoint,D37 Theorem 1 and sections 1-2,none,master.py and fixed reference ZIP,none,Earlier proof accepted as a mathematical input
+B1,One maximal lift and disjoint supports,sections 1 and 3 plus P2-P6,B0,none,none,Actual mass 38 after cancellation
+B2,Derivative load and Gram bounds,section 3 and P6-P7 plus P11 and P7.2,B1,independent.py and hybrid.py,none,Geometric necessity by ordinary proof
+B3,Complete relaxed census,section 3 and tests/generate.py,B2,rows38.json and master.py and independent.py and hybrid.py,none,1441 indices and 596 tags
+L1,No pair of five-direction pencils,E6 classification and N3 plus section 6,B1,check_low.py,none,Does not depend on stress elimination or census
+L2,Pairs and affine relations on layers,section 6,B1,check_low.py,none,Three partition checks plus simplicity and bipartiteness
+L3,Lines and paired classes,P3-P4 and P11 plus section 6,B2 and B3 and L2,check_low.py and master.py,none,61 indices including R10
+L4,Rank eight stress and pencil,section 6 and E3 plus P11,B2 and B3 and L2,master.py,none,2 indices
+N19,Rank nine contraction,section 6 and E4,B2 and B3 and L1,dense.py,none,13 indices
+N6,Rank nine moment and layers,sections 6-8 and E3,B2 and B3 and L2,dense.py,none,28 indices including new words
+F,Rank ten and eleven normal and exceptional layer,sections 6-7,B2 and B3 and L2,master.py,essential / six / sixCosts,96 indices only arithmetic lemmas formal
+P5,Fourth moment at codimension five,sections 3-4 and 7,B2,check.py,pencil,Ordinary polynomial proof with table supplied to Lean
+G,Scalar exclusions,sections 3-4,B2 and B3 and P5,check.py and master.py,crossover / scalar,153 indices with two sign tests
+K,Skew stress and kernel load,sections 3 and 6-7,B2 and B3,high.csv and branches.csv and check.py and paired.py,none,809 indices including merger and pairing
+C0,Short cubic and original partition,section 3,B2 and B3,dense.py and rational.py and high.csv,none,14 indices
+C12,One or two cubics in ranks 14-18,section 3,B2 and B3 and six-label test,master.py and rational.py,none,96 indices
+D,Dense rank two,section 3,B2 and B3,dense.csv and dense.py and rational.py,none,169 indices
+T,Separation at independent slopes,Theorem 1,B0-B3 and all final cases,ledger1441.csv and readings1452.csv and replay.py,none,Ordinary proof with finite coverage
+Z,Generic and integer lists,section 9,T,none,none,Base 38 and exponent coefficient 75
+M,Minimum and separate obstruction,Theorem 2 and section 10,Z,none,none,Every eight at 30 and every nine at 59 inherited
