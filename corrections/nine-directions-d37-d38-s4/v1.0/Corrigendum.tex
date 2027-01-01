@@ -1,0 +1,155 @@
+% Kotaro Tanzawa. Corrigendum to D37 Rev01 and D38 Rev01.
+% Original passages reproduced from D37 Rev01, Part IV, S4, CC BY 4.0.
+% Article and TeX licensed under CC BY 4.0. See README.md for the separate font terms.
+\documentclass[11pt,a4paper]{article}
+\pdftrailerid{}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,microtype,xcolor,fancyhdr,titlesec}
+\definecolor{navy}{RGB}{22,47,68}
+\definecolor{teal}{RGB}{12,95,98}
+\definecolor{old}{RGB}{78,60,52}
+\usepackage[pdfstartpage={},pdfstartview={},hypertexnames=false,colorlinks=true,allcolors=teal,
+ pdftitle={Corrigendum to the mass-34 argument for nine fixed directions},
+ pdfauthor={Kotaro Tanzawa},pdfsubject={D37 and D38 Rev01. S4. Unrefereed corrigendum, version 1.0}]{hyperref}
+\usepackage{bookmark}
+\titleformat{\section}{\Large\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\titleformat{\paragraph}[runin]{\bfseries\color{teal}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{6pt plus 1pt minus 1pt}{.6em}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\footnotesize\color{teal}#1}}
+\newcommand{\source}[1]{\href{https://doi.org/10.5281/zenodo.#1}{10.5281/zenodo.#1}}
+\newcommand{\cc}{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{navy}Nine fixed directions\quad / \quad Correction to S4}
+\fancyhead[R]{\sffamily\small\color{navy}Kotaro Tanzawa}
+\fancyfoot[L]{\sffamily\footnotesize\color{navy}D37 and D38 Rev01\quad $\cdot$\quad Corrigendum v1.0\quad $\cdot$\quad CC BY 4.0}
+\fancyfoot[R]{\sffamily\small\bfseries\color{navy}\thepage\ / 3}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus .5pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\pdfbookmark[1]{Error and affected text}{old}
+\tagline{CORRIGENDUM \quad / \quad D37 AND D38 REV01}\hfill\tagline{UNREFEREED \quad 1 JANUARY 2027}\par
+\medskip
+{\fontsize{21}{24}\selectfont\bfseries\color{navy}Correction to the mass-34 argument\par}
+{\large Kotaro Tanzawa}\enspace {\small Independent Researcher, Japan}\par
+\medskip
+The proof in [1], Part IV, S4, incorrectly infers that six remaining matching ranks are all four.
+One of them may be five under the cited conditions. The argument needs only the upper bound five.
+The correction below preserves both papers' theorem statements.
+
+\paragraph{Location.}
+The faulty sentence is on p.~59 of [1]. Replace the last two paragraphs of S4, pp.~59--60
+(Part IV, pp.~5--6), by the text on p.~3 of this note. The preceding argument for \(R=12,13\)
+is unchanged. In \texttt{inherited/core06/plane/stress/stress.tex} the range is lines 93--96,
+including the page break. The copy of [1] included in [2] has the same text.
+
+\medskip
+\tagline{SUPERSEDED TEXT \quad / \quad [1], PART IV, S4}\par
+\begingroup\small\color{old}\leftskip=1em\rightskip=1em
+At $R=15$ fix a maximum-weight omitted basis and use all priorities among the other six indices. Their ranks are all four, as the table and the index bound in S2 show. The two selected triangles cannot have a common vertex. Such a vertex would occur more than four times among the forced subsets. Hence the graph on the six indices consists of two disjoint triangles in every such order. By prioritizing each index we see that $h_i=2$ on these six. In any one order the incident edges at each vertex therefore span its entire row. The selected six edges are independent. Between different triangles the row spaces intersect trivially, so each such cross product vanishes. This use of incident spans follows the earlier eight-row method.
+
+Write the class of an omitted index as a sum of the six basis classes. Its square vanishes. Independence of all six selected products now says that at most one coefficient in each triangle is nonzero. This yields a nonzero first-order relation supported on at most three indices, whereas a nonzero row combination of $D$ can have at most five zeros. This contradiction finishes the third-order cases.
+\par\endgroup
+{\footnotesize Reproduced from [1], \copyright\ 2027 Kotaro Tanzawa, \cc. The page break is omitted.}\par
+\medskip\hrule\smallskip
+\paragraph{Why the inference fails.}
+For the word \(444444555\) consider abstract directions
+\[
+ d_i=(-s_i,1,c_i)^{\mathsf T},\qquad
+ (c_1,\ldots,c_9)=(1,2,3,4,5,6,0,0,0)
+\]
+with algebraically independent real \(s_i\). The coefficients of the three slopes in each
+three-column determinant are signed pairwise differences of the corresponding \(c_i\).
+Only the last triple is dependent. No plane contains more than three directions.
+Every maximum-weight basis takes two fives and a four, so all \(18\) such bases leave
+\(444445\). The position bound in S2 allows the third omission to be a four.
+The example refutes the inference from the rank table and the omission rule.
+It supplies no matched point configuration.
+
+\paragraph{Scope of the checks.}
+The checks cover the source replacement, the abstract basis example and triangle incidences.
+The geometry is proved by ordinary arguments. The full finite searches were not rerun,
+and the main theorems have no formal verification here. This note has not been peer reviewed.
+The author directed the work and takes responsibility for the claims and any errors.
+OpenAI ChatGPT/Codex contributed substantially to detecting the error, developing and
+testing the correction, drafting the text, writing code and typesetting.
+\vfill
+{\small
+[1] K.~Tanzawa, \emph{Nine fixed directions for planar multisets}, Rev01.
+\par\hspace*{1.35em}\source{25847622}\qquad\href{https://github.com/jojokiti-boop/anonymous-projection-research/tree/f5ef5c41658f83d858aa60638fd787d5edd4caf0/nine-directions-thirty-seven-points/rev01}{Fixed source, commit \texttt{f5ef5c41658f}}.\par
+[2] K.~Tanzawa, \emph{Nine fixed directions separate planar multisets through 38 points},
+Rev01.\par\hspace*{1.35em}\source{25857031}\qquad\href{https://github.com/jojokiti-boop/anonymous-projection-research/tree/2c207806a92de1c3309393dbe3ae3409a54f80bb/nine-directions-thirty-eight-points/rev01}{Fixed source, commit \texttt{2c207806a92d}}.\par}
+\clearpage
+\pdfbookmark[1]{Hypotheses and effect}{inputs}
+\section*{Hypotheses and effect on the two proofs}
+\paragraph{A single configuration.}
+As in [1], Part II, P2 and P6, cancel coincident opposite occurrences. Keep multiplicities
+within each sign and choose the nine matchings on occurrences once, including at ties.
+Take a nonempty connected component and a maximal admissible physical lift of its pattern.
+After Part III excludes smaller components, the mass per sign here is 34.
+In this branch the physical dimension is three and the direction vectors
+\(d_i\) are pairwise independent. By Part IV, S1, at most five lie in a common two-space
+(a pencil). All changes of priority below keep this lift, its projection and the labelled
+matchings fixed.
+
+Translate one site to zero. Over the field \(F\) of real algebraic numbers the sites span
+\(V\) of dimension \(R\). The differences in matching \(i\) span \(A_i\) of dimension
+\(a_i\), and \(S=\sum_i a_i\). The physical map sends \(A_i\) into the line of \(d_i\).
+Take projection forms \(\alpha,\beta\) with coefficients algebraically independent over
+the lift data field. Write \(A,B\) for their pullbacks, \(P(t)=A+tB\) and
+\(z_i=-\alpha(d_i)/\beta(d_i)\). Then \(P(z_i)\) kills \(A_i\).
+By P2 the \(z_i\) are algebraically independent over \(F\), since any polynomial
+relation after clearing denominators would hold at the witnessing projection.
+
+\paragraph{Inputs from P6 and S3.}
+Adjoin the lift data and projection coefficients to \(F\) to obtain \(K\). Complete
+the independent \(z_i\) to a transcendence basis with auxiliary variables.
+Take partials fixing \(t\). Let \(J_j\) be the \(K(t)\)-span of derivatives through order
+\(j\), including \(P\). In increasing degree, retain a column when it increases the span.
+With additive tie breaking, differentiating a rejected relation yields only earlier
+columns, as terms from differentiating coefficients have lower order. Thus the retained indices are downward closed. Tie priorities preserve the dimensions of the successive quotients.
+
+By P6 the retained columns form a basis. Their nonzero determinant has degree at most \(R\).
+If \(n_i\) columns use the derivative in \(z_i\), all others still annihilate \(A_i\) at \(t=z_i\). In a basis
+starting with \(A_i\) the determinant vanishes to order at least \(\max(0,a_i-n_i)\).
+Summing over distinct nodes gives the first inequality on p.~3
+([1], Part II, P6, display (P7)). The increments \(6,6,2\) are those of S3 for this case.
+
+These increments and the determinant bound alone give the chain of equalities on p.~3.
+It excludes repeated indices and auxiliary pivots. Testing auxiliaries first makes their
+first classes zero. Thus the \(u_i=[\partial_iP]\) span \(J_1/J_0\). P6 varies the projection
+forms by \((-tv,v)\) for a physical covector \(v\). This yields three independent relations,
+the rows of \(D\) with columns \((t-z_i)d_i/\beta(d_i)\). They exhaust the relations by dimension.
+
+Differentiate first-order relations modulo \(J_1\). Terms from differentiating coefficients
+drop out, so \(Q_{ij}=[\partial_i\partial_jP]\) defines a symmetric product on the first classes.
+Auxiliary products vanish. Giving any slope first priority makes its square the first slope
+product tested. Since it cannot be retained, \(Q_{ii}=0\) for every label.
+
+\paragraph{Dependence.}
+The last case of S4 is needed for the exclusion through 34 and the induction through 37
+in [1], Part I, \S2. The cases without cubic pivots in S5--S8 use S3 directly.
+In [2], Chapter~1, \emph{What first changes}, separation through 37 at the \emph{same}
+independent slopes forces a surviving component to have mass 38. A single successful
+integer list through 37 would not justify this step. The open-set and integer
+specializations use the resulting upper bounds. No finite table changes.
+
+\paragraph{Unchanged conclusions.}
+For each of the bounds 37 in [1] and 38 in [2], one fixed list of nine rows separates all
+real planar multisets up to the given size. Independently of S4, [1], Theorem~2 gives
+two distinct multisets with equal reports at size 30 for every eight-row list and at size
+59 for every nine-row list. The pair may depend on the list, which may contain zero or
+repeated rows. The obstruction at 30 and common padding supply the lower bound for
+the exact minimum of nine at each size from 30 to 38. The obstruction at 59 is separate.
+
+\clearpage
+\pdfbookmark[1]{Replacement proof}{proof}
+\section*{Replacement for the last two paragraphs of S4}
+\input{Repair}
+
+\end{document}
