@@ -1,0 +1,9 @@
+# Obtaining an independent triple at the small rank sums
+
+Consider any row with \((R,S)=(10,20),(10,21)\) or \((11,24)\) and at most two matching lines. We show that three matching blocks have direct sum of dimension at most \(R-4\). This is a separate hypothesis check for Lemma F. The moment assertion is needed separately.
+
+With two lines, use both. Of the remaining blocks at least two have rank at most three, since seven outside ranks of which six were at least four would cost at least 26 outside. At most one outside block meets the line sum by load three. The resulting triple has dimension at most five.
+
+With one line in dimension ten, at least four planes occur by the sum. Their images modulo the line are planes. If all pairs intersected, those images would share a line or lie in a common three-space. Indeed fix two distinct intersecting planes, and any other member outside their sum forces every member inside to contain the intersection. Coincident images already share a line. Lifting the alternatives gives load at least five in dimension two or nine in dimension four. Hence the line and two planes form a direct triple. In dimension eleven, a plane must occur by the sum. Fix it and the line. At least three remaining blocks have rank at most three by the sum, and at most two meet this three-space by load five. Thus a triple of dimension at most six exists.
+
+Without lines there are at least six planes at \(R=10\). At \(R=11\) there are at least three planes and at least six ranks at most three: four ranks at least four and five others at least two would already cost 26. Use any two planes. At least four further planes in dimension ten, or four further blocks of rank at most three in dimension eleven, are available. If each met the sum of the first pair, that four-space would have load at least eight on at least six labels, excluded by the strict four-space bound. This gives the required triple.

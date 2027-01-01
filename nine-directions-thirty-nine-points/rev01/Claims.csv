@@ -1,0 +1,19 @@
+id,scope,proof,input,statement,application,finite_control
+H0,induction,"15 H0, 2","H1 once in P34(s), all other base steps, E at each next endpoint","P_b(s) and E_{b+1}(s) imply P_{b+1}(s), b=34..38. Formal projection variation about z stays on one lift. No z=s requirement.",all 5157 via cancellation,s4_trace
+H1,induction,15 H1,"D37 P2 P6 P7 P11 S1-S3 at 34, published corrigendum v1.0 pp. 2-3","in every scan cap five forbids shared triangles, fixed edge basis then zero square",once at 34 inside the base of H0,"scope, s4_trace"
+H2,alternate,15 H2,same two S3 words and tightness,"one shared vertex needs seven, shared edge needs two sixes",alternative incidence count only,s4_trace
+D1,endpoint,10 D1,"2 maximal lift, r2 R12 S27 four edges","degree 27 saturation, ranks 23 and 27, left dimensions 4 and 0",60 raw rows / 60 readings (4 I12 + 56 F12),dual39
+D2,endpoint,10 D2,"D1, derivatives on fixed algebraic bases",constant cubic evaluation isomorphism and three annihilated powers,60 raw rows / 60 readings (4 I12 + 56 F12),"dual39, poles"
+D3,endpoint,10 D3,"D2, distinct nodes","some row dimension at least three by 24 > 22, a symmetric bilinear form totally isotropic on every U_i vanishes","row bound on 60, corollary on 56 F12, I12 stops at row bound",dual39
+D4a,endpoint,10 D4 first paragraph,"D1 D2 D3, fixed tensors","T4=T3=0, T2 supported on N",56,ordinary implication
+L1,endpoint,10 L1,"D1 D2, load in 2","D equals coefficient span of full N, injection gives m>=7 and load>=15","56 F12 readings, input to the main descent via L2 at h=4",dual39
+L2,endpoint,10 L2,"L1, maximality of same connected pattern","sum Wi=W and all three summation kernels equal, b=m+8","conditional in 56 F12, invoked for the rank-four residual in R2",span_control
+R1,endpoint,10 R1,D1 D2 D3,"f kills K, residue rank h_i <= 4-k for each i, k<=1",56,poles
+R2,endpoint,10 R2,"D4a, R1, Section 9 reduced bases, Section 2 load, L2 at rank four","a nonzero cubic of t-degree at most two needs a fixed factor, residual impossible",56,dual39
+D4b,endpoint,10 D4,D4a and R2 and D3 corollary,T2=0 gives T1=0 and lower moments via differentiated identities,56,dual39 arithmetic only
+F,endpoint,"11 first proof, 12 and 13","signed moments through five vanish (D4b or Section 9), direct triple of codimension >=4, R>=10 and S<=22 if R=10, disjoint signed integer arrays","six layers and proportional quartics, then first proof covers all cases including four values and collinear blocks","full lemma on 235 readings, 124 F10 + 55 F11 + 56 F12",mass9
+A1,alternate,11 A1,"F setup through proportional quartics, three noncollinear first values","one common projection, missing map affine, quartic yields equal slopes",conditional within 235,"mass9, slice_control"
+A2,alternate,11 A2,"A1, pointwise cancellation",overlap three incompatible with parallel missing maps,conditional within 235,slice_control
+A3,alternate,11 A3,F setup through proportional quartics with four distinct first values not all collinear,determinant or a selector if a mixed quadratic is zero,"supplementary only, first proof covers this subcase, no dedicated exit",mass9
+T3,alternate and bound,"15 T3, 5","one maximizing lift in r=3, generic center, independent base z, P6 and pencil cap for the actual mass",d<=u implies S<=3R-6 with uniformity necessary at equality. Converse from uniformity alone fails.,"34 alternate. At 39 the 315 are within K-three 1376. Full d>u marks 1419 including 21 L3, 6 N19 and 16 F10. Four guards stay K-skew.","scope, three, s4_trace"
+INT,transfer,14,H0 through 38 plus all 39 exits at independent input,"minor degree per variable <=38, coefficient <=2^76, base 2^77, radix 39",all sizes through 39,transfer unchanged

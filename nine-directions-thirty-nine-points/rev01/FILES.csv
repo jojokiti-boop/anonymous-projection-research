@@ -1,0 +1,64 @@
+file,bytes,sha256,crc32,category,rights_scope
+Claims.csv,3698,7845abb0e1c8e06558e88b5fb7582221bed93e8bbcd5af32627ee2ff3e10461d,a9aa2861,table / data,CC BY 4.0 for original content
+D39_Rev01_Release_EN.pdf,345439,1e80fb807b48970800582af2ef78d97e197b39ceaa9712c80cc8cddfbbe90a76,511f7df5,article,"CC BY 4.0 for original content, fonts under separate terms"
+Dependencies.csv,6828,3c8dd31eebe99aedfbf94e8caf9726ce04bd10dc118d666126c17a5a43416a94,5e74d291,table / data,CC BY 4.0 for original content
+README.md,10682,a1398a3b2227eab193fc1f2a9712e60ecec534628ea9fff67b9a7c66c1aa520c,bf8e06a7,documentation,"CC BY 4.0 for original content, other notices remain in force"
+RIGHTS.md,3442,79beb072ce190f2ae297fb05ab77c79b6f264079fcc88cae326aab2a7bcb4027,d171c28f,documentation,"CC BY 4.0 for original content, other notices remain in force"
+data/dense.csv,99797,d25dedf9cdb3e6f1c0024315fa4ee257cafe351f4b6ba3048d254648d31741c0,c2854b3e,table / data,CC BY 4.0 for original content
+data/from38.csv,49799,1e7958e110659e9ac8f7bc40c2eaacc3de9c4ea905b3c98227423f78560e32d9,9e22b0ee,table / data,CC BY 4.0 for original content
+data/integer39.json,491,727d1521354611e94527701b105d04f625ec09e4e6b037d556c9413c3de8a46a,4a3fbbac,table / data,CC BY 4.0 for original content
+data/ledger5105.csv,361735,0c806fe68f2096605a884cc373d8794d4f0780dfe3053b797880c9c55739e902,b9770b62,table / data,CC BY 4.0 for original content
+data/readings5157.csv,246057,61f9bdf96b95561ab7aac8c4c231042f355110e2d372c1ae8085c9c733b941a1,8f14b5cb,table / data,CC BY 4.0 for original content
+data/rows39.json,333247,257fef6e1280c5f4e1901077cb804932d1361b642b5d3bd100b03617e860d893,1d73b594,table / data,CC BY 4.0 for original content
+data/stress39.csv,52060,fbe07287f5780787618faf93e11e4998c0a7006a40856dc82d354ce9ebcf78cd,5342efb2,table / data,CC BY 4.0 for original content
+proof/Boundary_EN.md,1669,8de3f965a8755aaa8e78d6257a494180252892cad498421f3b166dab1db2810d,f9f803d2,manuscript source,CC BY 4.0 for original content
+proof/Bridge_EN.md,4018,005d268202627466745934e1563ba4fdf2ea379bd596447cd47e6a62c6aeaef5,eaf53385,manuscript source,CC BY 4.0 for original content
+proof/Conclusion_EN.md,9839,9f6462a47c5270960d1bc82853c06494c4938c45c75b18a1262296a51273517c,32d0e2f6,manuscript source,CC BY 4.0 for original content
+proof/Dense39.md,25271,81b3ed79f8ab898af6ad4ea936f3314be66ace0296235acff80b5afedb5c099b,fa403bce,manuscript source,CC BY 4.0 for original content
+proof/Enumeration_EN.md,10504,596656eb3ebd25fc0a66db7f7e00f7b8bff2afc8164481a4b7ff0abe2042c2a9,6026a888,manuscript source,CC BY 4.0 for original content
+proof/Fifth12_EN.md,21712,d974356bf1f2dd9ba71cfdbd4f90dc531f3fb650a8f864604b8f53c78ee8987e,fda144d0,manuscript source,CC BY 4.0 for original content
+proof/FifthSmall_EN.md,6641,87827b566dd7fc3ed9ed15dc34574f24fc73271f8397e0886e924dcf866ce3f5,0b299705,manuscript source,CC BY 4.0 for original content
+proof/Fourth_EN.md,15199,2a7cddad54aa083893c08fa1f74240a1c260c4be27b1e2cb0368ebdc9675b1c5,591f39aa,manuscript source,CC BY 4.0 for original content
+proof/Lines_EN.md,11715,3f671407b1089bb0a03c206b034bb275fb1a8619e32b03f05477d827d9458418,2a1710d6,manuscript source,CC BY 4.0 for original content
+proof/Nine_EN.md,19520,cd9f5a92463da6557ebdfe3d2ac2afcd9678dd77f9093dbc63d7bf29ed270497,5485f737,manuscript source,CC BY 4.0 for original content
+proof/S4_EN.md,17757,4f2be97c85480fb50d388377e879d2d8923e0340d0da99031f9b4cfcec75193a,602d8dfd,manuscript source,CC BY 4.0 for original content
+proof/SixLayers_EN.md,15413,7ab8f008a3d6bd426f108dbb01fe6ff7a1cbfea1650b506d6f19013f0d09c46b,822cb9f2,manuscript source,CC BY 4.0 for original content
+proof/Start_EN.md,16173,0a8b393ada5df4390acee117c8c7e2a05db45d4f41a1de8ef6cc6f2ea116dd7b,d564c4df,manuscript source,CC BY 4.0 for original content
+proof/Stress39.md,13618,2b57fcea3da67860cb1248a11dcc75f44f364e3ab1f1b265a6c90dc0932c5864,917138dc,manuscript source,CC BY 4.0 for original content
+proof/Triple_EN.md,1931,c6f6c520a75367b8366e3b777bc0d7c6e9a5bb058b1e9ab245453f48ff00468e,b0a25bbd,manuscript source,CC BY 4.0 for original content
+reference/CC-BY-4.0.txt,18657,9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411,2e986f34,notice,Original terms as stated
+reference/D37_D38_S4_Corrigendum_Release.zip,368487,8eb30189f70e04e9ce298681f2592bf4fa1fa7f05e8207a16ad2e9dc080ee8e7,f9ab08a7,upstream edition,"Original archive, its licenses and exclusions"
+reference/D38_Rev01_Release.zip,2795674,b15e1a6348fb2bc7070f41bfb40486fbfadb2c0f89ffaea49a5ae133013d4e45,33cb5f79,upstream edition,"Original archive, its licenses and exclusions"
+reference/DejaVu.txt,2628,b3d44e16b79b9496e8ceb15812d3354f46196017e8cc7a3f4def29433f0189d9,bdfffac6,notice,Original terms as stated
+reference/GUST-FONT-LICENSE.txt,1377,49ea6cb9257bbee0a3979c48a774cd221550ac1c20c95549efe45fc99cc18050,a5c8bb17,notice,Original terms as stated
+reference/GitHub11.csv,2370,10e3cc7f8f98d851a2119f482fb49cfb1f566f2c564b6d81300ec88a2e385e60,99148d37,public source index,"CC BY 4.0 for original annotations, upstream terms retained"
+reference/Latin-Modern-Math.txt,709,8cc9f2dd9ddb099c572eb85aedd10f7f3559870c54173b3660bbfe203d902226,e74576f8,notice,Original terms as stated
+reference/MIT.txt,1078,d39f2cd72be18f49da43c6ccdf40e9c1b40a2563ba1e7587ace6afaad33157d1,7e222378,notice,Original terms as stated
+reference/github_tree.json,1034,fc1790690a7a2e00b2d4f37ab0328facdcc77e2a856c2d254bde75305d4851ef,39c87acb,public source index,"CC BY 4.0 for original annotations, upstream terms retained"
+replay.py,4063,2fc5e2415fbb7bb99dd1268bbcc0173e5145f0bacced8b0e584cc9ecbc128611,e706d531,software / typesetting,"MIT for original code, upstream terms retained"
+tests/alt39.py,10329,b6cbe65b97dbbc71e5b12a3ce6cacd387869fe89acf0715ff54ab9aa2870320b,859634c1,software / typesetting,"MIT for original code, upstream terms retained"
+tests/boundary.py,3882,8ecb2657bac8192c45be1b328cea032d95184d7bbad63049242fee2a8e01686a,c80784f2,software / typesetting,"MIT for original code, upstream terms retained"
+tests/cover.py,5305,ae0cf99f200acabb59b22f8ce80bda32b71116eeceb2ccc47f77fc3f2867607e,6160fca2,software / typesetting,"MIT for original code, upstream terms retained"
+tests/degree.py,10880,3580d57e9b5fed8d5780c634893abb2c32f1d3974b20b429d3e02c0760f87bbf,9555e13c,software / typesetting,"MIT for original code, upstream terms retained"
+tests/dense39.py,8792,312d944aaa28f88c9ad7f6f4ba1de9d94136a30ac9dd8620ff2bf79ec608bd3f,f47d7412,software / typesetting,"MIT for original code, upstream terms retained"
+tests/dependencies.py,2054,6fcd12fd7f084653e63d273fcdd4dc94b353eec945b6b4a11ee8ba2161237952,e532a338,software / typesetting,"MIT for original code, upstream terms retained"
+tests/dual39.py,4657,a6101b65159d2fce980e00aebb6085a017873ea88dc66162b832120cc4969f76,e7a841bd,software / typesetting,"MIT for original code, upstream terms retained"
+tests/face_cache.cpp,3933,56bffde23da29ea4531d109bb6afd38b57ee7d7e2f5371687e0556a45fb8ec6a,617f109e,software / typesetting,"MIT for original code, upstream terms retained"
+tests/ledger.py,6222,ffb6ae7a2231fa0ec41c205773dce4d60f6b1bbfc5256a3691ef0609ee725552,d4e4607c,software / typesetting,"MIT for original code, upstream terms retained"
+tests/low39.py,7468,9e6342d62d3a77dae4a6af021ae42761e88b70f727f87a6e503d273f2cce320e,2d8b111d,software / typesetting,"MIT for original code, upstream terms retained"
+tests/mass9.py,4949,82b33fe54f2ecb1e49d5ffaceebc1039e1a1bb11f1bec43ab36a3c8b452e5bd5,323c7fa0,software / typesetting,"MIT for original code, upstream terms retained"
+tests/original.py,1423,9f51c1948567ed96f31b1b2e863395b51279afd2786be8ef2e3e3ecd936dcefe,a1de1472,software / typesetting,"MIT for original code, upstream terms retained"
+tests/poles.py,2765,b9486b558066e8605cb5a0d0931a2eec306fb889f264da8e8bba94ac953b7f6a,c1b533dd,software / typesetting,"MIT for original code, upstream terms retained"
+tests/s4_trace.py,7757,5f10d1f8df28b512eeecbcdc2069a6944d1a46f7db19375815d2b82a95f02b21,c0da122e,software / typesetting,"MIT for original code, upstream terms retained"
+tests/scope.py,6140,c22b371fe9e14f014abcfe03986b846124b34c34bb654edbfd0b6c5a41539d77,d5373300,software / typesetting,"MIT for original code, upstream terms retained"
+tests/secondary.py,3373,a8d40c4fba6615c4d88b2e0b40c4088b0d113e9016641ce84ef0358ba84096cc,3d817b90,software / typesetting,"MIT for original code, upstream terms retained"
+tests/slice_control.py,3345,de69ce9d6ed66bac77eacc65b3e55489f42f7aea817aaed63087f3700e8ea2ae,bfecad4c,software / typesetting,"MIT for original code, upstream terms retained"
+tests/span_control.py,3387,5c8021b035c9b426a308a71b8c8812dd9de9efb52b26b1c4647b49ea89686abb,e91ea5db,software / typesetting,"MIT for original code, upstream terms retained"
+tests/stress39.py,4892,c7fd61de15edd8b98a03a4b06d96e902fb6de39add1d0f69556d7f6e8ac9b77d,1a9470fb,software / typesetting,"MIT for original code, upstream terms retained"
+tests/stress39_check.py,4132,5e5a513349d8f232de0a556a5340ca0f406f23e705757043c9ab3298b53bfd04,73577bb9,software / typesetting,"MIT for original code, upstream terms retained"
+tests/third.py,5741,1e677083e4fc67fc8c1bb9d9ba26d0f3e0873bcd39e77b0d14e8e9e5262a62b3,dfe6191f,software / typesetting,"MIT for original code, upstream terms retained"
+tests/three.py,3130,d92034a7fe28874818c76f5b4402aa93ead13f2c819db96a7155d9d1a1684876,586c1af9,software / typesetting,"MIT for original code, upstream terms retained"
+tests/transfer.py,2119,cba4913c903f09da98813a0f398cbc99df59bfc33c6877dc7299483ec61fec9a,8e6f4f06,software / typesetting,"MIT for original code, upstream terms retained"
+typeset/header.tex,1286,20efc7953f56c95bcda2b5a40a026d80ad6c25fc984a0b452515548bb89cc323,ef5d4532,software / typesetting,"MIT for original code, upstream terms retained"
+typeset/make.py,1625,58ddb4e7322f852b20bfbb5b19eb7484dd3fa12fb7e692bfa39c351d6d14bafa,87be0a03,software / typesetting,"MIT for original code, upstream terms retained"
+typeset/top.tex,596,b26c25313fe43b3403fa18ade0bd0a90d21da73fb333a16bbb1f6b3310104152,ce1fa4f2,software / typesetting,"MIT for original code, upstream terms retained"
